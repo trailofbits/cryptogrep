@@ -10146,6 +10146,7 @@
                     "operation": "inspect"
                 },
                 "DSAKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -10153,6 +10154,7 @@
                     "note": "the DSA key pair generator's interface for DSA-specific initialization"
                 },
                 "DSAKeyPairGenerator.initialize": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -10725,6 +10727,7 @@
                     "operation": "inspect"
                 },
                 "PSSParameterSpec.": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -11145,6 +11148,7 @@
                     "operation": "inspect"
                 },
                 "EdDSAParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "EdDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11411,6 +11415,7 @@
                     "operation": "inspect"
                 },
                 "PSSParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -11427,6 +11432,7 @@
                     }
                 },
                 "PSSParameterSpec.DEFAULT": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -11557,6 +11563,7 @@
                     "operation": "inspect"
                 },
                 "EdDSAParameterSpec.getContext": {
+                    "primitive": "signature",
                     "algorithm": "EdDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11564,6 +11571,7 @@
                     "operation": "inspect"
                 },
                 "EdDSAParameterSpec.isPrehash": {
+                    "primitive": "signature",
                     "algorithm": "EdDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -13777,6 +13785,7 @@
                     "note": "the source of the OAEP label (encoding parameters); the OAEPParameterSpec it is given to is the use"
                 },
                 "HKDFParameterSpec.": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -13956,6 +13965,7 @@
                     "operation": "inspect"
                 },
                 "DESKeySpec.DES_KEY_LEN": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "operation": "inspect",
                     "note": "the DES key length in bytes (8)"
@@ -14264,6 +14274,7 @@
                     "note": "the cipher's parameters, usually an IvParameterSpec"
                 },
                 "HKDFParameterSpec": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14271,6 +14282,7 @@
                     "note": "HKDF inputs (input keying material, salt, info, length); KDF.getInstance names the hash"
                 },
                 "HKDFParameterSpec.Extract.ikms": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14278,6 +14290,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.Extract.salts": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14285,6 +14298,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.Expand.info": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14292,6 +14306,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.Expand.length": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14299,6 +14314,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.Expand.prk": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14306,6 +14322,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.ExtractThenExpand.ikms": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14313,6 +14330,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.ExtractThenExpand.salts": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14320,6 +14338,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.ExtractThenExpand.info": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14327,6 +14346,7 @@
                     "operation": "inspect"
                 },
                 "HKDFParameterSpec.ExtractThenExpand.length": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"

@@ -26,21 +26,21 @@ hashlib	blake2s.digest	BLAKE2s		hash		primitive=hash,mac	symbol
 hashlib	blake2s.hexdigest	BLAKE2s		hash		primitive=hash,mac	symbol
 hashlib	blake2s.update	BLAKE2s		hash		primitive=hash,mac	symbol
 hashlib	file_digest			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-hashlib	md5	MD5	hash	hash			symbol
+hashlib	md5	MD5	hash	hash		primitive=hash	symbol
 hashlib	new			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 hashlib	pbkdf2_hmac	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 hashlib	scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
-hashlib	sha1	SHA-1	hash	hash			symbol
-hashlib	sha224	SHA-224	hash	hash			symbol
-hashlib	sha256	SHA-256	hash	hash			symbol
-hashlib	sha384	SHA-384	hash	hash			symbol
-hashlib	sha3_224	SHA3-224	hash	hash			symbol
-hashlib	sha3_256	SHA3-256	hash	hash			symbol
-hashlib	sha3_384	SHA3-384	hash	hash			symbol
-hashlib	sha3_512	SHA3-512	hash	hash			symbol
-hashlib	sha512	SHA-512	hash	hash			symbol
-hashlib	shake_128	SHAKE128	XOF	hash			symbol
-hashlib	shake_256	SHAKE256	XOF	hash			symbol
+hashlib	sha1	SHA-1	hash	hash		primitive=hash	symbol
+hashlib	sha224	SHA-224	hash	hash		primitive=hash	symbol
+hashlib	sha256	SHA-256	hash	hash		primitive=hash	symbol
+hashlib	sha384	SHA-384	hash	hash		primitive=hash	symbol
+hashlib	sha3_224	SHA3-224	hash	hash		primitive=hash	symbol
+hashlib	sha3_256	SHA3-256	hash	hash		primitive=hash	symbol
+hashlib	sha3_384	SHA3-384	hash	hash		primitive=hash	symbol
+hashlib	sha3_512	SHA3-512	hash	hash		primitive=hash	symbol
+hashlib	sha512	SHA-512	hash	hash		primitive=hash	symbol
+hashlib	shake_128	SHAKE128	XOF	hash		primitive=xof	symbol
+hashlib	shake_256	SHAKE256	XOF	hash		primitive=xof	symbol
 hashlib	file_digest #2 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 hashlib	new #1 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 hashlib	pbkdf2_hmac #1 table hashlib-hash-names	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol

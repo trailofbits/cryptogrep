@@ -56,108 +56,126 @@
             "version": "51.0.1",
             "symbols": {
                 "Cobblestone128Decryptor": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone128Decryptor.finalize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone128Decryptor.update": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone128Decryptor.update_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone128Encryptor": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone128Encryptor.finalize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone128Encryptor.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "generate-key"
                 },
                 "Cobblestone128Encryptor.update": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone128Encryptor.update_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone256Decryptor": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone256Decryptor.finalize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone256Decryptor.update": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone256Decryptor.update_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "decrypt"
                 },
                 "Cobblestone256Encryptor": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone256Encryptor.finalize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone256Encryptor.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "generate-key"
                 },
                 "Cobblestone256Encryptor.update": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
                     "operation": "encrypt"
                 },
                 "Cobblestone256Encryptor.update_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
@@ -175,35 +193,42 @@
             "version": "51.0.1",
             "symbols": {
                 "Fernet": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like"
                 },
                 "Fernet.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "decrypt"
                 },
                 "Fernet.decrypt_at_time": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "decrypt"
                 },
                 "Fernet.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "encrypt"
                 },
                 "Fernet.encrypt_at_time": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "encrypt"
                 },
                 "Fernet.extract_timestamp": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; checks the token's HMAC and returns its timestamp",
                     "operation": "inspect"
                 },
                 "Fernet.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "generate-key"
@@ -212,35 +237,42 @@
                     "note": "an exception type"
                 },
                 "MultiFernet": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like"
                 },
                 "MultiFernet.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "decrypt"
                 },
                 "MultiFernet.decrypt_at_time": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "decrypt"
                 },
                 "MultiFernet.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "encrypt"
                 },
                 "MultiFernet.encrypt_at_time": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
                     "operation": "encrypt"
                 },
                 "MultiFernet.extract_timestamp": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; checks the token's HMAC and returns its timestamp",
                     "operation": "inspect"
                 },
                 "MultiFernet.rotate": {
+                    "primitive": "aead",
                     "algorithm": "AES-128-CBC-HMAC-SHA-256",
                     "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; decrypts a token and encrypts it again under the first key",
                     "operation": [
@@ -367,6 +399,7 @@
             "version": "51.0.1",
             "symbols": {
                 "ARC4": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -463,6 +496,7 @@
                     "note": "UNSURE: the password and settings for encrypting a serialized private key; the scheme is set on the builder (key_cert_algorithm) or left to the library"
                 },
                 "KeySerializationEncryptionBuilder.hmac_hash": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -519,6 +553,7 @@
                     }
                 },
                 "DHParameters.generate_private_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -562,6 +597,7 @@
                     }
                 },
                 "DHParametersWithSerialization.generate_private_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -605,6 +641,7 @@
                     }
                 },
                 "DHPrivateKey.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -665,6 +702,7 @@
                     }
                 },
                 "DHPrivateKeyWithSerialization.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -891,6 +929,7 @@
                     }
                 },
                 "DSAParameters.generate_private_key": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -915,6 +954,7 @@
                     }
                 },
                 "DSAParametersWithNumbers.generate_private_key": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1227,6 +1267,7 @@
                     "note": "generates domain parameters"
                 },
                 "generate_private_key": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1270,6 +1311,7 @@
                     "curve": "brainpoolP512r1"
                 },
                 "ECDH": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -1277,6 +1319,7 @@
                     "note": "names ECDH for EllipticCurvePrivateKey.exchange"
                 },
                 "ECDSA": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -1307,6 +1350,7 @@
                     }
                 },
                 "EllipticCurvePrivateKey.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1370,6 +1414,7 @@
                     }
                 },
                 "EllipticCurvePrivateKeyWithSerialization.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1581,6 +1626,7 @@
                     "note": "builds a key object from its numbers"
                 },
                 "EllipticCurveSignatureAlgorithm": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -1666,6 +1712,7 @@
                     "material_format": "raw"
                 },
                 "Ed25519PrivateKey.generate": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "generate-key"
                 },
@@ -1759,6 +1806,7 @@
                     "material_format": "raw"
                 },
                 "Ed448PrivateKey.generate": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "generate-key"
                 },
@@ -1853,6 +1901,7 @@
                     "note": "from a seed"
                 },
                 "MLDSA44PrivateKey.generate": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "operation": "generate-key"
                 },
@@ -1954,6 +2003,7 @@
                     "note": "from a seed"
                 },
                 "MLDSA65PrivateKey.generate": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "generate-key"
                 },
@@ -2055,6 +2105,7 @@
                     "note": "from a seed"
                 },
                 "MLDSA87PrivateKey.generate": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "generate-key"
                 },
@@ -2180,6 +2231,7 @@
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEM1024PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "decapsulate"
                 },
@@ -2192,6 +2244,7 @@
                     "note": "from a seed"
                 },
                 "MLKEM1024PrivateKey.generate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "generate-key"
                 },
@@ -2229,6 +2282,7 @@
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEM1024PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "encapsulate"
                 },
@@ -2267,6 +2321,7 @@
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEM768PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "decapsulate"
                 },
@@ -2279,6 +2334,7 @@
                     "note": "from a seed"
                 },
                 "MLKEM768PrivateKey.generate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "generate-key"
                 },
@@ -2316,6 +2372,7 @@
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEM768PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "encapsulate"
                 },
@@ -2393,6 +2450,7 @@
                     "note": "UNSURE: MGF1, the mask generation function of OAEP and PSS; argument 1 is its hash"
                 },
                 "OAEP": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2414,6 +2472,7 @@
                     "note": "PKCS #1 v1.5 padding, for encryption or signatures"
                 },
                 "PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2425,6 +2484,7 @@
                     "note": "UNSURE: the hash is the MGF1 hash of argument 1; the message hash is the one given to sign or verify"
                 },
                 "_Auto": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2435,6 +2495,7 @@
                     "note": "salt length setting (PSS.AUTO)"
                 },
                 "_DigestLength": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2445,6 +2506,7 @@
                     "note": "salt length setting (PSS.DIGEST_LENGTH)"
                 },
                 "_MaxLength": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2455,6 +2517,7 @@
                     "note": "salt length setting (PSS.MAX_LENGTH)"
                 },
                 "calculate_max_pss_salt_length": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3022,6 +3085,7 @@
                     "algorithm": "X25519"
                 },
                 "X25519PrivateKey.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key"
                 },
@@ -3033,6 +3097,7 @@
                     "material_format": "raw"
                 },
                 "X25519PrivateKey.generate": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "generate-key"
                 },
@@ -3109,6 +3174,7 @@
                     "algorithm": "X448"
                 },
                 "X448PrivateKey.exchange": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "operation": "derive-key"
                 },
@@ -3120,6 +3186,7 @@
                     "material_format": "raw"
                 },
                 "X448PrivateKey.generate": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "operation": "generate-key"
                 },
@@ -3613,6 +3680,7 @@
             "version": "51.0.1",
             "symbols": {
                 "AESCCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3621,6 +3689,7 @@
                     "note": "argument 1 is the key; a key from AESCCM.generate_key(n) brings its size"
                 },
                 "AESCCM.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3628,6 +3697,7 @@
                     "operation": "decrypt"
                 },
                 "AESCCM.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3635,6 +3705,7 @@
                     "operation": "decrypt"
                 },
                 "AESCCM.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3642,6 +3713,7 @@
                     "operation": "encrypt"
                 },
                 "AESCCM.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3649,6 +3721,7 @@
                     "operation": "encrypt"
                 },
                 "AESCCM.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3662,6 +3735,7 @@
                     }
                 },
                 "AESGCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3670,6 +3744,7 @@
                     "note": "argument 1 is the key; a key from AESGCM.generate_key(n) brings its size"
                 },
                 "AESGCM.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3677,6 +3752,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCM.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3684,6 +3760,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCM.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3691,6 +3768,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCM.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3698,6 +3776,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCM.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3711,6 +3790,7 @@
                     }
                 },
                 "AESGCMSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3719,6 +3799,7 @@
                     "note": "argument 1 is the key; a key from AESGCMSIV.generate_key(n) brings its size"
                 },
                 "AESGCMSIV.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3726,6 +3807,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCMSIV.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3733,6 +3815,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCMSIV.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3740,6 +3823,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCMSIV.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3747,6 +3831,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCMSIV.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3760,6 +3845,7 @@
                     }
                 },
                 "AESOCB3": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3768,6 +3854,7 @@
                     "note": "argument 1 is the key; a key from AESOCB3.generate_key(n) brings its size"
                 },
                 "AESOCB3.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3775,6 +3862,7 @@
                     "operation": "decrypt"
                 },
                 "AESOCB3.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3782,6 +3870,7 @@
                     "operation": "decrypt"
                 },
                 "AESOCB3.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3789,6 +3878,7 @@
                     "operation": "encrypt"
                 },
                 "AESOCB3.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3796,6 +3886,7 @@
                     "operation": "encrypt"
                 },
                 "AESOCB3.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3809,6 +3900,7 @@
                     }
                 },
                 "AESSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3817,6 +3909,7 @@
                     "note": "argument 1 is the key; a key from AESSIV.generate_key(n) brings the size of one of its two AES keys"
                 },
                 "AESSIV.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3824,6 +3917,7 @@
                     "operation": "decrypt"
                 },
                 "AESSIV.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3831,6 +3925,7 @@
                     "operation": "decrypt"
                 },
                 "AESSIV.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3838,6 +3933,7 @@
                     "operation": "encrypt"
                 },
                 "AESSIV.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3845,6 +3941,7 @@
                     "operation": "encrypt"
                 },
                 "AESSIV.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -3869,25 +3966,31 @@
                     }
                 },
                 "ChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "ChaCha20Poly1305.decrypt": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "decrypt"
                 },
                 "ChaCha20Poly1305.decrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "decrypt"
                 },
                 "ChaCha20Poly1305.encrypt": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "encrypt"
                 },
                 "ChaCha20Poly1305.encrypt_into": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "encrypt"
                 },
                 "ChaCha20Poly1305.generate_key": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "generate-key"
                 }
@@ -4323,6 +4426,7 @@
             "version": "51.0.1",
             "symbols": {
                 "HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4335,6 +4439,7 @@
                     "note": "copies the MAC state; the object it copies is the use"
                 },
                 "HMAC.finalize": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4342,6 +4447,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.update": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4349,6 +4455,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.verify": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4429,6 +4536,7 @@
                     "note": "ML-KEM-768 with X25519 (X-Wing)"
                 },
                 "Suite": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -4437,6 +4545,7 @@
                     "note": "argument 1 is the KEM; UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
                 },
                 "Suite.decrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -4445,6 +4554,7 @@
                     "note": "UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
                 },
                 "Suite.encrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -4453,26 +4563,32 @@
                     "note": "UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
                 },
                 "KEM.X25519": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-X25519",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.P256": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-256",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.P384": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-384",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.P521": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-521",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.MLKEM768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.MLKEM1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "an HPKE suite choice"
                 },
@@ -4488,39 +4604,47 @@
                     "note": "UNSURE: an HPKE suite choice; the registry has only the TLS hybrid SecP384r1MLKEM1024"
                 },
                 "KDF.HKDF_SHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "an HPKE suite choice"
                 },
                 "KDF.HKDF_SHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-384",
                     "note": "an HPKE suite choice"
                 },
                 "KDF.HKDF_SHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-512",
                     "note": "an HPKE suite choice"
                 },
                 "KDF.SHAKE128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "note": "an HPKE suite choice"
                 },
                 "KDF.SHAKE256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "note": "an HPKE suite choice"
                 },
                 "AEAD.AES_128_GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "an HPKE suite choice"
                 },
                 "AEAD.AES_256_GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "an HPKE suite choice"
                 },
                 "AEAD.CHACHA20_POLY1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "an HPKE suite choice"
                 }
@@ -4667,6 +4791,7 @@
             "version": "51.0.1",
             "symbols": {
                 "ConcatKDFHMAC": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4676,6 +4801,7 @@
                     "note": "ConcatKDF with HMAC, the one-step KDF of SP 800-56C; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "ConcatKDFHMAC.derive": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4683,6 +4809,7 @@
                     "operation": "derive-key"
                 },
                 "ConcatKDFHMAC.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4690,6 +4817,7 @@
                     "operation": "derive-key"
                 },
                 "ConcatKDFHMAC.verify": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4698,6 +4826,7 @@
                     "note": "derives a key and compares it with argument 2"
                 },
                 "ConcatKDFHash": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4707,6 +4836,7 @@
                     "note": "ConcatKDF, the one-step KDF of SP 800-56C; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "ConcatKDFHash.derive": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4714,6 +4844,7 @@
                     "operation": "derive-key"
                 },
                 "ConcatKDFHash.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4721,6 +4852,7 @@
                     "operation": "derive-key"
                 },
                 "ConcatKDFHash.verify": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4734,6 +4866,7 @@
             "version": "51.0.1",
             "symbols": {
                 "HKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4743,6 +4876,7 @@
                     "note": "argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "HKDF.derive": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4750,6 +4884,7 @@
                     "operation": "derive-key"
                 },
                 "HKDF.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4757,6 +4892,7 @@
                     "operation": "derive-key"
                 },
                 "HKDF.extract": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4766,6 +4902,7 @@
                     "note": "HKDF-Extract; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "HKDF.verify": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4774,6 +4911,7 @@
                     "note": "derives a key and compares it with argument 2"
                 },
                 "HKDFExpand": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4783,6 +4921,7 @@
                     "note": "HKDF-Expand only; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "HKDFExpand.derive": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4790,6 +4929,7 @@
                     "operation": "derive-key"
                 },
                 "HKDFExpand.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4797,6 +4937,7 @@
                     "operation": "derive-key"
                 },
                 "HKDFExpand.verify": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4822,24 +4963,29 @@
                     "note": "a KBKDF counter option (where the counter goes, counter mode)"
                 },
                 "KBKDFCMAC": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "operation": "derive-key",
                     "note": "SP 800-108 counter mode with CMAC; argument 1 is the cipher class (algorithms.AES), which the classification cannot record"
                 },
                 "KBKDFCMAC.derive": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "operation": "derive-key"
                 },
                 "KBKDFCMAC.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "operation": "derive-key"
                 },
                 "KBKDFCMAC.verify": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "operation": "verify",
                     "note": "derives a key and compares it with argument 2"
                 },
                 "KBKDFHMAC": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4849,6 +4995,7 @@
                     "note": "SP 800-108 counter mode with HMAC; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "KBKDFHMAC.derive": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4856,6 +5003,7 @@
                     "operation": "derive-key"
                 },
                 "KBKDFHMAC.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4863,6 +5011,7 @@
                     "operation": "derive-key"
                 },
                 "KBKDFHMAC.verify": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4948,6 +5097,7 @@
             "version": "51.0.1",
             "symbols": {
                 "X963KDF": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4957,6 +5107,7 @@
                     "note": "the ANSI X9.63 KDF; argument 1 is the hash (hashes.SHA256(), ...)"
                 },
                 "X963KDF.derive": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4964,6 +5115,7 @@
                     "operation": "derive-key"
                 },
                 "X963KDF.derive_into": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4971,6 +5123,7 @@
                     "operation": "derive-key"
                 },
                 "X963KDF.verify": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -4987,6 +5140,7 @@
                     "note": "an exception type"
                 },
                 "aes_key_unwrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -4994,6 +5148,7 @@
                     "operation": "unwrap-key"
                 },
                 "aes_key_unwrap_with_padding": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -5001,6 +5156,7 @@
                     "operation": "unwrap-key"
                 },
                 "aes_key_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -5008,6 +5164,7 @@
                     "operation": "wrap-key"
                 },
                 "aes_key_wrap_with_padding": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -5100,26 +5257,32 @@
             "version": "51.0.1",
             "symbols": {
                 "Poly1305": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "Poly1305.finalize": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "Poly1305.generate_tag": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "Poly1305.update": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "Poly1305.verify": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "verify"
                 },
                 "Poly1305.verify_tag": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "verify"
                 }
@@ -5443,6 +5606,7 @@
                     "note": "the enum type of PKCS #12 encryption schemes"
                 },
                 "PBES.PBESv1SHA1And3KeyTripleDESCBC": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "SHA-1",
                     "note": "UNSURE: PKCS #12 pbeWithSHAAnd3-KeyTripleDES-CBC: the PKCS #12 KDF with SHA-1 and 3DES-CBC; one algorithm fact cannot name both"
@@ -5712,6 +5876,7 @@
             "version": "51.0.1",
             "symbols": {
                 "HOTP": {
+                    "primitive": "mac",
                     "algorithm": "HOTP",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5721,6 +5886,7 @@
                     "note": "argument 3 is the hash (hashes.SHA1(), ...)"
                 },
                 "HOTP.generate": {
+                    "primitive": "mac",
                     "algorithm": "HOTP",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5738,6 +5904,7 @@
                     "note": "UNSURE: an otpauth:// URI that holds the shared secret in base32"
                 },
                 "HOTP.verify": {
+                    "primitive": "mac",
                     "algorithm": "HOTP",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5750,6 +5917,7 @@
             "version": "51.0.1",
             "symbols": {
                 "TOTP": {
+                    "primitive": "mac",
                     "algorithm": "TOTP",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5759,6 +5927,7 @@
                     "note": "argument 3 is the hash (hashes.SHA1(), ...)"
                 },
                 "TOTP.generate": {
+                    "primitive": "mac",
                     "algorithm": "TOTP",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5776,6 +5945,7 @@
                     "note": "UNSURE: an otpauth:// URI that holds the shared secret in base32"
                 },
                 "TOTP.verify": {
+                    "primitive": "mac",
                     "algorithm": "TOTP",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6514,6 +6684,7 @@
                     "note": "a 159-bit certificate serial number from os.urandom"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA1": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6522,6 +6693,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6530,6 +6702,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.DSA_WITH_SHA1": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6538,6 +6711,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA224": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6546,6 +6720,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA224": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6554,6 +6729,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.DSA_WITH_SHA224": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6562,6 +6738,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6570,6 +6747,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6578,6 +6756,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.DSA_WITH_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6586,6 +6765,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6594,6 +6774,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA384": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6602,6 +6783,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.DSA_WITH_SHA384": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6610,6 +6792,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6618,6 +6801,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6626,6 +6810,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.DSA_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6634,6 +6819,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_MD5": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6642,6 +6828,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA3_224": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6650,6 +6837,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA3_224": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6658,6 +6846,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA3_256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6666,6 +6855,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA3_256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6674,6 +6864,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA3_384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6682,6 +6873,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA3_384": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6690,6 +6882,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.ECDSA_WITH_SHA3_512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6698,6 +6891,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSA_WITH_SHA3_512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6706,6 +6900,7 @@
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.RSASSA_PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6716,56 +6911,69 @@
                     "note": "certificate signature algorithm OID; the hash is in the OID's parameters"
                 },
                 "SignatureAlgorithmOID.ED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "certificate signature algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "certificate public key algorithm OID"
                 },
                 "SignatureAlgorithmOID.ED448": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "note": "certificate signature algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ED448": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "note": "certificate public key algorithm OID"
                 },
                 "SignatureAlgorithmOID.ML_DSA_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "certificate signature algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ML_DSA_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "certificate public key algorithm OID"
                 },
                 "SignatureAlgorithmOID.ML_DSA_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "certificate signature algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ML_DSA_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "certificate public key algorithm OID"
                 },
                 "SignatureAlgorithmOID.ML_DSA_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "certificate signature algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ML_DSA_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "certificate public key algorithm OID"
                 },
                 "SignatureAlgorithmOID.GOSTR3410_2012_WITH_3411_2012_256": {
+                    "primitive": "signature",
                     "algorithm": "GOSTR3410-2012",
                     "hash": "GOSTR3411-2012",
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.GOSTR3410_2012_WITH_3411_2012_512": {
+                    "primitive": "signature",
                     "algorithm": "GOSTR3410-2012",
                     "hash": "GOSTR3411-2012",
                     "note": "certificate signature algorithm OID"
                 },
                 "SignatureAlgorithmOID.GOSTR3411_94_WITH_3410_2001": {
+                    "primitive": "signature",
                     "algorithm": "GOSTR3410-2001",
                     "hash": "GOSTR3411-94",
                     "note": "certificate signature algorithm OID"
@@ -6774,6 +6982,7 @@
                     "note": "marks a certificate without a signature (made by create_unsigned)"
                 },
                 "PublicKeyAlgorithmOID.DSA": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6795,6 +7004,7 @@
                     "note": "certificate public key algorithm OID (rsaEncryption, used for every RSA key)"
                 },
                 "PublicKeyAlgorithmOID.RSASSA_PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6805,18 +7015,22 @@
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.X25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.X448": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ML_KEM_768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.ML_KEM_1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "certificate public key algorithm OID"
                 }
@@ -6840,6 +7054,7 @@
                     "note": "the TLS 'anonymous' signature algorithm: no signature"
                 },
                 "SignatureAlgorithm.RSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6850,6 +7065,7 @@
                     "note": "a CT log's signature algorithm (RFC 6962, TLS SignatureAlgorithm); the hash is the timestamp's signature_hash_algorithm; TLS 'rsa' signatures are RSASSA-PKCS1-v1_5 (RFC 5246 section 4.7)"
                 },
                 "SignatureAlgorithm.ECDSA": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6860,6 +7076,7 @@
                     "note": "a CT log's signature algorithm (RFC 6962, TLS SignatureAlgorithm); the hash is the timestamp's signature_hash_algorithm"
                 },
                 "SignatureAlgorithm.DSA": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"

@@ -409,22 +409,27 @@
             "version": "v2.9.0",
             "prefixes": {
                 "AES128GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128
                 },
                 "AES256GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256
                 },
                 "AES128GCMSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": 128
                 },
                 "AES256GCMSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": 256
                 },
                 "XAES256GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "X-AES-GCM (C2SP XAES-256-GCM): AES-256-GCM under a per-message key derived from the 32-byte key with AES-CMAC (NIST SP 800-108 counter-mode KDF); the registry has no X-AES-GCM entry"
@@ -444,21 +449,25 @@
             },
             "symbols": {
                 "AES128CTRHMACSHA256KeyTemplate": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": 128,
                     "hash": "SHA-256",
                     "note": "16-byte AES key, 32-byte HMAC-SHA-256 key, 16-byte tag"
                 },
                 "AES256CTRHMACSHA256KeyTemplate": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": 256,
                     "hash": "SHA-256",
                     "note": "32-byte AES key, 32-byte HMAC-SHA-256 key, 32-byte tag"
                 },
                 "ChaCha20Poly1305KeyTemplate": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "XChaCha20Poly1305KeyTemplate": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305"
                 },
                 "CreateKMSEnvelopeAEADKeyTemplate": {
@@ -612,6 +621,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -681,6 +691,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -694,6 +705,7 @@
                     "note": "options for NewKey"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -704,6 +716,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.AESKeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -717,6 +730,7 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "Parameters.HMACKeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -730,6 +744,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -740,6 +755,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.IVSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -750,6 +766,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.TagSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -766,22 +783,27 @@
                     "note": "options for NewParameters"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HMAC's hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the HMAC's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HMAC's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the HMAC's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HMAC's hash"
                 },
@@ -817,6 +839,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -836,6 +859,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewAEAD": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -875,6 +899,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -882,6 +907,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -895,6 +921,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.IVSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -902,6 +929,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -909,6 +937,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.TagSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -950,6 +979,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1009,6 +1039,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1016,6 +1047,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1029,6 +1061,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1067,6 +1100,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "key parameters, the typed equivalent of a key template"
                 },
@@ -1101,10 +1135,12 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "key parameters"
                 },
@@ -1141,30 +1177,36 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewAESCTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "runtime-value"
                     }
                 },
                 "NewAESGCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "runtime-value"
                     }
                 },
                 "NewAESGCMSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "runtime-value"
                     }
                 },
                 "NewChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "NewXChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305"
                 },
                 "NewEncryptThenAuthenticate": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1198,12 +1240,14 @@
                     }
                 },
                 "AESCTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESCTR.Decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1211,6 +1255,7 @@
                     "operation": "decrypt"
                 },
                 "AESCTR.Encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1218,6 +1263,7 @@
                     "operation": "encrypt"
                 },
                 "AESCTRMinIVSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1225,12 +1271,14 @@
                     "operation": "inspect"
                 },
                 "AESGCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESGCM.Decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1238,6 +1286,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCM.Encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1245,6 +1294,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCMIVSize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1252,12 +1302,14 @@
                     "operation": "inspect"
                 },
                 "AESGCMSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESGCMSIV.Decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1265,6 +1317,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCMSIV.Encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1272,6 +1325,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCMTagSize": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1279,17 +1333,21 @@
                     "operation": "inspect"
                 },
                 "ChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "ChaCha20Poly1305.Decrypt": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "decrypt"
                 },
                 "ChaCha20Poly1305.Encrypt": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "encrypt"
                 },
                 "EncryptThenAuthenticate": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1299,6 +1357,7 @@
                     }
                 },
                 "EncryptThenAuthenticate.Decrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1309,6 +1368,7 @@
                     "operation": "decrypt"
                 },
                 "EncryptThenAuthenticate.Encrypt": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1371,13 +1431,16 @@
                     "note": "POLYVAL, the universal hash inside AES-GCM-SIV (RFC 8452); not in the registry and not a MAC on its own"
                 },
                 "XChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305"
                 },
                 "XChaCha20Poly1305.Decrypt": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "operation": "decrypt"
                 },
                 "XChaCha20Poly1305.Encrypt": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "operation": "encrypt"
                 }
@@ -1387,6 +1450,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry; argument 2 is the salt size"
@@ -1400,6 +1464,7 @@
                     "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
                 },
                 "NewAEAD": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
@@ -1431,11 +1496,13 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "key parameters"
@@ -1447,6 +1514,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.SaltSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "operation": "inspect"
@@ -1480,6 +1548,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "note": "key parameters, the typed equivalent of a key template"
                 },
@@ -1514,10 +1583,12 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "note": "key parameters"
                 },
@@ -1666,6 +1737,7 @@
             },
             "symbols": {
                 "AESSIVKeyTemplate": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
@@ -1681,6 +1753,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1715,6 +1788,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewDeterministicAEAD": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1754,6 +1828,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1761,6 +1836,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1774,6 +1850,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1807,25 +1884,30 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewAESSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
                 },
                 "AESSIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256
                 },
                 "AESSIV.DecryptDeterministically": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "operation": "decrypt"
                 },
                 "AESSIV.EncryptDeterministically": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "operation": "encrypt"
                 },
                 "AESSIVKeySize": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "operation": "inspect"
@@ -1880,72 +1962,84 @@
             },
             "symbols": {
                 "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Raw_Key_Template": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
                 },
                 "ECIESHKDFAES128CTRHMACSHA256KeyTemplate": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "ECIES on P-256 with HKDF-SHA-256 and an AES-128-CTR-HMAC-SHA-256 DEM, uncompressed points"
                 },
                 "ECIESHKDFAES128GCMKeyTemplate": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "P-256",
                     "hash": "SHA-256",
@@ -1962,6 +2056,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2007,6 +2102,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewHybridEncrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2019,6 +2115,7 @@
                     "operation": "encrypt"
                 },
                 "NewHybridDecrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2049,21 +2146,25 @@
                     "note": "an elliptic curve point encoding"
                 },
                 "NISTP256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "P-256",
                     "note": "the KEM's curve"
                 },
                 "NISTP384": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "P-384",
                     "note": "the KEM's curve"
                 },
                 "NISTP521": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "P-521",
                     "note": "the KEM's curve"
                 },
                 "Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2074,6 +2175,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.CurveType": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2084,6 +2186,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.DEMParameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2100,6 +2203,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2110,6 +2214,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.NISTCurvePointFormat": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2120,6 +2225,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.Salt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2165,6 +2271,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2216,6 +2323,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2235,22 +2343,27 @@
                     "operation": "inspect"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HKDF's hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the HKDF's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HKDF's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the HKDF's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HKDF's hash"
                 },
@@ -2285,6 +2398,7 @@
                     "note": "an enumeration value"
                 },
                 "X25519": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": "Curve25519",
                     "note": "the KEM's curve"
@@ -2300,6 +2414,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2345,6 +2460,7 @@
                     "note": "builds a key object from its key material and parameters; the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
                 },
                 "NewHybridEncrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2358,6 +2474,7 @@
                     "note": "the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
                 },
                 "NewHybridDecrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2377,46 +2494,56 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "AES128GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "HPKE AEAD"
                 },
                 "AES256GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "HPKE AEAD"
                 },
                 "ChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "HPKE AEAD"
                 },
                 "DHKEM_P256_HKDF_SHA256": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-256",
                     "note": "HPKE KEM"
                 },
                 "DHKEM_P384_HKDF_SHA384": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-384",
                     "note": "HPKE KEM"
                 },
                 "DHKEM_P521_HKDF_SHA512": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-P-521",
                     "note": "HPKE KEM"
                 },
                 "DHKEM_X25519_HKDF_SHA256": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM-X25519",
                     "note": "HPKE KEM"
                 },
                 "HKDFSHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "HPKE KDF"
                 },
                 "HKDFSHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-384",
                     "note": "HPKE KDF"
                 },
                 "HKDFSHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-512",
                     "note": "HPKE KDF"
@@ -2434,14 +2561,17 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "ML_KEM1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "HPKE KEM"
                 },
                 "ML_KEM768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "HPKE KEM"
                 },
                 "Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2452,6 +2582,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.AEADID": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2468,6 +2599,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KDFID": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2478,6 +2610,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KEMID": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2520,6 +2653,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2571,6 +2705,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2627,6 +2762,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "ComputeSharedSecret": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2635,6 +2771,7 @@
                     "operation": "derive-key"
                 },
                 "GenerateECDHKeyPair": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2735,6 +2872,7 @@
                     "note": "point format selected by argument 2"
                 },
                 "NewECIESAEADHKDFHybridDecrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2753,6 +2891,7 @@
                     }
                 },
                 "NewECIESAEADHKDFHybridEncrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2785,6 +2924,7 @@
                     "note": "reads an HPKE KEM-encoded public key (RFC 9180) into a keyset"
                 },
                 "ECIESAEADHKDFHybridDecrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2794,6 +2934,7 @@
                     }
                 },
                 "ECIESAEADHKDFHybridDecrypt.Decrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2804,6 +2945,7 @@
                     "operation": "decrypt"
                 },
                 "ECIESAEADHKDFHybridEncrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2813,6 +2955,7 @@
                     }
                 },
                 "ECIESAEADHKDFHybridEncrypt.Encrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -2823,6 +2966,7 @@
                     "operation": "encrypt"
                 },
                 "ECIESHKDFRecipientKem": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2830,6 +2974,7 @@
                     "note": "the recipient's ECIES KEM"
                 },
                 "ECIESHKDFSenderKem": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -2966,168 +3111,197 @@
                     "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
                 },
                 "HS256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-256",
                     "note": "JWT key template for JWS HS256",
                     "hash": "SHA-256"
                 },
                 "RawHS256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-256",
                     "note": "JWT key template for JWS HS256, without a key ID",
                     "hash": "SHA-256"
                 },
                 "HS384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-384",
                     "note": "JWT key template for JWS HS384",
                     "hash": "SHA-384"
                 },
                 "RawHS384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-384",
                     "note": "JWT key template for JWS HS384, without a key ID",
                     "hash": "SHA-384"
                 },
                 "HS512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-512",
                     "note": "JWT key template for JWS HS512",
                     "hash": "SHA-512"
                 },
                 "RawHS512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-512",
                     "note": "JWT key template for JWS HS512, without a key ID",
                     "hash": "SHA-512"
                 },
                 "ES256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS ES256"
                 },
                 "RawES256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS ES256, without a key ID"
                 },
                 "ES384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS ES384"
                 },
                 "RawES384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS ES384, without a key ID"
                 },
                 "ES512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS ES512"
                 },
                 "RawES512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS ES512, without a key ID"
                 },
                 "RS256_2048_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 2048,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS RS256"
                 },
                 "RawRS256_2048_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 2048,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS RS256, without a key ID"
                 },
                 "RS256_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS RS256"
                 },
                 "RawRS256_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS RS256, without a key ID"
                 },
                 "RS384_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS RS384"
                 },
                 "RawRS384_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS RS384, without a key ID"
                 },
                 "RS512_4096_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS RS512"
                 },
                 "RawRS512_4096_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS RS512, without a key ID"
                 },
                 "PS256_2048_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 2048,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS PS256"
                 },
                 "RawPS256_2048_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 2048,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS PS256, without a key ID"
                 },
                 "PS256_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS PS256"
                 },
                 "RawPS256_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "JWT key template for JWS PS256, without a key ID"
                 },
                 "PS384_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS PS384"
                 },
                 "RawPS384_3072_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-384",
                     "note": "JWT key template for JWS PS384, without a key ID"
                 },
                 "PS512_4096_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS PS512"
                 },
                 "RawPS512_4096_": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "JWT key template for JWS PS512, without a key ID"
                 },
                 "NewMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -3515,6 +3689,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -3560,18 +3735,21 @@
                     "note": "an enumeration value"
                 },
                 "ES256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "JWS algorithm"
                 },
                 "ES384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "JWS algorithm"
                 },
                 "ES512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
@@ -3587,6 +3765,7 @@
                     "note": "a JWT 'kid' strategy"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -3597,6 +3776,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.Algorithm": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -3636,6 +3816,7 @@
                     "note": "the key's ID requirement"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -3687,6 +3868,7 @@
                     "note": "the JWT 'kid' header value"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -3720,6 +3902,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -3765,14 +3948,17 @@
                     "note": "an enumeration value"
                 },
                 "HS256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-256",
                     "note": "JWS algorithm"
                 },
                 "HS384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-384",
                     "note": "JWS algorithm"
                 },
                 "HS512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-512",
                     "note": "JWS algorithm"
                 },
@@ -3818,6 +4004,7 @@
                     }
                 },
                 "Key.Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -3828,6 +4015,7 @@
                     "note": "options for NewKey"
                 },
                 "Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -3835,6 +4023,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.Algorithm": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -3851,6 +4040,7 @@
                     "note": "how the JWT 'kid' header is set"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -3869,6 +4059,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "JWT key parameters; argument 2 selects ML-DSA-44, ML-DSA-65 or ML-DSA-87"
                 },
@@ -3908,22 +4099,27 @@
                     "note": "a JWT 'kid' strategy"
                 },
                 "MLDSA44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "JWS algorithm"
                 },
                 "MLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "JWS algorithm"
                 },
                 "MLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "JWS algorithm"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "key parameters"
                 },
                 "Parameters.Algorithm": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -3951,6 +4147,7 @@
                     "note": "the key's ID requirement"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -3990,6 +4187,7 @@
                     "operation": "inspect"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -4008,6 +4206,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -4061,6 +4260,7 @@
                     "note": "a JWT 'kid' strategy"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4071,6 +4271,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.Algorithm": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4090,6 +4291,7 @@
                     "note": "how the JWT 'kid' header is set"
                 },
                 "Parameters.ModulusSizeInBits": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4100,6 +4302,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.PublicExponent": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4169,6 +4372,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4241,6 +4445,7 @@
                     "operation": "inspect"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4254,6 +4459,7 @@
                     "note": "options for NewPublicKey"
                 },
                 "RS256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4262,6 +4468,7 @@
                     "note": "JWS algorithm"
                 },
                 "RS384": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4270,6 +4477,7 @@
                     "note": "JWS algorithm"
                 },
                 "RS512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4289,6 +4497,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -4342,6 +4551,7 @@
                     "note": "a JWT 'kid' strategy"
                 },
                 "PS256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4350,6 +4560,7 @@
                     "note": "JWS algorithm"
                 },
                 "PS384": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4358,6 +4569,7 @@
                     "note": "JWS algorithm"
                 },
                 "PS512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4366,6 +4578,7 @@
                     "note": "JWS algorithm"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4376,6 +4589,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.Algorithm": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4395,6 +4609,7 @@
                     "note": "how the JWT 'kid' header is set"
                 },
                 "Parameters.ModulusSizeInBits": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4405,6 +4620,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.PublicExponent": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4474,6 +4690,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4546,6 +4763,7 @@
                     "operation": "inspect"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5564,18 +5782,21 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewKWP": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "runtime-value"
                     }
                 },
                 "KWP": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "KWP.Unwrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5583,6 +5804,7 @@
                     "operation": "unwrap-key"
                 },
                 "KWP.Wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5590,6 +5812,7 @@
                     "operation": "wrap-key"
                 },
                 "MaxWrapSize": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5597,6 +5820,7 @@
                     "operation": "inspect"
                 },
                 "MinWrapSize": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5609,9 +5833,11 @@
             "version": "v2.9.0",
             "prefixes": {
                 "HMACSHA256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-256"
                 },
                 "HMACSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-512"
                 },
                 "New": {
@@ -5637,6 +5863,7 @@
             },
             "symbols": {
                 "AESCMACTag128KeyTemplate": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": 256,
                     "note": "32-byte key, 16-byte tag"
@@ -5652,6 +5879,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -5671,6 +5899,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -5711,6 +5940,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5718,6 +5948,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5725,6 +5956,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.CryptographicTagSizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5738,6 +5970,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5745,6 +5978,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.TotalTagSizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5789,6 +6023,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5808,6 +6043,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5854,6 +6090,7 @@
                     "note": "the key's output prefix"
                 },
                 "Key.Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5861,6 +6098,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -5868,6 +6106,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.CryptographicTagSizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5881,6 +6120,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5888,6 +6128,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5895,6 +6136,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.TotalTagSizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -5908,22 +6150,27 @@
                     "note": "options for NewParameters"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HMAC's hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the HMAC's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HMAC's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the HMAC's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HMAC's hash"
                 },
@@ -5957,6 +6204,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewAESCMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -5964,6 +6212,7 @@
                     "operation": "authenticate"
                 },
                 "NewHMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5977,6 +6226,7 @@
                     }
                 },
                 "ValidateCMACParams": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -5994,6 +6244,7 @@
                     }
                 },
                 "ValidateHMACParams": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6007,12 +6258,14 @@
                     }
                 },
                 "AESCMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESCMAC.ComputeMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6020,6 +6273,7 @@
                     "operation": "authenticate"
                 },
                 "AESCMAC.VerifyMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6027,12 +6281,14 @@
                     "operation": "verify"
                 },
                 "HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "HMAC.ComputeMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6040,6 +6296,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.VerifyMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6083,20 +6340,24 @@
             },
             "symbols": {
                 "AESCMACPRFKeyTemplate": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": 256,
                     "note": "AES-CMAC used as a PRF, 32-byte key"
                 },
                 "HKDFSHA256PRFKeyTemplate": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "HKDF used as a PRF, 32-byte key, empty salt"
                 },
                 "HMACSHA256PRFKeyTemplate": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-256",
                     "note": "HMAC used as a PRF, 32-byte key"
                 },
                 "HMACSHA512PRFKeyTemplate": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-SHA-512",
                     "note": "HMAC used as a PRF, 64-byte key"
                 },
@@ -6169,6 +6430,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -6224,6 +6486,7 @@
                     "operation": "inspect"
                 },
                 "Key.Parameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6231,6 +6494,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -6244,6 +6508,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6261,6 +6526,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6302,6 +6568,7 @@
                     "operation": "inspect"
                 },
                 "Key.Parameters": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6309,6 +6576,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -6322,6 +6590,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6329,6 +6598,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6336,6 +6606,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.Salt": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6343,22 +6614,27 @@
                     "operation": "inspect"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HKDF's hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the HKDF's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HKDF's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the HKDF's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HKDF's hash"
                 },
@@ -6376,6 +6652,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6430,6 +6707,7 @@
                     }
                 },
                 "Key.Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6437,6 +6715,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -6450,6 +6729,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6457,6 +6737,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6464,22 +6745,27 @@
                     "operation": "inspect"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HMAC's hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the HMAC's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HMAC's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the HMAC's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HMAC's hash"
                 },
@@ -6492,6 +6778,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewAESCMACPRF": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -6499,6 +6786,7 @@
                     "note": "AES-CMAC used as a PRF"
                 },
                 "NewHKDFPRF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6512,6 +6800,7 @@
                     }
                 },
                 "NewHMACPRF": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6525,6 +6814,7 @@
                     }
                 },
                 "ValidateAESCMACPRFParams": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -6542,6 +6832,7 @@
                     }
                 },
                 "ValidateHKDFPRFParams": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6555,6 +6846,7 @@
                     }
                 },
                 "ValidateHMACPRFParams": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6568,12 +6860,14 @@
                     }
                 },
                 "AESCMACPRF": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESCMACPRF.ComputePRF": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6581,12 +6875,14 @@
                     "operation": "derive-key"
                 },
                 "HKDFPRF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "HKDFPRF.ComputePRF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6594,12 +6890,14 @@
                     "operation": "derive-key"
                 },
                 "HMACPRF": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "HMACPRF.ComputePRF": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -6612,6 +6910,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewBytesFromRand": {
+                    "primitive": "rng",
                     "algorithm": "OS-RNG",
                     "operation": "generate-random",
                     "note": "random secret bytes from crypto/rand"
@@ -6657,30 +6956,35 @@
             "version": "v2.9.0",
             "prefixes": {
                 "ECDSAP256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "DER signatures, except the Raw template's IEEE P1363"
                 },
                 "ECDSAP384SHA384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "DER signatures"
                 },
                 "ECDSAP384SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-512",
                     "note": "DER signatures"
                 },
                 "ECDSAP521": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
                     "note": "DER signatures"
                 },
                 "ED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "NewSigner": {
@@ -6728,54 +7032,63 @@
             },
             "symbols": {
                 "ECDSAP384KeyWithoutPrefixTemplate": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-512",
                     "note": "SHA-512, not SHA-384 (Tink's docs and source); DER signatures"
                 },
                 "RSA_SSA_PKCS1_3072_SHA256_F4_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PKCS1_3072_SHA256_F4_RAW_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PKCS1_4096_SHA512_F4_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PKCS1_4096_SHA512_F4_RAW_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "SHA-256 for MGF1 too, 32-byte salt, public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PSS_3072_SHA256_32_F4_Raw_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "hash": "SHA-256",
                     "note": "SHA-256 for MGF1 too, 32-byte salt, public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PSS_4096_SHA512_64_F4_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 4096,
                     "hash": "SHA-512",
                     "note": "SHA-512 for MGF1 too, 64-byte salt, public exponent 65537 (F4)"
                 },
                 "RSA_SSA_PSS_4096_SHA512_64_F4_Raw_Key_Template": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 4096,
                     "hash": "SHA-512",
@@ -6787,6 +7100,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "key parameters; argument 1 is the classical algorithm (Ed25519, ECDSA or RSA), argument 2 the ML-DSA instance"
                 },
@@ -6818,33 +7132,40 @@
                     "note": "the classical algorithm of a composite ML-DSA key"
                 },
                 "ECDSAP256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "note": "the composite's classical algorithm"
                 },
                 "ECDSAP384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "note": "the composite's classical algorithm"
                 },
                 "ECDSAP521": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "note": "the composite's classical algorithm"
                 },
                 "Ed25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "the composite's classical algorithm"
                 },
                 "MLDSA44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "the composite's ML-DSA parameter set"
                 },
                 "MLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "the composite's ML-DSA parameter set"
                 },
                 "MLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "the composite's ML-DSA parameter set"
                 },
@@ -6852,10 +7173,12 @@
                     "note": "an ML-DSA parameter set choice"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "key parameters"
                 },
                 "Parameters.ClassicalAlgorithm": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "inspect"
                 },
@@ -6866,6 +7189,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.MLDSAInstance": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "inspect"
                 },
@@ -6902,6 +7226,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "inspect"
                 },
@@ -6941,25 +7266,30 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "inspect"
                 },
                 "RSA3072PKCS1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 3072,
                     "note": "the composite's classical algorithm"
                 },
                 "RSA3072PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 3072,
                     "note": "the composite's classical algorithm"
                 },
                 "RSA4096PKCS1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": 4096,
                     "note": "the composite's classical algorithm"
                 },
                 "RSA4096PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": 4096,
                     "note": "the composite's classical algorithm"
@@ -6993,6 +7323,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -7074,21 +7405,25 @@
                     "note": "an ECDSA signature encoding"
                 },
                 "NistP256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "note": "the signature's curve"
                 },
                 "NistP384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "note": "the signature's curve"
                 },
                 "NistP521": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "note": "the signature's curve"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -7099,6 +7434,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.CurveType": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -7115,6 +7451,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -7125,6 +7462,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SignatureEncoding": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -7161,6 +7499,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -7212,6 +7551,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -7231,14 +7571,17 @@
                     "operation": "inspect"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the signature's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the signature's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the signature's hash"
                 },
@@ -7289,6 +7632,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "key parameters, the typed equivalent of a key template"
                 },
@@ -7324,6 +7668,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "key parameters"
                 },
@@ -7354,6 +7699,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -7393,6 +7739,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -7428,6 +7775,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "key parameters; argument 1 selects ML-DSA-44, ML-DSA-65 or ML-DSA-87"
                 },
@@ -7469,18 +7817,22 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "MLDSA44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "the ML-DSA parameter set"
                 },
                 "MLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "the ML-DSA parameter set"
                 },
                 "MLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "the ML-DSA parameter set"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "key parameters"
                 },
@@ -7491,6 +7843,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.Instance": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -7515,6 +7868,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -7554,6 +7908,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect"
                 },
@@ -7589,6 +7944,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7652,6 +8008,7 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -7668,6 +8025,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7678,6 +8036,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.ModulusSizeBits": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7688,6 +8047,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.PublicExponent": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7760,6 +8120,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7838,6 +8199,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7848,14 +8210,17 @@
                     "operation": "inspect"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the signature's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the signature's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the signature's hash"
                 },
@@ -7894,6 +8259,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7952,6 +8318,7 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -7968,6 +8335,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.MGF1HashType": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7978,6 +8346,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.ModulusSizeBits": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7988,6 +8357,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.PublicExponent": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -7998,6 +8368,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SaltLengthBytes": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8008,6 +8379,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SigHashType": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8021,6 +8393,7 @@
                     "note": "the key's output prefix variant"
                 },
                 "ParametersValues": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8090,6 +8463,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8168,6 +8542,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8178,14 +8553,17 @@
                     "operation": "inspect"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the signature's hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the signature's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the signature's hash"
                 },
@@ -8224,6 +8602,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8263,6 +8642,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "FastSigning": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "the fast-signing parameter sets ('f')"
                 },
@@ -8270,6 +8650,7 @@
                     "note": "the SLH-DSA hash family choice"
                 },
                 "Parameters": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -8283,6 +8664,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HashType": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -8290,6 +8672,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySize": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -8297,6 +8680,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SignatureType": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -8324,6 +8708,7 @@
                     "note": "the key's output prefix"
                 },
                 "PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -8366,6 +8751,7 @@
                     "note": "the key's output prefix"
                 },
                 "PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -8373,10 +8759,12 @@
                     "operation": "inspect"
                 },
                 "SHA2": {
+                    "primitive": "hash",
                     "algorithm": "SHA-2",
                     "note": "the SHA-2 instantiation"
                 },
                 "SHAKE": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "note": "the SHAKE instantiation"
                 },
@@ -8384,6 +8772,7 @@
                     "note": "the SLH-DSA signature type choice"
                 },
                 "SmallSignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "the small-signature parameter sets ('s')"
                 },
@@ -8524,6 +8913,7 @@
                     }
                 },
                 "ValidateECDSAParams": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8564,6 +8954,7 @@
                     }
                 },
                 "ECDSASigner": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -8584,6 +8975,7 @@
                     "operation": "sign"
                 },
                 "ECDSAVerifier": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -8604,6 +8996,7 @@
                     "operation": "verify"
                 },
                 "ED25519Signer": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "ED25519Signer.Sign": {
@@ -8612,6 +9005,7 @@
                     "operation": "sign"
                 },
                 "ED25519Verifier": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "ED25519Verifier.Verify": {
@@ -8700,6 +9094,7 @@
             },
             "symbols": {
                 "NewPrehash": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "hash",
                     "note": "UNSURE: computes the prehash (ML-DSA external mu) that a prehash signer signs"
@@ -8716,23 +9111,27 @@
             "version": "v2.9.0",
             "prefixes": {
                 "AES128CTRHMACSHA256Segment": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": 128,
                     "hash": "SHA-256",
                     "note": "streaming: HKDF-SHA-256 derives per-stream AES-128-CTR and HMAC-SHA-256 keys"
                 },
                 "AES256CTRHMACSHA256Segment": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": 256,
                     "hash": "SHA-256",
                     "note": "streaming: HKDF-SHA-256 derives per-stream AES-256-CTR and HMAC-SHA-256 keys"
                 },
                 "AES128GCMHKDF": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "streaming: HKDF-SHA-256 derives a per-stream AES-128-GCM key"
                 },
                 "AES256GCMHKDF": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "streaming: HKDF-SHA-256 derives a per-stream AES-256-GCM key"
@@ -8768,6 +9167,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -8826,6 +9226,7 @@
                     "operation": "inspect"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8836,6 +9237,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8846,6 +9248,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.DerivedKeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8862,6 +9265,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.HkdfHashType": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8872,6 +9276,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.HmacHashType": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8882,6 +9287,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.HmacTagSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8892,6 +9298,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8902,6 +9309,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SegmentSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -8915,14 +9323,17 @@
                     "note": "options for NewParameters"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HKDF or HMAC hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HKDF or HMAC hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HKDF or HMAC hash"
                 },
@@ -8940,6 +9351,7 @@
             },
             "symbols": {
                 "NewParameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -8997,6 +9409,7 @@
                     "operation": "inspect"
                 },
                 "Key.Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9004,6 +9417,7 @@
                     "operation": "inspect"
                 },
                 "Parameters": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9011,6 +9425,7 @@
                     "note": "key parameters"
                 },
                 "Parameters.DerivedKeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9021,6 +9436,7 @@
                     "note": "a string form or comparison of a non-secret value"
                 },
                 "Parameters.HKDFHashType": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9031,6 +9447,7 @@
                     "note": "whether keys need an ID"
                 },
                 "Parameters.KeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9038,6 +9455,7 @@
                     "operation": "inspect"
                 },
                 "Parameters.SegmentSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9048,14 +9466,17 @@
                     "note": "options for NewParameters"
                 },
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the HKDF's hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the HKDF's hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the HKDF's hash"
                 }
@@ -9065,6 +9486,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "NewAESCTRHMAC": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -9088,6 +9510,7 @@
                     }
                 },
                 "NewAESGCMHKDF": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -9104,6 +9527,7 @@
                     }
                 },
                 "AESCTRHMAC": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9113,6 +9537,7 @@
                     }
                 },
                 "AESCTRHMAC.HeaderLength": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9123,6 +9548,7 @@
                     "operation": "inspect"
                 },
                 "AESCTRHMAC.NewDecryptingReader": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9133,6 +9559,7 @@
                     "operation": "decrypt"
                 },
                 "AESCTRHMAC.NewEncryptingWriter": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9143,6 +9570,7 @@
                     "operation": "encrypt"
                 },
                 "AESCTRHMACKeySizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9153,6 +9581,7 @@
                     "operation": "inspect"
                 },
                 "AESCTRHMACNoncePrefixSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9163,6 +9592,7 @@
                     "operation": "inspect"
                 },
                 "AESCTRHMACNonceSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-CTR-HMAC",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9173,12 +9603,14 @@
                     "operation": "inspect"
                 },
                 "AESGCMHKDF": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AESGCMHKDF.HeaderLength": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9186,6 +9618,7 @@
                     "operation": "inspect"
                 },
                 "AESGCMHKDF.NewDecryptingReader": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9193,6 +9626,7 @@
                     "operation": "decrypt"
                 },
                 "AESGCMHKDF.NewEncryptingWriter": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9200,6 +9634,7 @@
                     "operation": "encrypt"
                 },
                 "AESGCMHKDFNoncePrefixSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9207,6 +9642,7 @@
                     "operation": "inspect"
                 },
                 "AESGCMHKDFNonceSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9214,6 +9650,7 @@
                     "operation": "inspect"
                 },
                 "AESGCMHKDFTagSizeInBytes": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9333,6 +9770,7 @@
             "version": "v2.9.0",
             "symbols": {
                 "ComputeHKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -9354,6 +9792,7 @@
                     "operation": "hash"
                 },
                 "ComputeSharedSecretX25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key"
                 },
@@ -9364,6 +9803,7 @@
                     "note": "normalizes a hash name"
                 },
                 "GeneratePrivateKeyX25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "generate-key"
                 },
@@ -9420,6 +9860,7 @@
         "github.com/tink-crypto/tink-go/v2/subtle/random": {
             "version": "v2.9.0",
             "default": {
+                "primitive": "rng",
                 "algorithm": "OS-RNG",
                 "operation": "generate-random",
                 "note": "reads crypto/rand"

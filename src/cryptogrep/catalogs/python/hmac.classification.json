@@ -169,6 +169,7 @@
             "version": "3.15",
             "symbols": {
                 "HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -186,6 +187,7 @@
                     "note": "copies the HMAC state; the object it copies is the use"
                 },
                 "HMAC.digest": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -193,6 +195,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.hexdigest": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -200,6 +203,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.update": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -211,6 +215,7 @@
                     "operation": "compare"
                 },
                 "digest": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -228,6 +233,7 @@
                     "note": "a module attribute that is always None"
                 },
                 "new": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",

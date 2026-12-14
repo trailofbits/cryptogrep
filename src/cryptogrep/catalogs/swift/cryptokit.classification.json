@@ -127,6 +127,7 @@
                     "note": "the namespace of AES.GCM and AES.KeyWrap"
                 },
                 "AES.GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -170,6 +171,7 @@
                     "operation": "inspect"
                 },
                 "AES.GCM.open": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "operation": "decrypt",
                     "key_bits": {
@@ -178,6 +180,7 @@
                     }
                 },
                 "AES.GCM.seal": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "operation": "encrypt",
                     "key_bits": {
@@ -186,6 +189,7 @@
                     }
                 },
                 "AES.KeyWrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -193,6 +197,7 @@
                     "note": "the namespace of AES key wrapping (RFC 3394)"
                 },
                 "AES.KeyWrap.unwrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "operation": "unwrap-key",
                     "key_bits": {
@@ -201,6 +206,7 @@
                     }
                 },
                 "AES.KeyWrap.wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "operation": "wrap-key",
                     "key_bits": {
@@ -209,6 +215,7 @@
                     }
                 },
                 "ChaChaPoly": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "the namespace of ChaCha20-Poly1305's functions and types"
                 },
@@ -273,10 +280,12 @@
                     "operation": "inspect"
                 },
                 "ChaChaPoly.open": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "decrypt"
                 },
                 "ChaChaPoly.seal": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "encrypt"
                 },
@@ -301,6 +310,7 @@
                     "note": "the namespace of the curve's key types"
                 },
                 "Curve25519.KeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -355,6 +365,7 @@
                     "material_format": "raw"
                 },
                 "Curve25519.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key"
                 },
@@ -390,6 +401,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key",
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
@@ -421,6 +433,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key",
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
@@ -441,6 +454,7 @@
                     "material_format": "raw"
                 },
                 "Curve25519.Signing": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -525,6 +539,7 @@
                     "note": "the protocol of CryptoKit's digests"
                 },
                 "HKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -533,6 +548,7 @@
                     "note": "the namespace of HKDF<H>'s functions"
                 },
                 "HKDF.deriveKey": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -553,6 +569,7 @@
                     }
                 },
                 "HKDF.expand": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -573,6 +590,7 @@
                     }
                 },
                 "HKDF.extract": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -581,6 +599,7 @@
                     "operation": "derive-key"
                 },
                 "HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -688,6 +707,7 @@
                     "operation": "inspect"
                 },
                 "HMAC.authenticationCode": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -696,6 +716,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.finalize": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -704,6 +725,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC.isValidAuthenticationCode": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -712,6 +734,7 @@
                     "operation": "verify"
                 },
                 "HMAC.update": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-type-argument",
@@ -720,6 +743,7 @@
                     "operation": "authenticate"
                 },
                 "HPKE": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -737,11 +761,13 @@
                     "note": "an HPKE AEAD identifier"
                 },
                 "HPKE.AEAD.AES_GCM_128": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "HPKE AEAD"
                 },
                 "HPKE.AEAD.AES_GCM_256": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "HPKE AEAD"
@@ -750,10 +776,12 @@
                     "note": "the list of all HPKE AEAD identifiers"
                 },
                 "HPKE.AEAD.chaChaPoly": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "HPKE AEAD"
                 },
                 "HPKE.AEAD.exportOnly": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -793,24 +821,28 @@
                     "note": "Ciphersuite(kem:kdf:aead:); the AEAD (argument 3) is not recorded"
                 },
                 "HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE ciphersuite DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, ChaCha20-Poly1305"
                 },
                 "HPKE.Ciphersuite.P256_SHA256_AES_GCM_256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE ciphersuite DHKEM(P-256, HKDF-SHA256), HKDF-SHA256, AES-256-GCM"
                 },
                 "HPKE.Ciphersuite.P384_SHA384_AES_GCM_256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "HPKE ciphersuite DHKEM(P-384, HKDF-SHA384), HKDF-SHA384, AES-256-GCM"
                 },
                 "HPKE.Ciphersuite.P521_SHA512_AES_GCM_256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-521",
                     "hash": "SHA-512",
@@ -842,6 +874,7 @@
                     "operation": "inspect"
                 },
                 "HPKE.DHKEM": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -892,16 +925,19 @@
                     "note": "an HPKE KDF identifier"
                 },
                 "HPKE.KDF.HKDF_SHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "HPKE KDF"
                 },
                 "HPKE.KDF.HKDF_SHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-384",
                     "note": "HPKE KDF"
                 },
                 "HPKE.KDF.HKDF_SHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-512",
                     "note": "HPKE KDF"
@@ -923,24 +959,28 @@
                     "note": "an HPKE KEM identifier"
                 },
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM",
                     "curve": "Curve25519",
                     "hash": "SHA-256",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P256_HKDF_SHA256": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P384_HKDF_SHA384": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P521_HKDF_SHA512": {
+                    "primitive": "kem",
                     "algorithm": "DHKEM",
                     "curve": "P-521",
                     "hash": "SHA-512",
@@ -1355,6 +1395,7 @@
                     "note": "the namespace of CryptoKit's insecure hashes (Insecure.MD5, Insecure.SHA1)"
                 },
                 "Insecure.MD5": {
+                    "primitive": "hash",
                     "algorithm": "MD5"
                 },
                 "Insecure.MD5.Digest": {
@@ -1393,22 +1434,27 @@
                     "algorithm": "MD5"
                 },
                 "Insecure.MD5.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "inspect"
                 },
                 "Insecure.MD5.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "inspect"
                 },
                 "Insecure.MD5.finalize": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "Insecure.MD5.hash": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "Insecure.MD5.update": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
@@ -1448,6 +1494,7 @@
                     "algorithm": "MD5"
                 },
                 "Insecure.SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1"
                 },
                 "Insecure.SHA1.Digest": {
@@ -1486,22 +1533,27 @@
                     "algorithm": "SHA-1"
                 },
                 "Insecure.SHA1.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "inspect"
                 },
                 "Insecure.SHA1.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "inspect"
                 },
                 "Insecure.SHA1.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "Insecure.SHA1.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "Insecure.SHA1.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
@@ -1660,6 +1712,7 @@
                     "operation": "encapsulate"
                 },
                 "MLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -1711,6 +1764,7 @@
                     "material_format": "raw"
                 },
                 "MLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -1762,6 +1816,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -1777,6 +1832,7 @@
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEM1024.OneTimePrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "encapsulate"
                 },
@@ -1788,6 +1844,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM1024.OneTimePrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "decapsulate",
                     "note": "a key for one decapsulation only"
@@ -1817,6 +1874,7 @@
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEM1024.PrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "encapsulate"
                 },
@@ -1828,6 +1886,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM1024.PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "decapsulate"
                 },
@@ -1863,6 +1922,7 @@
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEM1024.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "encapsulate"
                 },
@@ -1874,6 +1934,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "the namespace of the algorithm's key types"
                 },
@@ -1889,6 +1950,7 @@
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEM768.OneTimePrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "encapsulate"
                 },
@@ -1900,6 +1962,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM768.OneTimePrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "decapsulate",
                     "note": "a key for one decapsulation only"
@@ -1929,6 +1992,7 @@
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEM768.PrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "encapsulate"
                 },
@@ -1940,6 +2004,7 @@
                     "material_format": "raw"
                 },
                 "MLKEM768.PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "decapsulate"
                 },
@@ -1975,6 +2040,7 @@
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEM768.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "encapsulate"
                 },
@@ -2000,6 +2066,7 @@
                     "note": "the namespace of the curve's key types"
                 },
                 "P256.KeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "note": "the namespace of the algorithm's key types"
@@ -2120,6 +2187,7 @@
                     "material_format": "raw"
                 },
                 "P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "operation": "derive-key"
@@ -2188,6 +2256,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "operation": "derive-key",
@@ -2251,6 +2320,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "operation": "derive-key",
@@ -2324,6 +2394,7 @@
                     "material_format": "sec1"
                 },
                 "P256.Signing": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "note": "the namespace of the algorithm's key types"
@@ -2487,6 +2558,7 @@
                     "note": "the namespace of the curve's key types"
                 },
                 "P384.KeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-384",
                     "note": "the namespace of the algorithm's key types"
@@ -2600,6 +2672,7 @@
                     "material_format": "raw"
                 },
                 "P384.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-384",
                     "operation": "derive-key"
@@ -2668,6 +2741,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-384",
                     "operation": "derive-key",
@@ -2741,6 +2815,7 @@
                     "material_format": "sec1"
                 },
                 "P384.Signing": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "note": "the namespace of the algorithm's key types"
@@ -2904,6 +2979,7 @@
                     "note": "the namespace of the curve's key types"
                 },
                 "P521.KeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-521",
                     "note": "the namespace of the algorithm's key types"
@@ -3024,6 +3100,7 @@
                     "material_format": "raw"
                 },
                 "P521.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-521",
                     "operation": "derive-key"
@@ -3092,6 +3169,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-521",
                     "operation": "derive-key",
@@ -3155,6 +3233,7 @@
                     "note": "an ephemeral key type that the HPKE and key agreement protocols use"
                 },
                 "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-521",
                     "operation": "derive-key",
@@ -3228,6 +3307,7 @@
                     "material_format": "sec1"
                 },
                 "P521.Signing": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "note": "the namespace of the algorithm's key types"
@@ -3385,6 +3465,7 @@
                     "material_format": "sec1"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256"
                 },
                 "SHA256.Digest": {
@@ -3423,22 +3504,27 @@
                     "algorithm": "SHA-256"
                 },
                 "SHA256.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "inspect"
                 },
                 "SHA256.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "inspect"
                 },
                 "SHA256.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA256.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA256.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
@@ -3478,6 +3564,7 @@
                     "algorithm": "SHA-256"
                 },
                 "SHA2_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256"
                 },
                 "SHA2_256.Digest": {
@@ -3486,26 +3573,32 @@
                     "algorithm": "SHA-256"
                 },
                 "SHA2_256.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "inspect"
                 },
                 "SHA2_256.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "inspect"
                 },
                 "SHA2_256.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA2_256.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA2_256.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA2_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384"
                 },
                 "SHA2_384.Digest": {
@@ -3514,26 +3607,32 @@
                     "algorithm": "SHA-384"
                 },
                 "SHA2_384.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "inspect"
                 },
                 "SHA2_384.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "inspect"
                 },
                 "SHA2_384.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA2_384.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA2_384.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA2_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512"
                 },
                 "SHA2_512.Digest": {
@@ -3542,26 +3641,32 @@
                     "algorithm": "SHA-512"
                 },
                 "SHA2_512.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "inspect"
                 },
                 "SHA2_512.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "inspect"
                 },
                 "SHA2_512.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA2_512.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA2_512.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384"
                 },
                 "SHA384.Digest": {
@@ -3600,22 +3705,27 @@
                     "algorithm": "SHA-384"
                 },
                 "SHA384.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "inspect"
                 },
                 "SHA384.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "inspect"
                 },
                 "SHA384.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA384.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA384.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
@@ -3655,6 +3765,7 @@
                     "algorithm": "SHA-384"
                 },
                 "SHA3_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256"
                 },
                 "SHA3_256.Digest": {
@@ -3693,22 +3804,27 @@
                     "algorithm": "SHA3-256"
                 },
                 "SHA3_256.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "inspect"
                 },
                 "SHA3_256.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "inspect"
                 },
                 "SHA3_256.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "SHA3_256.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "SHA3_256.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
@@ -3748,6 +3864,7 @@
                     "algorithm": "SHA3-256"
                 },
                 "SHA3_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384"
                 },
                 "SHA3_384.Digest": {
@@ -3786,22 +3903,27 @@
                     "algorithm": "SHA3-384"
                 },
                 "SHA3_384.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "inspect"
                 },
                 "SHA3_384.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "inspect"
                 },
                 "SHA3_384.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "SHA3_384.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "SHA3_384.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
@@ -3841,6 +3963,7 @@
                     "algorithm": "SHA3-384"
                 },
                 "SHA3_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512"
                 },
                 "SHA3_512.Digest": {
@@ -3879,22 +4002,27 @@
                     "algorithm": "SHA3-512"
                 },
                 "SHA3_512.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "inspect"
                 },
                 "SHA3_512.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "inspect"
                 },
                 "SHA3_512.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
                 "SHA3_512.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
                 "SHA3_512.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
@@ -3934,6 +4062,7 @@
                     "algorithm": "SHA3-512"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512"
                 },
                 "SHA512.Digest": {
@@ -3972,22 +4101,27 @@
                     "algorithm": "SHA-512"
                 },
                 "SHA512.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "inspect"
                 },
                 "SHA512.byteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "inspect"
                 },
                 "SHA512.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA512.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA512.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
@@ -4030,6 +4164,7 @@
                     "note": "the namespace of keys in the Secure Enclave"
                 },
                 "SecureEnclave.MLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
                 },
@@ -4060,6 +4195,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
                 },
@@ -4090,6 +4226,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLKEM1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
                 },
@@ -4106,6 +4243,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLKEM1024.PrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "encapsulate",
                     "note": "the key is in the Secure Enclave"
@@ -4126,6 +4264,7 @@
                     "note": "an encrypted blob that only the Secure Enclave of this device can use"
                 },
                 "SecureEnclave.MLKEM1024.PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "operation": "decapsulate",
                     "note": "the key is in the Secure Enclave"
@@ -4145,6 +4284,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLKEM768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
                 },
@@ -4161,6 +4301,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLKEM768.PrivateKey.PublicKey.encapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "encapsulate",
                     "note": "the key is in the Secure Enclave"
@@ -4181,6 +4322,7 @@
                     "note": "an encrypted blob that only the Secure Enclave of this device can use"
                 },
                 "SecureEnclave.MLKEM768.PrivateKey.decapsulate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "operation": "decapsulate",
                     "note": "the key is in the Secure Enclave"
@@ -4206,6 +4348,7 @@
                     "note": "the namespace of P-256 keys in the Secure Enclave"
                 },
                 "SecureEnclave.P256.KeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
@@ -4318,12 +4461,14 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": "P-256",
                     "operation": "derive-key",
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.P256.Signing": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "note": "the namespace of the algorithm's key types; the key is in the Secure Enclave"
@@ -4382,6 +4527,7 @@
                     "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
                 },
                 "SharedSecret.hkdfDerivedSymmetricKey": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4408,6 +4554,7 @@
                     "material_format": "raw"
                 },
                 "SharedSecret.x963DerivedSymmetricKey": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",

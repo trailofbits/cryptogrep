@@ -614,6 +614,7 @@
                     }
                 },
                 "md5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
@@ -653,46 +654,57 @@
                     "operation": "derive-key"
                 },
                 "sha1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "sha224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "sha256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "sha384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "sha3_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "operation": "hash"
                 },
                 "sha3_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "sha3_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "sha3_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
                 "sha512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "shake_128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "operation": "hash"
                 },
                 "shake_256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "operation": "hash"
                 }

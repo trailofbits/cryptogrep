@@ -253,6 +253,7 @@
                     "note": "replaces the account key with argument 2; signed with both keys"
                 },
                 "Client.DNS01ChallengeRecord": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "dns-01 record: the SHA-256 hash of the key authorization (RFC 8555 8.4)",
                     "operation": "hash"
@@ -261,6 +262,7 @@
                     "note": "the URL path of an http-01 challenge response"
                 },
                 "Client.HTTP01ChallengeResponse": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "http-01 key authorization: the token and the account key's SHA-256 JWK thumbprint (RFC 8555 8.1)",
                     "operation": "hash"
@@ -342,6 +344,7 @@
                     "operation": "configure"
                 },
                 "JWKThumbprint": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash",
                     "note": "RFC 7638 thumbprint: the SHA-256 hash of a public key's JWK"
@@ -928,6 +931,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -935,12 +939,14 @@
                     "operation": "inspect"
                 },
                 "Cipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "Cipher.BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -948,6 +954,7 @@
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -955,6 +962,7 @@
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -962,6 +970,7 @@
                     "operation": "encrypt"
                 },
                 "ExpandKey": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -975,12 +984,14 @@
                     "note": "an error value or type"
                 },
                 "NewCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "runtime-value"
                     }
                 },
                 "NewSaltedCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -1148,35 +1159,42 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128,
                     "operation": "inspect"
                 },
                 "Cipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128
                 },
                 "Cipher.BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128,
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128,
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128,
                     "operation": "encrypt"
                 },
                 "KeySize": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128,
                     "operation": "inspect"
                 },
                 "NewCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": 128
                 }
@@ -1205,6 +1223,7 @@
                     ]
                 },
                 "HChaCha20": {
+                    "primitive": "stream-cipher",
                     "algorithm": "XChaCha20",
                     "operation": "derive-key",
                     "note": "HChaCha20: derives XChaCha20's subkey from a key and a 16-byte nonce"
@@ -1228,6 +1247,7 @@
                     "operation": "inspect"
                 },
                 "NonceSizeX": {
+                    "primitive": "stream-cipher",
                     "algorithm": "XChaCha20",
                     "operation": "inspect"
                 }
@@ -1237,6 +1257,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "KeySize": {
+                    "primitive": "aead",
                     "algorithm": [
                         "ChaCha20-Poly1305",
                         "XChaCha20-Poly1305"
@@ -1244,20 +1265,25 @@
                     "operation": "inspect"
                 },
                 "New": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "NewX": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305"
                 },
                 "NonceSize": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "operation": "inspect"
                 },
                 "NonceSizeX": {
+                    "primitive": "aead",
                     "algorithm": "XChaCha20-Poly1305",
                     "operation": "inspect"
                 },
                 "Overhead": {
+                    "primitive": "aead",
                     "algorithm": [
                         "ChaCha20-Poly1305",
                         "XChaCha20-Poly1305"
@@ -1296,6 +1322,7 @@
                     "note": "the base point"
                 },
                 "PointSize": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "inspect"
                 },
@@ -1306,14 +1333,17 @@
                     "note": "computes the public key of a private key"
                 },
                 "ScalarMult": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key"
                 },
                 "ScalarSize": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "inspect"
                 },
                 "X25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key",
                     "note": "computes the public key instead when argument 2 is Basepoint"
@@ -1324,10 +1354,12 @@
             "version": "v0.61.0",
             "symbols": {
                 "GenerateKey": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "generate-key"
                 },
                 "NewKeyFromSeed": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "generate-key"
                 },
@@ -1338,6 +1370,7 @@
                     "note": "alias of crypto/ed25519.PrivateKey"
                 },
                 "PrivateKeySize": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -1348,10 +1381,12 @@
                     "note": "alias of crypto/ed25519.PublicKey"
                 },
                 "PublicKeySize": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
                 "SeedSize": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -1361,6 +1396,7 @@
                     "operation": "sign"
                 },
                 "SignatureSize": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -1375,6 +1411,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Expand": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "derive-key",
                     "hash": {
@@ -1383,6 +1420,7 @@
                     }
                 },
                 "Extract": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "derive-key",
                     "hash": {
@@ -1391,6 +1429,7 @@
                     }
                 },
                 "New": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "derive-key",
                     "hash": {
@@ -1404,14 +1443,17 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "inspect"
                 },
                 "New": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "Size": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "inspect"
                 }
@@ -1421,24 +1463,28 @@
             "version": "v0.61.0",
             "symbols": {
                 "KeySize": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits",
                     "operation": "inspect"
                 },
                 "Size": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits",
                     "operation": "inspect"
                 },
                 "Sum": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "operation": "authenticate",
                     "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
                 },
                 "Verify": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "operation": "verify",
@@ -1503,14 +1549,17 @@
             "version": "v0.61.0",
             "symbols": {
                 "Open": {
+                    "primitive": "aead",
                     "algorithm": "XSalsa20-Poly1305",
                     "operation": "decrypt"
                 },
                 "Overhead": {
+                    "primitive": "aead",
                     "algorithm": "XSalsa20-Poly1305",
                     "operation": "inspect"
                 },
                 "Seal": {
+                    "primitive": "aead",
                     "algorithm": "XSalsa20-Poly1305",
                     "operation": "encrypt"
                 }
@@ -1520,6 +1569,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "GenerateKey": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "generate-key"
                 },
@@ -1530,6 +1580,7 @@
                     "note": "verifies a signed message and returns the message"
                 },
                 "Overhead": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -1772,11 +1823,13 @@
             "symbols": {
                 "Conversation": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp1536",
                         "note": "Off-the-Record messaging v2: authenticated key exchange"
                     },
                     {
+                        "primitive": "signature",
                         "algorithm": "DSA",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -1784,25 +1837,30 @@
                         "note": "Off-the-Record messaging v2: long-term key signatures in the key exchange"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-256",
                         "note": "Off-the-Record messaging v2: key exchange MACs"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-256",
                         "note": "Off-the-Record messaging v2: key exchange key derivation"
                     },
                     {
+                        "primitive": "block-cipher",
                         "algorithm": "AES-CTR",
                         "key_bits": 128,
                         "note": "Off-the-Record messaging v2: message encryption"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-1",
                         "note": "Off-the-Record messaging v2: message MACs"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-1",
                         "note": "Off-the-Record messaging v2: message key derivation"
                     }
@@ -1815,23 +1873,27 @@
                         "note": "UNSURE: Off-the-Record messaging v2: the Socialist Millionaire Protocol, zero-knowledge proofs in the 1536-bit MODP group; the registry has no SMP"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-256",
                         "note": "Off-the-Record messaging v2: SMP secret and proof hashes",
                         "operation": "hash"
                     },
                     {
+                        "primitive": "block-cipher",
                         "algorithm": "AES-CTR",
                         "key_bits": 128,
                         "note": "Off-the-Record messaging v2: message encryption",
                         "operation": "encrypt"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-1",
                         "note": "Off-the-Record messaging v2: message MACs",
                         "operation": "authenticate"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-1",
                         "note": "Off-the-Record messaging v2: message key derivation",
                         "operation": "hash"
@@ -1839,24 +1901,28 @@
                 ],
                 "Conversation.End": [
                     {
+                        "primitive": "block-cipher",
                         "algorithm": "AES-CTR",
                         "key_bits": 128,
                         "note": "Off-the-Record messaging v2: message encryption; End sends an encrypted disconnect message",
                         "operation": "encrypt"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-1",
                         "note": "Off-the-Record messaging v2: message MACs; End sends an encrypted disconnect message",
                         "operation": "authenticate"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-1",
                         "note": "Off-the-Record messaging v2: message key derivation; End sends an encrypted disconnect message",
                         "operation": "hash"
                     }
                 ],
                 "Conversation.IsEncrypted": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 128,
                     "note": "UNSURE: reports whether the conversation is encrypted (Off-the-Record messaging v2)",
@@ -1864,6 +1930,7 @@
                 },
                 "Conversation.Receive": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp1536",
                         "note": "Off-the-Record messaging v2: authenticated key exchange",
@@ -1879,29 +1946,34 @@
                         "operation": "verify"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-256",
                         "note": "Off-the-Record messaging v2: key exchange MACs",
                         "operation": "verify"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-256",
                         "note": "Off-the-Record messaging v2: key exchange key derivation",
                         "operation": "hash"
                     },
                     {
+                        "primitive": "block-cipher",
                         "algorithm": "AES-CTR",
                         "key_bits": 128,
                         "note": "Off-the-Record messaging v2: message encryption",
                         "operation": "decrypt"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-1",
                         "note": "Off-the-Record messaging v2: message MACs",
                         "operation": "verify"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-1",
                         "note": "Off-the-Record messaging v2: message key derivation",
                         "operation": "hash"
@@ -1912,18 +1984,21 @@
                 },
                 "Conversation.Send": [
                     {
+                        "primitive": "block-cipher",
                         "algorithm": "AES-CTR",
                         "key_bits": 128,
                         "note": "Off-the-Record messaging v2: message encryption",
                         "operation": "encrypt"
                     },
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-1",
                         "note": "Off-the-Record messaging v2: message MACs",
                         "operation": "authenticate"
                     },
                     {
+                        "primitive": "hash",
                         "algorithm": "SHA-1",
                         "note": "Off-the-Record messaging v2: message key derivation",
                         "operation": "hash"
@@ -1951,6 +2026,7 @@
                     "note": "an OTR DSA private key"
                 },
                 "PrivateKey.Fingerprint": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "OTR fingerprint: the SHA-1 hash of the public key",
                     "operation": "hash"
@@ -2023,6 +2099,7 @@
                     "note": "an OTR DSA public key"
                 },
                 "PublicKey.Fingerprint": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "OTR fingerprint: the SHA-1 hash of the public key",
                     "operation": "hash"
@@ -2124,37 +2201,46 @@
             "version": "v0.61.0",
             "symbols": {
                 "MAC": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305"
                 },
                 "MAC.Size": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "inspect"
                 },
                 "MAC.Sum": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "MAC.Verify": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "verify"
                 },
                 "MAC.Write": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "New": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "Sum": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "authenticate"
                 },
                 "TagSize": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "inspect"
                 },
                 "Verify": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "verify"
                 }
@@ -2164,14 +2250,17 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "inspect"
                 },
                 "New": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 },
                 "Size": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "inspect"
                 }
@@ -2195,6 +2284,7 @@
                     "note": "UNSURE: the unkeyed Salsa20/8 core permutation, scrypt's mixing function; not a cipher on its own (the registry has no Salsa20/8)"
                 },
                 "HSalsa20": {
+                    "primitive": "stream-cipher",
                     "algorithm": "XSalsa20",
                     "operation": "derive-key",
                     "note": "HSalsa20: derives XSalsa20's subkey from a key and a 16-byte input"
@@ -2226,26 +2316,32 @@
             "version": "v0.61.0",
             "symbols": {
                 "New224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "operation": "hash"
                 },
                 "New256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "New384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "New512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
                 "NewCShake128": {
+                    "primitive": "xof",
                     "algorithm": "cSHAKE128",
                     "operation": "hash"
                 },
                 "NewCShake256": {
+                    "primitive": "xof",
                     "algorithm": "cSHAKE256",
                     "operation": "hash"
                 },
@@ -2262,14 +2358,17 @@
                     "note": "Keccak with its original padding"
                 },
                 "NewShake128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "operation": "hash"
                 },
                 "NewShake256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "operation": "hash"
                 },
                 "ShakeHash": {
+                    "primitive": "xof",
                     "algorithm": [
                         "SHAKE128",
                         "SHAKE256",
@@ -2278,6 +2377,7 @@
                     ]
                 },
                 "ShakeHash.Clone": {
+                    "primitive": "xof",
                     "algorithm": [
                         "SHAKE128",
                         "SHAKE256",
@@ -2287,6 +2387,7 @@
                     "note": "copies the hash state"
                 },
                 "ShakeHash.Read": {
+                    "primitive": "xof",
                     "algorithm": [
                         "SHAKE128",
                         "SHAKE256",
@@ -2296,26 +2397,32 @@
                     "operation": "hash"
                 },
                 "ShakeSum128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "operation": "hash"
                 },
                 "ShakeSum256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "operation": "hash"
                 },
                 "Sum224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "operation": "hash"
                 },
                 "Sum256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "Sum384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "Sum512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 }
@@ -2457,6 +2564,7 @@
                     "note": "an SSH pty terminal mode (RFC 4254 8)"
                 },
                 "CertAlgoDSAv01": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2465,44 +2573,53 @@
                     "note": "SSH certificate algorithm ssh-dss-cert-v01@openssh.com"
                 },
                 "CertAlgoECDSA256v01": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "SSH certificate algorithm ecdsa-sha2-nistp256-cert-v01@openssh.com"
                 },
                 "CertAlgoECDSA384v01": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "SSH certificate algorithm ecdsa-sha2-nistp384-cert-v01@openssh.com"
                 },
                 "CertAlgoECDSA521v01": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
                     "note": "SSH certificate algorithm ecdsa-sha2-nistp521-cert-v01@openssh.com"
                 },
                 "CertAlgoED25519v01": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "SSH certificate algorithm ssh-ed25519-cert-v01@openssh.com"
                 },
                 "CertAlgoMLDSA44Ed25519": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "SSH certificate algorithm ssh-mldsa44-ed25519-cert: ML-DSA-44 with Ed25519 (ssh-mldsa44-ed25519)"
                 },
                 "CertAlgoMLDSA44v01Go": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "SSH certificate algorithm ssh-mldsa-44-cert-v01@golang.org"
                 },
                 "CertAlgoMLDSA65v01Go": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "SSH certificate algorithm ssh-mldsa-65-cert-v01@golang.org"
                 },
                 "CertAlgoMLDSA87v01Go": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "SSH certificate algorithm ssh-mldsa-87-cert-v01@golang.org"
                 },
                 "CertAlgoRSASHA256v01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2511,6 +2628,7 @@
                     "note": "SSH certificate algorithm rsa-sha2-256-cert-v01@openssh.com"
                 },
                 "CertAlgoRSASHA512v01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2519,6 +2637,7 @@
                     "note": "SSH certificate algorithm rsa-sha2-512-cert-v01@openssh.com"
                 },
                 "CertAlgoRSAv01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2527,12 +2646,14 @@
                     "note": "SSH certificate algorithm ssh-rsa-cert-v01@openssh.com"
                 },
                 "CertAlgoSKECDSA256v01": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "SSH certificate algorithm sk-ecdsa-sha2-nistp256-cert-v01@openssh.com"
                 },
                 "CertAlgoSKED25519v01": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "SSH certificate algorithm sk-ssh-ed25519-cert-v01@openssh.com"
                 },
@@ -2585,6 +2706,7 @@
                     "operation": "configure"
                 },
                 "CertSigAlgoRSASHA2256v01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2593,6 +2715,7 @@
                     "note": "SSH certificate algorithm rsa-sha2-256-cert-v01@openssh.com"
                 },
                 "CertSigAlgoRSASHA2512v01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2601,6 +2724,7 @@
                     "note": "SSH certificate algorithm rsa-sha2-512-cert-v01@openssh.com"
                 },
                 "CertSigAlgoRSAv01": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -2690,31 +2814,37 @@
                     "note": "SSH channel or session plumbing"
                 },
                 "CipherAES128CTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 128,
                     "note": "SSH packet protection aes128-ctr (RFC 4344)"
                 },
                 "CipherAES128GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "SSH packet protection aes128-gcm@openssh.com (RFC 5647)"
                 },
                 "CipherAES192CTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 192,
                     "note": "SSH packet protection aes192-ctr (RFC 4344)"
                 },
                 "CipherAES256CTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 256,
                     "note": "SSH packet protection aes256-ctr (RFC 4344)"
                 },
                 "CipherAES256GCM": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "SSH packet protection aes256-gcm@openssh.com (RFC 5647)"
                 },
                 "CipherChaCha20Poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305-OpenSSH",
                     "note": "SSH packet protection chacha20-poly1305@openssh.com"
                 },
@@ -3089,11 +3219,13 @@
                     "note": "an error value or type"
                 },
                 "FingerprintLegacyMD5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "MD5 fingerprint of a public key"
                 },
                 "FingerprintSHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash",
                     "note": "SHA-256 fingerprint of a public key"
@@ -3175,31 +3307,37 @@
                     "operation": "configure"
                 },
                 "GenerateCompositeKey": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "generate-key",
                     "note": "argument 1 names the composite algorithm; the only one supported is ML-DSA-44 with Ed25519"
                 },
                 "HMACSHA1": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "SSH packet MAC hmac-sha1 (RFC 4253 6.4)"
                 },
                 "HMACSHA256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256",
                     "note": "SSH packet MAC hmac-sha2-256 (RFC 6668)"
                 },
                 "HMACSHA256ETM": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256",
                     "note": "SSH packet MAC hmac-sha2-256-etm@openssh.com (encrypt-then-MAC)"
                 },
                 "HMACSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "SSH packet MAC hmac-sha2-512 (RFC 6668)"
                 },
                 "HMACSHA512ETM": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "SSH packet MAC hmac-sha2-512-etm@openssh.com (encrypt-then-MAC)"
@@ -3265,6 +3403,7 @@
                     "operation": "inspect"
                 },
                 "InsecureCertAlgoDSAv01": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3273,21 +3412,25 @@
                     "note": "SSH certificate algorithm ssh-dss-cert-v01@openssh.com"
                 },
                 "InsecureCipherAES128CBC": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 128,
                     "note": "SSH packet protection aes128-cbc (RFC 4253 6.3)"
                 },
                 "InsecureCipherRC4": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "key_bits": 128,
                     "note": "SSH packet protection arcfour (RFC 4253 6.3)"
                 },
                 "InsecureCipherRC4128": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "key_bits": 128,
                     "note": "SSH packet protection arcfour128: discards the first 1536 bytes of key stream (RFC 4345)"
                 },
                 "InsecureCipherRC4256": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "key_bits": 256,
                     "note": "SSH packet protection arcfour256: discards the first 1536 bytes of key stream (RFC 4345)"
@@ -3299,6 +3442,7 @@
                     "primitive": "block-cipher"
                 },
                 "InsecureHMACSHA196": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "SSH packet MAC hmac-sha1-96: HMAC-SHA-1 truncated to 96 bits (RFC 4253 6.4)"
@@ -3311,6 +3455,7 @@
                     "note": "host key callback that accepts any host key"
                 },
                 "InsecureKeyAlgoDSA": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3320,11 +3465,13 @@
                 },
                 "InsecureKeyExchangeDH14SHA1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp2048",
                         "note": "SSH key exchange diffie-hellman-group14-sha1 (RFC 4253 8.2)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-1",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3332,11 +3479,13 @@
                 ],
                 "InsecureKeyExchangeDH1SHA1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp1024",
                         "note": "SSH key exchange diffie-hellman-group1-sha1: Oakley group 2 (RFC 4253 8.1)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-1",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3344,6 +3493,7 @@
                 ],
                 "InsecureKeyExchangeDHGEXSHA1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": {
                             "unknown": "negotiated"
@@ -3351,12 +3501,14 @@
                         "note": "SSH key exchange diffie-hellman-group-exchange-sha1: the server picks the group (RFC 4419)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-1",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
                     }
                 ],
                 "KeyAlgoDSA": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3365,44 +3517,53 @@
                     "note": "SSH public key algorithm ssh-dss (RFC 4253 6.6)"
                 },
                 "KeyAlgoECDSA256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "SSH public key algorithm ecdsa-sha2-nistp256 (RFC 5656)"
                 },
                 "KeyAlgoECDSA384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "hash": "SHA-384",
                     "note": "SSH public key algorithm ecdsa-sha2-nistp384 (RFC 5656)"
                 },
                 "KeyAlgoECDSA521": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "hash": "SHA-512",
                     "note": "SSH public key algorithm ecdsa-sha2-nistp521 (RFC 5656)"
                 },
                 "KeyAlgoED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "SSH public key algorithm ssh-ed25519 (RFC 8709)"
                 },
                 "KeyAlgoMLDSA44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "SSH public key algorithm ssh-mldsa-44"
                 },
                 "KeyAlgoMLDSA44Ed25519": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "SSH public key algorithm ssh-mldsa44-ed25519: ML-DSA-44 with Ed25519 (ssh-mldsa44-ed25519)"
                 },
                 "KeyAlgoMLDSA65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "SSH public key algorithm ssh-mldsa-65"
                 },
                 "KeyAlgoMLDSA87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "SSH public key algorithm ssh-mldsa-87"
                 },
                 "KeyAlgoRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3411,6 +3572,7 @@
                     "note": "SSH public key algorithm ssh-rsa: RSA keys, and signatures with SHA-1 (RFC 4253 6.6)"
                 },
                 "KeyAlgoRSASHA256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3419,6 +3581,7 @@
                     "note": "SSH public key algorithm rsa-sha2-256 (RFC 8332)"
                 },
                 "KeyAlgoRSASHA512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -3427,21 +3590,25 @@
                     "note": "SSH public key algorithm rsa-sha2-512 (RFC 8332)"
                 },
                 "KeyAlgoSKECDSA256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "hash": "SHA-256",
                     "note": "SSH public key algorithm sk-ecdsa-sha2-nistp256@openssh.com (FIDO security key)"
                 },
                 "KeyAlgoSKED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "SSH public key algorithm sk-ssh-ed25519@openssh.com (FIDO security key)"
                 },
                 "KeyExchangeCurve25519": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "X25519",
                         "note": "SSH key exchange curve25519-sha256 (RFC 8731)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-256",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3449,11 +3616,13 @@
                 ],
                 "KeyExchangeDH14SHA256": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp2048",
                         "note": "SSH key exchange diffie-hellman-group14-sha256 (RFC 8268)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-256",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3461,11 +3630,13 @@
                 ],
                 "KeyExchangeDH16SHA512": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "modp4096",
                         "note": "SSH key exchange diffie-hellman-group16-sha512 (RFC 8268)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-512",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3473,6 +3644,7 @@
                 ],
                 "KeyExchangeDHGEXSHA256": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": {
                             "unknown": "negotiated"
@@ -3480,6 +3652,7 @@
                         "note": "SSH key exchange diffie-hellman-group-exchange-sha256: the server picks the group (RFC 4419)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-256",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3487,11 +3660,13 @@
                 ],
                 "KeyExchangeECDHP256": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-256",
                         "note": "SSH key exchange ecdh-sha2-nistp256 (RFC 5656)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-256",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3499,11 +3674,13 @@
                 ],
                 "KeyExchangeECDHP384": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-384",
                         "note": "SSH key exchange ecdh-sha2-nistp384 (RFC 5656)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-384",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3511,11 +3688,13 @@
                 ],
                 "KeyExchangeECDHP521": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-521",
                         "note": "SSH key exchange ecdh-sha2-nistp521 (RFC 5656)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-512",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -3523,14 +3702,17 @@
                 ],
                 "KeyExchangeMLKEM768X25519": [
                     {
+                        "primitive": "kem",
                         "algorithm": "ML-KEM-768",
                         "note": "UNSURE: SSH key exchange mlkem768x25519-sha256: ML-KEM-768 and X25519, shared secret SHA-256(K_PQ || K_CL) (draft-ietf-sshm-mlkem-hybrid-kex); X25519MLKEM768 is TLS's combiner, not this one"
                     },
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "X25519",
                         "note": "SSH key exchange mlkem768x25519-sha256"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "SSH-KDF",
                         "hash": "SHA-256",
                         "note": "SSH exchange hash and key derivation (RFC 4253 7.2)"
@@ -4151,6 +4333,7 @@
                     "note": "SSH channel or session plumbing"
                 },
                 "SigAlgoRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4159,6 +4342,7 @@
                     "note": "SSH signature algorithm ssh-rsa (RFC 4253 6.6)"
                 },
                 "SigAlgoRSASHA2256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4167,6 +4351,7 @@
                     "note": "SSH signature algorithm rsa-sha2-256 (RFC 8332)"
                 },
                 "SigAlgoRSASHA2512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4467,6 +4652,7 @@
                     "note": "flags for ExtendedAgent.SignWithFlags"
                 },
                 "SignatureFlagRsaSha256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4475,6 +4661,7 @@
                     "note": "selects rsa-sha2-256 signatures (RFC 8332)"
                 },
                 "SignatureFlagRsaSha512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4491,6 +4678,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "HashHostname": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "operation": "authenticate",
@@ -4571,17 +4759,21 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "TEA",
                     "operation": "inspect"
                 },
                 "KeySize": {
+                    "primitive": "block-cipher",
                     "algorithm": "TEA",
                     "operation": "inspect"
                 },
                 "NewCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "TEA"
                 },
                 "NewCipherWithRounds": {
+                    "primitive": "block-cipher",
                     "algorithm": "TEA",
                     "note": "TEA with a caller-chosen number of rounds (argument 2; the standard is 64)"
                 }
@@ -4591,6 +4783,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4598,12 +4791,14 @@
                     "operation": "inspect"
                 },
                 "Cipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "Cipher.BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4611,6 +4806,7 @@
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4618,6 +4814,7 @@
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4631,6 +4828,7 @@
                     "note": "an error value or type"
                 },
                 "NewCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -4694,21 +4892,26 @@
             "version": "v0.61.0",
             "symbols": {
                 "BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA",
                     "operation": "inspect"
                 },
                 "Cipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA"
                 },
                 "Cipher.BlockSize": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA",
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA",
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA",
                     "operation": "encrypt"
                 },
@@ -4719,6 +4922,7 @@
                     "note": "an error value or type"
                 },
                 "NewCipher": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA"
                 }
             }

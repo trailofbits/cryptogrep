@@ -442,18 +442,14 @@ class _Resolver:
         """
         The value of fact `name` that every source gives, None if one does
         not or they disagree. `hash` is a source's hash, or its algorithm if
-        that is a hash function; `primitive` is a source's primitive, or that
-        of its algorithm in the registry (`hmac.New` is HMAC, a MAC). A
-        source's fact that is itself still selected by an argument or
-        receiver is no value.
+        that is a hash function. A source's fact that is itself still
+        selected by an argument or receiver is no value.
         """
         values = []
         for source in sources:
             value = getattr(source, name)
             if name == "hash" and value is None:
                 value = self.hash_algorithm(source)
-            if name == "primitive" and value is None:
-                value = self.algorithm_primitive(source)
             if value is None or (
                 isinstance(value, Unknown) and value.reason in UNRESOLVED
             ):
@@ -462,18 +458,6 @@ class _Resolver:
         if not values or any(value != values[0] for value in values):
             return None
         return values[0]
-
-    def algorithm_primitive(
-        self, source: Classification
-    ) -> str | frozenset[str] | None:
-        """The registry's primitives of a source's algorithm, if it names one."""
-        algorithm = source.algorithm
-        if not isinstance(algorithm, str):
-            return None
-        primitives = self.registry.algorithm(algorithm).primitives
-        if not primitives:
-            return None
-        return next(iter(primitives)) if len(primitives) == 1 else frozenset(primitives)
 
     def hash_algorithm(self, source: Classification) -> str | None:
         """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""

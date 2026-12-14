@@ -14,6 +14,7 @@
             "version": "unknown",
             "symbols": {
                 "crypto_secretbox_easy": {
+                    "primitive": "aead",
                     "algorithm": "XSalsa20-Poly1305",
                     "operation": "encrypt"
                 }
@@ -23,6 +24,7 @@
             "version": "unknown",
             "symbols": {
                 "randombytes_buf": {
+                    "primitive": "rng",
                     "algorithm": "OS-RNG",
                     "operation": "generate-random"
                 }

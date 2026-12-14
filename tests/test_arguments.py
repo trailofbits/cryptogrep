@@ -389,9 +389,14 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
     },
     "PAD_PKCS1": {},
     "PAD_OAEP": {},
-    "Hmac": {"algorithm": "HMAC", "operation": "authenticate", "hash": unknown(1)},
-    "Sha256": {"algorithm": "SHA-256", "operation": "hash"},
-    "Sha1": {"algorithm": "SHA-1"},
+    "Hmac": {
+        "primitive": "mac",
+        "algorithm": "HMAC",
+        "operation": "authenticate",
+        "hash": unknown(1),
+    },
+    "Sha256": {"primitive": "hash", "algorithm": "SHA-256", "operation": "hash"},
+    "Sha1": {"primitive": "hash", "algorithm": "SHA-1"},
     "NewCipher": {
         "algorithm": "AES",
         "primitive": "block-cipher",
@@ -721,8 +726,7 @@ def test_receivers() -> None:
     )
 
 
-def test_a_receiver_gives_the_primitive_of_its_algorithm() -> None:
-    # HMAC's classification names no primitive; the registry's is mac.
+def test_a_receiver_gives_its_primitive() -> None:
     [[found]] = resolved(call("Hmac"), call("Write", receiver=SiteValue(0)))[-1:]
     assert (found.columns.algorithm, found.columns.type) == ("HMAC", "MAC")
     assert found.columns.operation == "authenticate"

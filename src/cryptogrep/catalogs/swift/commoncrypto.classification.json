@@ -294,6 +294,7 @@
                     "note": "the cryptor's creation picks the algorithm and the operation"
                 },
                 "CCHmac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -307,6 +308,7 @@
                     }
                 },
                 "CCHmacContext": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -314,6 +316,7 @@
                     "note": "HMAC state; CCHmacInit picks the hash"
                 },
                 "CCHmacFinal": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -321,6 +324,7 @@
                     "operation": "authenticate"
                 },
                 "CCHmacInit": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -334,6 +338,7 @@
                     }
                 },
                 "CCHmacUpdate": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -356,11 +361,13 @@
                     "note": "argument 1 is always kCCPBKDF2"
                 },
                 "CCRandomGenerateBytes": {
+                    "primitive": "rng",
                     "algorithm": "OS-RNG",
                     "operation": "generate-random",
                     "note": "the system's random generator (as Go's crypto/rand.Read)"
                 },
                 "CCSymmetricKeyUnwrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "operation": "unwrap-key",
                     "key_bits": {
@@ -389,6 +396,7 @@
                     "note": "argument 1 is always kCCWRAPAES; argument 5 is the KEK length"
                 },
                 "CCSymmetricKeyWrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "operation": "wrap-key",
                     "key_bits": {
@@ -417,6 +425,7 @@
                     "note": "argument 1 is always kCCWRAPAES; argument 5 is the KEK length"
                 },
                 "CCSymmetricUnwrappedSize": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -425,6 +434,7 @@
                     "note": "the output size of a wrap or unwrap"
                 },
                 "CCSymmetricWrappedSize": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -439,6 +449,7 @@
                     "note": "the size of CCHmacContext in 32-bit words"
                 },
                 "CC_MD2": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
@@ -454,14 +465,17 @@
                     "note": "the MD2 digest length in bytes"
                 },
                 "CC_MD2_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
                 "CC_MD2_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
                 "CC_MD2_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
@@ -471,6 +485,7 @@
                     "note": "hash state"
                 },
                 "CC_MD4": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
@@ -486,14 +501,17 @@
                     "note": "the MD4 digest length in bytes"
                 },
                 "CC_MD4_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "CC_MD4_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "CC_MD4_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
@@ -503,6 +521,7 @@
                     "note": "hash state"
                 },
                 "CC_MD5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
@@ -518,14 +537,17 @@
                     "note": "the MD5 digest length in bytes"
                 },
                 "CC_MD5_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "CC_MD5_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "CC_MD5_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
@@ -535,6 +557,7 @@
                     "note": "hash state"
                 },
                 "CC_SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
@@ -550,14 +573,17 @@
                     "note": "the SHA-1 digest length in bytes"
                 },
                 "CC_SHA1_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "CC_SHA1_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "CC_SHA1_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
@@ -567,6 +593,7 @@
                     "note": "hash state"
                 },
                 "CC_SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
@@ -577,18 +604,22 @@
                     "note": "the SHA-224 digest length in bytes"
                 },
                 "CC_SHA224_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "CC_SHA224_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "CC_SHA224_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "CC_SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
@@ -607,14 +638,17 @@
                     "note": "the SHA-256 digest length in bytes"
                 },
                 "CC_SHA256_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "CC_SHA256_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "CC_SHA256_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
@@ -627,6 +661,7 @@
                     "note": "hash state; the SHA-224 functions use it too"
                 },
                 "CC_SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
@@ -637,18 +672,22 @@
                     "note": "the SHA-384 digest length in bytes"
                 },
                 "CC_SHA384_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "CC_SHA384_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "CC_SHA384_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "CC_SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
@@ -667,14 +706,17 @@
                     "note": "the SHA-512 digest length in bytes"
                 },
                 "CC_SHA512_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "CC_SHA512_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "CC_SHA512_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
@@ -787,26 +829,32 @@
                     "note": "selects encryption or decryption; the call's argument rule gives the operation"
                 },
                 "kCCHmacAlgMD5": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD5"
                 },
                 "kCCHmacAlgSHA1": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1"
                 },
                 "kCCHmacAlgSHA224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-224"
                 },
                 "kCCHmacAlgSHA256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256"
                 },
                 "kCCHmacAlgSHA384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384"
                 },
                 "kCCHmacAlgSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512"
                 },
@@ -896,26 +944,31 @@
                     "algorithm": "PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA1": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "the PRF of PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-224",
                     "note": "the PRF of PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256",
                     "note": "the PRF of PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384",
                     "note": "the PRF of PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "the PRF of PBKDF2"
@@ -936,6 +989,7 @@
                     "note": "a CCCryptorStatus result code"
                 },
                 "kCCWRAPAES": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW"
                 }
             }

@@ -299,6 +299,7 @@
                     }
                 },
                 "AES_unwrap_key": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -306,6 +307,7 @@
                     "operation": "unwrap-key"
                 },
                 "AES_wrap_key": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -1691,33 +1693,40 @@
         "openssl/cmac.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": "mac",
                 "algorithm": "CMAC",
                 "note": "the block cipher is set on the context"
             },
             "symbols": {
                 "CMAC_CTX": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "note": "the block cipher is set on the context"
                 },
                 "CMAC_CTX_get0_cipher_ctx": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "operation": "inspect",
                     "note": "returns the context's block cipher context"
                 },
                 "CMAC_Final": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "operation": "authenticate"
                 },
                 "CMAC_Init": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "operation": "authenticate",
                     "note": "argument 4 selects the block cipher"
                 },
                 "CMAC_Update": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "operation": "authenticate"
                 },
                 "CMAC_resume": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "operation": "authenticate"
                 }
@@ -3127,10 +3136,12 @@
                     "note": "CMP and CRMF certificate management (RFC 9810, RFC 4211); a CRMF OptionalValidity; type"
                 },
                 "OSSL_CRMF_PBMPARAMETER": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "note": "parameters of the CRMF PasswordBasedMac (RFC 4211, section 4.4); type"
                 },
                 "OSSL_CRMF_PBMPARAMETER_free": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "note": "parameters of the CRMF PasswordBasedMac (RFC 4211, section 4.4)"
                 },
@@ -3138,6 +3149,7 @@
                     "note": "ASN.1 item table"
                 },
                 "OSSL_CRMF_PBMPARAMETER_new": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "note": "parameters of the CRMF PasswordBasedMac (RFC 4211, section 4.4)"
                 },
@@ -3177,6 +3189,7 @@
                     "note": "CMP and CRMF certificate management (RFC 9810, RFC 4211); a CRMF SinglePubInfo"
                 },
                 "OSSL_CRMF_pbm_new": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "operation": "authenticate",
                     "note": "CRMF PasswordBasedMac (RFC 4211, section 4.4); argument 3 holds its parameters"
@@ -3244,6 +3257,7 @@
                     "note": "a CRMF certificate request (RFC 4211)"
                 },
                 "d2i_OSSL_CRMF_PBMPARAMETER": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "operation": "parse",
                     "material_format": "der",
@@ -3309,6 +3323,7 @@
                     "note": "a CRMF certificate request (RFC 4211)"
                 },
                 "i2d_OSSL_CRMF_PBMPARAMETER": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "operation": "serialize",
                     "material_format": "der",
@@ -3718,6 +3733,7 @@
                     "note": "32-bit integer type used by the DES functions"
                 },
                 "DES_cbc_cksum": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "mode": "cbc",
                     "operation": "authenticate",
@@ -3825,6 +3841,7 @@
                     "operation": "validate"
                 },
                 "DES_crypt": {
+                    "primitive": "password-hash",
                     "algorithm": "DES-crypt",
                     "operation": "hash"
                 },
@@ -4175,6 +4192,7 @@
                     "note": "2TDEA or 3TDEA, by the key schedules' values; one block"
                 },
                 "DES_fcrypt": {
+                    "primitive": "password-hash",
                     "algorithm": "DES-crypt",
                     "operation": "hash"
                 },
@@ -4191,6 +4209,7 @@
                     "operation": "validate"
                 },
                 "DES_key_sched": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "note": "expands a key schedule"
                 },
@@ -4285,18 +4304,22 @@
                     "note": "the Kerberos v4 quadratic checksum; not a cryptographic hash and it uses no cipher"
                 },
                 "DES_random_key": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "operation": "generate-key"
                 },
                 "DES_set_key": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "note": "expands a key schedule"
                 },
                 "DES_set_key_checked": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "note": "expands a key schedule after checking parity and weak keys"
                 },
                 "DES_set_key_unchecked": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "note": "expands a key schedule"
                 },
@@ -4313,11 +4336,13 @@
                     "primitive": "block-cipher"
                 },
                 "DES_string_to_key": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "operation": "derive-key",
                     "note": "derives a DES key from a password (DES-CBC checksum)"
                 },
                 "DES_xcbc_encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "DESX",
                     "mode": "cbc",
                     "operation": {
@@ -4359,6 +4384,7 @@
         "openssl/dh.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": "key-agreement",
                 "algorithm": "FFDH",
                 "key_bits": {
                     "unknown": "set-elsewhere"
@@ -4366,6 +4392,7 @@
             },
             "prefixes": {
                 "DH_meth_": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "note": "a custom FFDH method table, for plugging in an implementation",
                     "key_bits": {
@@ -4375,6 +4402,7 @@
             },
             "symbols": {
                 "DH_KDF_X9_42": {
+                    "primitive": "kdf",
                     "algorithm": "X9.42-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4384,6 +4412,7 @@
                     "note": "the ANSI X9.42 KDF; argument 6 is the key-wrap algorithm OID"
                 },
                 "DH_bits": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4427,6 +4456,7 @@
                     "operation": "validate"
                 },
                 "DH_compute_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4434,6 +4464,7 @@
                     "operation": "derive-key"
                 },
                 "DH_compute_key_padded": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4441,6 +4472,7 @@
                     "operation": "derive-key"
                 },
                 "DH_generate_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4512,6 +4544,7 @@
                     }
                 },
                 "DH_security_bits": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4519,6 +4552,7 @@
                     "operation": "inspect"
                 },
                 "DH_size": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4546,47 +4580,58 @@
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get0_dh_kdf_oid": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get0_dh_kdf_ukm": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_dh_kdf_md": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_dh_kdf_outlen": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_dh_kdf_type": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_set0_dh_kdf_oid": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set0_dh_kdf_ukm": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_kdf_md": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure",
                     "note": "argument 2 selects the X9.42 KDF's hash"
                 },
                 "EVP_PKEY_CTX_set_dh_kdf_outlen": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_kdf_type": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_nid": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure",
                     "group": {
@@ -4595,18 +4640,22 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_dh_pad": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_generator": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_gindex": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_prime_len": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure",
                     "key_bits": {
@@ -4620,18 +4669,22 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_seed": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_subprime_len": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_paramgen_type": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dh_rfc5114": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure",
                     "group": {
@@ -4641,6 +4694,7 @@
                     "note": "1, 2 and 3 are dh1024_160, dh2048_224 and dh2048_256"
                 },
                 "EVP_PKEY_CTX_set_dhx_rfc5114": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "operation": "configure",
                     "group": {
@@ -4744,6 +4798,7 @@
         "openssl/dsa.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": "signature",
                 "algorithm": "DSA",
                 "key_bits": {
                     "unknown": "set-elsewhere"
@@ -4756,6 +4811,7 @@
                     "algorithm": "DSA"
                 },
                 "DSA_meth_": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "note": "a custom DSA method table, for plugging in an implementation",
                     "key_bits": {
@@ -4770,6 +4826,7 @@
                     "algorithm": "DSA"
                 },
                 "DSA_bits": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4799,6 +4856,7 @@
                     "operation": "verify"
                 },
                 "DSA_dup_DH": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4806,6 +4864,7 @@
                     "note": "converts DSA parameters and key to DH"
                 },
                 "DSA_generate_key": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4849,6 +4908,7 @@
                     "note": "primality test"
                 },
                 "DSA_print": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4856,6 +4916,7 @@
                     "operation": "inspect"
                 },
                 "DSA_print_fp": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4863,6 +4924,7 @@
                     "operation": "inspect"
                 },
                 "DSA_security_bits": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4881,6 +4943,7 @@
                     "operation": "sign"
                 },
                 "DSA_sign_setup": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4888,6 +4951,7 @@
                     "note": "precomputes the per-signature nonce"
                 },
                 "DSA_size": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4923,6 +4987,7 @@
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_bits": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure",
                     "key_bits": {
@@ -4936,10 +5001,12 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_gindex": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_md": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure",
                     "hash": {
@@ -4948,6 +5015,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_md_props": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure",
                     "hash": {
@@ -4961,14 +5029,17 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_q_bits": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_seed": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_dsa_paramgen_type": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "configure"
                 },
@@ -5138,6 +5209,7 @@
             },
             "symbols": {
                 "ECDH_KDF_X9_62": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5146,6 +5218,7 @@
                     "operation": "derive-key"
                 },
                 "ECDH_compute_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5213,6 +5286,7 @@
                     "operation": "sign"
                 },
                 "ECDSA_sign_setup": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5220,6 +5294,7 @@
                     "note": "precomputes the per-signature nonce"
                 },
                 "ECDSA_size": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5656,6 +5731,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get0_ecdh_kdf_ukm": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "inspect",
                     "curve": {
@@ -5663,6 +5739,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_ecdh_cofactor_mode": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "inspect",
                     "curve": {
@@ -5670,6 +5747,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_ecdh_kdf_md": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "inspect",
                     "curve": {
@@ -5677,6 +5755,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_ecdh_kdf_outlen": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "inspect",
                     "curve": {
@@ -5684,6 +5763,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_ecdh_kdf_type": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "inspect",
                     "curve": {
@@ -5691,6 +5771,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set0_ecdh_kdf_ukm": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "configure",
                     "curve": {
@@ -5713,6 +5794,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_ecdh_cofactor_mode": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "configure",
                     "curve": {
@@ -5720,6 +5802,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_ecdh_kdf_md": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "configure",
                     "curve": {
@@ -5728,6 +5811,7 @@
                     "note": "argument 2 selects the X9.63 KDF's hash"
                 },
                 "EVP_PKEY_CTX_set_ecdh_kdf_outlen": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "configure",
                     "curve": {
@@ -5735,6 +5819,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_ecdh_kdf_type": {
+                    "primitive": "key-agreement",
                     "algorithm": "ECDH",
                     "operation": "configure",
                     "curve": {
@@ -6480,6 +6565,7 @@
                     "note": "checks the ESS signing-certificate attribute"
                 },
                 "OSSL_ESS_signing_cert_new_init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "ESS SigningCertificate (RFC 2634) identifies certificates by their SHA-1 hash"
@@ -8518,6 +8604,7 @@
                     "operation": "derive-key"
                 },
                 "EVP_PKEY_CMAC": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "note": "identifies the key type"
                 },
@@ -8672,6 +8759,7 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_DH": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8679,6 +8767,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DHX": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8686,6 +8775,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DSA": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8693,6 +8783,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DSA1": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8700,6 +8791,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DSA2": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8707,6 +8799,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DSA3": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8714,6 +8807,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_DSA4": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8728,14 +8822,17 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_ED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_ED448": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_HKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -8743,6 +8840,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -8750,18 +8848,22 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_ML_DSA_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_ML_DSA_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_ML_DSA_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_POLY1305": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "note": "identifies the key type"
                 },
@@ -8795,6 +8897,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_RSA_PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8810,54 +8913,67 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SIPHASH": {
+                    "primitive": "mac",
                     "algorithm": "SipHash",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_128F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_128S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_192F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_192S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_256F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHA2_256S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_128F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_128S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_192F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_192S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_256F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SLH_DSA_SHAKE_256S": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s",
                     "note": "identifies the key type"
                 },
@@ -8866,14 +8982,17 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_TLS1_PRF": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_X25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_X448": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "note": "identifies the key type"
                 },
@@ -9032,6 +9151,7 @@
                     "operation": "decrypt"
                 },
                 "EVP_PKEY_decrypt_old": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -9137,6 +9257,7 @@
                     "operation": "encrypt"
                 },
                 "EVP_PKEY_encrypt_old": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -10186,190 +10307,235 @@
                     "note": "adds a digest alias to the name table"
                 },
                 "EVP_aes_128_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 128
                 },
                 "EVP_aes_128_cbc_hmac_sha1": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-1",
                     "key_bits": 128,
                     "note": "the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "EVP_aes_128_cbc_hmac_sha256": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-256",
                     "key_bits": 128,
                     "note": "the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "EVP_aes_128_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 128
                 },
                 "EVP_aes_128_cfb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128,
                     "note": "alias of EVP_aes_128_cfb128"
                 },
                 "EVP_aes_128_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 128
                 },
                 "EVP_aes_128_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128
                 },
                 "EVP_aes_128_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_ofb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 128
                 },
                 "EVP_aes_128_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 128
                 },
                 "EVP_aes_128_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 128
                 },
                 "EVP_aes_128_xts": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-XTS",
                     "key_bits": 128,
                     "note": "two 128-bit AES keys"
                 },
                 "EVP_aes_192_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 192
                 },
                 "EVP_aes_192_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 192
                 },
                 "EVP_aes_192_cfb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192,
                     "note": "alias of EVP_aes_192_cfb128"
                 },
                 "EVP_aes_192_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 192
                 },
                 "EVP_aes_192_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 192
                 },
                 "EVP_aes_192_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_ofb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 192
                 },
                 "EVP_aes_192_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 192
                 },
                 "EVP_aes_192_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 192
                 },
                 "EVP_aes_256_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 256
                 },
                 "EVP_aes_256_cbc_hmac_sha1": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-1",
                     "key_bits": 256,
                     "note": "the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "EVP_aes_256_cbc_hmac_sha256": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-256",
                     "key_bits": 256,
                     "note": "the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "EVP_aes_256_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 256
                 },
                 "EVP_aes_256_cfb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256,
                     "note": "alias of EVP_aes_256_cfb128"
                 },
                 "EVP_aes_256_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 256
                 },
                 "EVP_aes_256_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256
                 },
                 "EVP_aes_256_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_ofb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 256
                 },
                 "EVP_aes_256_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 256
                 },
                 "EVP_aes_256_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 256
                 },
                 "EVP_aes_256_xts": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-XTS",
                     "key_bits": 256,
                     "note": "two 256-bit AES keys"
@@ -10809,6 +10975,7 @@
                     "primitive": "stream-cipher"
                 },
                 "EVP_chacha20_poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305"
                 },
                 "EVP_cleanup": {
@@ -10944,6 +11111,7 @@
                     "mode": "ofb"
                 },
                 "EVP_desx_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "DESX",
                     "mode": "cbc",
                     "note": "DES with input and output whitening"
@@ -11060,21 +11228,26 @@
                     "mode": "ofb"
                 },
                 "EVP_md2": {
+                    "primitive": "hash",
                     "algorithm": "MD2"
                 },
                 "EVP_md4": {
+                    "primitive": "hash",
                     "algorithm": "MD4"
                 },
                 "EVP_md5": {
+                    "primitive": "hash",
                     "algorithm": "MD5"
                 },
                 "EVP_md5_sha1": {
+                    "primitive": "hash",
                     "algorithm": "MD5-SHA1"
                 },
                 "EVP_md_null": {
                     "note": "the null digest: it does not hash"
                 },
                 "EVP_mdc2": {
+                    "primitive": "hash",
                     "algorithm": "MDC2"
                 },
                 "EVP_rc2_40_cbc": {
@@ -11116,13 +11289,16 @@
                     "mode": "ofb"
                 },
                 "EVP_rc4": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4"
                 },
                 "EVP_rc4_40": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "note": "40-bit key"
                 },
                 "EVP_rc4_hmac_md5": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "hash": "MD5",
                     "note": "the TLS stitched cipher: RC4 with HMAC-MD5"
@@ -11179,6 +11355,7 @@
                     "note": "prompts for a password"
                 },
                 "EVP_ripemd160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160"
                 },
                 "EVP_seed_cbc": {
@@ -11214,45 +11391,59 @@
                     "note": "sets the password prompt"
                 },
                 "EVP_sha1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1"
                 },
                 "EVP_sha224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224"
                 },
                 "EVP_sha256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256"
                 },
                 "EVP_sha384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384"
                 },
                 "EVP_sha3_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224"
                 },
                 "EVP_sha3_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256"
                 },
                 "EVP_sha3_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384"
                 },
                 "EVP_sha3_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512"
                 },
                 "EVP_sha512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512"
                 },
                 "EVP_sha512_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-224"
                 },
                 "EVP_sha512_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256"
                 },
                 "EVP_shake128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128"
                 },
                 "EVP_shake256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256"
                 },
                 "EVP_sm3": {
+                    "primitive": "hash",
                     "algorithm": "SM3"
                 },
                 "EVP_sm4_cbc": {
@@ -11287,6 +11478,7 @@
                     "mode": "ofb"
                 },
                 "EVP_whirlpool": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool"
                 },
                 "OPENSSL_add_all_algorithms_conf": {
@@ -11484,6 +11676,7 @@
         "openssl/hmac.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": "mac",
                 "algorithm": "HMAC",
                 "hash": {
                     "unknown": "set-elsewhere"
@@ -11491,6 +11684,7 @@
             },
             "symbols": {
                 "HMAC": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -11499,6 +11693,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC_CTX_get_md": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -11506,6 +11701,7 @@
                     "operation": "inspect"
                 },
                 "HMAC_Final": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -11513,6 +11709,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC_Init": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -11521,6 +11718,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC_Init_ex": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -11529,6 +11727,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC_Update": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -11536,6 +11735,7 @@
                     "operation": "authenticate"
                 },
                 "HMAC_size": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -11547,6 +11747,7 @@
         "openssl/hpke.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": "public-key-encryption",
                 "algorithm": "HPKE",
                 "curve": {
                     "unknown": "set-elsewhere"
@@ -11555,18 +11756,21 @@
             },
             "symbols": {
                 "OSSL_HPKE_CTX": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "OSSL_HPKE_CTX_free": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "OSSL_HPKE_CTX_get_seq": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11574,6 +11778,7 @@
                     "operation": "inspect"
                 },
                 "OSSL_HPKE_CTX_new": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11582,6 +11787,7 @@
                     "note": "argument 2 is the suite: KEM, KDF and AEAD"
                 },
                 "OSSL_HPKE_SUITE": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "runtime-value"
@@ -11589,6 +11795,7 @@
                     "note": "the suite: KEM, KDF and AEAD IDs"
                 },
                 "OSSL_HPKE_decap": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11596,6 +11803,7 @@
                     "operation": "decapsulate"
                 },
                 "OSSL_HPKE_encap": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11603,6 +11811,7 @@
                     "operation": "encapsulate"
                 },
                 "OSSL_HPKE_export": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11610,6 +11819,7 @@
                     "operation": "derive-key"
                 },
                 "OSSL_HPKE_get_ciphertext_size": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11618,6 +11828,7 @@
                     "operation": "inspect"
                 },
                 "OSSL_HPKE_get_grease_value": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11626,6 +11837,7 @@
                     "note": "random GREASE values for ECH"
                 },
                 "OSSL_HPKE_get_public_encap_size": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11634,6 +11846,7 @@
                     "operation": "inspect"
                 },
                 "OSSL_HPKE_get_recommended_ikmelen": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11642,6 +11855,7 @@
                     "operation": "inspect"
                 },
                 "OSSL_HPKE_keygen": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11650,6 +11864,7 @@
                     "operation": "generate-key"
                 },
                 "OSSL_HPKE_open": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11657,6 +11872,7 @@
                     "operation": "decrypt"
                 },
                 "OSSL_HPKE_seal": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -11664,6 +11880,7 @@
                     "operation": "encrypt"
                 },
                 "OSSL_HPKE_str2suite": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -11672,6 +11889,7 @@
                     "operation": "configure"
                 },
                 "OSSL_HPKE_suite_check": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -12003,23 +12221,28 @@
                     }
                 },
                 "EVP_PKEY_CTX_add1_hkdf_info": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_add1_tls1_prf_seed": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_hkdf_mode": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure",
                     "note": "alias of EVP_PKEY_CTX_set_hkdf_mode"
                 },
                 "EVP_PKEY_CTX_set1_hkdf_key": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set1_hkdf_salt": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure"
                 },
@@ -12035,10 +12258,12 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set1_tls1_prf_secret": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_hkdf_md": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure",
                     "hash": {
@@ -12047,6 +12272,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_hkdf_mode": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "operation": "configure"
                 },
@@ -12071,6 +12297,7 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_tls1_prf_md": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF",
                     "operation": "configure",
                     "hash": {
@@ -12195,6 +12422,7 @@
             "version": "3.6.5",
             "symbols": {
                 "MD2": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
@@ -12203,6 +12431,7 @@
                     "primitive": "hash"
                 },
                 "MD2_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
@@ -12210,10 +12439,12 @@
                     "note": "integer type of the MD2 state"
                 },
                 "MD2_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
                 "MD2_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "operation": "hash"
                 },
@@ -12226,6 +12457,7 @@
             "version": "3.6.5",
             "symbols": {
                 "MD4": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
@@ -12234,18 +12466,22 @@
                     "primitive": "hash"
                 },
                 "MD4_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "MD4_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "MD4_Transform": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 },
                 "MD4_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "operation": "hash"
                 }
@@ -12255,6 +12491,7 @@
             "version": "3.6.5",
             "symbols": {
                 "MD5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
@@ -12263,18 +12500,22 @@
                     "primitive": "hash"
                 },
                 "MD5_Final": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "MD5_Init": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "MD5_Transform": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "MD5_Update": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 }
@@ -12284,6 +12525,7 @@
             "version": "3.6.5",
             "symbols": {
                 "MDC2": {
+                    "primitive": "hash",
                     "algorithm": "MDC2",
                     "operation": "hash"
                 },
@@ -12292,14 +12534,17 @@
                     "primitive": "hash"
                 },
                 "MDC2_Final": {
+                    "primitive": "hash",
                     "algorithm": "MDC2",
                     "operation": "hash"
                 },
                 "MDC2_Init": {
+                    "primitive": "hash",
                     "algorithm": "MDC2",
                     "operation": "hash"
                 },
                 "MDC2_Update": {
+                    "primitive": "hash",
                     "algorithm": "MDC2",
                     "operation": "hash"
                 }
@@ -12869,68 +13114,83 @@
             "version": "3.6.5",
             "symbols": {
                 "NID_ED25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ED448": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_HASH_ML_DSA_44_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashML-DSA)"
                 },
                 "NID_HASH_ML_DSA_65_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashML-DSA)"
                 },
                 "NID_HASH_ML_DSA_87_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashML-DSA)"
                 },
                 "NID_HKDF_SHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "identifies the KDF"
                 },
                 "NID_HKDF_SHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-384",
                     "note": "identifies the KDF"
                 },
                 "NID_HKDF_SHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-512",
                     "note": "identifies the KDF"
                 },
                 "NID_ML_DSA_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ML_DSA_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ML_DSA_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ML_KEM_1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024",
                     "note": "identifies the key type"
                 },
                 "NID_ML_KEM_512": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-512",
                     "note": "identifies the key type"
                 },
                 "NID_ML_KEM_768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768",
                     "note": "identifies the key type"
                 },
                 "NID_RSA_SHA3_224": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -12939,6 +13199,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_RSA_SHA3_256": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -12947,6 +13208,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_RSA_SHA3_384": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -12955,6 +13217,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_RSA_SHA3_512": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -12963,109 +13226,133 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_128f_WITH_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f",
                     "hash": "SHA-256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHA2_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_128s_WITH_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s",
                     "hash": "SHA-256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHA2_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_192f_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHA2_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_192s_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHA2_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_256f_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHA2_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHA2_256s_WITH_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s",
                     "hash": "SHA-512",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_128f_WITH_SHAKE128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f",
                     "hash": "SHAKE128",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_128s_WITH_SHAKE128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s",
                     "hash": "SHAKE128",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_192f_WITH_SHAKE256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f",
                     "hash": "SHAKE256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_192s_WITH_SHAKE256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s",
                     "hash": "SHAKE256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_256f_WITH_SHAKE256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f",
                     "hash": "SHAKE256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
                 },
                 "NID_SLH_DSA_SHAKE_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s",
                     "note": "identifies the signature algorithm"
                 },
                 "NID_SLH_DSA_SHAKE_256s_WITH_SHAKE256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s",
                     "hash": "SHAKE256",
                     "note": "identifies the signature algorithm (HashSLH-DSA)"
@@ -13077,10 +13364,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_X25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "note": "identifies the key type and TLS group"
                 },
                 "NID_X448": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "note": "identifies the key type and TLS group"
                 },
@@ -13104,206 +13393,247 @@
                     "note": "identifies the curve"
                 },
                 "NID_aes_128_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_cbc_hmac_sha1": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-1",
                     "key_bits": 128,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_128_cbc_hmac_sha256": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-256",
                     "key_bits": 128,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_128_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_ofb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_128_siv": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 128,
                     "note": "identifies the cipher; two 128-bit AES keys"
                 },
                 "NID_aes_128_xts": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-XTS",
                     "key_bits": 128,
                     "note": "identifies the cipher; two 128-bit AES keys"
                 },
                 "NID_aes_192_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_cbc_hmac_sha1": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-1",
                     "key_bits": 192,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_192_cbc_hmac_sha256": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-256",
                     "key_bits": 192,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_192_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_ofb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_192_siv": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 192,
                     "note": "identifies the cipher; two 192-bit AES keys"
                 },
                 "NID_aes_256_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_cbc_hmac_sha1": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-1",
                     "key_bits": 256,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_256_cbc_hmac_sha256": {
+                    "primitive": "aead",
                     "algorithm": "AES-CBC-HMAC-SHA-256",
                     "key_bits": 256,
                     "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
                 },
                 "NID_aes_256_ccm": {
+                    "primitive": "aead",
                     "algorithm": "AES-CCM",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_cfb1": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_cfb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_cfb8": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_ctr": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_ecb": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-ECB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_gcm": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_ocb": {
+                    "primitive": "aead",
                     "algorithm": "AES-OCB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_ofb128": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-OFB",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_aes_256_siv": {
+                    "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 256,
                     "note": "identifies the cipher; two 256-bit AES keys"
                 },
                 "NID_aes_256_xts": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-XTS",
                     "key_bits": 256,
                     "note": "identifies the cipher; two 256-bit AES keys"
@@ -13886,10 +14216,12 @@
                     "note": "identifies the cipher"
                 },
                 "NID_chacha20_poly1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "identifies the cipher"
                 },
                 "NID_cmac": {
+                    "primitive": "mac",
                     "algorithm": "CMAC",
                     "note": "identifies the MAC; the block cipher is set elsewhere"
                 },
@@ -13990,11 +14322,13 @@
                     "note": "identifies the cipher"
                 },
                 "NID_desx_cbc": {
+                    "primitive": "block-cipher",
                     "algorithm": "DESX",
                     "mode": "cbc",
                     "note": "identifies the cipher; DES with input and output whitening"
                 },
                 "NID_dhKeyAgreement": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14002,6 +14336,7 @@
                     "note": "identifies the key type (PKCS #3 DH)"
                 },
                 "NID_dhpublicnumber": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14009,6 +14344,7 @@
                     "note": "identifies the key type (X9.42 DH)"
                 },
                 "NID_dsa": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14016,6 +14352,7 @@
                     "note": "identifies the key type"
                 },
                 "NID_dsaWithSHA1": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14024,6 +14361,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsaWithSHA1_2": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14032,6 +14370,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_2": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14039,6 +14378,7 @@
                     "note": "identifies the key type (OIW OID)"
                 },
                 "NID_dsa_with_SHA224": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14047,6 +14387,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14055,6 +14396,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA384": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14063,6 +14405,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA3_224": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14071,6 +14414,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA3_256": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14079,6 +14423,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA3_384": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14087,6 +14432,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA3_512": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14095,6 +14441,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_dsa_with_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14103,6 +14450,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA1": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14111,6 +14459,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA224": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14119,6 +14468,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14127,6 +14477,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14135,6 +14486,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA3_224": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14143,6 +14495,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA3_256": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14151,6 +14504,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA3_384": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14159,6 +14513,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA3_512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14167,6 +14522,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_ecdsa_with_SHA512": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -14205,6 +14561,7 @@
                     "note": "identifies the group"
                 },
                 "NID_hkdf": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14212,6 +14569,7 @@
                     "note": "identifies the KDF"
                 },
                 "NID_hmac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14219,110 +14577,132 @@
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithMD5": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD5",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA1": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-224",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA512_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-224",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSHA512_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-256",
                     "note": "identifies the MAC"
                 },
                 "NID_hmacWithSM3": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SM3",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_md5": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD5",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_sha1": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_sha3_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-224",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_sha3_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-256",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_sha3_384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-384",
                     "note": "identifies the MAC"
                 },
                 "NID_hmac_sha3_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-512",
                     "note": "identifies the MAC"
                 },
                 "NID_id_PasswordBasedMAC": {
+                    "primitive": "mac",
                     "algorithm": "CRMF-PBM",
                     "note": "identifies the MAC"
                 },
                 "NID_id_aes128_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_id_aes128_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 128,
                     "note": "identifies the cipher"
                 },
                 "NID_id_aes192_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_id_aes192_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 192,
                     "note": "identifies the cipher"
                 },
                 "NID_id_aes256_wrap": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KW",
                     "key_bits": 256,
                     "note": "identifies the cipher"
                 },
                 "NID_id_aes256_wrap_pad": {
+                    "primitive": "key-wrap",
                     "algorithm": "AES-KWP",
                     "key_bits": 256,
                     "note": "identifies the cipher"
@@ -14365,18 +14745,22 @@
                     "note": "identifies the cipher"
                 },
                 "NID_kmac128": {
+                    "primitive": "mac",
                     "algorithm": "KMAC128",
                     "note": "identifies the MAC"
                 },
                 "NID_kmac256": {
+                    "primitive": "mac",
                     "algorithm": "KMAC256",
                     "note": "identifies the MAC"
                 },
                 "NID_md2": {
+                    "primitive": "hash",
                     "algorithm": "MD2",
                     "note": "identifies the hash function"
                 },
                 "NID_md2WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14385,10 +14769,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_md4": {
+                    "primitive": "hash",
                     "algorithm": "MD4",
                     "note": "identifies the hash function"
                 },
                 "NID_md4WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14397,10 +14783,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_md5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "note": "identifies the hash function"
                 },
                 "NID_md5WithRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14409,6 +14797,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_md5WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14417,14 +14806,17 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_md5_sha1": {
+                    "primitive": "hash",
                     "algorithm": "MD5-SHA1",
                     "note": "identifies the hash function"
                 },
                 "NID_mdc2": {
+                    "primitive": "hash",
                     "algorithm": "MDC2",
                     "note": "identifies the hash function"
                 },
                 "NID_mdc2WithRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14568,6 +14960,7 @@
                 ],
                 "NID_pbe_WithSHA1And128BitRC2_CBC": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14582,11 +14975,13 @@
                 ],
                 "NID_pbe_WithSHA1And128BitRC4": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
                     },
                     {
+                        "primitive": "stream-cipher",
                         "algorithm": "RC4",
                         "key_bits": 128,
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14594,6 +14989,7 @@
                 ],
                 "NID_pbe_WithSHA1And2_Key_TripleDES_CBC": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14607,6 +15003,7 @@
                 ],
                 "NID_pbe_WithSHA1And3_Key_TripleDES_CBC": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14620,6 +15017,7 @@
                 ],
                 "NID_pbe_WithSHA1And40BitRC2_CBC": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14634,11 +15032,13 @@
                 ],
                 "NID_pbe_WithSHA1And40BitRC4": [
                     {
+                        "primitive": "kdf",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
                     },
                     {
+                        "primitive": "stream-cipher",
                         "algorithm": "RC4",
                         "key_bits": 40,
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -14649,10 +15049,12 @@
                     "note": "identifies the password-based encryption scheme; the KDF and cipher are set elsewhere"
                 },
                 "NID_pbmac1": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "identifies the MAC"
                 },
                 "NID_poly1305": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "note": "identifies the MAC"
                 },
@@ -14693,14 +15095,17 @@
                     "note": "identifies the cipher"
                 },
                 "NID_rc4": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "note": "identifies the cipher"
                 },
                 "NID_rc4_40": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "note": "identifies the cipher; 40-bit key"
                 },
                 "NID_rc4_hmac_md5": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "hash": "MD5",
                     "note": "identifies the cipher; the TLS stitched cipher: RC4 with HMAC-MD5"
@@ -14742,10 +15147,12 @@
                     "note": "identifies the cipher; RC5-32 with 12 rounds and a 16-byte key by default"
                 },
                 "NID_ripemd160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "note": "identifies the hash function"
                 },
                 "NID_ripemd160WithRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14768,6 +15175,7 @@
                     "note": "identifies the key type"
                 },
                 "NID_rsaesOaep": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14778,6 +15186,7 @@
                     "note": "identifies the encryption scheme"
                 },
                 "NID_rsassaPss": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14902,10 +15311,12 @@
                     "note": "identifies the cipher"
                 },
                 "NID_sha1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "identifies the hash function"
                 },
                 "NID_sha1WithRSA": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14914,6 +15325,7 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha1WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14922,10 +15334,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "identifies the hash function"
                 },
                 "NID_sha224WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14934,10 +15348,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "identifies the hash function"
                 },
                 "NID_sha256WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14946,10 +15362,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "identifies the hash function"
                 },
                 "NID_sha384WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14958,26 +15376,32 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha3_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "note": "identifies the hash function"
                 },
                 "NID_sha3_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "note": "identifies the hash function"
                 },
                 "NID_sha3_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "note": "identifies the hash function"
                 },
                 "NID_sha3_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "note": "identifies the hash function"
                 },
                 "NID_sha512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "identifies the hash function"
                 },
                 "NID_sha512WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14986,10 +15410,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha512_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-224",
                     "note": "identifies the hash function"
                 },
                 "NID_sha512_224WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14998,10 +15424,12 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_sha512_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "note": "identifies the hash function"
                 },
                 "NID_sha512_256WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15010,14 +15438,17 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_shake128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "note": "identifies the hash function"
                 },
                 "NID_shake256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "note": "identifies the hash function"
                 },
                 "NID_siphash": {
+                    "primitive": "mac",
                     "algorithm": "SipHash",
                     "note": "identifies the MAC"
                 },
@@ -15027,10 +15458,12 @@
                     "note": "identifies the key type; also the curve name of SM2"
                 },
                 "NID_sm3": {
+                    "primitive": "hash",
                     "algorithm": "SM3",
                     "note": "identifies the hash function"
                 },
                 "NID_sm3WithRSAEncryption": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15099,26 +15532,32 @@
                     "note": "identifies the cipher; two 128-bit SM4 keys"
                 },
                 "NID_sshkdf": {
+                    "primitive": "kdf",
                     "algorithm": "SSH-KDF",
                     "note": "identifies the KDF"
                 },
                 "NID_sskdf": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C",
                     "note": "identifies the KDF (single-step KDF)"
                 },
                 "NID_tls1_prf": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF",
                     "note": "identifies the KDF"
                 },
                 "NID_whirlpool": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "note": "identifies the hash function"
                 },
                 "NID_x942kdf": {
+                    "primitive": "kdf",
                     "algorithm": "X9.42-KDF",
                     "note": "identifies the KDF"
                 },
                 "NID_x963kdf": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF",
                     "note": "identifies the KDF (ANSI X9.63)"
                 }
@@ -17121,6 +17560,7 @@
                     "note": "adds the PKCS #12 PBE algorithms to the PBE table"
                 },
                 "PKCS12_PBE_keyivgen": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17129,6 +17569,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_PBE_keyivgen_ex": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17408,6 +17849,7 @@
                     "material_format": "pkcs12"
                 },
                 "PKCS12_gen_mac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -17450,6 +17892,7 @@
                     "operation": "encrypt"
                 },
                 "PKCS12_key_gen": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17459,6 +17902,7 @@
                     "note": "alias of PKCS12_key_gen_utf8"
                 },
                 "PKCS12_key_gen_asc": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17467,6 +17911,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_asc_ex": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17475,6 +17920,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_uni": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17483,6 +17929,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_uni_ex": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17491,6 +17938,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_utf8": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17499,6 +17947,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_utf8_ex": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17617,6 +18066,7 @@
                     }
                 },
                 "PKCS12_set_mac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17626,6 +18076,7 @@
                     "note": "the PKCS #12 integrity MAC"
                 },
                 "PKCS12_set_pbmac1_pbkdf2": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17634,6 +18085,7 @@
                     "operation": "authenticate"
                 },
                 "PKCS12_setup_mac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17669,6 +18121,7 @@
                     "note": "password-encrypted safe contents"
                 },
                 "PKCS12_verify_mac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -18791,6 +19244,7 @@
             "version": "3.6.5",
             "symbols": {
                 "RC4": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "operation": [
                         "decrypt",
@@ -18806,6 +19260,7 @@
                     "note": "returns a string describing how RC4 was compiled"
                 },
                 "RC4_set_key": {
+                    "primitive": "stream-cipher",
                     "algorithm": "RC4",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -18993,6 +19448,7 @@
             "version": "3.6.5",
             "symbols": {
                 "RIPEMD160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 },
@@ -19001,18 +19457,22 @@
                     "primitive": "hash"
                 },
                 "RIPEMD160_Final": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 },
                 "RIPEMD160_Init": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 },
                 "RIPEMD160_Transform": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 },
                 "RIPEMD160_Update": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "operation": "hash"
                 }
@@ -19037,6 +19497,7 @@
             },
             "symbols": {
                 "EVP_PKEY_CTX_get0_rsa_oaep_label": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "inspect"
                 },
@@ -19049,6 +19510,7 @@
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_rsa_oaep_md": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "inspect",
                     "hash": {
@@ -19056,6 +19518,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_rsa_oaep_md_name": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "inspect",
                     "hash": {
@@ -19067,10 +19530,12 @@
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_rsa_pss_saltlen": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_set0_rsa_oaep_label": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "configure"
                 },
@@ -19110,6 +19575,7 @@
                     "note": "argument 2 selects the MGF1 hash (OAEP or PSS)"
                 },
                 "EVP_PKEY_CTX_set_rsa_oaep_md": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "configure",
                     "hash": {
@@ -19118,6 +19584,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_oaep_md_name": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "operation": "configure",
                     "hash": {
@@ -19163,6 +19630,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_keygen_md": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure",
                     "hash": {
@@ -19171,6 +19639,7 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_keygen_md_name": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure",
                     "hash": {
@@ -19184,20 +19653,24 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure",
                     "note": "argument 2 selects the MGF1 hash"
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md_name": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure",
                     "note": "argument 2 selects the MGF1 hash"
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_keygen_saltlen": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_rsa_pss_saltlen": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "operation": "configure"
                 },
@@ -19248,6 +19721,7 @@
                     "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
                 },
                 "RSA_OAEP_PARAMS_free": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19258,6 +19732,7 @@
                     "note": "ASN.1 item table"
                 },
                 "RSA_OAEP_PARAMS_new": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19280,6 +19755,7 @@
                     "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
                 },
                 "RSA_PSS_PARAMS_dup": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19287,6 +19763,7 @@
                     "note": "PSS parameters (hash, MGF and salt length)"
                 },
                 "RSA_PSS_PARAMS_free": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19297,6 +19774,7 @@
                     "note": "ASN.1 item table"
                 },
                 "RSA_PSS_PARAMS_new": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19392,6 +19870,7 @@
                     }
                 },
                 "RSA_get0_pss_params": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19406,11 +19885,13 @@
                     "note": "allocates an application-data index"
                 },
                 "RSA_padding_add_PKCS1_OAEP": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": "SHA-1",
                     "note": "OAEP encoding with SHA-1"
                 },
                 "RSA_padding_add_PKCS1_OAEP_mgf1": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -19419,6 +19900,7 @@
                     "note": "OAEP encoding"
                 },
                 "RSA_padding_add_PKCS1_PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19430,6 +19912,7 @@
                     "note": "PSS encoding"
                 },
                 "RSA_padding_add_PKCS1_PSS_mgf1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19441,14 +19924,17 @@
                     "note": "PSS encoding"
                 },
                 "RSA_padding_add_PKCS1_type_1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "note": "PKCS #1 v1.5 signature padding"
                 },
                 "RSA_padding_add_PKCS1_type_2": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-PKCS1",
                     "note": "PKCS #1 v1.5 encryption padding"
                 },
                 "RSA_padding_add_X931": {
+                    "primitive": "signature",
                     "algorithm": "RSA-X931",
                     "note": "X9.31 signature padding"
                 },
@@ -19458,11 +19944,13 @@
                     "note": "no padding (raw RSA)"
                 },
                 "RSA_padding_check_PKCS1_OAEP": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": "SHA-1",
                     "note": "OAEP decoding with SHA-1"
                 },
                 "RSA_padding_check_PKCS1_OAEP_mgf1": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -19471,14 +19959,17 @@
                     "note": "OAEP decoding"
                 },
                 "RSA_padding_check_PKCS1_type_1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "note": "PKCS #1 v1.5 signature padding"
                 },
                 "RSA_padding_check_PKCS1_type_2": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-PKCS1",
                     "note": "PKCS #1 v1.5 encryption padding"
                 },
                 "RSA_padding_check_X931": {
+                    "primitive": "signature",
                     "algorithm": "RSA-X931",
                     "note": "X9.31 signature padding"
                 },
@@ -19748,6 +20239,7 @@
                     }
                 },
                 "d2i_RSA_OAEP_PARAMS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19757,6 +20249,7 @@
                     "operation": "parse"
                 },
                 "d2i_RSA_PSS_PARAMS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19786,6 +20279,7 @@
                     }
                 },
                 "i2d_RSA_OAEP_PARAMS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19795,6 +20289,7 @@
                     "operation": "serialize"
                 },
                 "i2d_RSA_PSS_PARAMS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -19945,42 +20440,52 @@
             "version": "3.6.5",
             "symbols": {
                 "SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "SHA1_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "SHA1_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "SHA1_Transform": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "SHA1_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "SHA224_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "SHA224_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "SHA224_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
@@ -19993,38 +20498,47 @@
                     "note": "the SHA-224 functions use it too"
                 },
                 "SHA256_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA256_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA256_Transform": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA256_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA384_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA384_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA384_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
@@ -20037,18 +20551,22 @@
                     "note": "the SHA-384 functions use it too"
                 },
                 "SHA512_Final": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA512_Init": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA512_Transform": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "SHA512_Update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
@@ -20117,6 +20635,7 @@
             },
             "symbols": {
                 "SRP_Calc_A": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20124,6 +20643,7 @@
                     "operation": "generate-key"
                 },
                 "SRP_Calc_B": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20131,6 +20651,7 @@
                     "operation": "generate-key"
                 },
                 "SRP_Calc_B_ex": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20138,6 +20659,7 @@
                     "operation": "generate-key"
                 },
                 "SRP_Calc_client_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20145,6 +20667,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_client_key_ex": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20152,6 +20675,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_server_key": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20159,6 +20683,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_u": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20166,6 +20691,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_u_ex": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20173,6 +20699,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_x": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20180,6 +20707,7 @@
                     "operation": "derive-key"
                 },
                 "SRP_Calc_x_ex": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20594,6 +21122,7 @@
                     "note": "a TLS session, including its master secret, in PEM"
                 },
                 "SRP_Calc_A_param": {
+                    "primitive": "key-agreement",
                     "algorithm": "SRP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -25031,6 +25560,7 @@
                     }
                 },
                 "DH_METHOD": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -25049,6 +25579,7 @@
                     }
                 },
                 "DSA_METHOD": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -25214,6 +25745,7 @@
                     }
                 },
                 "HMAC_CTX": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -25322,6 +25854,7 @@
                     "note": "a custom RSA method table, for plugging in an implementation"
                 },
                 "RSA_OAEP_PARAMS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": {
                         "unknown": "runtime-value"
@@ -25329,6 +25862,7 @@
                     "note": "the RSAES-OAEP AlgorithmIdentifier parameters"
                 },
                 "RSA_PSS_PARAMS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": {
                         "unknown": "runtime-value"
@@ -25474,10 +26008,12 @@
             "version": "3.6.5",
             "symbols": {
                 "WHIRLPOOL": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "operation": "hash"
                 },
                 "WHIRLPOOL_BitUpdate": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "operation": "hash"
                 },
@@ -25486,14 +26022,17 @@
                     "primitive": "hash"
                 },
                 "WHIRLPOOL_Final": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "operation": "hash"
                 },
                 "WHIRLPOOL_Init": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "operation": "hash"
                 },
                 "WHIRLPOOL_Update": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "operation": "hash"
                 }
@@ -25571,6 +26110,7 @@
                     "note": "PBKDF2 parameters"
                 },
                 "PBMAC1PARAM": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters"
                 },
@@ -26186,10 +26726,12 @@
                     "note": "PBKDF2 parameters"
                 },
                 "PBMAC1PARAM": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters"
                 },
                 "PBMAC1PARAM_free": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters"
                 },
@@ -26197,10 +26739,12 @@
                     "note": "ASN.1 item table"
                 },
                 "PBMAC1PARAM_new": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters"
                 },
                 "PBMAC1_get1_pbkdf2_param": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "operation": "inspect"
                 },
@@ -26648,16 +27192,19 @@
                     "note": "an X.509 distinguished name"
                 },
                 "X509_NAME_hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "the hash used to name files in certificate directories"
                 },
                 "X509_NAME_hash_ex": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "the hash used to name files in certificate directories"
                 },
                 "X509_NAME_hash_old": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "the pre-1.0 hash used to name files in certificate directories"
@@ -27210,6 +27757,7 @@
                     "operation": "compare"
                 },
                 "X509_issuer_and_serial_hash": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "the hash of the issuer name and serial number"
@@ -27222,11 +27770,13 @@
                     "operation": "compare"
                 },
                 "X509_issuer_name_hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "the hash used to name files in certificate directories"
                 },
                 "X509_issuer_name_hash_old": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "the pre-1.0 hash used to name files in certificate directories"
@@ -27274,6 +27824,7 @@
                     }
                 },
                 "X509_ocspid_print": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "prints the SHA-1 hashes of the subject name and public key"
@@ -27358,11 +27909,13 @@
                     "operation": "compare"
                 },
                 "X509_subject_name_hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "the hash used to name files in certificate directories"
                 },
                 "X509_subject_name_hash_old": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "the pre-1.0 hash used to name files in certificate directories"
@@ -27526,6 +28079,7 @@
                     "material_format": "der"
                 },
                 "d2i_PBMAC1PARAM": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters",
                     "operation": "parse",
@@ -28028,6 +28582,7 @@
                     "material_format": "der"
                 },
                 "i2d_PBMAC1PARAM": {
+                    "primitive": "mac",
                     "algorithm": "PBMAC1",
                     "note": "PBMAC1 parameters",
                     "operation": "serialize",

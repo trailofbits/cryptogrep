@@ -10845,6 +10845,7 @@
             "version": "1.87",
             "prefixes": {
                 "BLS12_381Aggregation.": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "aggregates signatures"
@@ -10910,15 +10911,18 @@
             },
             "symbols": {
                 "BLS12_381Aggregation": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381"
                 },
                 "BLS12_381BasicScheme": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.DST": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the domain separation tag"
@@ -10931,12 +10935,14 @@
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.keyGen": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "generate-key",
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.keyValidate": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "validate",
@@ -10950,6 +10956,7 @@
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.skToPk": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "inspect",
@@ -11054,11 +11061,13 @@
                     "note": "a point of G2 of BLS12-381"
                 },
                 "BLS12_381MessageAugmentation": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the message augmentation scheme of the BLS signature draft"
                 },
                 "BLS12_381MessageAugmentation.DST": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the domain separation tag"
@@ -11098,16 +11107,19 @@
                     "note": "the BLS12-381 pairing"
                 },
                 "BLS12_381ProofOfPossession": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the proof of possession scheme of the BLS signature draft"
                 },
                 "BLS12_381ProofOfPossession.DST": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the domain separation tag"
                 },
                 "BLS12_381ProofOfPossession.POP_DST": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "note": "the domain separation tag of proofs of possession"
@@ -19494,10 +19506,12 @@
                     "operation": "derive-key"
                 },
                 "BLSKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381"
                 },
                 "BLSKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "configure"
@@ -19557,9 +19571,11 @@
                     "note": "argument 1 is the counter start: 1 is KDF2 (the X9.63 KDF), 0 is KDF1 (not in the registry)"
                 },
                 "CMCEKeyPairGenerator": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "CMCEKeyPairGenerator.init": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "configure"
                 },
@@ -19604,9 +19620,11 @@
                     }
                 },
                 "DESKeyGenerator": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES"
                 },
                 "DESKeyGenerator.init": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES",
                     "operation": "configure"
                 },
@@ -19618,12 +19636,14 @@
                     "operation": "configure"
                 },
                 "DHBasicKeyPairGenerator": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "DHBasicKeyPairGenerator.init": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19632,12 +19652,14 @@
                     "operation": "configure"
                 },
                 "DHKeyPairGenerator": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "DHKeyPairGenerator.init": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19670,12 +19692,14 @@
                     }
                 },
                 "DSAKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "DSAKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19795,26 +19819,32 @@
                     "operation": "validate"
                 },
                 "Ed25519KeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "Ed25519KeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "configure"
                 },
                 "Ed448KeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "Ed448"
                 },
                 "Ed448KeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "configure"
                 },
                 "ElGamalKeyPairGenerator": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ElGamal",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "ElGamalKeyPairGenerator.init": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ElGamal",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19856,9 +19886,11 @@
                     "note": "wraps the key pair generator given as argument 1"
                 },
                 "FrodoKEMKeyPairGenerator": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMKeyPairGenerator.init": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "configure"
                 },
@@ -19944,10 +19976,12 @@
                     "operation": "configure"
                 },
                 "HSSKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "HSS: hierarchical LMS (RFC 8554)"
                 },
                 "HSSKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "configure"
                 },
@@ -20128,9 +20162,11 @@
                     "note": "feedback mode; argument 1 is the PRF (a Mac)"
                 },
                 "LMSKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "LMS"
                 },
                 "LMSKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "configure"
                 },
@@ -20167,18 +20203,22 @@
                     "algorithm": "MGF1"
                 },
                 "MLDSAKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "the parameter set (ML-DSA-44, -65, -87) is in the parameters passed to init"
                 },
                 "MLDSAKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "configure"
                 },
                 "MLKEMKeyPairGenerator": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "the parameter set (ML-KEM-512, -768, -1024) is in the parameters passed to init"
                 },
                 "MLKEMKeyPairGenerator.init": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "configure"
                 },
@@ -20476,6 +20516,7 @@
                     "note": "the hash is SHA-1 when no Digest is given"
                 },
                 "Poly1305KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305"
                 },
                 "Poly1305KeyGenerator.checkKey": {
@@ -20497,6 +20538,7 @@
                     "operation": "generate-key"
                 },
                 "Poly1305KeyGenerator.init": {
+                    "primitive": "mac",
                     "algorithm": "Poly1305",
                     "operation": "configure"
                 },
@@ -20560,6 +20602,7 @@
                     "operation": "derive-key"
                 },
                 "SLHDSAKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "the parameter set is in the parameters passed to init"
                 },
@@ -20570,6 +20613,7 @@
                     "operation": "generate-key"
                 },
                 "SLHDSAKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "operation": "configure"
                 },
@@ -20639,31 +20683,39 @@
                     "note": "the SM3-based functions of SM9"
                 },
                 "X25519KeyPairGenerator": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519"
                 },
                 "X25519KeyPairGenerator.init": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "configure"
                 },
                 "X448KeyPairGenerator": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448"
                 },
                 "X448KeyPairGenerator.init": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "operation": "configure"
                 },
                 "XMSSKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "XMSS"
                 },
                 "XMSSKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "configure"
                 },
                 "XMSSMTKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "XMSS-MT",
                     "note": "UNSURE: XMSS^MT, the multi-tree variant (RFC 8391)"
                 },
                 "XMSSMTKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "configure"
                 }
@@ -20975,6 +21027,7 @@
                     "note": "the AEAD of an HPKE context; argument 1 is the AEAD ID"
                 },
                 "HPKEContext.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -20985,6 +21038,7 @@
                     "operation": "derive-key"
                 },
                 "HPKEContextWithEncapsulation.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21025,6 +21079,7 @@
                     "note": "the AEAD of an HPKE context; argument 1 is the AEAD ID"
                 },
                 "HKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -21032,6 +21087,7 @@
                     "note": "HPKE's labeled HKDF (RFC 9180, section 4); the HPKE suite picks the hash"
                 },
                 "HKDF.Expand": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -21040,6 +21096,7 @@
                     "operation": "derive-key"
                 },
                 "HKDF.Extract": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -21048,6 +21105,7 @@
                     "operation": "derive-key"
                 },
                 "HKDF.LabeledExpand": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -21056,6 +21114,7 @@
                     "operation": "derive-key"
                 },
                 "HKDF.LabeledExtract": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -21064,6 +21123,7 @@
                     "operation": "derive-key"
                 },
                 "HPKE": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -21084,6 +21144,7 @@
                     }
                 },
                 "HPKE.SetupPSKS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21095,20 +21156,24 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.aead_AES_GCM128": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 128,
                     "note": "an HPKE AEAD ID"
                 },
                 "HPKE.aead_AES_GCM256": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "note": "an HPKE AEAD ID"
                 },
                 "HPKE.aead_CHACHA20_POLY1305": {
+                    "primitive": "aead",
                     "algorithm": "ChaCha20-Poly1305",
                     "note": "an HPKE AEAD ID"
                 },
                 "HPKE.aead_EXPORT_ONLY": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE AEAD ID for export only (no encryption)"
                 },
@@ -21151,6 +21216,7 @@
                     "operation": "generate-key"
                 },
                 "HPKE.getAeadId": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21162,6 +21228,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.getEncSize": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21173,95 +21240,116 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.kdf_HKDF_SHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
                     "note": "an HPKE KDF ID"
                 },
                 "HPKE.kdf_HKDF_SHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-384",
                     "note": "an HPKE KDF ID"
                 },
                 "HPKE.kdf_HKDF_SHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF",
                     "hash": "SHA-512",
                     "note": "an HPKE KDF ID"
                 },
                 "HPKE.kem_MLKEM1024_P384": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of the hybrid MLKEM1024-P384"
                 },
                 "HPKE.kem_MLKEM768_P256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of the hybrid MLKEM768-P256"
                 },
                 "HPKE.kem_MLKEM768_X25519": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of X-Wing (MLKEM768-X25519); an alias of kem_X_WING"
                 },
                 "HPKE.kem_ML_KEM_1024": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of ML-KEM-1024"
                 },
                 "HPKE.kem_ML_KEM_512": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of ML-KEM-512"
                 },
                 "HPKE.kem_ML_KEM_768": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of ML-KEM-768"
                 },
                 "HPKE.kem_P256_SHA256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-256",
                     "note": "the HPKE KEM ID of DHKEM(P-256, HKDF-SHA256)"
                 },
                 "HPKE.kem_P384_SHA348": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-384",
                     "note": "the HPKE KEM ID of DHKEM(P-384, HKDF-SHA384); a misspelt alias of kem_P384_SHA384"
                 },
                 "HPKE.kem_P384_SHA384": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-384",
                     "note": "the HPKE KEM ID of DHKEM(P-384, HKDF-SHA384)"
                 },
                 "HPKE.kem_P521_SHA512": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "P-521",
                     "note": "the HPKE KEM ID of DHKEM(P-521, HKDF-SHA512)"
                 },
                 "HPKE.kem_X25519_SHA256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve25519",
                     "note": "the HPKE KEM ID of DHKEM(X25519, HKDF-SHA256)"
                 },
                 "HPKE.kem_X448_SHA512": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": "Curve448",
                     "note": "the HPKE KEM ID of DHKEM(X448, HKDF-SHA512)"
                 },
                 "HPKE.kem_X_WING": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE KEM ID of X-Wing (MLKEM768-X25519)"
                 },
                 "HPKE.mode_auth": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE mode auth"
                 },
                 "HPKE.mode_auth_psk": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE mode auth_psk"
                 },
                 "HPKE.mode_base": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE mode base"
                 },
                 "HPKE.mode_psk": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "note": "the HPKE mode psk"
                 },
                 "HPKE.open": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21273,6 +21361,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.receiveExport": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21284,6 +21373,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.seal": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21295,6 +21385,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.sendExport": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21326,6 +21417,7 @@
                     "material_format": "raw"
                 },
                 "HPKE.setupAuthPSKR": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21337,6 +21429,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupAuthPSKS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21348,6 +21441,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupAuthR": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21359,6 +21453,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupAuthS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21370,6 +21465,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupBaseR": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21381,6 +21477,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupBaseS": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21392,6 +21489,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKE.setupPSKR": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21403,6 +21501,7 @@
                     "note": "argument 2 is the KEM ID (the curve), argument 3 the KDF ID (the hash), argument 4 the AEAD ID"
                 },
                 "HPKEContext": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21413,6 +21512,7 @@
                     "note": "an HPKE context made by an HPKE setup method"
                 },
                 "HPKEContext.open": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21423,6 +21523,7 @@
                     "operation": "decrypt"
                 },
                 "HPKEContext.seal": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21433,6 +21534,7 @@
                     "operation": "encrypt"
                 },
                 "HPKEContextWithEncapsulation": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21453,6 +21555,7 @@
                     "note": "the encapsulated key (enc)"
                 },
                 "HPKEContextWithEncapsulation.open": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21463,6 +21566,7 @@
                     "operation": "decrypt"
                 },
                 "HPKEContextWithEncapsulation.seal": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "HPKE",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -21826,14 +21930,17 @@
             "version": "1.87",
             "prefixes": {
                 "CMCEKEMExtractor.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "decapsulate"
                 },
                 "CMCEKEMGenerator.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "encapsulate"
                 },
                 "ECIESKEMExtractor.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21842,6 +21949,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKEMGenerator.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21850,24 +21958,29 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "FrodoKEMExtractor.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "decapsulate"
                 },
                 "FrodoKEMGenerator.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "encapsulate"
                 },
                 "MLKEMExtractor.": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "decapsulate",
                     "note": "the parameter set is in the key"
                 },
                 "MLKEMGenerator.": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "encapsulate",
                     "note": "the parameter set is in the key"
                 },
                 "RSAKEMExtractor.": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -21875,6 +21988,7 @@
                     "operation": "decapsulate"
                 },
                 "RSAKEMGenerator.": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -21904,16 +22018,20 @@
             },
             "symbols": {
                 "CMCEKEMExtractor": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "CMCEKEMExtractor.getEncapsulationLength": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "inspect"
                 },
                 "CMCEKEMGenerator": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "ECIESKEMExtractor": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21921,6 +22039,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKEMExtractor.getEncapsulationLength": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21929,6 +22048,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKEMGenerator": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21936,6 +22056,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKeyEncapsulation": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21943,6 +22064,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKeyEncapsulation.decrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21951,6 +22073,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKeyEncapsulation.encrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21959,6 +22082,7 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "ECIESKeyEncapsulation.init": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -21967,35 +22091,43 @@
                     "note": "ECIES-KEM of ISO/IEC 18033-2"
                 },
                 "FrodoKEMExtractor": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMExtractor.getEncapsulationLength": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "inspect"
                 },
                 "FrodoKEMGenerator": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "MLKEMExtractor": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "the parameter set is in the key"
                 },
                 "MLKEMExtractor.getEncapsulationLength": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "inspect",
                     "note": "the parameter set is in the key"
                 },
                 "MLKEMGenerator": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "the parameter set is in the key"
                 },
                 "RSAKEMExtractor": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "RSAKEMExtractor.getEncapsulationLength": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -22003,12 +22135,14 @@
                     "operation": "inspect"
                 },
                 "RSAKEMGenerator": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "RSAKeyEncapsulation": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -22016,6 +22150,7 @@
                     "note": "RSA-KEM of ISO/IEC 18033-2"
                 },
                 "RSAKeyEncapsulation.decrypt": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -22024,6 +22159,7 @@
                     "note": "RSA-KEM of ISO/IEC 18033-2"
                 },
                 "RSAKeyEncapsulation.encrypt": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -22032,6 +22168,7 @@
                     "note": "RSA-KEM of ISO/IEC 18033-2"
                 },
                 "RSAKeyEncapsulation.init": {
+                    "primitive": "kem",
                     "algorithm": "RSA-KEM",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -22076,6 +22213,7 @@
             "version": "1.87",
             "prefixes": {
                 "CMCEEngine.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "inspect",
                     "note": "the engine behind the Classic-McEliece classes"
@@ -22083,24 +22221,29 @@
             },
             "symbols": {
                 "CMCEEngine": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "the engine behind the Classic-McEliece classes"
                 },
                 "CMCEEngine.getInstance": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "returns the engine of a parameter set"
                 },
                 "CMCEEngine.kem_dec": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "decapsulate",
                     "note": "the engine behind the Classic-McEliece classes"
                 },
                 "CMCEEngine.kem_enc": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "encapsulate",
                     "note": "the engine behind the Classic-McEliece classes"
                 },
                 "CMCEEngine.kem_keypair": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "generate-key",
                     "note": "the engine behind the Classic-McEliece classes"
@@ -22111,6 +22254,7 @@
             "version": "1.87",
             "prefixes": {
                 "FrodoKEMEngine.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "inspect",
                     "note": "the engine behind the FrodoKEM classes"
@@ -22118,24 +22262,29 @@
             },
             "symbols": {
                 "FrodoKEMEngine": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "the engine behind the FrodoKEM classes"
                 },
                 "FrodoKEMEngine.getInstance": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "returns the engine of a parameter set"
                 },
                 "FrodoKEMEngine.kem_dec": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "decapsulate",
                     "note": "the engine behind the FrodoKEM classes"
                 },
                 "FrodoKEMEngine.kem_enc": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "encapsulate",
                     "note": "the engine behind the FrodoKEM classes"
                 },
                 "FrodoKEMEngine.kem_keypair": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "generate-key",
                     "note": "the engine behind the FrodoKEM classes"
@@ -22146,6 +22295,7 @@
             "version": "1.87",
             "prefixes": {
                 "MLKEMEngine.": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "inspect",
                     "note": "the engine behind the ML-KEM classes"
@@ -22153,44 +22303,53 @@
             },
             "symbols": {
                 "MLKEMEngine": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.SeedBytes": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "inspect",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.checkModulus": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "validate",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.checkPrivateKey": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "validate",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.generateKemKeyPair": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "generate-key",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.generateKemKeyPairInternal": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "generate-key",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.getInstance": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "returns the engine of a parameter set"
                 },
                 "MLKEMEngine.kemDecrypt": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "decapsulate",
                     "note": "the engine behind the ML-KEM classes"
                 },
                 "MLKEMEngine.kemEncrypt": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "encapsulate",
                     "note": "the engine behind the ML-KEM classes"
@@ -27150,6 +27309,7 @@
                     "related_material": "key"
                 },
                 "BLSKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -27181,6 +27341,7 @@
                     "related_material": "nonce"
                 },
                 "CMCEKeyGenerationParameters.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "operation": "inspect"
                 },
@@ -27191,6 +27352,7 @@
                     "related_material": "key"
                 },
                 "CMCEParameters.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "CMCEPrivateKeyParameters.": {
@@ -27248,6 +27410,7 @@
                     "related_material": "secret-key"
                 },
                 "DHKeyGenerationParameters.": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "group": {
                         "unknown": "selected-by-receiver"
@@ -27327,6 +27490,7 @@
                     "related_material": "seed"
                 },
                 "DSAKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "operation": "inspect"
                 },
@@ -27340,6 +27504,7 @@
                     "related_material": "key"
                 },
                 "DSAParameterGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -27511,6 +27676,7 @@
                     "related_material": "public-key"
                 },
                 "ElGamalKeyGenerationParameters.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ElGamal",
                     "group": {
                         "unknown": "selected-by-receiver"
@@ -27555,6 +27721,7 @@
                     ]
                 },
                 "FrodoKEMKeyGenerationParameters.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "operation": "inspect"
                 },
@@ -27565,6 +27732,7 @@
                     "related_material": "key"
                 },
                 "FrodoKEMParameters.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "a FrodoKEM parameter set",
                     "operation": "inspect"
@@ -27625,6 +27793,7 @@
                     "related_material": "key"
                 },
                 "HSSKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect"
                 },
@@ -27687,15 +27856,18 @@
                     "related_material": "secret-key"
                 },
                 "LMOtsParameters.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LM-OTS parameter set",
                     "operation": "inspect"
                 },
                 "LMSKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect"
                 },
                 "LMSParameters.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree and one-time signature parameter set",
                     "operation": "inspect"
@@ -27713,6 +27885,7 @@
                     "related_material": "public-key"
                 },
                 "LMSigParameters.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256"
                 },
@@ -27723,6 +27896,7 @@
                     "related_material": "key"
                 },
                 "MLDSAParameters.": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "an ML-DSA parameter set",
                     "operation": "inspect"
@@ -27746,6 +27920,7 @@
                     "related_material": "key"
                 },
                 "MLKEMParameters.": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "an ML-KEM parameter set",
                     "operation": "inspect"
@@ -27896,6 +28071,7 @@
                     "related_material": "key"
                 },
                 "SLHDSAParameters.": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "an SLH-DSA parameter set",
                     "operation": "inspect"
@@ -28056,6 +28232,7 @@
                     "related_material": "public-key"
                 },
                 "XMSSKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "inspect"
                 },
@@ -28066,6 +28243,7 @@
                     "related_material": "key"
                 },
                 "XMSSMTKeyGenerationParameters.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "inspect"
                 },
@@ -28076,6 +28254,7 @@
                     "related_material": "key"
                 },
                 "XMSSMTParameters.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "note": "an XMSS^MT parameter set",
                     "operation": "inspect"
@@ -28105,6 +28284,7 @@
                     "related_material": "public-key"
                 },
                 "XMSSParameters.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "note": "an XMSS parameter set",
                     "operation": "inspect"
@@ -28307,6 +28487,7 @@
                     "note": "a public or private key of any algorithm"
                 },
                 "BLSKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -28419,6 +28600,7 @@
                     "operation": "inspect"
                 },
                 "CMCEKeyGenerationParameters": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "CMCEKeyGenerationParameters.getRandom": {
@@ -28430,50 +28612,60 @@
                     "algorithm": "Classic-McEliece"
                 },
                 "CMCEParameters": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set"
                 },
                 "CMCEParameters.getEncapsulationLength": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getM": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getN": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getName": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getPoly": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getSessionKeySize": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.getT": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.isPc": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CMCEParameters.isUsePivots": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
@@ -28629,6 +28821,7 @@
                     "operation": "configure"
                 },
                 "DHKeyGenerationParameters": {
+                    "primitive": "key-agreement",
                     "algorithm": "FFDH",
                     "group": {
                         "unknown": "selected-by-argument",
@@ -28776,6 +28969,7 @@
                     "operation": "inspect"
                 },
                 "DSAKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "DSA"
                 },
                 "DSAKeyGenerationParameters.getRandom": {
@@ -28790,6 +28984,7 @@
                     }
                 },
                 "DSAParameterGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -29174,12 +29369,14 @@
                     }
                 },
                 "Ed25519KeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "Ed25519KeyGenerationParameters.getRandom": {
                     "note": "returns the SecureRandom it holds"
                 },
                 "Ed25519KeyGenerationParameters.getStrength": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "inspect"
                 },
@@ -29234,12 +29431,14 @@
                     "operation": "verify"
                 },
                 "Ed448KeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "Ed448"
                 },
                 "Ed448KeyGenerationParameters.getRandom": {
                     "note": "returns the SecureRandom it holds"
                 },
                 "Ed448KeyGenerationParameters.getStrength": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "inspect"
                 },
@@ -29294,6 +29493,7 @@
                     "operation": "verify"
                 },
                 "ElGamalKeyGenerationParameters": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ElGamal",
                     "group": {
                         "unknown": "selected-by-argument",
@@ -29369,6 +29569,7 @@
                     ]
                 },
                 "FrodoKEMKeyGenerationParameters": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMKeyGenerationParameters.getRandom": {
@@ -29380,34 +29581,44 @@
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "a FrodoKEM parameter set"
                 },
                 "FrodoKEMParameters.efrodokem1344aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.efrodokem1344shake": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.efrodokem976aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.efrodokem976shake": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.frodokem1344aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.frodokem1344shake": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.frodokem976aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.frodokem976shake": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameters.isAes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "a FrodoKEM parameter set",
                     "operation": "inspect"
@@ -29505,6 +29716,7 @@
                     "operation": "inspect"
                 },
                 "HSSKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "LMS"
                 },
                 "HSSKeyGenerationParameters.getRandom": {
@@ -29656,10 +29868,12 @@
                     "note": "a raw secret key; the cipher or MAC it is given to is the algorithm"
                 },
                 "LMOtsParameters": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LM-OTS parameter set"
                 },
                 "LMOtsParameters.equals": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LM-OTS parameter set",
                     "operation": "compare"
@@ -29668,70 +29882,87 @@
                     "note": "a reserved parameter set code"
                 },
                 "LMOtsParameters.sha256_n24_w1": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w2": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w4": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w8": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n32_w1": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256"
                 },
                 "LMOtsParameters.sha256_n32_w2": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256"
                 },
                 "LMOtsParameters.sha256_n32_w4": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256"
                 },
                 "LMOtsParameters.sha256_n32_w8": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256"
                 },
                 "LMOtsParameters.shake256_n24_w1": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n24_w2": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n24_w4": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n24_w8": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n32_w1": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n32_w2": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n32_w4": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMOtsParameters.shake256_n32_w8": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "LMS"
                 },
                 "LMSKeyGenerationParameters.getRandom": {
@@ -29755,10 +29986,12 @@
                     "operation": "inspect"
                 },
                 "LMSParameters": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree and one-time signature parameter set"
                 },
                 "LMSParameters.equals": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree and one-time signature parameter set",
                     "operation": "compare"
@@ -29820,111 +30053,136 @@
                     "operation": "verify"
                 },
                 "LMSigParameters": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set"
                 },
                 "LMSigParameters.equals": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "compare"
                 },
                 "LMSigParameters.getClassicalSecurityStrength": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getDigestOID": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getH": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getM": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getParametersForType": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getSecurityCategory": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.getType": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.hashCode": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
                 },
                 "LMSigParameters.lms_sha256_n24_h10": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_sha256_n24_h15": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_sha256_n24_h20": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_sha256_n24_h25": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_sha256_n24_h5": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_shake256_n24_h10": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n24_h15": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n24_h20": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n24_h25": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n24_h5": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n32_h10": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n32_h15": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n32_h20": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n32_h25": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
                 "LMSigParameters.lms_shake256_n32_h5": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "hash": "SHAKE256"
                 },
@@ -29976,6 +30234,7 @@
                     "algorithm": "ML-DSA"
                 },
                 "MLDSAParameters": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "an ML-DSA parameter set"
                 },
@@ -29986,25 +30245,31 @@
                     "note": "an int constant naming a pre-hash type"
                 },
                 "MLDSAParameters.ml_dsa_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44"
                 },
                 "MLDSAParameters.ml_dsa_44_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
                 },
                 "MLDSAParameters.ml_dsa_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65"
                 },
                 "MLDSAParameters.ml_dsa_65_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
                 },
                 "MLDSAParameters.ml_dsa_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87"
                 },
                 "MLDSAParameters.ml_dsa_87_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
@@ -30098,16 +30363,20 @@
                     "algorithm": "ML-KEM"
                 },
                 "MLKEMParameters": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "an ML-KEM parameter set"
                 },
                 "MLKEMParameters.ml_kem_1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEMParameters.ml_kem_512": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-512"
                 },
                 "MLKEMParameters.ml_kem_768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEMPrivateKeyParameters": {
@@ -30270,54 +30539,64 @@
                     "algorithm": "RC5"
                 },
                 "RSABlindSignatureParameters": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: RSA blind signatures (RFC 9474, RSABSSA); BC's four variants all use SHA-384"
                 },
                 "RSABlindSignatureParameters.RANDOMIZED_PREFIX_LEN": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: RSA blind signatures (RFC 9474, RSABSSA); BC's four variants all use SHA-384",
                     "operation": "inspect"
                 },
                 "RSABlindSignatureParameters.RSABSSA_SHA384_PSSZERO_DETERMINISTIC": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: an RSABSSA variant (RFC 9474)"
                 },
                 "RSABlindSignatureParameters.RSABSSA_SHA384_PSSZERO_RANDOMIZED": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: an RSABSSA variant (RFC 9474)"
                 },
                 "RSABlindSignatureParameters.RSABSSA_SHA384_PSS_DETERMINISTIC": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: an RSABSSA variant (RFC 9474)"
                 },
                 "RSABlindSignatureParameters.RSABSSA_SHA384_PSS_RANDOMIZED": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: an RSABSSA variant (RFC 9474)"
                 },
                 "RSABlindSignatureParameters.createDigest": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash",
                     "note": "returns a new SHA-384 digest"
                 },
                 "RSABlindSignatureParameters.getName": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: RSA blind signatures (RFC 9474, RSABSSA); BC's four variants all use SHA-384",
                     "operation": "inspect"
                 },
                 "RSABlindSignatureParameters.getSaltLength": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: RSA blind signatures (RFC 9474, RSABSSA); BC's four variants all use SHA-384",
                     "operation": "inspect"
                 },
                 "RSABlindSignatureParameters.isRandomized": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "hash": "SHA-384",
                     "note": "UNSURE: RSA blind signatures (RFC 9474, RSABSSA); BC's four variants all use SHA-384",
@@ -30442,6 +30721,7 @@
                     "algorithm": "SLH-DSA"
                 },
                 "SLHDSAParameters": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "an SLH-DSA parameter set"
                 },
@@ -30461,97 +30741,121 @@
                     "note": "an int constant naming a pre-hash type"
                 },
                 "SLHDSAParameters.sha2_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f"
                 },
                 "SLHDSAParameters.sha2_128f_with_sha256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f",
                     "hash": "SHA-256",
                     "note": "HashSLH-DSA with SHA-256"
                 },
                 "SLHDSAParameters.sha2_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s"
                 },
                 "SLHDSAParameters.sha2_128s_with_sha256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s",
                     "hash": "SHA-256",
                     "note": "HashSLH-DSA with SHA-256"
                 },
                 "SLHDSAParameters.sha2_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f"
                 },
                 "SLHDSAParameters.sha2_192f_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameters.sha2_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s"
                 },
                 "SLHDSAParameters.sha2_192s_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameters.sha2_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f"
                 },
                 "SLHDSAParameters.sha2_256f_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameters.sha2_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s"
                 },
                 "SLHDSAParameters.sha2_256s_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameters.shake_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f"
                 },
                 "SLHDSAParameters.shake_128f_with_shake128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f",
                     "hash": "SHAKE128",
                     "note": "HashSLH-DSA with SHAKE128"
                 },
                 "SLHDSAParameters.shake_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s"
                 },
                 "SLHDSAParameters.shake_128s_with_shake128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s",
                     "hash": "SHAKE128",
                     "note": "HashSLH-DSA with SHAKE128"
                 },
                 "SLHDSAParameters.shake_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f"
                 },
                 "SLHDSAParameters.shake_192f_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameters.shake_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s"
                 },
                 "SLHDSAParameters.shake_192s_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameters.shake_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f"
                 },
                 "SLHDSAParameters.shake_256f_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameters.shake_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s"
                 },
                 "SLHDSAParameters.shake_256s_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
@@ -30811,12 +31115,14 @@
                     "note": "a key and tweak for a tweakable block cipher (Threefish)"
                 },
                 "X25519KeyGenerationParameters": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519"
                 },
                 "X25519KeyGenerationParameters.getRandom": {
                     "note": "returns the SecureRandom it holds"
                 },
                 "X25519KeyGenerationParameters.getStrength": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "inspect"
                 },
@@ -30838,6 +31144,7 @@
                     "operation": "inspect"
                 },
                 "X25519PrivateKeyParameters.generateSecret": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519",
                     "operation": "derive-key"
                 },
@@ -30865,12 +31172,14 @@
                     "operation": "serialize"
                 },
                 "X448KeyGenerationParameters": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448"
                 },
                 "X448KeyGenerationParameters.getRandom": {
                     "note": "returns the SecureRandom it holds"
                 },
                 "X448KeyGenerationParameters.getStrength": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "operation": "inspect"
                 },
@@ -30892,6 +31201,7 @@
                     "operation": "inspect"
                 },
                 "X448PrivateKeyParameters.generateSecret": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448",
                     "operation": "derive-key"
                 },
@@ -30947,6 +31257,7 @@
                     "note": "static and ephemeral public keys for a two-key agreement"
                 },
                 "XMSSKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "XMSS"
                 },
                 "XMSSKeyGenerationParameters.getRandom": {
@@ -30973,6 +31284,7 @@
                     "note": "an int constant naming a tree digest"
                 },
                 "XMSSMTKeyGenerationParameters": {
+                    "primitive": "signature",
                     "algorithm": "XMSS"
                 },
                 "XMSSMTKeyGenerationParameters.getRandom": {
@@ -30984,6 +31296,7 @@
                     "algorithm": "XMSS"
                 },
                 "XMSSMTParameters": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "note": "an XMSS^MT parameter set"
                 },
@@ -31082,6 +31395,7 @@
                     "operation": "serialize"
                 },
                 "XMSSParameters": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "note": "an XMSS parameter set"
                 },
@@ -33104,30 +33418,37 @@
                     "note": "a trailer field value"
                 },
                 "ISO9796d2PSSSigner.TRAILER_RIPEMD128": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-128",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_RIPEMD160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2PSSSigner.TRAILER_WHIRLPOOL": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
@@ -33236,30 +33557,37 @@
                     "note": "a trailer field value"
                 },
                 "ISO9796d2Signer.TRAILER_RIPEMD128": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-128",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_RIPEMD160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISO9796d2Signer.TRAILER_WHIRLPOOL": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
@@ -33359,42 +33687,52 @@
                     "note": "a trailer field value"
                 },
                 "ISOTrailers.TRAILER_RIPEMD128": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-128",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_RIPEMD160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA512_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-224",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_SHA512_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "ISOTrailers.TRAILER_WHIRLPOOL": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
@@ -33985,34 +34323,42 @@
                     "note": "a trailer field value"
                 },
                 "X931Signer.TRAILER_RIPEMD128": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-128",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_RIPEMD160": {
+                    "primitive": "hash",
                     "algorithm": "RIPEMD-160",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_SHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_SHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_SHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_SHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_SHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
                 "X931Signer.TRAILER_WHIRLPOOL": {
+                    "primitive": "hash",
                     "algorithm": "Whirlpool",
                     "note": "the trailer byte that names this hash in ISO/IEC 9796-2 and X9.31 signatures"
                 },
@@ -34164,6 +34510,7 @@
             "version": "1.87",
             "prefixes": {
                 "LMSEngine.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "configure",
                     "note": "the LMS and HSS implementation"
@@ -34171,10 +34518,12 @@
             },
             "symbols": {
                 "LMSContext": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "a signing or verification context; it hashes the message"
                 },
                 "LMSContext.doFinal": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": {
                         "unknown": "set-elsewhere"
@@ -34182,16 +34531,19 @@
                     "note": "finishes the message hash; the context was made for signing or verifying"
                 },
                 "LMSContext.getAlgorithmName": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect",
                     "note": "a signing or verification context; it hashes the message"
                 },
                 "LMSContext.getDigestSize": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect",
                     "note": "a signing or verification context; it hashes the message"
                 },
                 "LMSContext.outputQ": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "internal: the leaf index"
                 },
@@ -34199,6 +34551,7 @@
                     "note": "resets the object for reuse"
                 },
                 "LMSContext.update": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": {
                         "unknown": "set-elsewhere"
@@ -34206,24 +34559,29 @@
                     "note": "feeds the message; the context was made for signing or verifying"
                 },
                 "LMSEngine": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.computeLeaf": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "hash",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.computeNode": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "hash",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.createDigest": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "note": "makes the hash function of a parameter set"
                 },
                 "LMSEngine.deriveChildKey": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "derive-key",
                     "note": "the LMS and HSS implementation"
@@ -34291,6 +34649,7 @@
             "version": "1.87",
             "prefixes": {
                 "MLDSAEngine.": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
@@ -34298,64 +34657,77 @@
             },
             "symbols": {
                 "MLDSAEngine": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumD": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumN": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumPolyT0PackedBytes": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumPolyT1PackedBytes": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumQ": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.DilithiumQinv": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.SeedBytes": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.deriveT1": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "internal: computes part of the public key"
                 },
                 "MLDSAEngine.deriveTr": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "hash",
                     "note": "hashes the public key"
                 },
                 "MLDSAEngine.generateKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "generate-key",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.generateKeyPairInternal": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "generate-key",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.generateMu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "hash",
                     "note": "the ML-DSA implementation"
@@ -34367,25 +34739,30 @@
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.getDilithiumK": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.getDilithiumL": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.getDilithiumPolyEtaPackedBytes": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "inspect",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.getInstance": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "returns the engine of a parameter set"
                 },
                 "MLDSAEngine.getShake256Digest": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "note": "the SHAKE256 instance that ML-DSA uses"
                 },
@@ -34420,6 +34797,7 @@
                     "note": "the ML-DSA implementation"
                 },
                 "Symmetric": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "the SHAKE-based helper functions of the ML-DSA implementation"
                 }
@@ -34429,6 +34807,7 @@
             "version": "1.87",
             "symbols": {
                 "SLHDSAEngine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34436,6 +34815,7 @@
                     "note": "the SLH-DSA implementation"
                 },
                 "SLHDSAEngine.Sha2Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34443,6 +34823,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.F": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34451,6 +34832,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.H": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34459,6 +34841,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.PRF_msg": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34467,6 +34850,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.Sha2Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34474,11 +34858,13 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.Shake256Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Sha2Engine.T_l": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34487,6 +34873,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.bitmask": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34495,6 +34882,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.bitmask256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34503,6 +34891,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.implGenerateKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34529,17 +34918,20 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Shake256Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.PRF_msg": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "operation": "hash",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.Sha2Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34547,17 +34939,20 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Shake256Engine.Shake256Engine": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.bitmask": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "operation": "hash",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.implGenerateKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "operation": "generate-key",
@@ -34578,6 +34973,7 @@
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.implGenerateKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34616,6 +35012,7 @@
                     "note": "the BDS tree states of an XMSS^MT key (part of the private key)"
                 },
                 "XMSSEngine.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "inspect",
                     "note": "the XMSS and XMSS^MT implementation"
@@ -34701,6 +35098,7 @@
                     "note": "sets the hash"
                 },
                 "XMSSEngine": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
@@ -34721,11 +35119,13 @@
                     "note": "makes the BDS tree states of a private key"
                 },
                 "XMSSEngine.generateKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "generate-key",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.generateMTKeyPair": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "generate-key",
                     "note": "the XMSS and XMSS^MT implementation"
@@ -34776,16 +35176,19 @@
                     "note": "moves the BDS tree states on after a signature"
                 },
                 "XMSSEngine.isStoredIndexValid": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "validate",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.validateOrAllocate": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "validate",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.validateShardSize": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "validate",
                     "note": "the XMSS and XMSS^MT implementation"
@@ -35125,118 +35528,144 @@
                     "note": "copies the Digest given as argument 1"
                 },
                 "DigestFactory.createMD5": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash"
                 },
                 "DigestFactory.createMD5PRF": {
+                    "primitive": "hash",
                     "algorithm": "MD5",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA1": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA1PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-1",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA224PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-224",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA256PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-256",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA384": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA384PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-384",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA3_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA3_224PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-224",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA3_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA3_256PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-256",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA3_384": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA3_384PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-384",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA3_512": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA3_512PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA3-512",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA512": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA512PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA512_224": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-224",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA512_224PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-224",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHA512_256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHA512_256PRF": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "hash",
                     "note": "the digest for use in a PRF (HMAC)"
                 },
                 "DigestFactory.createSHAKE128": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE128",
                     "operation": "hash"
                 },
                 "DigestFactory.createSHAKE256": {
+                    "primitive": "xof",
                     "algorithm": "SHAKE256",
                     "operation": "hash"
                 },
@@ -35337,22 +35766,27 @@
                     "material_format": "openssh"
                 },
                 "OtherInfoGenerator": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyU": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyU.PartyU": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyU.PartyV": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyU.generate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "decapsulate",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
@@ -35365,32 +35799,39 @@
                     "note": "PartyU's ML-KEM public key"
                 },
                 "OtherInfoGenerator.PartyU.withSuppPubInfo": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "configure",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyV": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyV.PartyU": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyV.PartyV": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyV.generate": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "builds the OtherInfo"
                 },
                 "OtherInfoGenerator.PartyV.getSuppPrivInfoPartB": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "encapsulate",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
                 },
                 "OtherInfoGenerator.PartyV.withSuppPubInfo": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "operation": "configure",
                     "note": "UNSURE: builds SP 800-56A OtherInfo with an ML-KEM exchange in it (a hybrid key agreement input)"
@@ -36435,23 +36876,29 @@
                     "operation": "inspect"
                 },
                 "GOST3411.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-94"
                 },
                 "GOST3411.HashMac2012_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-2012"
                 },
                 "GOST3411.HashMac2012_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-2012"
                 },
                 "GOST3411.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-94",
                     "note": "makes HMAC keys"
                 },
                 "GOST3411.KeyGenerator2012_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-2012",
                     "note": "makes HMAC keys"
                 },
                 "GOST3411.KeyGenerator2012_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-2012",
                     "note": "makes HMAC keys"
                 },
@@ -36465,6 +36912,7 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "GOST3411.PBEWithMacKeyFactory": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "GOSTR3411-94",
                     "note": "a SecretKeyFactory for PBE-with-HMAC keys (PKCS #12 KDF)"
@@ -36641,47 +37089,57 @@
                     "operation": "hash"
                 },
                 "Keccak.HashMac224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-224"
                 },
                 "Keccak.HashMac256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-256"
                 },
                 "Keccak.HashMac288": {
+                    "primitive": "hash",
                     "algorithm": "Keccak-288",
                     "hash": "Keccak",
                     "note": "its family is"
                 },
                 "Keccak.HashMac384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-384"
                 },
                 "Keccak.HashMac512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-512"
                 },
                 "Keccak.KeyGenerator224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-224",
                     "note": "makes HMAC keys"
                 },
                 "Keccak.KeyGenerator256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-256",
                     "note": "makes HMAC keys"
                 },
                 "Keccak.KeyGenerator288": {
+                    "primitive": "hash",
                     "algorithm": "Keccak-288",
                     "hash": "Keccak",
                     "note": "makes keys for it; its family is"
                 },
                 "Keccak.KeyGenerator384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-384",
                     "note": "makes HMAC keys"
                 },
                 "Keccak.KeyGenerator512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Keccak-512",
                     "note": "makes HMAC keys"
@@ -36720,10 +37178,12 @@
                     "operation": "inspect"
                 },
                 "MD2.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD2"
                 },
                 "MD2.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD2",
                     "note": "makes HMAC keys"
@@ -36762,10 +37222,12 @@
                     "operation": "inspect"
                 },
                 "MD4.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD4"
                 },
                 "MD4.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD4",
                     "note": "makes HMAC keys"
@@ -36804,10 +37266,12 @@
                     "operation": "inspect"
                 },
                 "MD5.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD5"
                 },
                 "MD5.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "MD5",
                     "note": "makes HMAC keys"
@@ -36846,10 +37310,12 @@
                     "operation": "inspect"
                 },
                 "RIPEMD128.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-128"
                 },
                 "RIPEMD128.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-128",
                     "note": "makes HMAC keys"
@@ -36888,10 +37354,12 @@
                     "operation": "inspect"
                 },
                 "RIPEMD160.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-160"
                 },
                 "RIPEMD160.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-160",
                     "note": "makes HMAC keys"
@@ -36915,11 +37383,13 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "RIPEMD160.PBEWithHmac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-160",
                     "note": "HMAC keyed from a password with the PKCS #12 KDF"
                 },
                 "RIPEMD160.PBEWithHmacKeyFactory": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "RIPEMD-160",
                     "note": "a SecretKeyFactory for PBE-with-HMAC keys (PKCS #12 KDF)"
@@ -36940,10 +37410,12 @@
                     "operation": "inspect"
                 },
                 "RIPEMD256.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-256"
                 },
                 "RIPEMD256.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-256",
                     "note": "makes HMAC keys"
@@ -36982,10 +37454,12 @@
                     "operation": "inspect"
                 },
                 "RIPEMD320.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-320"
                 },
                 "RIPEMD320.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "RIPEMD-320",
                     "note": "makes HMAC keys"
@@ -37036,6 +37510,7 @@
                     "operation": "inspect"
                 },
                 "SHA1.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1"
                 },
@@ -37047,6 +37522,7 @@
                     "note": "a SecretKeyFactory for HMAC keys"
                 },
                 "SHA1.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "makes HMAC keys"
@@ -37070,11 +37546,13 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "SHA1.PBEWithMacKeyFactory": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "SHA-1",
                     "note": "a SecretKeyFactory for PBE-with-HMAC keys (PKCS #12 KDF)"
                 },
                 "SHA1.SHA1Mac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-1",
                     "note": "HMAC keyed from a password with the PKCS #12 KDF"
@@ -37095,6 +37573,7 @@
                     "operation": "inspect"
                 },
                 "SHA224.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-224"
                 },
@@ -37106,6 +37585,7 @@
                     "note": "a SecretKeyFactory for HMAC keys"
                 },
                 "SHA224.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-224",
                     "note": "makes HMAC keys"
@@ -37144,6 +37624,7 @@
                     "operation": "inspect"
                 },
                 "SHA256.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256"
                 },
@@ -37155,6 +37636,7 @@
                     "note": "a SecretKeyFactory for HMAC keys"
                 },
                 "SHA256.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-256",
                     "note": "makes HMAC keys"
@@ -37178,6 +37660,7 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "SHA256.PBEWithMacKeyFactory": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "SHA-256",
                     "note": "a SecretKeyFactory for PBE-with-HMAC keys (PKCS #12 KDF)"
@@ -37516,22 +37999,27 @@
                     "operation": "inspect"
                 },
                 "SHA3.HashMac224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-224"
                 },
                 "SHA3.HashMac256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-256"
                 },
                 "SHA3.HashMac384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-384"
                 },
                 "SHA3.HashMac512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-512"
                 },
                 "SHA3.HashMacSHA3": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -37647,26 +38135,31 @@
                     }
                 },
                 "SHA3.KeyGenerator224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-224",
                     "note": "makes HMAC keys"
                 },
                 "SHA3.KeyGenerator256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-256",
                     "note": "makes HMAC keys"
                 },
                 "SHA3.KeyGenerator384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-384",
                     "note": "makes HMAC keys"
                 },
                 "SHA3.KeyGenerator512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA3-512",
                     "note": "makes HMAC keys"
                 },
                 "SHA3.KeyGeneratorSHA3": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -37726,6 +38219,7 @@
                     "operation": "inspect"
                 },
                 "SHA384.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384"
                 },
@@ -37737,6 +38231,7 @@
                     "note": "a SecretKeyFactory for HMAC keys"
                 },
                 "SHA384.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384",
                     "note": "makes HMAC keys"
@@ -37760,6 +38255,7 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "SHA384.OldSHA384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-384",
                     "note": "BC's old, incompatible HMAC-SHA-384"
@@ -37855,14 +38351,17 @@
                     "operation": "inspect"
                 },
                 "SHA512.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512"
                 },
                 "SHA512.HashMacT224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-224"
                 },
                 "SHA512.HashMacT256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-256"
                 },
@@ -37888,16 +38387,19 @@
                     "note": "a SecretKeyFactory for HMAC keys"
                 },
                 "SHA512.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "makes HMAC keys"
                 },
                 "SHA512.KeyGeneratorT224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-224",
                     "note": "makes HMAC keys"
                 },
                 "SHA512.KeyGeneratorT256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512-256",
                     "note": "makes HMAC keys"
@@ -37921,6 +38423,7 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "SHA512.OldSHA512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SHA-512",
                     "note": "BC's old, incompatible HMAC-SHA-512"
@@ -37941,10 +38444,12 @@
                     "operation": "inspect"
                 },
                 "SM3.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SM3"
                 },
                 "SM3.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "SM3",
                     "note": "makes HMAC keys"
@@ -38195,131 +38700,157 @@
                     "algorithm": "Skein"
                 },
                 "Skein.HMacKeyGenerator_1024_1024": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_1024_384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_1024_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_256_128": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_256_160": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_256_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_256_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_128": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_160": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HMacKeyGenerator_512_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "makes keys for it; HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_1024_1024": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_1024_384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_1024_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_256_128": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_256_160": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_256_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_256_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_128": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_160": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_224": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_256": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_384": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
                 },
                 "Skein.HashMac_512_512": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "note": "HMAC over Skein",
                     "hash": "Skein"
@@ -38501,10 +39032,12 @@
                     "operation": "inspect"
                 },
                 "Tiger.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Tiger"
                 },
                 "Tiger.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Tiger",
                     "note": "makes HMAC keys"
@@ -38528,16 +39061,19 @@
                     "note": "registers the provider's names for the algorithm family"
                 },
                 "Tiger.PBEWithHashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Tiger",
                     "note": "HMAC keyed from a password with the PKCS #12 KDF"
                 },
                 "Tiger.PBEWithMacKeyFactory": {
+                    "primitive": "kdf",
                     "algorithm": "PKCS12-KDF",
                     "hash": "Tiger",
                     "note": "a SecretKeyFactory for PBE-with-HMAC keys (PKCS #12 KDF)"
                 },
                 "Tiger.TigerHmac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Tiger"
                 },
@@ -38557,10 +39093,12 @@
                     "operation": "inspect"
                 },
                 "Whirlpool.HashMac": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Whirlpool"
                 },
                 "Whirlpool.KeyGenerator": {
+                    "primitive": "mac",
                     "algorithm": "HMAC",
                     "hash": "Whirlpool",
                     "note": "makes HMAC keys"
@@ -38602,19 +39140,23 @@
                     "related_material": "nonce"
                 },
                 "CMCEParameterSpec.": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece"
                 },
                 "CompositeAlgorithmSpec.": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "UNSURE: the component algorithms of a composite signature",
                     "operation": "inspect"
                 },
                 "CompositeAlgorithmSpec.Builder.": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "UNSURE: the component algorithms of a composite signature",
                     "operation": "configure"
                 },
                 "CompositeSignatureSpec.": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "UNSURE: pre-hash mode of a composite signature",
                     "operation": "inspect"
@@ -38679,6 +39221,7 @@
                     ]
                 },
                 "FrodoKEMParameterSpec.": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "GOST28147ParameterSpec.": {
@@ -38724,6 +39267,7 @@
                     "related_material": "shared-secret"
                 },
                 "IESKEMParameterSpec.": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "note": "UNSURE: recipient info for IES used as a KEM",
                     "operation": "inspect"
@@ -38818,10 +39362,12 @@
                     "primitive": "kem"
                 },
                 "LMSHSSKeyGenParameterSpec.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect"
                 },
                 "LMSKeyGenParameterSpec.": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "inspect"
                 },
@@ -38952,10 +39498,12 @@
                     "primitive": "key-agreement"
                 },
                 "XMSSMTParameterSpec.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE256"
                 },
                 "XMSSParameterSpec.": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE256"
                 }
@@ -39132,24 +39680,29 @@
                     "note": "a nonce and initial counter for ChaCha20"
                 },
                 "CMCEParameterSpec": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set"
                 },
                 "CMCEParameterSpec.getName": {
+                    "primitive": "kem",
                     "algorithm": "Classic-McEliece",
                     "note": "a Classic McEliece parameter set",
                     "operation": "inspect"
                 },
                 "CompositeAlgorithmSpec": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "UNSURE: the component algorithms of a composite signature"
                 },
                 "CompositeAlgorithmSpec.Builder": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "configure",
                     "note": "UNSURE: the component algorithms of a composite signature"
                 },
                 "CompositeSignatureSpec": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "UNSURE: pre-hash mode of a composite signature"
                 },
@@ -39253,9 +39806,11 @@
                     }
                 },
                 "EdDSAParameterSpec.Ed25519": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519"
                 },
                 "EdDSAParameterSpec.Ed448": {
+                    "primitive": "signature",
                     "algorithm": "Ed448"
                 },
                 "EdDSAParameterSpec.getContext": {
@@ -39296,22 +39851,28 @@
                     ]
                 },
                 "FrodoKEMParameterSpec": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "a FrodoKEM parameter set"
                 },
                 "FrodoKEMParameterSpec.efrodokem1344aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameterSpec.efrodokem976aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameterSpec.frodokem1344aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameterSpec.frodokem976aes": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM"
                 },
                 "FrodoKEMParameterSpec.getName": {
+                    "primitive": "kem",
                     "algorithm": "FrodoKEM",
                     "note": "a FrodoKEM parameter set",
                     "operation": "inspect"
@@ -39376,6 +39937,7 @@
                     "operation": "zeroize"
                 },
                 "IESKEMParameterSpec": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "ECIES",
                     "note": "UNSURE: recipient info for IES used as a KEM"
                 },
@@ -39505,12 +40067,15 @@
                     "operation": "configure"
                 },
                 "LMSHSSKeyGenParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "LMS"
                 },
                 "LMSKeyGenParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "LMS"
                 },
                 "MLDSAParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "an ML-DSA parameter set"
                 },
@@ -39555,30 +40120,37 @@
                     }
                 },
                 "MLDSAParameterSpec.getName": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "note": "an ML-DSA parameter set",
                     "operation": "inspect"
                 },
                 "MLDSAParameterSpec.ml_dsa_44": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44"
                 },
                 "MLDSAParameterSpec.ml_dsa_44_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
                 },
                 "MLDSAParameterSpec.ml_dsa_65": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65"
                 },
                 "MLDSAParameterSpec.ml_dsa_65_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
                 },
                 "MLDSAParameterSpec.ml_dsa_87": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87"
                 },
                 "MLDSAParameterSpec.ml_dsa_87_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "hash": "SHA-512",
                     "note": "HashML-DSA with SHA-512"
@@ -39654,6 +40226,7 @@
                     "operation": "inspect"
                 },
                 "MLKEMParameterSpec": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "an ML-KEM parameter set"
                 },
@@ -39691,17 +40264,21 @@
                     }
                 },
                 "MLKEMParameterSpec.getName": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM",
                     "note": "an ML-KEM parameter set",
                     "operation": "inspect"
                 },
                 "MLKEMParameterSpec.ml_kem_1024": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-1024"
                 },
                 "MLKEMParameterSpec.ml_kem_512": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-512"
                 },
                 "MLKEMParameterSpec.ml_kem_768": {
+                    "primitive": "kem",
                     "algorithm": "ML-KEM-768"
                 },
                 "MLKEMPrivateKeySpec": {
@@ -39890,6 +40467,7 @@
                     "operation": "serialize"
                 },
                 "SLHDSAParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "an SLH-DSA parameter set"
                 },
@@ -40081,102 +40659,127 @@
                     }
                 },
                 "SLHDSAParameterSpec.getName": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "note": "an SLH-DSA parameter set",
                     "operation": "inspect"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_128f_with_sha256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128f",
                     "hash": "SHA-256",
                     "note": "HashSLH-DSA with SHA-256"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_128s_with_sha256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-128s",
                     "hash": "SHA-256",
                     "note": "HashSLH-DSA with SHA-256"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_192f_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192f",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_192s_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-192s",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_256f_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256f",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_sha2_256s_with_sha512": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHA2-256s",
                     "hash": "SHA-512",
                     "note": "HashSLH-DSA with SHA-512"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_128f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_128f_with_shake128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128f",
                     "hash": "SHAKE128",
                     "note": "HashSLH-DSA with SHAKE128"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_128s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_128s_with_shake128": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-128s",
                     "hash": "SHAKE128",
                     "note": "HashSLH-DSA with SHAKE128"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_192f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_192f_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192f",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_192s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_192s_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-192s",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_256f": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_256f_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256f",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_256s": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s"
                 },
                 "SLHDSAParameterSpec.slh_dsa_shake_256s_with_shake256": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA-SHAKE-256s",
                     "hash": "SHAKE256",
                     "note": "HashSLH-DSA with SHAKE256"
@@ -40376,12 +40979,15 @@
                     }
                 },
                 "XDHParameterSpec.X25519": {
+                    "primitive": "key-agreement",
                     "algorithm": "X25519"
                 },
                 "XDHParameterSpec.X448": {
+                    "primitive": "key-agreement",
                     "algorithm": "X448"
                 },
                 "XMSSMTParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -40429,134 +41035,167 @@
                     "note": "a tree digest name"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d2_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d2_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d2_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d4_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d4_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_20d4_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d2_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d2_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d2_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d4_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d4_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d4_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d8_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d8_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_40d8_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d12_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d12_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d12_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d3_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d3_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d3_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d6_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d6_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHA2_60d6_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_20d2_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_20d4_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_40d2_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_40d4_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_40d8_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_60d12_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_60d3_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.XMSSMT_SHAKE_60d6_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSMTParameterSpec.getHeight": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -40565,6 +41204,7 @@
                     "operation": "inspect"
                 },
                 "XMSSMTParameterSpec.getLayers": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -40573,6 +41213,7 @@
                     "operation": "inspect"
                 },
                 "XMSSMTParameterSpec.getTreeDigest": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -40581,6 +41222,7 @@
                     "operation": "inspect"
                 },
                 "XMSSParameterSpec": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -40613,38 +41255,47 @@
                     "note": "a tree digest name"
                 },
                 "XMSSParameterSpec.SHA2_10_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_10_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_10_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSParameterSpec.SHA2_16_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_16_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_16_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
                 "XMSSParameterSpec.SHA2_20_192": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_20_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-256"
                 },
                 "XMSSParameterSpec.SHA2_20_512": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHA-512"
                 },
@@ -40664,18 +41315,22 @@
                     "note": "a tree digest name"
                 },
                 "XMSSParameterSpec.SHAKE_10_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSParameterSpec.SHAKE_16_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSParameterSpec.SHAKE_20_256": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": "SHAKE128"
                 },
                 "XMSSParameterSpec.getHeight": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -40683,6 +41338,7 @@
                     "operation": "inspect"
                 },
                 "XMSSParameterSpec.getTreeDigest": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "hash": {
                         "unknown": "selected-by-receiver"
@@ -41228,6 +41884,7 @@
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "key_bits": 256,
@@ -41575,6 +42232,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -41733,6 +42391,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -41890,6 +42549,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42005,6 +42665,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42127,6 +42788,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42198,6 +42860,7 @@
                     "operation": "wrap-key"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42243,6 +42906,7 @@
                     "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42268,6 +42932,7 @@
                     "note": "makes keys for BC's broken legacy PBE ciphers (internal)"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineDoFinal": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42277,6 +42942,7 @@
                     }
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42284,6 +42950,7 @@
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetMode": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42291,6 +42958,7 @@
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetPadding": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42298,6 +42966,7 @@
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUnwrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42305,6 +42974,7 @@
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUpdate": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42314,6 +42984,7 @@
                     }
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineWrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "hash": "SHA-1",
                     "mode": "cbc",

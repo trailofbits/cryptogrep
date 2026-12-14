@@ -18,29 +18,29 @@ crypto	Hash.HashFunc		hash	inspect		primitive=hash;algorithm=selected-by-receive
 crypto	Hash.New		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 crypto	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
 crypto	Hash.String		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-crypto	MD4	MD4	hash				symbol
-crypto	MD5	MD5	hash				symbol
-crypto	MD5SHA1	MD5-SHA1	hash				symbol
-crypto	MLDSAMu	ML-DSA	signature				symbol
+crypto	MD4	MD4	hash			primitive=hash	symbol
+crypto	MD5	MD5	hash			primitive=hash	symbol
+crypto	MD5SHA1	MD5-SHA1	hash			primitive=hash	symbol
+crypto	MLDSAMu	ML-DSA	signature			primitive=signature	symbol
 crypto	MessageSigner		signature			primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	MessageSigner.Public		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto	MessageSigner.Sign		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	MessageSigner.SignMessage		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	PrivateKey		private key			algorithm=runtime-value;related_material=private-key	symbol
 crypto	PublicKey		public key			algorithm=runtime-value;related_material=public-key	symbol
-crypto	RIPEMD160	RIPEMD-160	hash				symbol
+crypto	RIPEMD160	RIPEMD-160	hash			primitive=hash	symbol
 crypto	RegisterHash		library				default
-crypto	SHA1	SHA-1	hash				symbol
-crypto	SHA224	SHA-224	hash				symbol
-crypto	SHA256	SHA-256	hash				symbol
-crypto	SHA384	SHA-384	hash				symbol
-crypto	SHA3_224	SHA3-224	hash				symbol
-crypto	SHA3_256	SHA3-256	hash				symbol
-crypto	SHA3_384	SHA3-384	hash				symbol
-crypto	SHA3_512	SHA3-512	hash				symbol
-crypto	SHA512	SHA-512	hash				symbol
-crypto	SHA512_224	SHA-512-224	hash				symbol
-crypto	SHA512_256	SHA-512-256	hash				symbol
+crypto	SHA1	SHA-1	hash			primitive=hash	symbol
+crypto	SHA224	SHA-224	hash			primitive=hash	symbol
+crypto	SHA256	SHA-256	hash			primitive=hash	symbol
+crypto	SHA384	SHA-384	hash			primitive=hash	symbol
+crypto	SHA3_224	SHA3-224	hash			primitive=hash	symbol
+crypto	SHA3_256	SHA3-256	hash			primitive=hash	symbol
+crypto	SHA3_384	SHA3-384	hash			primitive=hash	symbol
+crypto	SHA3_512	SHA3-512	hash			primitive=hash	symbol
+crypto	SHA512	SHA-512	hash			primitive=hash	symbol
+crypto	SHA512_224	SHA-512-224	hash			primitive=hash	symbol
+crypto	SHA512_256	SHA-512-256	hash			primitive=hash	symbol
 crypto	SignMessage		signature	sign		primitive=signature;algorithm=selected-by-argument:1	symbol
 crypto	Signer		signature			primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	Signer.Public		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
@@ -84,16 +84,16 @@ crypto/cipher	StreamWriter.Write			decrypt or encrypt		primitive=block-cipher,st
 crypto/des	BlockSize	3DES or DES	block cipher	inspect		primitive=block-cipher	symbol
 crypto/des	KeySizeError		library				symbol
 crypto/des	KeySizeError.Error		library				symbol
-crypto/des	NewCipher	DES	block cipher		56		symbol
+crypto/des	NewCipher	DES	block cipher		56	primitive=block-cipher	symbol
 crypto/des	NewTripleDESCipher	3DES	block cipher			primitive=block-cipher;key_bits=runtime-value	symbol
 crypto/dsa	ErrInvalidPublicKey		library				symbol
-crypto/dsa	GenerateKey	DSA	signature	generate-key		key_bits=set-elsewhere	symbol
-crypto/dsa	GenerateParameters	DSA	signature			key_bits=selected-by-argument:3	symbol
-crypto/dsa	L1024N160	DSA-1024	signature		80	key_bits=1024	symbol
-crypto/dsa	L2048N224	DSA-2048	signature		112	key_bits=2048	symbol
-crypto/dsa	L2048N256	DSA-2048	signature		112	key_bits=2048	symbol
-crypto/dsa	L3072N256	DSA-3072	signature		128	key_bits=3072	symbol
-crypto/dsa	ParameterSizes	DSA	signature			key_bits=set-elsewhere	default
+crypto/dsa	GenerateKey	DSA	signature	generate-key		primitive=signature;key_bits=set-elsewhere	symbol
+crypto/dsa	GenerateParameters	DSA	signature			primitive=signature;key_bits=selected-by-argument:3	symbol
+crypto/dsa	L1024N160	DSA-1024	signature		80	primitive=signature;key_bits=1024	symbol
+crypto/dsa	L2048N224	DSA-2048	signature		112	primitive=signature;key_bits=2048	symbol
+crypto/dsa	L2048N256	DSA-2048	signature		112	primitive=signature;key_bits=2048	symbol
+crypto/dsa	L3072N256	DSA-3072	signature		128	primitive=signature;key_bits=3072	symbol
+crypto/dsa	ParameterSizes	DSA	signature			primitive=signature;key_bits=set-elsewhere	default
 crypto/dsa	Parameters	DSA	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	symbol
 crypto/dsa	PrivateKey	DSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/dsa	PublicKey	DSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
@@ -105,7 +105,7 @@ crypto/ecdh	Curve.NewPrivateKey	ECDH	private key	parse		curve=selected-by-receiv
 crypto/ecdh	Curve.NewPublicKey	ECDH	public key	parse		curve=selected-by-receiver;related_material=public-key;material_format=raw	symbol
 crypto/ecdh	KeyExchanger	ECDH	private key			curve=selected-by-receiver;related_material=private-key	symbol
 crypto/ecdh	KeyExchanger.Curve	ECDH	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
-crypto/ecdh	KeyExchanger.ECDH	ECDH	key agreement	derive-key		curve=selected-by-receiver	symbol
+crypto/ecdh	KeyExchanger.ECDH	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-receiver	symbol
 crypto/ecdh	KeyExchanger.PublicKey	ECDH	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdh	P256	ECDH-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 crypto/ecdh	P384	ECDH-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
@@ -113,7 +113,7 @@ crypto/ecdh	P521	ECDH-P-521	domain parameters		256	curve=P-521;related_material=
 crypto/ecdh	PrivateKey	ECDH	private key			curve=set-elsewhere;related_material=private-key	symbol
 crypto/ecdh	PrivateKey.Bytes	ECDH	private key	serialize		curve=selected-by-receiver;related_material=private-key;material_format=raw	symbol
 crypto/ecdh	PrivateKey.Curve	ECDH	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
-crypto/ecdh	PrivateKey.ECDH	ECDH	key agreement	derive-key		curve=selected-by-receiver	symbol
+crypto/ecdh	PrivateKey.ECDH	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-receiver	symbol
 crypto/ecdh	PrivateKey.Equal	ECDH	private key	compare		curve=selected-by-receiver;related_material=private-key	symbol
 crypto/ecdh	PrivateKey.Public	ECDH	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdh	PrivateKey.PublicKey	ECDH	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
@@ -122,7 +122,7 @@ crypto/ecdh	PublicKey.Bytes	ECDH	public key	serialize		curve=selected-by-receive
 crypto/ecdh	PublicKey.Curve	ECDH	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdh	PublicKey.Equal	ECDH	public key	compare		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdh	X25519	X25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
-crypto/ecdsa	GenerateKey	ECDSA	signature	generate-key		curve=selected-by-argument:1	symbol
+crypto/ecdsa	GenerateKey	ECDSA	signature	generate-key		primitive=signature;curve=selected-by-argument:1	symbol
 crypto/ecdsa	ParseRawPrivateKey	ECDSA	private key	parse		curve=selected-by-argument:1;related_material=private-key;material_format=raw	symbol
 crypto/ecdsa	ParseUncompressedPublicKey	ECDSA	public key	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
 crypto/ecdsa	PrivateKey	ECDSA	private key			curve=set-elsewhere;related_material=private-key	symbol
@@ -152,22 +152,22 @@ crypto/ecdsa	Sign	ECDSA	signature	sign		primitive=signature;curve=selected-by-ar
 crypto/ecdsa	SignASN1	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
 crypto/ecdsa	Verify	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
 crypto/ecdsa	VerifyASN1	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
-crypto/ed25519	GenerateKey	Ed25519	signature	generate-key	128		symbol
-crypto/ed25519	NewKeyFromSeed	Ed25519	signature	generate-key	128		symbol
-crypto/ed25519	Options	Ed25519	signature		128		symbol
-crypto/ed25519	Options.HashFunc	Ed25519	signature	inspect	128		symbol
+crypto/ed25519	GenerateKey	Ed25519	signature	generate-key	128	primitive=signature	symbol
+crypto/ed25519	NewKeyFromSeed	Ed25519	signature	generate-key	128	primitive=signature	symbol
+crypto/ed25519	Options	Ed25519	signature		128	primitive=signature	symbol
+crypto/ed25519	Options.HashFunc	Ed25519	signature	inspect	128	primitive=signature	symbol
 crypto/ed25519	PrivateKey	Ed25519	private key		128	related_material=private-key	symbol
 crypto/ed25519	PrivateKey.Equal	Ed25519	private key	compare	128	related_material=private-key	symbol
 crypto/ed25519	PrivateKey.Public	Ed25519	public key	inspect	128	related_material=public-key	symbol
 crypto/ed25519	PrivateKey.Seed	Ed25519	seed	serialize	128	related_material=seed	symbol
 crypto/ed25519	PrivateKey.Sign	Ed25519	signature	sign	128	primitive=signature	symbol
-crypto/ed25519	PrivateKeySize	Ed25519	signature	inspect	128		symbol
+crypto/ed25519	PrivateKeySize	Ed25519	signature	inspect	128	primitive=signature	symbol
 crypto/ed25519	PublicKey	Ed25519	public key		128	related_material=public-key	symbol
 crypto/ed25519	PublicKey.Equal	Ed25519	public key	compare	128	related_material=public-key	symbol
-crypto/ed25519	PublicKeySize	Ed25519	signature	inspect	128		symbol
-crypto/ed25519	SeedSize	Ed25519	signature	inspect	128		symbol
+crypto/ed25519	PublicKeySize	Ed25519	signature	inspect	128	primitive=signature	symbol
+crypto/ed25519	SeedSize	Ed25519	signature	inspect	128	primitive=signature	symbol
 crypto/ed25519	Sign	Ed25519	signature	sign	128	primitive=signature	symbol
-crypto/ed25519	SignatureSize	Ed25519	signature	inspect	128		symbol
+crypto/ed25519	SignatureSize	Ed25519	signature	inspect	128	primitive=signature	symbol
 crypto/ed25519	Verify	Ed25519	signature	verify	128	primitive=signature	symbol
 crypto/ed25519	VerifyWithOptions	Ed25519	signature	verify	128	primitive=signature	symbol
 crypto/elliptic	Curve		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
@@ -197,21 +197,21 @@ crypto/fips140	Enabled		library				default
 crypto/fips140	Enforced		library				default
 crypto/fips140	Version		library				default
 crypto/fips140	WithoutEnforcement		library				default
-crypto/hkdf	Expand	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
-crypto/hkdf	Extract	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
-crypto/hkdf	Key	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
+crypto/hkdf	Expand	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
+crypto/hkdf	Extract	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
+crypto/hkdf	Key	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto/hmac	Equal		utility	compare			symbol
-crypto/hmac	New	HMAC	MAC	authenticate		hash=selected-by-argument:1	symbol
+crypto/hmac	New	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:1	symbol
 crypto/hpke	AEAD		AEAD			primitive=aead;algorithm=selected-by-receiver	symbol
 crypto/hpke	AEAD.ID		AEAD	inspect		primitive=aead;algorithm=selected-by-receiver	symbol
-crypto/hpke	AES128GCM	AES-128-GCM	AEAD		128	key_bits=128	symbol
-crypto/hpke	AES256GCM	AES-256-GCM	AEAD		256	key_bits=256	symbol
-crypto/hpke	ChaCha20Poly1305	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/hpke	DHKEM	DHKEM	KEM			curve=selected-by-argument:1	symbol
-crypto/hpke	ExportOnly	HPKE	public-key encryption			curve=set-elsewhere	symbol
-crypto/hpke	HKDFSHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/hpke	HKDFSHA384	HKDF-SHA-384	KDF			hash=SHA-384	symbol
-crypto/hpke	HKDFSHA512	HKDF-SHA-512	KDF			hash=SHA-512	symbol
+crypto/hpke	AES128GCM	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+crypto/hpke	AES256GCM	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+crypto/hpke	ChaCha20Poly1305	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/hpke	DHKEM	DHKEM	KEM			primitive=kem;curve=selected-by-argument:1	symbol
+crypto/hpke	ExportOnly	HPKE	public-key encryption			primitive=public-key-encryption;curve=set-elsewhere	symbol
+crypto/hpke	HKDFSHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/hpke	HKDFSHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+crypto/hpke	HKDFSHA512	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 crypto/hpke	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
 crypto/hpke	KDF.ID		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
 crypto/hpke	KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
@@ -220,11 +220,11 @@ crypto/hpke	KEM.GenerateKey		private key	generate-key		algorithm=selected-by-rec
 crypto/hpke	KEM.ID		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
 crypto/hpke	KEM.NewPrivateKey		private key	parse		algorithm=selected-by-receiver;related_material=private-key	symbol
 crypto/hpke	KEM.NewPublicKey		public key	parse		algorithm=selected-by-receiver;related_material=public-key	symbol
-crypto/hpke	MLKEM1024	ML-KEM-1024	KEM		256		symbol
-crypto/hpke	MLKEM1024P384	SecP384r1MLKEM1024	KEM				symbol
-crypto/hpke	MLKEM768	ML-KEM-768	KEM		192		symbol
-crypto/hpke	MLKEM768P256	SecP256r1MLKEM768	KEM				symbol
-crypto/hpke	MLKEM768X25519	X25519MLKEM768	KEM				symbol
+crypto/hpke	MLKEM1024	ML-KEM-1024	KEM		256	primitive=kem	symbol
+crypto/hpke	MLKEM1024P384	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
+crypto/hpke	MLKEM768	ML-KEM-768	KEM		192	primitive=kem	symbol
+crypto/hpke	MLKEM768P256	SecP256r1MLKEM768	KEM			primitive=kem	symbol
+crypto/hpke	MLKEM768X25519	X25519MLKEM768	KEM			primitive=kem	symbol
 crypto/hpke	NewAEAD		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto/hpke	NewDHKEMPrivateKey	DHKEM	private key	parse		curve=selected-by-argument:1;related_material=private-key	symbol
 crypto/hpke	NewDHKEMPublicKey	DHKEM	public key	parse		curve=selected-by-argument:1;related_material=public-key	symbol
@@ -234,9 +234,9 @@ crypto/hpke	NewKDF		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=se
 crypto/hpke	NewKEM		KEM			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
 crypto/hpke	NewMLKEMPrivateKey	ML-KEM	private key	parse		related_material=private-key	symbol
 crypto/hpke	NewMLKEMPublicKey	ML-KEM	public key	parse		related_material=public-key	symbol
-crypto/hpke	NewRecipient	HPKE	public-key encryption	decapsulate		curve=selected-by-argument:2	symbol
-crypto/hpke	NewSender	HPKE	public-key encryption	encapsulate		curve=selected-by-argument:1	symbol
-crypto/hpke	Open	HPKE	public-key encryption	decrypt		curve=selected-by-argument:1	symbol
+crypto/hpke	NewRecipient	HPKE	public-key encryption	decapsulate		primitive=public-key-encryption;curve=selected-by-argument:2	symbol
+crypto/hpke	NewSender	HPKE	public-key encryption	encapsulate		primitive=public-key-encryption;curve=selected-by-argument:1	symbol
+crypto/hpke	Open	HPKE	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-argument:1	symbol
 crypto/hpke	PrivateKey		private key			algorithm=set-elsewhere;related_material=private-key	symbol
 crypto/hpke	PrivateKey.Bytes		private key	serialize		algorithm=selected-by-receiver;related_material=private-key	symbol
 crypto/hpke	PrivateKey.KEM		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
@@ -244,37 +244,37 @@ crypto/hpke	PrivateKey.PublicKey		public key	inspect		algorithm=selected-by-rece
 crypto/hpke	PublicKey		public key			algorithm=set-elsewhere;related_material=public-key	symbol
 crypto/hpke	PublicKey.Bytes		public key	serialize		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto/hpke	PublicKey.KEM		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
-crypto/hpke	Recipient	HPKE	public-key encryption			curve=set-elsewhere	symbol
-crypto/hpke	Recipient.Export	HPKE	public-key encryption	derive-key		curve=selected-by-receiver	symbol
-crypto/hpke	Recipient.Open	HPKE	public-key encryption	decrypt		curve=selected-by-receiver	symbol
-crypto/hpke	SHAKE128	SHAKE128	XOF				symbol
-crypto/hpke	SHAKE256	SHAKE256	XOF				symbol
-crypto/hpke	Seal	HPKE	public-key encryption	encrypt		curve=selected-by-argument:1	symbol
-crypto/hpke	Sender	HPKE	public-key encryption			curve=set-elsewhere	symbol
-crypto/hpke	Sender.Export	HPKE	public-key encryption	derive-key		curve=selected-by-receiver	symbol
-crypto/hpke	Sender.Seal	HPKE	public-key encryption	encrypt		curve=selected-by-receiver	symbol
-crypto/md5	BlockSize	MD5	hash	inspect			symbol
-crypto/md5	New	MD5	hash	hash			default
-crypto/md5	Size	MD5	hash	inspect			symbol
-crypto/md5	Sum	MD5	hash	hash			default
+crypto/hpke	Recipient	HPKE	public-key encryption			primitive=public-key-encryption;curve=set-elsewhere	symbol
+crypto/hpke	Recipient.Export	HPKE	public-key encryption	derive-key		primitive=public-key-encryption;curve=selected-by-receiver	symbol
+crypto/hpke	Recipient.Open	HPKE	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
+crypto/hpke	SHAKE128	SHAKE128	XOF			primitive=xof	symbol
+crypto/hpke	SHAKE256	SHAKE256	XOF			primitive=xof	symbol
+crypto/hpke	Seal	HPKE	public-key encryption	encrypt		primitive=public-key-encryption;curve=selected-by-argument:1	symbol
+crypto/hpke	Sender	HPKE	public-key encryption			primitive=public-key-encryption;curve=set-elsewhere	symbol
+crypto/hpke	Sender.Export	HPKE	public-key encryption	derive-key		primitive=public-key-encryption;curve=selected-by-receiver	symbol
+crypto/hpke	Sender.Seal	HPKE	public-key encryption	encrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
+crypto/md5	BlockSize	MD5	hash	inspect		primitive=hash	symbol
+crypto/md5	New	MD5	hash	hash		primitive=hash	default
+crypto/md5	Size	MD5	hash	inspect		primitive=hash	symbol
+crypto/md5	Sum	MD5	hash	hash		primitive=hash	default
 crypto/mldsa	GenerateKey	ML-DSA	private key	generate-key		related_material=private-key	symbol
-crypto/mldsa	MLDSA44	ML-DSA-44	signature		128		symbol
-crypto/mldsa	MLDSA44PublicKeySize	ML-DSA-44	signature	inspect	128		symbol
-crypto/mldsa	MLDSA44SignatureSize	ML-DSA-44	signature	inspect	128		symbol
-crypto/mldsa	MLDSA65	ML-DSA-65	signature		192		symbol
-crypto/mldsa	MLDSA65PublicKeySize	ML-DSA-65	signature	inspect	192		symbol
-crypto/mldsa	MLDSA65SignatureSize	ML-DSA-65	signature	inspect	192		symbol
-crypto/mldsa	MLDSA87	ML-DSA-87	signature		256		symbol
-crypto/mldsa	MLDSA87PublicKeySize	ML-DSA-87	signature	inspect	256		symbol
-crypto/mldsa	MLDSA87SignatureSize	ML-DSA-87	signature	inspect	256		symbol
+crypto/mldsa	MLDSA44	ML-DSA-44	signature		128	primitive=signature	symbol
+crypto/mldsa	MLDSA44PublicKeySize	ML-DSA-44	signature	inspect	128	primitive=signature	symbol
+crypto/mldsa	MLDSA44SignatureSize	ML-DSA-44	signature	inspect	128	primitive=signature	symbol
+crypto/mldsa	MLDSA65	ML-DSA-65	signature		192	primitive=signature	symbol
+crypto/mldsa	MLDSA65PublicKeySize	ML-DSA-65	signature	inspect	192	primitive=signature	symbol
+crypto/mldsa	MLDSA65SignatureSize	ML-DSA-65	signature	inspect	192	primitive=signature	symbol
+crypto/mldsa	MLDSA87	ML-DSA-87	signature		256	primitive=signature	symbol
+crypto/mldsa	MLDSA87PublicKeySize	ML-DSA-87	signature	inspect	256	primitive=signature	symbol
+crypto/mldsa	MLDSA87SignatureSize	ML-DSA-87	signature	inspect	256	primitive=signature	symbol
 crypto/mldsa	NewPrivateKey	ML-DSA	private key	parse		related_material=private-key	symbol
 crypto/mldsa	NewPublicKey	ML-DSA	public key	parse		related_material=public-key	symbol
-crypto/mldsa	Options	ML-DSA	signature				symbol
-crypto/mldsa	Options.HashFunc	ML-DSA	signature	inspect			symbol
-crypto/mldsa	Parameters	ML-DSA	signature				symbol
-crypto/mldsa	Parameters.PublicKeySize	ML-DSA	signature	inspect			symbol
-crypto/mldsa	Parameters.SignatureSize	ML-DSA	signature	inspect			symbol
-crypto/mldsa	Parameters.String	ML-DSA	signature	inspect			symbol
+crypto/mldsa	Options	ML-DSA	signature			primitive=signature	symbol
+crypto/mldsa	Options.HashFunc	ML-DSA	signature	inspect		primitive=signature	symbol
+crypto/mldsa	Parameters	ML-DSA	signature			primitive=signature	symbol
+crypto/mldsa	Parameters.PublicKeySize	ML-DSA	signature	inspect		primitive=signature	symbol
+crypto/mldsa	Parameters.SignatureSize	ML-DSA	signature	inspect		primitive=signature	symbol
+crypto/mldsa	Parameters.String	ML-DSA	signature	inspect		primitive=signature	symbol
 crypto/mldsa	PrivateKey	ML-DSA	private key			related_material=private-key	symbol
 crypto/mldsa	PrivateKey.Bytes	ML-DSA	seed	serialize		related_material=seed	symbol
 crypto/mldsa	PrivateKey.Equal	ML-DSA	private key	compare		related_material=private-key	symbol
@@ -282,79 +282,79 @@ crypto/mldsa	PrivateKey.Public	ML-DSA	public key	inspect		related_material=publi
 crypto/mldsa	PrivateKey.PublicKey	ML-DSA	public key	inspect		related_material=public-key	symbol
 crypto/mldsa	PrivateKey.Sign	ML-DSA	signature	sign		primitive=signature	symbol
 crypto/mldsa	PrivateKey.SignDeterministic	ML-DSA	signature	sign		primitive=signature	symbol
-crypto/mldsa	PrivateKeySize	ML-DSA	signature	inspect			symbol
+crypto/mldsa	PrivateKeySize	ML-DSA	signature	inspect		primitive=signature	symbol
 crypto/mldsa	PublicKey	ML-DSA	public key			related_material=public-key	symbol
 crypto/mldsa	PublicKey.Bytes	ML-DSA	public key	serialize		related_material=public-key	symbol
 crypto/mldsa	PublicKey.Equal	ML-DSA	public key	compare		related_material=public-key	symbol
-crypto/mldsa	PublicKey.Parameters	ML-DSA	signature	inspect			symbol
+crypto/mldsa	PublicKey.Parameters	ML-DSA	signature	inspect		primitive=signature	symbol
 crypto/mldsa	Verify	ML-DSA	signature	verify		primitive=signature	symbol
-crypto/mlkem	CiphertextSize1024	ML-KEM-1024	KEM	inspect	256		symbol
-crypto/mlkem	CiphertextSize768	ML-KEM-768	KEM	inspect	192		symbol
+crypto/mlkem	CiphertextSize1024	ML-KEM-1024	KEM	inspect	256	primitive=kem	symbol
+crypto/mlkem	CiphertextSize768	ML-KEM-768	KEM	inspect	192	primitive=kem	symbol
 crypto/mlkem	DecapsulationKey1024	ML-KEM-1024	private key		256	related_material=private-key	symbol
 crypto/mlkem	DecapsulationKey1024.Bytes	ML-KEM-1024	seed	serialize	256	related_material=seed	symbol
-crypto/mlkem	DecapsulationKey1024.Decapsulate	ML-KEM-1024	KEM	decapsulate	256		symbol
+crypto/mlkem	DecapsulationKey1024.Decapsulate	ML-KEM-1024	KEM	decapsulate	256	primitive=kem	symbol
 crypto/mlkem	DecapsulationKey1024.EncapsulationKey	ML-KEM-1024	public key	inspect	256	related_material=public-key	symbol
 crypto/mlkem	DecapsulationKey1024.Encapsulator	ML-KEM-1024	public key	inspect	256	related_material=public-key	symbol
 crypto/mlkem	DecapsulationKey768	ML-KEM-768	private key		192	related_material=private-key	symbol
 crypto/mlkem	DecapsulationKey768.Bytes	ML-KEM-768	seed	serialize	192	related_material=seed	symbol
-crypto/mlkem	DecapsulationKey768.Decapsulate	ML-KEM-768	KEM	decapsulate	192		symbol
+crypto/mlkem	DecapsulationKey768.Decapsulate	ML-KEM-768	KEM	decapsulate	192	primitive=kem	symbol
 crypto/mlkem	DecapsulationKey768.EncapsulationKey	ML-KEM-768	public key	inspect	192	related_material=public-key	symbol
 crypto/mlkem	DecapsulationKey768.Encapsulator	ML-KEM-768	public key	inspect	192	related_material=public-key	symbol
 crypto/mlkem	EncapsulationKey1024	ML-KEM-1024	public key		256	related_material=public-key	symbol
 crypto/mlkem	EncapsulationKey1024.Bytes	ML-KEM-1024	public key	serialize	256	related_material=public-key	symbol
-crypto/mlkem	EncapsulationKey1024.Encapsulate	ML-KEM-1024	KEM	encapsulate	256		symbol
+crypto/mlkem	EncapsulationKey1024.Encapsulate	ML-KEM-1024	KEM	encapsulate	256	primitive=kem	symbol
 crypto/mlkem	EncapsulationKey768	ML-KEM-768	public key		192	related_material=public-key	symbol
 crypto/mlkem	EncapsulationKey768.Bytes	ML-KEM-768	public key	serialize	192	related_material=public-key	symbol
-crypto/mlkem	EncapsulationKey768.Encapsulate	ML-KEM-768	KEM	encapsulate	192		symbol
-crypto/mlkem	EncapsulationKeySize1024	ML-KEM-1024	KEM	inspect	256		symbol
-crypto/mlkem	EncapsulationKeySize768	ML-KEM-768	KEM	inspect	192		symbol
+crypto/mlkem	EncapsulationKey768.Encapsulate	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
+crypto/mlkem	EncapsulationKeySize1024	ML-KEM-1024	KEM	inspect	256	primitive=kem	symbol
+crypto/mlkem	EncapsulationKeySize768	ML-KEM-768	KEM	inspect	192	primitive=kem	symbol
 crypto/mlkem	GenerateKey1024	ML-KEM-1024	private key	generate-key	256	related_material=private-key	symbol
 crypto/mlkem	GenerateKey768	ML-KEM-768	private key	generate-key	192	related_material=private-key	symbol
 crypto/mlkem	NewDecapsulationKey1024	ML-KEM-1024	private key	parse	256	related_material=private-key	symbol
 crypto/mlkem	NewDecapsulationKey768	ML-KEM-768	private key	parse	192	related_material=private-key	symbol
 crypto/mlkem	NewEncapsulationKey1024	ML-KEM-1024	public key	parse	256	related_material=public-key	symbol
 crypto/mlkem	NewEncapsulationKey768	ML-KEM-768	public key	parse	192	related_material=public-key	symbol
-crypto/mlkem	SeedSize	ML-KEM	KEM	inspect			symbol
-crypto/mlkem	SharedKeySize	ML-KEM	KEM	inspect			symbol
+crypto/mlkem	SeedSize	ML-KEM	KEM	inspect		primitive=kem	symbol
+crypto/mlkem	SharedKeySize	ML-KEM	KEM	inspect		primitive=kem	symbol
 crypto/pbkdf2	Key	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto/rand	Int		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
 crypto/rand	Prime		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
-crypto/rand	Read	OS-RNG	RNG	generate-random			symbol
-crypto/rand	Reader	OS-RNG	RNG	generate-random			symbol
-crypto/rand	Text	OS-RNG	RNG	generate-random			symbol
-crypto/rc4	Cipher	RC4	stream cipher				default
+crypto/rand	Read	OS-RNG	RNG	generate-random		primitive=rng	symbol
+crypto/rand	Reader	OS-RNG	RNG	generate-random		primitive=rng	symbol
+crypto/rand	Text	OS-RNG	RNG	generate-random		primitive=rng	symbol
+crypto/rc4	Cipher	RC4	stream cipher			primitive=stream-cipher	default
 crypto/rc4	Cipher.Reset		utility	zeroize			symbol
-crypto/rc4	Cipher.XORKeyStream	RC4	stream cipher	decrypt or encrypt			symbol
+crypto/rc4	Cipher.XORKeyStream	RC4	stream cipher	decrypt or encrypt		primitive=stream-cipher	symbol
 crypto/rc4	KeySizeError		library				symbol
 crypto/rc4	KeySizeError.Error		library				symbol
-crypto/rc4	NewCipher	RC4	stream cipher				default
+crypto/rc4	NewCipher	RC4	stream cipher			primitive=stream-cipher	default
 crypto/rsa	CRTValue	RSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	DecryptOAEP	RSAES-OAEP	public-key encryption	decrypt		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
-crypto/rsa	DecryptPKCS1v15	RSAES-PKCS1	public-key encryption	decrypt		key_bits=selected-by-argument:2	symbol
-crypto/rsa	DecryptPKCS1v15SessionKey	RSAES-PKCS1	public-key encryption	decrypt		key_bits=selected-by-argument:2	symbol
-crypto/rsa	EncryptOAEP	RSAES-OAEP	public-key encryption	encrypt		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
-crypto/rsa	EncryptOAEPWithOptions	RSAES-OAEP	public-key encryption	encrypt		key_bits=selected-by-argument:2;hash=selected-by-argument:4	symbol
-crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	public-key encryption	encrypt		key_bits=selected-by-argument:2	symbol
+crypto/rsa	DecryptOAEP	RSAES-OAEP	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+crypto/rsa	DecryptPKCS1v15	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=selected-by-argument:2	symbol
+crypto/rsa	DecryptPKCS1v15SessionKey	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=selected-by-argument:2	symbol
+crypto/rsa	EncryptOAEP	RSAES-OAEP	public-key encryption	encrypt		primitive=public-key-encryption;key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+crypto/rsa	EncryptOAEPWithOptions	RSAES-OAEP	public-key encryption	encrypt		primitive=public-key-encryption;key_bits=selected-by-argument:2;hash=selected-by-argument:4	symbol
+crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	public-key encryption	encrypt		primitive=public-key-encryption;key_bits=selected-by-argument:2	symbol
 crypto/rsa	ErrDecryption		library				symbol
 crypto/rsa	ErrMessageTooLong		library				symbol
 crypto/rsa	ErrVerification		library				symbol
 crypto/rsa	GenerateKey	RSA		generate-key		key_bits=selected-by-argument:2	symbol
 crypto/rsa	GenerateMultiPrimeKey	RSA		generate-key		key_bits=selected-by-argument:3	symbol
-crypto/rsa	OAEPOptions	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	OAEPOptions.Hash	RSAES-OAEP	public-key encryption	configure		key_bits=set-elsewhere;hash=runtime-value	symbol
-crypto/rsa	OAEPOptions.Label	RSAES-OAEP	public-key encryption	configure		key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	OAEPOptions.MGFHash	RSAES-OAEP	public-key encryption	configure		key_bits=set-elsewhere;hash=runtime-value	symbol
-crypto/rsa	PKCS1v15DecryptOptions	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/rsa	PSSOptions	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	PSSOptions.Hash	RSASSA-PSS	signature	configure		key_bits=set-elsewhere;hash=runtime-value	symbol
-crypto/rsa	PSSOptions.HashFunc	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	PSSOptions.SaltLength	RSASSA-PSS	signature	configure		key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	PSSSaltLengthAuto	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/rsa	PSSSaltLengthEqualsHash	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	OAEPOptions	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	OAEPOptions.Hash	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;key_bits=set-elsewhere;hash=runtime-value	symbol
+crypto/rsa	OAEPOptions.Label	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	OAEPOptions.MGFHash	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;key_bits=set-elsewhere;hash=runtime-value	symbol
+crypto/rsa	PKCS1v15DecryptOptions	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/rsa	PSSOptions	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	PSSOptions.Hash	RSASSA-PSS	signature	configure		primitive=signature;key_bits=set-elsewhere;hash=runtime-value	symbol
+crypto/rsa	PSSOptions.HashFunc	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	PSSOptions.SaltLength	RSASSA-PSS	signature	configure		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	PSSSaltLengthAuto	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/rsa	PSSSaltLengthEqualsHash	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 crypto/rsa	PrecomputedValues	RSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PrivateKey	RSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PrivateKey.D	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Decrypt	RSAES-OAEP or RSAES-PKCS1	public-key encryption	decrypt		key_bits=selected-by-receiver	symbol
+crypto/rsa	PrivateKey.Decrypt	RSAES-OAEP or RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=selected-by-receiver	symbol
 crypto/rsa	PrivateKey.Equal	RSA	private key	compare		key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Precompute	RSA	private key			key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Primes	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
@@ -371,62 +371,62 @@ crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	signature	sign		primitive=signature;key_bit
 crypto/rsa	SignPSS	RSASSA-PSS	signature	sign		primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
 crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	signature	verify		primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 crypto/rsa	VerifyPSS	RSASSA-PSS	signature	verify		primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-crypto/sha1	BlockSize	SHA-1	hash	inspect			symbol
-crypto/sha1	New	SHA-1	hash	hash			default
-crypto/sha1	Size	SHA-1	hash	inspect			symbol
-crypto/sha1	Sum	SHA-1	hash	hash			default
-crypto/sha256	BlockSize	SHA-256	hash	inspect			symbol
-crypto/sha256	New	SHA-256	hash	hash			default
-crypto/sha256	New224	SHA-224	hash	hash			prefix:New224
-crypto/sha256	Size	SHA-256	hash	inspect			symbol
-crypto/sha256	Size224	SHA-224	hash	inspect			symbol
-crypto/sha256	Sum224	SHA-224	hash	hash			prefix:Sum224
-crypto/sha256	Sum256	SHA-256	hash	hash			default
-crypto/sha3	New224	SHA3-224	hash	hash			symbol
-crypto/sha3	New256	SHA3-256	hash	hash			symbol
-crypto/sha3	New384	SHA3-384	hash	hash			symbol
-crypto/sha3	New512	SHA3-512	hash	hash			symbol
-crypto/sha3	NewCSHAKE128	cSHAKE128	XOF	hash			symbol
-crypto/sha3	NewCSHAKE256	cSHAKE256	XOF	hash			symbol
-crypto/sha3	NewSHAKE128	SHAKE128	XOF	hash			symbol
-crypto/sha3	NewSHAKE256	SHAKE256	XOF	hash			symbol
-crypto/sha3	SHA3	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash				symbol
-crypto/sha3	SHA3.AppendBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	serialize			symbol
-crypto/sha3	SHA3.BlockSize	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	inspect			symbol
-crypto/sha3	SHA3.Clone	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash				symbol
-crypto/sha3	SHA3.MarshalBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	serialize			symbol
-crypto/sha3	SHA3.Reset	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash			symbol
-crypto/sha3	SHA3.Size	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	inspect			symbol
-crypto/sha3	SHA3.Sum	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash			symbol
-crypto/sha3	SHA3.UnmarshalBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	parse			symbol
-crypto/sha3	SHA3.Write	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash			symbol
-crypto/sha3	SHAKE	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF				symbol
-crypto/sha3	SHAKE.AppendBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	serialize			symbol
-crypto/sha3	SHAKE.BlockSize	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	inspect			symbol
-crypto/sha3	SHAKE.MarshalBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	serialize			symbol
-crypto/sha3	SHAKE.Read	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash			symbol
-crypto/sha3	SHAKE.Reset	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash			symbol
-crypto/sha3	SHAKE.UnmarshalBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	parse			symbol
-crypto/sha3	SHAKE.Write	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash			symbol
-crypto/sha3	Sum224	SHA3-224	hash	hash			symbol
-crypto/sha3	Sum256	SHA3-256	hash	hash			symbol
-crypto/sha3	Sum384	SHA3-384	hash	hash			symbol
-crypto/sha3	Sum512	SHA3-512	hash	hash			symbol
-crypto/sha3	SumSHAKE128	SHAKE128	XOF	hash			symbol
-crypto/sha3	SumSHAKE256	SHAKE256	XOF	hash			symbol
-crypto/sha512	BlockSize	SHA-512	hash	inspect			symbol
-crypto/sha512	New	SHA-512	hash	hash			default
-crypto/sha512	New384	SHA-384	hash	hash			prefix:New384
-crypto/sha512	New512_224	SHA-512-224	hash	hash			prefix:New512_224
-crypto/sha512	New512_256	SHA-512-256	hash	hash			prefix:New512_256
-crypto/sha512	Size	SHA-512	hash	inspect			symbol
-crypto/sha512	Size224	SHA-512-224	hash	inspect			symbol
-crypto/sha512	Size256	SHA-512-256	hash	inspect			symbol
-crypto/sha512	Size384	SHA-384	hash	inspect			symbol
-crypto/sha512	Sum384	SHA-384	hash	hash			prefix:Sum384
-crypto/sha512	Sum512	SHA-512	hash	hash			default
-crypto/sha512	Sum512_224	SHA-512-224	hash	hash			prefix:Sum512_224
-crypto/sha512	Sum512_256	SHA-512-256	hash	hash			prefix:Sum512_256
+crypto/sha1	BlockSize	SHA-1	hash	inspect		primitive=hash	symbol
+crypto/sha1	New	SHA-1	hash	hash		primitive=hash	default
+crypto/sha1	Size	SHA-1	hash	inspect		primitive=hash	symbol
+crypto/sha1	Sum	SHA-1	hash	hash		primitive=hash	default
+crypto/sha256	BlockSize	SHA-256	hash	inspect		primitive=hash	symbol
+crypto/sha256	New	SHA-256	hash	hash		primitive=hash	default
+crypto/sha256	New224	SHA-224	hash	hash		primitive=hash	prefix:New224
+crypto/sha256	Size	SHA-256	hash	inspect		primitive=hash	symbol
+crypto/sha256	Size224	SHA-224	hash	inspect		primitive=hash	symbol
+crypto/sha256	Sum224	SHA-224	hash	hash		primitive=hash	prefix:Sum224
+crypto/sha256	Sum256	SHA-256	hash	hash		primitive=hash	default
+crypto/sha3	New224	SHA3-224	hash	hash		primitive=hash	symbol
+crypto/sha3	New256	SHA3-256	hash	hash		primitive=hash	symbol
+crypto/sha3	New384	SHA3-384	hash	hash		primitive=hash	symbol
+crypto/sha3	New512	SHA3-512	hash	hash		primitive=hash	symbol
+crypto/sha3	NewCSHAKE128	cSHAKE128	XOF	hash		primitive=xof	symbol
+crypto/sha3	NewCSHAKE256	cSHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha3	NewSHAKE128	SHAKE128	XOF	hash		primitive=xof	symbol
+crypto/sha3	NewSHAKE256	SHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha3	SHA3	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash			primitive=hash	symbol
+crypto/sha3	SHA3.AppendBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	serialize		primitive=hash	symbol
+crypto/sha3	SHA3.BlockSize	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	inspect		primitive=hash	symbol
+crypto/sha3	SHA3.Clone	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash			primitive=hash	symbol
+crypto/sha3	SHA3.MarshalBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	serialize		primitive=hash	symbol
+crypto/sha3	SHA3.Reset	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash		primitive=hash	symbol
+crypto/sha3	SHA3.Size	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	inspect		primitive=hash	symbol
+crypto/sha3	SHA3.Sum	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash		primitive=hash	symbol
+crypto/sha3	SHA3.UnmarshalBinary	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	parse		primitive=hash	symbol
+crypto/sha3	SHA3.Write	SHA3-224 or SHA3-256 or SHA3-384 or SHA3-512	hash	hash		primitive=hash	symbol
+crypto/sha3	SHAKE	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF			primitive=xof	symbol
+crypto/sha3	SHAKE.AppendBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	serialize		primitive=xof	symbol
+crypto/sha3	SHAKE.BlockSize	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	inspect		primitive=xof	symbol
+crypto/sha3	SHAKE.MarshalBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	serialize		primitive=xof	symbol
+crypto/sha3	SHAKE.Read	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha3	SHAKE.Reset	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha3	SHAKE.UnmarshalBinary	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	parse		primitive=xof	symbol
+crypto/sha3	SHAKE.Write	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha3	Sum224	SHA3-224	hash	hash		primitive=hash	symbol
+crypto/sha3	Sum256	SHA3-256	hash	hash		primitive=hash	symbol
+crypto/sha3	Sum384	SHA3-384	hash	hash		primitive=hash	symbol
+crypto/sha3	Sum512	SHA3-512	hash	hash		primitive=hash	symbol
+crypto/sha3	SumSHAKE128	SHAKE128	XOF	hash		primitive=xof	symbol
+crypto/sha3	SumSHAKE256	SHAKE256	XOF	hash		primitive=xof	symbol
+crypto/sha512	BlockSize	SHA-512	hash	inspect		primitive=hash	symbol
+crypto/sha512	New	SHA-512	hash	hash		primitive=hash	default
+crypto/sha512	New384	SHA-384	hash	hash		primitive=hash	prefix:New384
+crypto/sha512	New512_224	SHA-512-224	hash	hash		primitive=hash	prefix:New512_224
+crypto/sha512	New512_256	SHA-512-256	hash	hash		primitive=hash	prefix:New512_256
+crypto/sha512	Size	SHA-512	hash	inspect		primitive=hash	symbol
+crypto/sha512	Size224	SHA-512-224	hash	inspect		primitive=hash	symbol
+crypto/sha512	Size256	SHA-512-256	hash	inspect		primitive=hash	symbol
+crypto/sha512	Size384	SHA-384	hash	inspect		primitive=hash	symbol
+crypto/sha512	Sum384	SHA-384	hash	hash		primitive=hash	prefix:Sum384
+crypto/sha512	Sum512	SHA-512	hash	hash		primitive=hash	default
+crypto/sha512	Sum512_224	SHA-512-224	hash	hash		primitive=hash	prefix:Sum512_224
+crypto/sha512	Sum512_256	SHA-512-256	hash	hash		primitive=hash	prefix:Sum512_256
 crypto/subtle	ConstantTimeByteEq		utility	compare			symbol
 crypto/subtle	ConstantTimeCompare		utility	compare			symbol
 crypto/subtle	ConstantTimeCopy		utility				symbol
@@ -507,40 +507,40 @@ crypto/tls	ConnectionState	TLS	protocol	inspect		protocol=tls;version=negotiated
 crypto/tls	ConnectionState.ExportKeyingMaterial	TLS	protocol	derive-key		protocol=tls;version=negotiated	symbol
 crypto/tls	CurveID	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	CurveID.String	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
-crypto/tls	CurveP256	ECDH-P-256	key agreement		128	curve=P-256	symbol
-crypto/tls	CurveP384	ECDH-P-384	key agreement		192	curve=P-384	symbol
-crypto/tls	CurveP521	ECDH-P-521	key agreement		256	curve=P-521	symbol
+crypto/tls	CurveP256	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+crypto/tls	CurveP384	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
+crypto/tls	CurveP521	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
 crypto/tls	Dial	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	DialWithDialer	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	Dialer	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	Dialer.Dial	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	Dialer.DialContext	TLS	protocol	configure		protocol=tls;version=negotiated	default
-crypto/tls	ECDSAWithP256AndSHA256	ECDSA-P-256-SHA-256	signature		128	curve=P-256;hash=SHA-256	symbol
-crypto/tls	ECDSAWithP384AndSHA384	ECDSA-P-384-SHA-384	signature		192	curve=P-384;hash=SHA-384	symbol
-crypto/tls	ECDSAWithP521AndSHA512	ECDSA-P-521-SHA-512	signature		256	curve=P-521;hash=SHA-512	symbol
-crypto/tls	ECDSAWithSHA1	ECDSA-SHA-1	signature			curve=set-elsewhere;hash=SHA-1	symbol
+crypto/tls	ECDSAWithP256AndSHA256	ECDSA-P-256-SHA-256	signature		128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+crypto/tls	ECDSAWithP384AndSHA384	ECDSA-P-384-SHA-384	signature		192	primitive=signature;curve=P-384;hash=SHA-384	symbol
+crypto/tls	ECDSAWithP521AndSHA512	ECDSA-P-521-SHA-512	signature		256	primitive=signature;curve=P-521;hash=SHA-512	symbol
+crypto/tls	ECDSAWithSHA1	ECDSA-SHA-1	signature			primitive=signature;curve=set-elsewhere;hash=SHA-1	symbol
 crypto/tls	ECHRejectionError		library				symbol
 crypto/tls	ECHRejectionError.Error		library				symbol
-crypto/tls	Ed25519	Ed25519	signature		128		symbol
+crypto/tls	Ed25519	Ed25519	signature		128	primitive=signature	symbol
 crypto/tls	EncryptedClientHelloKey	HPKE	private key			curve=set-elsewhere;related_material=private-key	symbol
 crypto/tls	InsecureCipherSuites	TLS	protocol	inspect		protocol=tls	symbol
 crypto/tls	Listen	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	LoadX509KeyPair		key pair	parse		algorithm=runtime-value;related_material=key-pair;material_format=pem	symbol
-crypto/tls	MLDSA44	ML-DSA-44	signature		128		symbol
-crypto/tls	MLDSA65	ML-DSA-65	signature		192		symbol
-crypto/tls	MLDSA87	ML-DSA-87	signature		256		symbol
-crypto/tls	MLKEM1024	ML-KEM-1024	KEM		256		symbol
+crypto/tls	MLDSA44	ML-DSA-44	signature		128	primitive=signature	symbol
+crypto/tls	MLDSA65	ML-DSA-65	signature		192	primitive=signature	symbol
+crypto/tls	MLDSA87	ML-DSA-87	signature		256	primitive=signature	symbol
+crypto/tls	MLKEM1024	ML-KEM-1024	KEM		256	primitive=kem	symbol
 crypto/tls	NewLRUClientSessionCache	TLS	protocol	configure		protocol=tls	symbol
 crypto/tls	NewListener	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	NewResumptionState	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	NoClientCert	TLS	protocol	configure		protocol=tls;version=negotiated	default
-crypto/tls	PKCS1WithSHA1	RSASSA-PKCS1-SHA-1	signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-crypto/tls	PKCS1WithSHA256	RSASSA-PKCS1-SHA-256	signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-crypto/tls	PKCS1WithSHA384	RSASSA-PKCS1-SHA-384	signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-crypto/tls	PKCS1WithSHA512	RSASSA-PKCS1-SHA-512	signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-crypto/tls	PSSWithSHA256	RSASSA-PSS-SHA-256	signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-crypto/tls	PSSWithSHA384	RSASSA-PSS-SHA-384	signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-crypto/tls	PSSWithSHA512	RSASSA-PSS-SHA-512	signature			key_bits=set-elsewhere;hash=SHA-512	symbol
+crypto/tls	PKCS1WithSHA1	RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+crypto/tls	PKCS1WithSHA256	RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+crypto/tls	PKCS1WithSHA384	RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+crypto/tls	PKCS1WithSHA512	RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+crypto/tls	PSSWithSHA256	RSASSA-PSS-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+crypto/tls	PSSWithSHA384	RSASSA-PSS-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+crypto/tls	PSSWithSHA512	RSASSA-PSS-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
 crypto/tls	ParseSessionState	TLS	protocol	parse		protocol=tls;version=negotiated	symbol
 crypto/tls	QUICClient	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
 crypto/tls	QUICConfig	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
@@ -583,109 +583,109 @@ crypto/tls	RenegotiationSupport	TLS	protocol	configure		protocol=tls;version=neg
 crypto/tls	RequestClientCert	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	RequireAndVerifyClientCert	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	RequireAnyClientCert	TLS	protocol	configure		protocol=tls;version=negotiated	default
-crypto/tls	SecP256r1MLKEM768	SecP256r1MLKEM768	KEM				symbol
-crypto/tls	SecP384r1MLKEM1024	SecP384r1MLKEM1024	KEM				symbol
+crypto/tls	SecP256r1MLKEM768	SecP256r1MLKEM768	KEM			primitive=kem	symbol
+crypto/tls	SecP384r1MLKEM1024	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
 crypto/tls	Server	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	SessionState	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	SessionState.Bytes	TLS	protocol	serialize		protocol=tls;version=negotiated	symbol
 crypto/tls	SignatureScheme	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	SignatureScheme.String	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
-crypto/tls	TLS_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	key_bits=128	symbol
-crypto/tls	TLS_AES_128_GCM_SHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	key_bits=256	symbol
-crypto/tls	TLS_AES_256_GCM_SHA384	HKDF-SHA-384	KDF			hash=SHA-384	symbol
-crypto/tls	TLS_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/tls	TLS_CHACHA20_POLY1305_SHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	key_bits=256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	key_bits=256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			hash=SHA-384	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	ECDSA	signature			curve=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	RC4	stream cipher				symbol
-crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+crypto/tls	TLS_AES_128_GCM_SHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+crypto/tls	TLS_AES_256_GCM_SHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+crypto/tls	TLS_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/tls	TLS_CHACHA20_POLY1305_SHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	RC4	stream cipher			primitive=stream-cipher	symbol
+crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	key_bits=128	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	key_bits=256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	key_bits=256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			hash=SHA-384	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256		symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	ECDH	key agreement			curve=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	RC4	stream cipher				symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	ECDH	key agreement			primitive=key-agreement;curve=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	RC4	stream cipher			primitive=stream-cipher	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
 crypto/tls	TLS_FALLBACK_SCSV	TLS	protocol			protocol=tls;version=negotiated	symbol
-crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
 crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			hash=SHA-256	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	key_bits=128	symbol
-crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			hash=SHA-256	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	key_bits=256	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	key_bits=256	symbol
-crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			hash=SHA-384	symbol
-crypto/tls	TLS_RSA_WITH_RC4_128_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_RC4_128_SHA	RC4	stream cipher				symbol
-crypto/tls	TLS_RSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
+crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA256	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+crypto/tls	TLS_RSA_WITH_AES_128_GCM_SHA256	TLS-PRF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_CBC_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+crypto/tls	TLS_RSA_WITH_AES_256_GCM_SHA384	TLS-PRF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+crypto/tls	TLS_RSA_WITH_RC4_128_SHA	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere	symbol
+crypto/tls	TLS_RSA_WITH_RC4_128_SHA	RC4	stream cipher			primitive=stream-cipher	symbol
+crypto/tls	TLS_RSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
 crypto/tls	VerifyClientCertIfGiven	TLS	protocol	configure		protocol=tls;version=negotiated	default
 crypto/tls	VersionName	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 crypto/tls	VersionSSL30	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
@@ -693,8 +693,8 @@ crypto/tls	VersionTLS10	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
 crypto/tls	VersionTLS11	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
 crypto/tls	VersionTLS12	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
 crypto/tls	VersionTLS13	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
-crypto/tls	X25519	X25519	key agreement		128		symbol
-crypto/tls	X25519MLKEM768	X25519MLKEM768	KEM				symbol
+crypto/tls	X25519	X25519	key agreement		128	primitive=key-agreement	symbol
+crypto/tls	X25519MLKEM768	X25519MLKEM768	KEM			primitive=kem	symbol
 crypto/tls	X509KeyPair		key pair	parse		algorithm=runtime-value;related_material=key-pair;material_format=pem	symbol
 crypto/x509	CANotAuthorizedForExtKeyUsage		library				symbol
 crypto/x509	CANotAuthorizedForThisName		library				symbol
@@ -728,16 +728,16 @@ crypto/x509	ConstraintViolationError.Error		library				symbol
 crypto/x509	CreateCertificate		certificate	serialize		algorithm=selected-by-argument:5	symbol
 crypto/x509	CreateCertificateRequest		CSR	serialize		algorithm=selected-by-argument:3;related_material=certificate-signing-request;material_format=der	symbol
 crypto/x509	CreateRevocationList		CRL	serialize		algorithm=selected-by-argument:4;related_material=certificate-revocation-list;material_format=der	symbol
-crypto/x509	DSA	DSA	signature			key_bits=set-elsewhere	symbol
-crypto/x509	DSAWithSHA1	DSA-SHA-1	signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-crypto/x509	DSAWithSHA256	DSA-SHA-256	signature			key_bits=set-elsewhere;hash=SHA-256	symbol
+crypto/x509	DSA	DSA	signature			primitive=signature;key_bits=set-elsewhere	symbol
+crypto/x509	DSAWithSHA1	DSA-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+crypto/x509	DSAWithSHA256	DSA-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
 crypto/x509	DecryptPEMBlock		block cipher	decrypt		primitive=block-cipher;algorithm=runtime-value;mode=cbc;material_format=pem	symbol
-crypto/x509	ECDSA	ECDSA	signature			curve=set-elsewhere	symbol
-crypto/x509	ECDSAWithSHA1	ECDSA-SHA-1	signature			curve=set-elsewhere;hash=SHA-1	symbol
-crypto/x509	ECDSAWithSHA256	ECDSA-SHA-256	signature			curve=set-elsewhere;hash=SHA-256	symbol
-crypto/x509	ECDSAWithSHA384	ECDSA-SHA-384	signature			curve=set-elsewhere;hash=SHA-384	symbol
-crypto/x509	ECDSAWithSHA512	ECDSA-SHA-512	signature			curve=set-elsewhere;hash=SHA-512	symbol
-crypto/x509	Ed25519	Ed25519	signature		128		symbol
+crypto/x509	ECDSA	ECDSA	signature			primitive=signature;curve=set-elsewhere	symbol
+crypto/x509	ECDSAWithSHA1	ECDSA-SHA-1	signature			primitive=signature;curve=set-elsewhere;hash=SHA-1	symbol
+crypto/x509	ECDSAWithSHA256	ECDSA-SHA-256	signature			primitive=signature;curve=set-elsewhere;hash=SHA-256	symbol
+crypto/x509	ECDSAWithSHA384	ECDSA-SHA-384	signature			primitive=signature;curve=set-elsewhere;hash=SHA-384	symbol
+crypto/x509	ECDSAWithSHA512	ECDSA-SHA-512	signature			primitive=signature;curve=set-elsewhere;hash=SHA-512	symbol
+crypto/x509	Ed25519	Ed25519	signature		128	primitive=signature	symbol
 crypto/x509	EncryptPEMBlock		block cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:5;mode=cbc;material_format=pem	symbol
 crypto/x509	ErrUnsupportedAlgorithm		library				symbol
 crypto/x509	Expired		library				symbol
@@ -777,12 +777,12 @@ crypto/x509	KeyUsageDigitalSignature		library				symbol
 crypto/x509	KeyUsageEncipherOnly		library				symbol
 crypto/x509	KeyUsageKeyAgreement		library				symbol
 crypto/x509	KeyUsageKeyEncipherment		library				symbol
-crypto/x509	MD2WithRSA	RSASSA-PKCS1-MD2	signature			key_bits=set-elsewhere;hash=MD2	symbol
-crypto/x509	MD5WithRSA	RSASSA-PKCS1-MD5	signature			key_bits=set-elsewhere;hash=MD5	symbol
-crypto/x509	MLDSA	ML-DSA	signature				symbol
-crypto/x509	MLDSA44	ML-DSA-44	signature		128		symbol
-crypto/x509	MLDSA65	ML-DSA-65	signature		192		symbol
-crypto/x509	MLDSA87	ML-DSA-87	signature		256		symbol
+crypto/x509	MD2WithRSA	RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
+crypto/x509	MD5WithRSA	RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
+crypto/x509	MLDSA	ML-DSA	signature			primitive=signature	symbol
+crypto/x509	MLDSA44	ML-DSA-44	signature		128	primitive=signature	symbol
+crypto/x509	MLDSA65	ML-DSA-65	signature		192	primitive=signature	symbol
+crypto/x509	MLDSA87	ML-DSA-87	signature		256	primitive=signature	symbol
 crypto/x509	MarshalECPrivateKey	EC	private key	serialize		curve=selected-by-argument:1;related_material=private-key;material_format=sec1	symbol
 crypto/x509	MarshalPKCS1PrivateKey	RSA	private key	serialize		key_bits=selected-by-argument:1;related_material=private-key;material_format=pkcs1	symbol
 crypto/x509	MarshalPKCS1PublicKey	RSA	public key	serialize		key_bits=selected-by-argument:1;related_material=public-key;material_format=pkcs1	symbol
@@ -807,10 +807,10 @@ crypto/x509	OIDFromASN1OID		library				symbol
 crypto/x509	OIDFromInts		library				symbol
 crypto/x509	PEMCipher		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
 crypto/x509	PEMCipher3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-crypto/x509	PEMCipherAES128	AES-128-CBC	block cipher		128	key_bits=128	symbol
-crypto/x509	PEMCipherAES192	AES-192-CBC	block cipher		192	key_bits=192	symbol
-crypto/x509	PEMCipherAES256	AES-256-CBC	block cipher		256	key_bits=256	symbol
-crypto/x509	PEMCipherDES	DES-CBC	block cipher		56	mode=cbc	symbol
+crypto/x509	PEMCipherAES128	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+crypto/x509	PEMCipherAES192	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+crypto/x509	PEMCipherAES256	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+crypto/x509	PEMCipherDES	DES-CBC	block cipher		56	primitive=block-cipher;mode=cbc	symbol
 crypto/x509	ParseCRL		CRL	parse		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 crypto/x509	ParseCertificate		certificate	parse		algorithm=runtime-value	symbol
 crypto/x509	ParseCertificateRequest		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
@@ -826,18 +826,18 @@ crypto/x509	ParseRevocationList		CRL	parse		algorithm=runtime-value;related_mate
 crypto/x509	PolicyMapping		library				symbol
 crypto/x509	PublicKeyAlgorithm		library				symbol
 crypto/x509	PublicKeyAlgorithm.String		library				symbol
-crypto/x509	PureEd25519	Ed25519	signature		128		symbol
+crypto/x509	PureEd25519	Ed25519	signature		128	primitive=signature	symbol
 crypto/x509	RSA	RSA				key_bits=set-elsewhere	symbol
 crypto/x509	RevocationList		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 crypto/x509	RevocationList.CheckSignatureFrom		CRL	verify		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 crypto/x509	RevocationListEntry		library				symbol
-crypto/x509	SHA1WithRSA	RSASSA-PKCS1-SHA-1	signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-crypto/x509	SHA256WithRSA	RSASSA-PKCS1-SHA-256	signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-crypto/x509	SHA256WithRSAPSS	RSASSA-PSS-SHA-256	signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-crypto/x509	SHA384WithRSA	RSASSA-PKCS1-SHA-384	signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-crypto/x509	SHA384WithRSAPSS	RSASSA-PSS-SHA-384	signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-crypto/x509	SHA512WithRSA	RSASSA-PKCS1-SHA-512	signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-crypto/x509	SHA512WithRSAPSS	RSASSA-PSS-SHA-512	signature			key_bits=set-elsewhere;hash=SHA-512	symbol
+crypto/x509	SHA1WithRSA	RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+crypto/x509	SHA256WithRSA	RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+crypto/x509	SHA256WithRSAPSS	RSASSA-PSS-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+crypto/x509	SHA384WithRSA	RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+crypto/x509	SHA384WithRSAPSS	RSASSA-PSS-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+crypto/x509	SHA512WithRSA	RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+crypto/x509	SHA512WithRSAPSS	RSASSA-PSS-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
 crypto/x509	SetFallbackRoots		certificate	configure		algorithm=runtime-value	symbol
 crypto/x509	SignatureAlgorithm		library				symbol
 crypto/x509	SignatureAlgorithm.String		library				symbol

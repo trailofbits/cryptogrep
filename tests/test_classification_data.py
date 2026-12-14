@@ -95,10 +95,10 @@ def _classifications(entry: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any
         yield "default", entry["default"]
 
 
-def test_signatures_name_their_primitive() -> None:
-    # Policies read the primitive from the classification only: a use of
-    # signature algorithms that signs or verifies says it is a signature
-    # (the legacy SHA1-SIGNATURE rule holds for signatures only).
+def test_algorithm_uses_name_their_primitive() -> None:
+    # Facts known before a scan are written in the classification: a use
+    # whose known algorithms all have the same single primitive names it
+    # (policies read the primitive from the classification only).
     registry = default_registry()
     missing: list[str] = []
     for language, path in catalog_files():
@@ -107,22 +107,18 @@ def test_signatures_name_their_primitive() -> None:
         data = json.loads(path.read_text())
         for module, entry in data["modules"].items():
             for name, c in _classifications(entry):
-                operation = c.get("operation")
-                operations = operation if isinstance(operation, list) else [operation]
                 algorithm = c.get("algorithm")
                 given = algorithm if isinstance(algorithm, list) else [algorithm]
                 algorithms = [a for a in given if isinstance(a, str)]
                 if (
-                    {"sign", "verify"} & {o for o in operations if isinstance(o, str)}
-                    and c.get("asset_type", "algorithm") == "algorithm"
-                    and "primitive" not in c
-                    and algorithms
-                    and len(algorithms) == len(given)
-                    and all(
-                        registry.algorithm(a).primitives == frozenset({"signature"})
-                        for a in algorithms
-                    )
+                    c.get("asset_type", "algorithm") != "algorithm"
+                    or "primitive" in c
+                    or not algorithms
+                    or len(algorithms) != len(given)
                 ):
+                    continue
+                primitives = {registry.algorithm(a).primitives for a in algorithms}
+                if len(primitives) == 1 and len(next(iter(primitives))) == 1:
                     missing.append(f"{language}/{path.name} {module} {name}")
     assert missing == []
 

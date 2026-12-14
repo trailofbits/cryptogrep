@@ -880,8 +880,8 @@ java.security.cert	X509Extension.getNonCriticalExtensionOIDs		certificate	inspec
 java.security.cert	X509Extension.hasUnsupportedCriticalExtension		certificate	inspect		algorithm=runtime-value	prefix:X509Extension.
 java.security.interfaces	DSAKey	DSA	key			key_bits=set-elsewhere;related_material=key	symbol
 java.security.interfaces	DSAKey.getParams	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
-java.security.interfaces	DSAKeyPairGenerator	DSA	signature			key_bits=set-elsewhere	symbol
-java.security.interfaces	DSAKeyPairGenerator.initialize	DSA	signature	configure		key_bits=selected-by-argument:1	symbol
+java.security.interfaces	DSAKeyPairGenerator	DSA	signature			primitive=signature;key_bits=set-elsewhere	symbol
+java.security.interfaces	DSAKeyPairGenerator.initialize	DSA	signature	configure		primitive=signature;key_bits=selected-by-argument:1	symbol
 java.security.interfaces	DSAParams	DSA	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	symbol
 java.security.interfaces	DSAParams.getG	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 java.security.interfaces	DSAParams.getP	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
@@ -1060,9 +1060,9 @@ java.security.spec	ECPrivateKeySpec.getS	EC	private key	inspect		curve=selected-
 java.security.spec	ECPublicKeySpec	EC	public key			curve=selected-by-argument:2;related_material=public-key	symbol
 java.security.spec	ECPublicKeySpec.getParams	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	prefix:ECPublicKeySpec.
 java.security.spec	ECPublicKeySpec.getW	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	prefix:ECPublicKeySpec.
-java.security.spec	EdDSAParameterSpec	EdDSA	signature			curve=set-elsewhere	symbol
-java.security.spec	EdDSAParameterSpec.getContext	EdDSA	signature	inspect		curve=set-elsewhere	symbol
-java.security.spec	EdDSAParameterSpec.isPrehash	EdDSA	signature	inspect		curve=set-elsewhere	symbol
+java.security.spec	EdDSAParameterSpec	EdDSA	signature			primitive=signature;curve=set-elsewhere	symbol
+java.security.spec	EdDSAParameterSpec.getContext	EdDSA	signature	inspect		primitive=signature;curve=set-elsewhere	symbol
+java.security.spec	EdDSAParameterSpec.isPrehash	EdDSA	signature	inspect		primitive=signature;curve=set-elsewhere	symbol
 java.security.spec	EdECPoint	EdDSA	public key			curve=set-elsewhere;related_material=public-key	symbol
 java.security.spec	EdECPoint.getY	EdDSA	public key	inspect		curve=set-elsewhere;related_material=public-key	symbol
 java.security.spec	EdECPoint.isXOdd	EdDSA	public key	inspect		curve=set-elsewhere;related_material=public-key	symbol
@@ -1114,15 +1114,15 @@ java.security.spec	PKCS8EncodedKeySpec		private key			algorithm=selected-by-argu
 java.security.spec	PKCS8EncodedKeySpec.getAlgorithm		private key	inspect		algorithm=selected-by-receiver;related_material=private-key;material_format=pkcs8	prefix:PKCS8EncodedKeySpec.
 java.security.spec	PKCS8EncodedKeySpec.getEncoded		private key	inspect		algorithm=selected-by-receiver;related_material=private-key;material_format=pkcs8	prefix:PKCS8EncodedKeySpec.
 java.security.spec	PKCS8EncodedKeySpec.getFormat		private key	inspect		algorithm=selected-by-receiver;related_material=private-key;material_format=pkcs8	prefix:PKCS8EncodedKeySpec.
-java.security.spec	PSSParameterSpec	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-java.security.spec	PSSParameterSpec.DEFAULT	RSASSA-PSS-SHA-1	signature			key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	PSSParameterSpec	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	PSSParameterSpec.DEFAULT	RSASSA-PSS-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
 java.security.spec	PSSParameterSpec.TRAILER_FIELD_BC		library				symbol
-java.security.spec	PSSParameterSpec.getDigestAlgorithm	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	PSSParameterSpec.getMGFAlgorithm	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	PSSParameterSpec.getMGFParameters	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	PSSParameterSpec.getSaltLength	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	PSSParameterSpec.getTrailerField	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	PSSParameterSpec.toString	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.getDigestAlgorithm	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.getMGFAlgorithm	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.getMGFParameters	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.getSaltLength	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.getTrailerField	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
+java.security.spec	PSSParameterSpec.toString	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
 java.security.spec	RSAKeyGenParameterSpec	RSA				key_bits=selected-by-argument:1	symbol
 java.security.spec	RSAKeyGenParameterSpec.F0	RSA				key_bits=set-elsewhere	symbol
 java.security.spec	RSAKeyGenParameterSpec.F4	RSA				key_bits=set-elsewhere	symbol
@@ -1394,7 +1394,7 @@ javax.crypto.spec	ChaCha20ParameterSpec	ChaCha20	nonce		256	related_material=non
 javax.crypto.spec	ChaCha20ParameterSpec.getCounter	ChaCha20		inspect	256		symbol
 javax.crypto.spec	ChaCha20ParameterSpec.getNonce	ChaCha20	nonce	inspect	256	related_material=nonce	symbol
 javax.crypto.spec	DESKeySpec	DES	secret key		56	related_material=secret-key	symbol
-javax.crypto.spec	DESKeySpec.DES_KEY_LEN	DES	block cipher	inspect	56		symbol
+javax.crypto.spec	DESKeySpec.DES_KEY_LEN	DES	block cipher	inspect	56	primitive=block-cipher	symbol
 javax.crypto.spec	DESKeySpec.getKey	DES	secret key	inspect	56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.isParityAdjusted	DES	secret key	validate	56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.isWeak	DES	secret key	validate	56	related_material=secret-key	symbol
@@ -1420,44 +1420,44 @@ javax.crypto.spec	DHPublicKeySpec.getY	FFDH	public key	inspect		key_bits=selecte
 javax.crypto.spec	GCMParameterSpec		nonce			related_material=nonce	symbol
 javax.crypto.spec	GCMParameterSpec.getIV		nonce	inspect		related_material=nonce	symbol
 javax.crypto.spec	GCMParameterSpec.getTLen		tag	inspect		related_material=tag	symbol
-javax.crypto.spec	HKDFParameterSpec	HKDF	KDF			hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.Builder	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Builder.addIKM	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Builder.addSalt	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Builder.extractOnly	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Builder.thenExpand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.Builder	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.Expand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.Extract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.ExtractThenExpand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.expandOnly	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.info	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.Expand.length	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.Expand.ofExtract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Expand.prk	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.Extract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.Builder	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.Expand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.Extract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.ExtractThenExpand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.expandOnly	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.ikms	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.Extract.ofExtract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.Extract.salts	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Builder	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Expand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Extract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ExtractThenExpand	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.expandOnly	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ikms	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.info	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.length	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ofExtract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.salts	HKDF	KDF	inspect		hash=set-elsewhere	symbol
-javax.crypto.spec	HKDFParameterSpec.expandOnly	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
-javax.crypto.spec	HKDFParameterSpec.ofExtract	HKDF	KDF			hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec	HKDF	KDF			primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.Builder	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Builder.addIKM	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Builder.addSalt	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Builder.extractOnly	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Builder.thenExpand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.Builder	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.Expand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.Extract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.ExtractThenExpand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.expandOnly	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.info	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.Expand.length	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.Expand.ofExtract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Expand.prk	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.Extract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.Builder	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.Expand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.Extract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.ExtractThenExpand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.expandOnly	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.ikms	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.Extract.ofExtract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.Extract.salts	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Builder	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Expand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.Extract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ExtractThenExpand	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.expandOnly	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ikms	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.info	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.length	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.ofExtract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ExtractThenExpand.salts	HKDF	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
+javax.crypto.spec	HKDFParameterSpec.expandOnly	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
+javax.crypto.spec	HKDFParameterSpec.ofExtract	HKDF	KDF			primitive=kdf;hash=set-elsewhere	prefix:HKDFParameterSpec.
 javax.crypto.spec	IvParameterSpec		IV			related_material=initialization-vector	symbol
 javax.crypto.spec	IvParameterSpec.getIV		IV	inspect		related_material=initialization-vector	symbol
 javax.crypto.spec	OAEPParameterSpec	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;hash=selected-by-argument:1	symbol
@@ -1868,13 +1868,13 @@ java.security	Signature.getInstance #1 table jca-signatures		signature			primiti
 java.security.cert	CertPathBuilder.getInstance #1 table jca-cert-paths		certificate			algorithm=runtime-value	symbol
 java.security.cert	CertPathValidator.getInstance #1 table jca-cert-paths		certificate			algorithm=runtime-value	symbol
 java.security.cert	CertificateFactory.getInstance #1 table jca-certificate-factories		certificate			algorithm=runtime-value;material_format=selected-by-argument:1	symbol
-java.security.interfaces	DSAKeyPairGenerator.initialize #1 integer → key_bits	DSA	signature	configure		key_bits=selected-by-argument:1	symbol
+java.security.interfaces	DSAKeyPairGenerator.initialize #1 integer → key_bits	DSA	signature	configure		primitive=signature;key_bits=selected-by-argument:1	symbol
 java.security.spec	DSAGenParameterSpec #1 integer → key_bits	DSA	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	ECGenParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	MGF1ParameterSpec #1 table jca-digest-hashes	RSAES-OAEP or RSASSA-PSS				key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 java.security.spec	NamedParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	PKCS8EncodedKeySpec #2 table jca-key-algorithm-names		private key			algorithm=selected-by-argument:2;related_material=private-key;material_format=pkcs8	symbol
-java.security.spec	PSSParameterSpec #1 table jca-digest-hashes	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	PSSParameterSpec #1 table jca-digest-hashes	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 java.security.spec	RSAKeyGenParameterSpec #1 integer → key_bits	RSA				key_bits=selected-by-argument:1	symbol
 java.security.spec	X509EncodedKeySpec #2 table jca-key-algorithm-names		public key			algorithm=selected-by-argument:2;related_material=public-key;material_format=spki	symbol
 javax.crypto	Cipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol

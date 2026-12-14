@@ -6,6 +6,7 @@
             "version": "5.2.0",
             "symbols": {
                 "AES.CMAC": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -44,6 +45,7 @@
                     "operation": "inspect"
                 },
                 "AES.CMAC.finalize": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -51,6 +53,7 @@
                     "operation": "authenticate"
                 },
                 "AES.CMAC.update": {
+                    "primitive": "mac",
                     "algorithm": "AES-CMAC",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -58,6 +61,7 @@
                     "operation": "authenticate"
                 },
                 "AES.GCM._SIV": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "note": "namespace of AES-GCM-SIV"
                 },
@@ -111,6 +115,7 @@
                     "operation": "inspect"
                 },
                 "AES.GCM._SIV.open": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -119,6 +124,7 @@
                     "operation": "decrypt"
                 },
                 "AES.GCM._SIV.seal": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM-SIV",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -127,6 +133,7 @@
                     "operation": "encrypt"
                 },
                 "AES.GCM._open": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -136,6 +143,7 @@
                     "note": "reads into a buffer"
                 },
                 "AES.GCM._seal": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -145,6 +153,7 @@
                     "note": "writes the tag and ciphertext into buffers"
                 },
                 "AES._CBC": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "note": "namespace of AES-CBC"
                 },
@@ -160,6 +169,7 @@
                     "operation": "inspect"
                 },
                 "AES._CBC.decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -173,6 +183,7 @@
                     "note": "UNSURE: PKCS #7 padding unless argument 4 (noPadding:) is true; a Bool is not read"
                 },
                 "AES._CBC.encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CBC",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -186,6 +197,7 @@
                     "note": "UNSURE: PKCS #7 padding unless argument 4 (noPadding:) is true; a Bool is not read"
                 },
                 "AES._CFB": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "note": "namespace of AES-CFB"
                 },
@@ -195,6 +207,7 @@
                     "algorithm": "AES-CFB"
                 },
                 "AES._CFB.decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -203,6 +216,7 @@
                     "operation": "decrypt"
                 },
                 "AES._CFB.encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CFB",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -211,6 +225,7 @@
                     "operation": "encrypt"
                 },
                 "AES._CTR": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "note": "namespace of AES-CTR"
                 },
@@ -220,6 +235,7 @@
                     "algorithm": "AES-CTR"
                 },
                 "AES._CTR.decrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -228,6 +244,7 @@
                     "operation": "decrypt"
                 },
                 "AES._CTR.encrypt": {
+                    "primitive": "block-cipher",
                     "algorithm": "AES-CTR",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -476,6 +493,7 @@
                     "material_format": "pkcs8"
                 },
                 "P256._ARCV1": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "note": "namespace of Anonymous Rate-Limited Credentials"
@@ -488,6 +506,7 @@
                     "note": "an anonymous credential held by the client"
                 },
                 "P256._ARCV1.Credential.makePresentation": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "operation": "present",
@@ -572,6 +591,7 @@
                     "note": "the issuer's and verifier's secret key; init() generates one, rawRepresentation: parses one"
                 },
                 "P256._ARCV1.PrivateKey.issue": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "operation": "issue",
@@ -593,6 +613,7 @@
                     "material_format": "raw"
                 },
                 "P256._ARCV1.PrivateKey.verify": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "operation": "verify",
@@ -605,12 +626,14 @@
                     "curve": "P-256"
                 },
                 "P256._ARCV1.PublicKey.finalize": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "operation": "finalize",
                     "note": "the client unblinds and checks the issued credential (draft-yun-cfrg-arc)"
                 },
                 "P256._ARCV1.PublicKey.prepareCredentialRequest": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-256",
                     "operation": "blind",
@@ -633,6 +656,7 @@
                     "material_format": "pkcs8"
                 },
                 "P384._ARCV1": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "note": "namespace of Anonymous Rate-Limited Credentials"
@@ -645,6 +669,7 @@
                     "note": "an anonymous credential held by the client"
                 },
                 "P384._ARCV1.Credential.makePresentation": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "operation": "present",
@@ -729,6 +754,7 @@
                     "note": "the issuer's and verifier's secret key; init() generates one, rawRepresentation: parses one"
                 },
                 "P384._ARCV1.PrivateKey.issue": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "operation": "issue",
@@ -750,6 +776,7 @@
                     "material_format": "raw"
                 },
                 "P384._ARCV1.PrivateKey.verify": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "operation": "verify",
@@ -762,12 +789,14 @@
                     "curve": "P-384"
                 },
                 "P384._ARCV1.PublicKey.finalize": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "operation": "finalize",
                     "note": "the client unblinds and checks the issued credential (draft-yun-cfrg-arc)"
                 },
                 "P384._ARCV1.PublicKey.prepareCredentialRequest": {
+                    "primitive": "anonymous-credential",
                     "algorithm": "ARC",
                     "curve": "P-384",
                     "operation": "blind",
@@ -782,6 +811,7 @@
                     "material_format": "raw"
                 },
                 "P384._VOPRF": {
+                    "primitive": "oprf",
                     "algorithm": "VOPRF",
                     "curve": "P-384",
                     "hash": "SHA-384",
@@ -902,6 +932,7 @@
                     "material_format": "pkcs8"
                 },
                 "P384._VOPRF.PrivateKey.evaluate": {
+                    "primitive": "oprf",
                     "algorithm": "VOPRF",
                     "curve": "P-384",
                     "hash": "SHA-384",
@@ -972,6 +1003,7 @@
                     "note": "the initializers parse a key"
                 },
                 "P384._VOPRF.PublicKey.blind": {
+                    "primitive": "oprf",
                     "algorithm": "VOPRF",
                     "curve": "P-384",
                     "hash": "SHA-384",
@@ -1008,6 +1040,7 @@
                     "material_format": "spki"
                 },
                 "P384._VOPRF.PublicKey.finalize": {
+                    "primitive": "oprf",
                     "algorithm": "VOPRF",
                     "curve": "P-384",
                     "hash": "SHA-384",
@@ -1068,21 +1101,26 @@
                     "note": "a field of swift-crypto's internal Schnorr proof type, which code outside the library cannot name"
                 },
                 "SHA512256": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256"
                 },
                 "SHA512256.blockByteCount": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "inspect"
                 },
                 "SHA512256.finalize": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "hash"
                 },
                 "SHA512256.hash": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "hash"
                 },
                 "SHA512256.update": {
+                    "primitive": "hash",
                     "algorithm": "SHA-512-256",
                     "operation": "hash"
                 },
@@ -1130,6 +1168,7 @@
                     "note": "namespace of the RSA types"
                 },
                 "_RSA.BlindSigning": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "note": "namespace of the RSA blind signature types (RFC 9474)"
@@ -1186,23 +1225,28 @@
                     "note": "UNSURE: a value the blind signature protocol passes between its steps"
                 },
                 "_RSA.BlindSigning.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
@@ -1228,23 +1272,28 @@
                     "note": "keySize: and unsafeKeySize: (arguments 8 and 11, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one; every Parameters variant uses SHA-384"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
@@ -1336,23 +1385,28 @@
                     "note": "pemRepresentation:, derRepresentation: and n:e: parse a key; every Parameters variant uses SHA-384"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384"
                 },
@@ -1387,6 +1441,7 @@
                     "operation": "inspect"
                 },
                 "_RSA.BlindSigning.PublicKey.blind": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "key_bits": {
@@ -1407,6 +1462,7 @@
                     "material_format": "spki"
                 },
                 "_RSA.BlindSigning.PublicKey.finalize": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "key_bits": {
@@ -1482,6 +1538,7 @@
                     "note": "PKCS #1 RSAPublicKey"
                 },
                 "_RSA.BlindSigning.PublicKey.prepare": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "key_bits": {
@@ -1491,6 +1548,7 @@
                     "note": "prepares the message for blinding (RFC 9474, Prepare)"
                 },
                 "_RSA.Encryption": {
+                    "primitive": "public-key-encryption",
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSAES-PKCS1"
@@ -1498,6 +1556,7 @@
                     "note": "namespace of the RSA encryption types"
                 },
                 "_RSA.Encryption.Padding": {
+                    "primitive": "public-key-encryption",
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSAES-PKCS1"
@@ -1505,16 +1564,19 @@
                     "note": "the padding of RSA encryption; its constants name the scheme"
                 },
                 "_RSA.Encryption.Padding.PKCS1_OAEP": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": "SHA-1",
                     "note": "OAEP with SHA-1 and MGF1-SHA-1"
                 },
                 "_RSA.Encryption.Padding.PKCS1_OAEP_SHA256": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
                     "hash": "SHA-256",
                     "note": "OAEP with SHA-256 and MGF1-SHA-256"
                 },
                 "_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "RSAES-PKCS1"
                 },
                 "_RSA.Encryption.PrivateKey": {
@@ -1735,6 +1797,7 @@
                     "note": "PKCS #1 RSAPublicKey"
                 },
                 "_RSA.Signing": {
+                    "primitive": "signature",
                     "algorithm": [
                         "RSASSA-PSS",
                         "RSASSA-PKCS1"
@@ -1774,6 +1837,7 @@
                     "key_bits": 4096
                 },
                 "_RSA.Signing.Padding": {
+                    "primitive": "signature",
                     "algorithm": [
                         "RSASSA-PSS",
                         "RSASSA-PKCS1"
@@ -1781,10 +1845,12 @@
                     "note": "the padding of an RSA signature; its constants name the scheme"
                 },
                 "_RSA.Signing.Padding.PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "note": "PSS with MGF1, salt as long as the digest"
                 },
                 "_RSA.Signing.Padding.insecurePKCS1v1_5": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1"
                 },
                 "_RSA.Signing.PrivateKey": {

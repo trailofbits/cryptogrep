@@ -1,5 +1,5 @@
 CryptoKit	AES	AES				key_bits=set-elsewhere	symbol
-CryptoKit	AES.GCM	AES-GCM	AEAD			key_bits=set-elsewhere	symbol
+CryptoKit	AES.GCM	AES-GCM	AEAD			primitive=aead;key_bits=set-elsewhere	symbol
 CryptoKit	AES.GCM.Nonce	AES-GCM	nonce			related_material=nonce	symbol
 CryptoKit	AES.GCM.Nonce.bytes	AES-GCM	nonce	inspect		related_material=nonce	prefix:AES.GCM.Nonce.
 CryptoKit	AES.GCM.Nonce.count	AES-GCM	nonce	inspect		related_material=nonce	prefix:AES.GCM.Nonce.
@@ -10,12 +10,12 @@ CryptoKit	AES.GCM.SealedBox.ciphertext	AES-GCM	ciphertext	inspect		related_mater
 CryptoKit	AES.GCM.SealedBox.combined	AES-GCM	ciphertext	inspect		related_material=ciphertext	symbol
 CryptoKit	AES.GCM.SealedBox.nonce	AES-GCM	nonce	inspect		related_material=nonce	symbol
 CryptoKit	AES.GCM.SealedBox.tag	AES-GCM	tag	inspect		related_material=tag	symbol
-CryptoKit	AES.GCM.open	AES-GCM	AEAD	decrypt		key_bits=selected-by-argument:2	symbol
-CryptoKit	AES.GCM.seal	AES-GCM	AEAD	encrypt		key_bits=selected-by-argument:2	symbol
-CryptoKit	AES.KeyWrap	AES-KW	key wrap			key_bits=set-elsewhere	symbol
-CryptoKit	AES.KeyWrap.unwrap	AES-KW	key wrap	unwrap-key		key_bits=selected-by-argument:2	symbol
-CryptoKit	AES.KeyWrap.wrap	AES-KW	key wrap	wrap-key		key_bits=selected-by-argument:2	symbol
-CryptoKit	ChaChaPoly	ChaCha20-Poly1305	AEAD		256		symbol
+CryptoKit	AES.GCM.open	AES-GCM	AEAD	decrypt		primitive=aead;key_bits=selected-by-argument:2	symbol
+CryptoKit	AES.GCM.seal	AES-GCM	AEAD	encrypt		primitive=aead;key_bits=selected-by-argument:2	symbol
+CryptoKit	AES.KeyWrap	AES-KW	key wrap			primitive=key-wrap;key_bits=set-elsewhere	symbol
+CryptoKit	AES.KeyWrap.unwrap	AES-KW	key wrap	unwrap-key		primitive=key-wrap;key_bits=selected-by-argument:2	symbol
+CryptoKit	AES.KeyWrap.wrap	AES-KW	key wrap	wrap-key		primitive=key-wrap;key_bits=selected-by-argument:2	symbol
+CryptoKit	ChaChaPoly	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 CryptoKit	ChaChaPoly.Nonce	ChaCha20-Poly1305	nonce		256	related_material=nonce	symbol
 CryptoKit	ChaChaPoly.Nonce.bytes	ChaCha20-Poly1305	nonce	inspect	256	related_material=nonce	symbol
 CryptoKit	ChaChaPoly.Nonce.count	ChaCha20-Poly1305	nonce	inspect	256	related_material=nonce	symbol
@@ -26,8 +26,8 @@ CryptoKit	ChaChaPoly.SealedBox.ciphertext	ChaCha20-Poly1305	ciphertext	inspect	2
 CryptoKit	ChaChaPoly.SealedBox.combined	ChaCha20-Poly1305	ciphertext	inspect	256	related_material=ciphertext	symbol
 CryptoKit	ChaChaPoly.SealedBox.nonce	ChaCha20-Poly1305	nonce	inspect	256	related_material=nonce	symbol
 CryptoKit	ChaChaPoly.SealedBox.tag	ChaCha20-Poly1305	tag	inspect	256	related_material=tag	symbol
-CryptoKit	ChaChaPoly.open	ChaCha20-Poly1305	AEAD	decrypt	256		symbol
-CryptoKit	ChaChaPoly.seal	ChaCha20-Poly1305	AEAD	encrypt	256		symbol
+CryptoKit	ChaChaPoly.open	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+CryptoKit	ChaChaPoly.seal	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
 CryptoKit	CorecryptoCurveType		domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 CryptoKit	CryptoKitASN1Error		library				symbol
 CryptoKit	CryptoKitASN1Error.hash		library				prefix:CryptoKitASN1Error.
@@ -51,7 +51,7 @@ CryptoKit	CryptoKitError.underlyingCoreCryptoError		library				prefix:CryptoKitE
 CryptoKit	CryptoKitError.unwrapFailure		library				prefix:CryptoKitError.
 CryptoKit	CryptoKitError.wrapFailure		library				prefix:CryptoKitError.
 CryptoKit	Curve25519	Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
-CryptoKit	Curve25519.KeyAgreement	X25519	key agreement		128		symbol
+CryptoKit	Curve25519.KeyAgreement	X25519	key agreement		128	primitive=key-agreement	symbol
 CryptoKit	Curve25519.KeyAgreement.PrivateKey	X25519	private key		128	related_material=private-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PrivateKey.PublicKey	X25519	public key		128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PrivateKey.PublicKey.EphemeralPrivateKey	X25519	private key		128	related_material=private-key	symbol
@@ -60,21 +60,21 @@ CryptoKit	Curve25519.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation	X25519
 CryptoKit	Curve25519.KeyAgreement.PrivateKey.PublicKey.rawRepresentation	X25519	public key	serialize	128	related_material=public-key;material_format=raw	symbol
 CryptoKit	Curve25519.KeyAgreement.PrivateKey.publicKey	X25519	public key	inspect	128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PrivateKey.rawRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
-CryptoKit	Curve25519.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128		symbol
+CryptoKit	Curve25519.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey	X25519	public key		128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey	X25519	private key		128	related_material=private-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.PublicKey	X25519	public key		128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey	X25519	public key	inspect	128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
-CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128		symbol
+CryptoKit	Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey	X25519	private key		128	related_material=private-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.PublicKey	X25519	public key		128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey	X25519	public key	inspect	128	related_material=public-key	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
-CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128		symbol
+CryptoKit	Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.hpkeRepresentation	X25519	public key	serialize	128	related_material=public-key;material_format=raw	symbol
 CryptoKit	Curve25519.KeyAgreement.PublicKey.rawRepresentation	X25519	public key	serialize	128	related_material=public-key;material_format=raw	symbol
-CryptoKit	Curve25519.Signing	Ed25519	signature		128		symbol
+CryptoKit	Curve25519.Signing	Ed25519	signature		128	primitive=signature	symbol
 CryptoKit	Curve25519.Signing.PrivateKey	Ed25519	private key		128	related_material=private-key	symbol
 CryptoKit	Curve25519.Signing.PrivateKey.publicKey	Ed25519	public key	inspect	128	related_material=public-key	symbol
 CryptoKit	Curve25519.Signing.PrivateKey.rawRepresentation	Ed25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
@@ -89,11 +89,11 @@ CryptoKit	Digest		digest			algorithm=set-elsewhere;related_material=digest	symbo
 CryptoKit	Digest.byteCount		digest	inspect		algorithm=selected-by-receiver;related_material=digest	prefix:Digest.
 CryptoKit	Digest.description		digest	inspect		algorithm=selected-by-receiver;related_material=digest	prefix:Digest.
 CryptoKit	Digest.makeIterator		digest	inspect		algorithm=selected-by-receiver;related_material=digest	prefix:Digest.
-CryptoKit	HKDF	HKDF	KDF			hash=selected-by-type-argument:1	symbol
-CryptoKit	HKDF.deriveKey	HKDF	KDF	derive-key		key_bits=selected-by-argument:4;hash=selected-by-type-argument:1	symbol
-CryptoKit	HKDF.expand	HKDF	KDF	derive-key		key_bits=selected-by-argument:3;hash=selected-by-type-argument:1	symbol
-CryptoKit	HKDF.extract	HKDF	KDF	derive-key		hash=selected-by-type-argument:1	symbol
-CryptoKit	HMAC	HMAC	MAC	authenticate		hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF	HKDF	KDF			primitive=kdf;hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF.deriveKey	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF.expand	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF.extract	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-type-argument:1	symbol
+CryptoKit	HMAC	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-type-argument:1	symbol
 CryptoKit	HMAC.Key	HMAC	secret key			hash=selected-by-type-argument:1;related_material=secret-key	symbol
 CryptoKit	HMAC.Key.bitCount	HMAC	secret key	inspect		hash=selected-by-type-argument:1;related_material=secret-key	symbol
 CryptoKit	HMAC.Key.bytes	HMAC	secret key	serialize		hash=selected-by-type-argument:1;related_material=secret-key;material_format=raw	symbol
@@ -105,29 +105,29 @@ CryptoKit	HMAC.MAC.hash		library				symbol
 CryptoKit	HMAC.MAC.hashValue		library				symbol
 CryptoKit	HMAC.MAC.makeIterator	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol
 CryptoKit	HMAC.MAC.withUnsafeBytes	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol
-CryptoKit	HMAC.authenticationCode	HMAC	MAC	authenticate		hash=selected-by-type-argument:1	symbol
-CryptoKit	HMAC.finalize	HMAC	MAC	authenticate		hash=selected-by-type-argument:1	symbol
-CryptoKit	HMAC.isValidAuthenticationCode	HMAC	MAC	verify		hash=selected-by-type-argument:1	symbol
-CryptoKit	HMAC.update	HMAC	MAC	authenticate		hash=selected-by-type-argument:1	symbol
-CryptoKit	HPKE	HPKE	public-key encryption			curve=set-elsewhere;hash=set-elsewhere	symbol
+CryptoKit	HMAC.authenticationCode	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-type-argument:1	symbol
+CryptoKit	HMAC.finalize	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-type-argument:1	symbol
+CryptoKit	HMAC.isValidAuthenticationCode	HMAC	MAC	verify		primitive=mac;hash=selected-by-type-argument:1	symbol
+CryptoKit	HMAC.update	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-type-argument:1	symbol
+CryptoKit	HPKE	HPKE	public-key encryption			primitive=public-key-encryption;curve=set-elsewhere;hash=set-elsewhere	symbol
 CryptoKit	HPKE.AEAD		AEAD			primitive=aead;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.AEAD.AES_GCM_128	AES-128-GCM	AEAD		128	key_bits=128	symbol
-CryptoKit	HPKE.AEAD.AES_GCM_256	AES-256-GCM	AEAD		256	key_bits=256	symbol
+CryptoKit	HPKE.AEAD.AES_GCM_128	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+CryptoKit	HPKE.AEAD.AES_GCM_256	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
 CryptoKit	HPKE.AEAD.allCases		library				symbol
-CryptoKit	HPKE.AEAD.chaChaPoly	ChaCha20-Poly1305	AEAD		256		symbol
-CryptoKit	HPKE.AEAD.exportOnly	HPKE	public-key encryption			curve=set-elsewhere;hash=set-elsewhere	symbol
+CryptoKit	HPKE.AEAD.chaChaPoly	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+CryptoKit	HPKE.AEAD.exportOnly	HPKE	public-key encryption			primitive=public-key-encryption;curve=set-elsewhere;hash=set-elsewhere	symbol
 CryptoKit	HPKE.AEAD.hash		library				symbol
 CryptoKit	HPKE.AEAD.hashValue		library				symbol
 CryptoKit	HPKE.Ciphersuite					algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-CryptoKit	HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly	HPKE-Curve25519-SHA-256	public-key encryption		128	curve=Curve25519;hash=SHA-256	symbol
-CryptoKit	HPKE.Ciphersuite.P256_SHA256_AES_GCM_256	HPKE-P-256-SHA-256	public-key encryption		128	curve=P-256;hash=SHA-256	symbol
-CryptoKit	HPKE.Ciphersuite.P384_SHA384_AES_GCM_256	HPKE-P-384-SHA-384	public-key encryption		192	curve=P-384;hash=SHA-384	symbol
-CryptoKit	HPKE.Ciphersuite.P521_SHA512_AES_GCM_256	HPKE-P-521-SHA-512	public-key encryption		256	curve=P-521;hash=SHA-512	symbol
+CryptoKit	HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly	HPKE-Curve25519-SHA-256	public-key encryption		128	primitive=public-key-encryption;curve=Curve25519;hash=SHA-256	symbol
+CryptoKit	HPKE.Ciphersuite.P256_SHA256_AES_GCM_256	HPKE-P-256-SHA-256	public-key encryption		128	primitive=public-key-encryption;curve=P-256;hash=SHA-256	symbol
+CryptoKit	HPKE.Ciphersuite.P384_SHA384_AES_GCM_256	HPKE-P-384-SHA-384	public-key encryption		192	primitive=public-key-encryption;curve=P-384;hash=SHA-384	symbol
+CryptoKit	HPKE.Ciphersuite.P521_SHA512_AES_GCM_256	HPKE-P-521-SHA-512	public-key encryption		256	primitive=public-key-encryption;curve=P-521;hash=SHA-512	symbol
 CryptoKit	HPKE.Ciphersuite.XWingMLKEM768X25519_SHA256_AES_GCM_256	X-Wing					symbol
 CryptoKit	HPKE.Ciphersuite.aead		AEAD	inspect		primitive=aead;algorithm=selected-by-receiver	symbol
 CryptoKit	HPKE.Ciphersuite.kdf		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
 CryptoKit	HPKE.Ciphersuite.kem		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.DHKEM	DHKEM	KEM			curve=set-elsewhere;hash=set-elsewhere	symbol
+CryptoKit	HPKE.DHKEM	DHKEM	KEM			primitive=kem;curve=set-elsewhere;hash=set-elsewhere	symbol
 CryptoKit	HPKE.Errors		library				symbol
 CryptoKit	HPKE.Errors.ciphertextTooShort		library				symbol
 CryptoKit	HPKE.Errors.expectedPSK		library				symbol
@@ -140,17 +140,17 @@ CryptoKit	HPKE.Errors.inconsistentParameters		library				symbol
 CryptoKit	HPKE.Errors.outOfRangeSequenceNumber		library				symbol
 CryptoKit	HPKE.Errors.unexpectedPSK		library				symbol
 CryptoKit	HPKE.KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.KDF.HKDF_SHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-CryptoKit	HPKE.KDF.HKDF_SHA384	HKDF-SHA-384	KDF			hash=SHA-384	symbol
-CryptoKit	HPKE.KDF.HKDF_SHA512	HKDF-SHA-512	KDF			hash=SHA-512	symbol
+CryptoKit	HPKE.KDF.HKDF_SHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+CryptoKit	HPKE.KDF.HKDF_SHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+CryptoKit	HPKE.KDF.HKDF_SHA512	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 CryptoKit	HPKE.KDF.allCases		library				symbol
 CryptoKit	HPKE.KDF.hash		library				symbol
 CryptoKit	HPKE.KDF.hashValue		library				symbol
 CryptoKit	HPKE.KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.KEM.Curve25519_HKDF_SHA256	DHKEM-Curve25519-SHA-256	KEM		128	curve=Curve25519;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	curve=P-256;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	curve=P-384;hash=SHA-384	symbol
-CryptoKit	HPKE.KEM.P521_HKDF_SHA512	DHKEM-P-521-SHA-512	KEM		256	curve=P-521;hash=SHA-512	symbol
+CryptoKit	HPKE.KEM.Curve25519_HKDF_SHA256	DHKEM-Curve25519-SHA-256	KEM		128	primitive=kem;curve=Curve25519;hash=SHA-256	symbol
+CryptoKit	HPKE.KEM.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	primitive=kem;curve=P-256;hash=SHA-256	symbol
+CryptoKit	HPKE.KEM.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	primitive=kem;curve=P-384;hash=SHA-384	symbol
+CryptoKit	HPKE.KEM.P521_HKDF_SHA512	DHKEM-P-521-SHA-512	KEM		256	primitive=kem;curve=P-521;hash=SHA-512	symbol
 CryptoKit	HPKE.KEM.XWingMLKEM768X25519	X-Wing					symbol
 CryptoKit	HPKE.KEM.allCases		library				symbol
 CryptoKit	HPKE.KEM.hash		library				symbol
@@ -196,7 +196,7 @@ CryptoKit	HashedAuthenticationCode.hashValue		library				symbol
 CryptoKit	HashedAuthenticationCode.makeIterator	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol
 CryptoKit	HashedAuthenticationCode.withUnsafeBytes	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol
 CryptoKit	Insecure		library				symbol
-CryptoKit	Insecure.MD5	MD5	hash				symbol
+CryptoKit	Insecure.MD5	MD5	hash			primitive=hash	symbol
 CryptoKit	Insecure.MD5.Digest	MD5	digest			related_material=digest	symbol
 CryptoKit	Insecure.MD5.Digest.byteCount	MD5	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.MD5.Digest.description	MD5	digest	inspect		related_material=digest	symbol
@@ -204,11 +204,11 @@ CryptoKit	Insecure.MD5.Digest.hash		library				symbol
 CryptoKit	Insecure.MD5.Digest.hashValue		library				symbol
 CryptoKit	Insecure.MD5.Digest.makeIterator	MD5	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.MD5.Digest.withUnsafeBytes	MD5	digest	inspect		related_material=digest	symbol
-CryptoKit	Insecure.MD5.blockByteCount	MD5	hash	inspect			symbol
-CryptoKit	Insecure.MD5.byteCount	MD5	hash	inspect			symbol
-CryptoKit	Insecure.MD5.finalize	MD5	hash	hash			symbol
-CryptoKit	Insecure.MD5.hash	MD5	hash	hash			symbol
-CryptoKit	Insecure.MD5.update	MD5	hash	hash			symbol
+CryptoKit	Insecure.MD5.blockByteCount	MD5	hash	inspect		primitive=hash	symbol
+CryptoKit	Insecure.MD5.byteCount	MD5	hash	inspect		primitive=hash	symbol
+CryptoKit	Insecure.MD5.finalize	MD5	hash	hash		primitive=hash	symbol
+CryptoKit	Insecure.MD5.hash	MD5	hash	hash		primitive=hash	symbol
+CryptoKit	Insecure.MD5.update	MD5	hash	hash		primitive=hash	symbol
 CryptoKit	Insecure.MD5Digest	MD5	digest			related_material=digest	symbol
 CryptoKit	Insecure.MD5Digest.byteCount	MD5	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.MD5Digest.description	MD5	digest	inspect		related_material=digest	symbol
@@ -216,7 +216,7 @@ CryptoKit	Insecure.MD5Digest.hash		library				symbol
 CryptoKit	Insecure.MD5Digest.hashValue		library				symbol
 CryptoKit	Insecure.MD5Digest.makeIterator	MD5	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.MD5Digest.withUnsafeBytes	MD5	digest	inspect		related_material=digest	symbol
-CryptoKit	Insecure.SHA1	SHA-1	hash				symbol
+CryptoKit	Insecure.SHA1	SHA-1	hash			primitive=hash	symbol
 CryptoKit	Insecure.SHA1.Digest	SHA-1	digest			related_material=digest	symbol
 CryptoKit	Insecure.SHA1.Digest.byteCount	SHA-1	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.SHA1.Digest.description	SHA-1	digest	inspect		related_material=digest	symbol
@@ -224,11 +224,11 @@ CryptoKit	Insecure.SHA1.Digest.hash		library				symbol
 CryptoKit	Insecure.SHA1.Digest.hashValue		library				symbol
 CryptoKit	Insecure.SHA1.Digest.makeIterator	SHA-1	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.SHA1.Digest.withUnsafeBytes	SHA-1	digest	inspect		related_material=digest	symbol
-CryptoKit	Insecure.SHA1.blockByteCount	SHA-1	hash	inspect			symbol
-CryptoKit	Insecure.SHA1.byteCount	SHA-1	hash	inspect			symbol
-CryptoKit	Insecure.SHA1.finalize	SHA-1	hash	hash			symbol
-CryptoKit	Insecure.SHA1.hash	SHA-1	hash	hash			symbol
-CryptoKit	Insecure.SHA1.update	SHA-1	hash	hash			symbol
+CryptoKit	Insecure.SHA1.blockByteCount	SHA-1	hash	inspect		primitive=hash	symbol
+CryptoKit	Insecure.SHA1.byteCount	SHA-1	hash	inspect		primitive=hash	symbol
+CryptoKit	Insecure.SHA1.finalize	SHA-1	hash	hash		primitive=hash	symbol
+CryptoKit	Insecure.SHA1.hash	SHA-1	hash	hash		primitive=hash	symbol
+CryptoKit	Insecure.SHA1.update	SHA-1	hash	hash		primitive=hash	symbol
 CryptoKit	Insecure.SHA1Digest	SHA-1	digest			related_material=digest	symbol
 CryptoKit	Insecure.SHA1Digest.byteCount	SHA-1	digest	inspect		related_material=digest	symbol
 CryptoKit	Insecure.SHA1Digest.description	SHA-1	digest	inspect		related_material=digest	symbol
@@ -255,7 +255,7 @@ CryptoKit	KEMPrivateKey.generate		private key	generate-key		algorithm=selected-b
 CryptoKit	KEMPrivateKey.publicKey		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 CryptoKit	KEMPublicKey		public key			algorithm=set-elsewhere;related_material=public-key	symbol
 CryptoKit	KEMPublicKey.encapsulate		KEM	encapsulate		primitive=kem;algorithm=selected-by-receiver	symbol
-CryptoKit	MLDSA65	ML-DSA-65	signature		192		symbol
+CryptoKit	MLDSA65	ML-DSA-65	signature		192	primitive=signature	symbol
 CryptoKit	MLDSA65.PrivateKey	ML-DSA-65	private key		192	related_material=private-key	symbol
 CryptoKit	MLDSA65.PrivateKey.integrityCheckedRepresentation	ML-DSA-65	private key	serialize	192	related_material=private-key	symbol
 CryptoKit	MLDSA65.PrivateKey.publicKey	ML-DSA-65	public key	inspect	192	related_material=public-key	symbol
@@ -264,7 +264,7 @@ CryptoKit	MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192	primitive=si
 CryptoKit	MLDSA65.PublicKey	ML-DSA-65	public key		192	related_material=public-key	symbol
 CryptoKit	MLDSA65.PublicKey.isValidSignature	ML-DSA-65	signature	verify	192	primitive=signature	symbol
 CryptoKit	MLDSA65.PublicKey.rawRepresentation	ML-DSA-65	public key	serialize	192	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLDSA87	ML-DSA-87	signature		256		symbol
+CryptoKit	MLDSA87	ML-DSA-87	signature		256	primitive=signature	symbol
 CryptoKit	MLDSA87.PrivateKey	ML-DSA-87	private key		256	related_material=private-key	symbol
 CryptoKit	MLDSA87.PrivateKey.integrityCheckedRepresentation	ML-DSA-87	private key	serialize	256	related_material=private-key	symbol
 CryptoKit	MLDSA87.PrivateKey.publicKey	ML-DSA-87	public key	inspect	256	related_material=public-key	symbol
@@ -273,52 +273,52 @@ CryptoKit	MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256	primitive=si
 CryptoKit	MLDSA87.PublicKey	ML-DSA-87	public key		256	related_material=public-key	symbol
 CryptoKit	MLDSA87.PublicKey.isValidSignature	ML-DSA-87	signature	verify	256	primitive=signature	symbol
 CryptoKit	MLDSA87.PublicKey.rawRepresentation	ML-DSA-87	public key	serialize	256	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM1024	ML-KEM-1024	KEM		256		symbol
+CryptoKit	MLKEM1024	ML-KEM-1024	KEM		256	primitive=kem	symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey	ML-KEM-1024	private key		256	related_material=private-key	symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey.PublicKey	ML-KEM-1024	public key		256	related_material=public-key	symbol
-CryptoKit	MLKEM1024.OneTimePrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256		symbol
+CryptoKit	MLKEM1024.OneTimePrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256	primitive=kem	symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey.PublicKey.rawRepresentation	ML-KEM-1024	public key	serialize	256	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM1024.OneTimePrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256		symbol
+CryptoKit	MLKEM1024.OneTimePrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256	primitive=kem	symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey.generate	ML-KEM-1024	private key	generate-key	256	related_material=private-key	symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey.publicKey	ML-KEM-1024	public key	inspect	256	related_material=public-key	symbol
 CryptoKit	MLKEM1024.PrivateKey	ML-KEM-1024	private key		256	related_material=private-key	symbol
 CryptoKit	MLKEM1024.PrivateKey.PublicKey	ML-KEM-1024	public key		256	related_material=public-key	symbol
-CryptoKit	MLKEM1024.PrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256		symbol
+CryptoKit	MLKEM1024.PrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256	primitive=kem	symbol
 CryptoKit	MLKEM1024.PrivateKey.PublicKey.rawRepresentation	ML-KEM-1024	public key	serialize	256	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM1024.PrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256		symbol
+CryptoKit	MLKEM1024.PrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256	primitive=kem	symbol
 CryptoKit	MLKEM1024.PrivateKey.generate	ML-KEM-1024	private key	generate-key	256	related_material=private-key	symbol
 CryptoKit	MLKEM1024.PrivateKey.integrityCheckedRepresentation	ML-KEM-1024	private key	serialize	256	related_material=private-key	symbol
 CryptoKit	MLKEM1024.PrivateKey.publicKey	ML-KEM-1024	public key	inspect	256	related_material=public-key	symbol
 CryptoKit	MLKEM1024.PrivateKey.seedRepresentation	ML-KEM-1024	seed	serialize	256	related_material=seed;material_format=raw	symbol
 CryptoKit	MLKEM1024.PublicKey	ML-KEM-1024	public key		256	related_material=public-key	symbol
-CryptoKit	MLKEM1024.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256		symbol
+CryptoKit	MLKEM1024.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256	primitive=kem	symbol
 CryptoKit	MLKEM1024.PublicKey.rawRepresentation	ML-KEM-1024	public key	serialize	256	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM768	ML-KEM-768	KEM		192		symbol
+CryptoKit	MLKEM768	ML-KEM-768	KEM		192	primitive=kem	symbol
 CryptoKit	MLKEM768.OneTimePrivateKey	ML-KEM-768	private key		192	related_material=private-key	symbol
 CryptoKit	MLKEM768.OneTimePrivateKey.PublicKey	ML-KEM-768	public key		192	related_material=public-key	symbol
-CryptoKit	MLKEM768.OneTimePrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192		symbol
+CryptoKit	MLKEM768.OneTimePrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
 CryptoKit	MLKEM768.OneTimePrivateKey.PublicKey.rawRepresentation	ML-KEM-768	public key	serialize	192	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM768.OneTimePrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192		symbol
+CryptoKit	MLKEM768.OneTimePrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192	primitive=kem	symbol
 CryptoKit	MLKEM768.OneTimePrivateKey.generate	ML-KEM-768	private key	generate-key	192	related_material=private-key	symbol
 CryptoKit	MLKEM768.OneTimePrivateKey.publicKey	ML-KEM-768	public key	inspect	192	related_material=public-key	symbol
 CryptoKit	MLKEM768.PrivateKey	ML-KEM-768	private key		192	related_material=private-key	symbol
 CryptoKit	MLKEM768.PrivateKey.PublicKey	ML-KEM-768	public key		192	related_material=public-key	symbol
-CryptoKit	MLKEM768.PrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192		symbol
+CryptoKit	MLKEM768.PrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
 CryptoKit	MLKEM768.PrivateKey.PublicKey.rawRepresentation	ML-KEM-768	public key	serialize	192	related_material=public-key;material_format=raw	symbol
-CryptoKit	MLKEM768.PrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192		symbol
+CryptoKit	MLKEM768.PrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192	primitive=kem	symbol
 CryptoKit	MLKEM768.PrivateKey.generate	ML-KEM-768	private key	generate-key	192	related_material=private-key	symbol
 CryptoKit	MLKEM768.PrivateKey.integrityCheckedRepresentation	ML-KEM-768	private key	serialize	192	related_material=private-key	symbol
 CryptoKit	MLKEM768.PrivateKey.publicKey	ML-KEM-768	public key	inspect	192	related_material=public-key	symbol
 CryptoKit	MLKEM768.PrivateKey.seedRepresentation	ML-KEM-768	seed	serialize	192	related_material=seed;material_format=raw	symbol
 CryptoKit	MLKEM768.PublicKey	ML-KEM-768	public key		192	related_material=public-key	symbol
-CryptoKit	MLKEM768.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192		symbol
+CryptoKit	MLKEM768.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
 CryptoKit	MLKEM768.PublicKey.rawRepresentation	ML-KEM-768	public key	serialize	192	related_material=public-key;material_format=raw	symbol
 CryptoKit	MessageAuthenticationCode		tag			algorithm=set-elsewhere;related_material=tag	symbol
 CryptoKit	MessageAuthenticationCode.byteCount		tag	inspect		algorithm=selected-by-receiver;related_material=tag	prefix:MessageAuthenticationCode.
 CryptoKit	MessageAuthenticationCode.description		tag	inspect		algorithm=selected-by-receiver;related_material=tag	prefix:MessageAuthenticationCode.
 CryptoKit	MessageAuthenticationCode.makeIterator		tag	inspect		algorithm=selected-by-receiver;related_material=tag	prefix:MessageAuthenticationCode.
 CryptoKit	P256	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-CryptoKit	P256.KeyAgreement	ECDH-P-256	key agreement		128	curve=P-256	symbol
+CryptoKit	P256.KeyAgreement	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey.PublicKey	ECDH-P-256	public key		128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey.PublicKey.EphemeralPrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
@@ -334,7 +334,7 @@ CryptoKit	P256.KeyAgreement.PrivateKey.derRepresentation	ECDH-P-256	private key	
 CryptoKit	P256.KeyAgreement.PrivateKey.pemRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pem	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey.publicKey	ECDH-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey.rawRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
-CryptoKit	P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	curve=P-256	symbol
+CryptoKit	P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	primitive=key-agreement;curve=P-256	symbol
 CryptoKit	P256.KeyAgreement.PrivateKey.x963Representation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
 CryptoKit	P256.KeyAgreement.PublicKey	ECDH-P-256	public key		128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
@@ -343,7 +343,7 @@ CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation	ECDH
 CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pem	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey	ECDH-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
-CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	curve=P-256	symbol
+CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	primitive=key-agreement;curve=P-256	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.PublicKey	ECDH-P-256	public key		128	curve=P-256;related_material=public-key	symbol
@@ -351,7 +351,7 @@ CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.derRepresentation	
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.pemRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pem	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey	ECDH-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
-CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	curve=P-256	symbol
+CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	primitive=key-agreement;curve=P-256	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.x963Representation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.compactRepresentation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.compressedRepresentation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
@@ -360,7 +360,7 @@ CryptoKit	P256.KeyAgreement.PublicKey.hpkeRepresentation	ECDH-P-256	public key	s
 CryptoKit	P256.KeyAgreement.PublicKey.pemRepresentation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=pem	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.rawRepresentation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
 CryptoKit	P256.KeyAgreement.PublicKey.x963Representation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
-CryptoKit	P256.Signing	ECDSA-P-256	signature		128	curve=P-256	symbol
+CryptoKit	P256.Signing	ECDSA-P-256	signature		128	primitive=signature;curve=P-256	symbol
 CryptoKit	P256.Signing.ECDSASignature	ECDSA-P-256	signature value		128	curve=P-256;related_material=signature	symbol
 CryptoKit	P256.Signing.ECDSASignature.derRepresentation	ECDSA-P-256	signature value	serialize	128	curve=P-256;related_material=signature;material_format=der	symbol
 CryptoKit	P256.Signing.ECDSASignature.rawRepresentation	ECDSA-P-256	signature value	serialize	128	curve=P-256;related_material=signature;material_format=raw	symbol
@@ -381,7 +381,7 @@ CryptoKit	P256.Signing.PublicKey.pemRepresentation	ECDSA-P-256	public key	serial
 CryptoKit	P256.Signing.PublicKey.rawRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
 CryptoKit	P256.Signing.PublicKey.x963Representation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
 CryptoKit	P384	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-CryptoKit	P384.KeyAgreement	ECDH-P-384	key agreement		192	curve=P-384	symbol
+CryptoKit	P384.KeyAgreement	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey	ECDH-P-384	private key		192	curve=P-384;related_material=private-key	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey.PublicKey	ECDH-P-384	public key		192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey.PublicKey.EphemeralPrivateKey	ECDH-P-384	private key		192	curve=P-384;related_material=private-key	symbol
@@ -396,7 +396,7 @@ CryptoKit	P384.KeyAgreement.PrivateKey.derRepresentation	ECDH-P-384	private key	
 CryptoKit	P384.KeyAgreement.PrivateKey.pemRepresentation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=pem	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey.publicKey	ECDH-P-384	public key	inspect	192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey.rawRepresentation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
-CryptoKit	P384.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-384	key agreement	derive-key	192	curve=P-384	symbol
+CryptoKit	P384.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-384	key agreement	derive-key	192	primitive=key-agreement;curve=P-384	symbol
 CryptoKit	P384.KeyAgreement.PrivateKey.x963Representation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
 CryptoKit	P384.KeyAgreement.PublicKey	ECDH-P-384	public key		192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey	ECDH-P-384	private key		192	curve=P-384;related_material=private-key	symbol
@@ -405,7 +405,7 @@ CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation	ECDH
 CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=pem	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey	ECDH-P-384	public key	inspect	192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
-CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-384	key agreement	derive-key	192	curve=P-384	symbol
+CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-384	key agreement	derive-key	192	primitive=key-agreement;curve=P-384	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation	ECDH-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.compactRepresentation	ECDH-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.compressedRepresentation	ECDH-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=sec1	symbol
@@ -414,7 +414,7 @@ CryptoKit	P384.KeyAgreement.PublicKey.hpkeRepresentation	ECDH-P-384	public key	s
 CryptoKit	P384.KeyAgreement.PublicKey.pemRepresentation	ECDH-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=pem	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.rawRepresentation	ECDH-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
 CryptoKit	P384.KeyAgreement.PublicKey.x963Representation	ECDH-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=sec1	symbol
-CryptoKit	P384.Signing	ECDSA-P-384	signature		192	curve=P-384	symbol
+CryptoKit	P384.Signing	ECDSA-P-384	signature		192	primitive=signature;curve=P-384	symbol
 CryptoKit	P384.Signing.ECDSASignature	ECDSA-P-384	signature value		192	curve=P-384;related_material=signature	symbol
 CryptoKit	P384.Signing.ECDSASignature.derRepresentation	ECDSA-P-384	signature value	serialize	192	curve=P-384;related_material=signature;material_format=der	symbol
 CryptoKit	P384.Signing.ECDSASignature.rawRepresentation	ECDSA-P-384	signature value	serialize	192	curve=P-384;related_material=signature;material_format=raw	symbol
@@ -435,7 +435,7 @@ CryptoKit	P384.Signing.PublicKey.pemRepresentation	ECDSA-P-384	public key	serial
 CryptoKit	P384.Signing.PublicKey.rawRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
 CryptoKit	P384.Signing.PublicKey.x963Representation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=sec1	symbol
 CryptoKit	P521	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-CryptoKit	P521.KeyAgreement	ECDH-P-521	key agreement		256	curve=P-521	symbol
+CryptoKit	P521.KeyAgreement	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey	ECDH-P-521	private key		256	curve=P-521;related_material=private-key	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey.PublicKey	ECDH-P-521	public key		256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey.PublicKey.EphemeralPrivateKey	ECDH-P-521	private key		256	curve=P-521;related_material=private-key	symbol
@@ -451,7 +451,7 @@ CryptoKit	P521.KeyAgreement.PrivateKey.derRepresentation	ECDH-P-521	private key	
 CryptoKit	P521.KeyAgreement.PrivateKey.pemRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=pem	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey.publicKey	ECDH-P-521	public key	inspect	256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey.rawRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
-CryptoKit	P521.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	curve=P-521	symbol
+CryptoKit	P521.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	primitive=key-agreement;curve=P-521	symbol
 CryptoKit	P521.KeyAgreement.PrivateKey.x963Representation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
 CryptoKit	P521.KeyAgreement.PublicKey	ECDH-P-521	public key		256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey	ECDH-P-521	private key		256	curve=P-521;related_material=private-key	symbol
@@ -460,7 +460,7 @@ CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation	ECDH
 CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=pem	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey	ECDH-P-521	public key	inspect	256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
-CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	curve=P-521	symbol
+CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	primitive=key-agreement;curve=P-521	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey	ECDH-P-521	private key		256	curve=P-521;related_material=private-key	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.PublicKey	ECDH-P-521	public key		256	curve=P-521;related_material=public-key	symbol
@@ -468,7 +468,7 @@ CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.derRepresentation	
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.pemRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=pem	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey	ECDH-P-521	public key	inspect	256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
-CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	curve=P-521	symbol
+CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.sharedSecretFromKeyAgreement	ECDH-P-521	key agreement	derive-key	256	primitive=key-agreement;curve=P-521	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.x963Representation	ECDH-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.compactRepresentation	ECDH-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=raw	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.compressedRepresentation	ECDH-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=sec1	symbol
@@ -477,7 +477,7 @@ CryptoKit	P521.KeyAgreement.PublicKey.hpkeRepresentation	ECDH-P-521	public key	s
 CryptoKit	P521.KeyAgreement.PublicKey.pemRepresentation	ECDH-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=pem	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.rawRepresentation	ECDH-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=raw	symbol
 CryptoKit	P521.KeyAgreement.PublicKey.x963Representation	ECDH-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=sec1	symbol
-CryptoKit	P521.Signing	ECDSA-P-521	signature		256	curve=P-521	symbol
+CryptoKit	P521.Signing	ECDSA-P-521	signature		256	primitive=signature;curve=P-521	symbol
 CryptoKit	P521.Signing.ECDSASignature	ECDSA-P-521	signature value		256	curve=P-521;related_material=signature	symbol
 CryptoKit	P521.Signing.ECDSASignature.derRepresentation	ECDSA-P-521	signature value	serialize	256	curve=P-521;related_material=signature;material_format=der	symbol
 CryptoKit	P521.Signing.ECDSASignature.rawRepresentation	ECDSA-P-521	signature value	serialize	256	curve=P-521;related_material=signature;material_format=raw	symbol
@@ -497,7 +497,7 @@ CryptoKit	P521.Signing.PublicKey.isValidSignature	ECDSA-P-521	signature	verify	2
 CryptoKit	P521.Signing.PublicKey.pemRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=pem	symbol
 CryptoKit	P521.Signing.PublicKey.rawRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=raw	symbol
 CryptoKit	P521.Signing.PublicKey.x963Representation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=sec1	symbol
-CryptoKit	SHA256	SHA-256	hash				symbol
+CryptoKit	SHA256	SHA-256	hash			primitive=hash	symbol
 CryptoKit	SHA256.Digest	SHA-256	digest			related_material=digest	symbol
 CryptoKit	SHA256.Digest.byteCount	SHA-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA256.Digest.description	SHA-256	digest	inspect		related_material=digest	symbol
@@ -505,11 +505,11 @@ CryptoKit	SHA256.Digest.hash		library				symbol
 CryptoKit	SHA256.Digest.hashValue		library				symbol
 CryptoKit	SHA256.Digest.makeIterator	SHA-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA256.Digest.withUnsafeBytes	SHA-256	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA256.blockByteCount	SHA-256	hash	inspect			symbol
-CryptoKit	SHA256.byteCount	SHA-256	hash	inspect			symbol
-CryptoKit	SHA256.finalize	SHA-256	hash	hash			symbol
-CryptoKit	SHA256.hash	SHA-256	hash	hash			symbol
-CryptoKit	SHA256.update	SHA-256	hash	hash			symbol
+CryptoKit	SHA256.blockByteCount	SHA-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA256.byteCount	SHA-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA256.finalize	SHA-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA256.hash	SHA-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA256.update	SHA-256	hash	hash		primitive=hash	symbol
 CryptoKit	SHA256Digest	SHA-256	digest			related_material=digest	symbol
 CryptoKit	SHA256Digest.byteCount	SHA-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA256Digest.description	SHA-256	digest	inspect		related_material=digest	symbol
@@ -517,28 +517,28 @@ CryptoKit	SHA256Digest.hash		library				symbol
 CryptoKit	SHA256Digest.hashValue		library				symbol
 CryptoKit	SHA256Digest.makeIterator	SHA-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA256Digest.withUnsafeBytes	SHA-256	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA2_256	SHA-256	hash				symbol
+CryptoKit	SHA2_256	SHA-256	hash			primitive=hash	symbol
 CryptoKit	SHA2_256.Digest	SHA-256	digest			related_material=digest	symbol
-CryptoKit	SHA2_256.blockByteCount	SHA-256	hash	inspect			symbol
-CryptoKit	SHA2_256.byteCount	SHA-256	hash	inspect			symbol
-CryptoKit	SHA2_256.finalize	SHA-256	hash	hash			symbol
-CryptoKit	SHA2_256.hash	SHA-256	hash	hash			symbol
-CryptoKit	SHA2_256.update	SHA-256	hash	hash			symbol
-CryptoKit	SHA2_384	SHA-384	hash				symbol
+CryptoKit	SHA2_256.blockByteCount	SHA-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_256.byteCount	SHA-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_256.finalize	SHA-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_256.hash	SHA-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_256.update	SHA-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_384	SHA-384	hash			primitive=hash	symbol
 CryptoKit	SHA2_384.Digest	SHA-384	digest			related_material=digest	symbol
-CryptoKit	SHA2_384.blockByteCount	SHA-384	hash	inspect			symbol
-CryptoKit	SHA2_384.byteCount	SHA-384	hash	inspect			symbol
-CryptoKit	SHA2_384.finalize	SHA-384	hash	hash			symbol
-CryptoKit	SHA2_384.hash	SHA-384	hash	hash			symbol
-CryptoKit	SHA2_384.update	SHA-384	hash	hash			symbol
-CryptoKit	SHA2_512	SHA-512	hash				symbol
+CryptoKit	SHA2_384.blockByteCount	SHA-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_384.byteCount	SHA-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_384.finalize	SHA-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_384.hash	SHA-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_384.update	SHA-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_512	SHA-512	hash			primitive=hash	symbol
 CryptoKit	SHA2_512.Digest	SHA-512	digest			related_material=digest	symbol
-CryptoKit	SHA2_512.blockByteCount	SHA-512	hash	inspect			symbol
-CryptoKit	SHA2_512.byteCount	SHA-512	hash	inspect			symbol
-CryptoKit	SHA2_512.finalize	SHA-512	hash	hash			symbol
-CryptoKit	SHA2_512.hash	SHA-512	hash	hash			symbol
-CryptoKit	SHA2_512.update	SHA-512	hash	hash			symbol
-CryptoKit	SHA384	SHA-384	hash				symbol
+CryptoKit	SHA2_512.blockByteCount	SHA-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_512.byteCount	SHA-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA2_512.finalize	SHA-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_512.hash	SHA-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA2_512.update	SHA-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA384	SHA-384	hash			primitive=hash	symbol
 CryptoKit	SHA384.Digest	SHA-384	digest			related_material=digest	symbol
 CryptoKit	SHA384.Digest.byteCount	SHA-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA384.Digest.description	SHA-384	digest	inspect		related_material=digest	symbol
@@ -546,11 +546,11 @@ CryptoKit	SHA384.Digest.hash		library				symbol
 CryptoKit	SHA384.Digest.hashValue		library				symbol
 CryptoKit	SHA384.Digest.makeIterator	SHA-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA384.Digest.withUnsafeBytes	SHA-384	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA384.blockByteCount	SHA-384	hash	inspect			symbol
-CryptoKit	SHA384.byteCount	SHA-384	hash	inspect			symbol
-CryptoKit	SHA384.finalize	SHA-384	hash	hash			symbol
-CryptoKit	SHA384.hash	SHA-384	hash	hash			symbol
-CryptoKit	SHA384.update	SHA-384	hash	hash			symbol
+CryptoKit	SHA384.blockByteCount	SHA-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA384.byteCount	SHA-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA384.finalize	SHA-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA384.hash	SHA-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA384.update	SHA-384	hash	hash		primitive=hash	symbol
 CryptoKit	SHA384Digest	SHA-384	digest			related_material=digest	symbol
 CryptoKit	SHA384Digest.byteCount	SHA-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA384Digest.description	SHA-384	digest	inspect		related_material=digest	symbol
@@ -558,7 +558,7 @@ CryptoKit	SHA384Digest.hash		library				symbol
 CryptoKit	SHA384Digest.hashValue		library				symbol
 CryptoKit	SHA384Digest.makeIterator	SHA-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA384Digest.withUnsafeBytes	SHA-384	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_256	SHA3-256	hash				symbol
+CryptoKit	SHA3_256	SHA3-256	hash			primitive=hash	symbol
 CryptoKit	SHA3_256.Digest	SHA3-256	digest			related_material=digest	symbol
 CryptoKit	SHA3_256.Digest.byteCount	SHA3-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_256.Digest.description	SHA3-256	digest	inspect		related_material=digest	symbol
@@ -566,11 +566,11 @@ CryptoKit	SHA3_256.Digest.hash		library				symbol
 CryptoKit	SHA3_256.Digest.hashValue		library				symbol
 CryptoKit	SHA3_256.Digest.makeIterator	SHA3-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_256.Digest.withUnsafeBytes	SHA3-256	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_256.blockByteCount	SHA3-256	hash	inspect			symbol
-CryptoKit	SHA3_256.byteCount	SHA3-256	hash	inspect			symbol
-CryptoKit	SHA3_256.finalize	SHA3-256	hash	hash			symbol
-CryptoKit	SHA3_256.hash	SHA3-256	hash	hash			symbol
-CryptoKit	SHA3_256.update	SHA3-256	hash	hash			symbol
+CryptoKit	SHA3_256.blockByteCount	SHA3-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_256.byteCount	SHA3-256	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_256.finalize	SHA3-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_256.hash	SHA3-256	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_256.update	SHA3-256	hash	hash		primitive=hash	symbol
 CryptoKit	SHA3_256Digest	SHA3-256	digest			related_material=digest	symbol
 CryptoKit	SHA3_256Digest.byteCount	SHA3-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_256Digest.description	SHA3-256	digest	inspect		related_material=digest	symbol
@@ -578,7 +578,7 @@ CryptoKit	SHA3_256Digest.hash		library				symbol
 CryptoKit	SHA3_256Digest.hashValue		library				symbol
 CryptoKit	SHA3_256Digest.makeIterator	SHA3-256	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_256Digest.withUnsafeBytes	SHA3-256	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_384	SHA3-384	hash				symbol
+CryptoKit	SHA3_384	SHA3-384	hash			primitive=hash	symbol
 CryptoKit	SHA3_384.Digest	SHA3-384	digest			related_material=digest	symbol
 CryptoKit	SHA3_384.Digest.byteCount	SHA3-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_384.Digest.description	SHA3-384	digest	inspect		related_material=digest	symbol
@@ -586,11 +586,11 @@ CryptoKit	SHA3_384.Digest.hash		library				symbol
 CryptoKit	SHA3_384.Digest.hashValue		library				symbol
 CryptoKit	SHA3_384.Digest.makeIterator	SHA3-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_384.Digest.withUnsafeBytes	SHA3-384	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_384.blockByteCount	SHA3-384	hash	inspect			symbol
-CryptoKit	SHA3_384.byteCount	SHA3-384	hash	inspect			symbol
-CryptoKit	SHA3_384.finalize	SHA3-384	hash	hash			symbol
-CryptoKit	SHA3_384.hash	SHA3-384	hash	hash			symbol
-CryptoKit	SHA3_384.update	SHA3-384	hash	hash			symbol
+CryptoKit	SHA3_384.blockByteCount	SHA3-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_384.byteCount	SHA3-384	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_384.finalize	SHA3-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_384.hash	SHA3-384	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_384.update	SHA3-384	hash	hash		primitive=hash	symbol
 CryptoKit	SHA3_384Digest	SHA3-384	digest			related_material=digest	symbol
 CryptoKit	SHA3_384Digest.byteCount	SHA3-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_384Digest.description	SHA3-384	digest	inspect		related_material=digest	symbol
@@ -598,7 +598,7 @@ CryptoKit	SHA3_384Digest.hash		library				symbol
 CryptoKit	SHA3_384Digest.hashValue		library				symbol
 CryptoKit	SHA3_384Digest.makeIterator	SHA3-384	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_384Digest.withUnsafeBytes	SHA3-384	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_512	SHA3-512	hash				symbol
+CryptoKit	SHA3_512	SHA3-512	hash			primitive=hash	symbol
 CryptoKit	SHA3_512.Digest	SHA3-512	digest			related_material=digest	symbol
 CryptoKit	SHA3_512.Digest.byteCount	SHA3-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_512.Digest.description	SHA3-512	digest	inspect		related_material=digest	symbol
@@ -606,11 +606,11 @@ CryptoKit	SHA3_512.Digest.hash		library				symbol
 CryptoKit	SHA3_512.Digest.hashValue		library				symbol
 CryptoKit	SHA3_512.Digest.makeIterator	SHA3-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_512.Digest.withUnsafeBytes	SHA3-512	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA3_512.blockByteCount	SHA3-512	hash	inspect			symbol
-CryptoKit	SHA3_512.byteCount	SHA3-512	hash	inspect			symbol
-CryptoKit	SHA3_512.finalize	SHA3-512	hash	hash			symbol
-CryptoKit	SHA3_512.hash	SHA3-512	hash	hash			symbol
-CryptoKit	SHA3_512.update	SHA3-512	hash	hash			symbol
+CryptoKit	SHA3_512.blockByteCount	SHA3-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_512.byteCount	SHA3-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA3_512.finalize	SHA3-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_512.hash	SHA3-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA3_512.update	SHA3-512	hash	hash		primitive=hash	symbol
 CryptoKit	SHA3_512Digest	SHA3-512	digest			related_material=digest	symbol
 CryptoKit	SHA3_512Digest.byteCount	SHA3-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_512Digest.description	SHA3-512	digest	inspect		related_material=digest	symbol
@@ -618,7 +618,7 @@ CryptoKit	SHA3_512Digest.hash		library				symbol
 CryptoKit	SHA3_512Digest.hashValue		library				symbol
 CryptoKit	SHA3_512Digest.makeIterator	SHA3-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA3_512Digest.withUnsafeBytes	SHA3-512	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA512	SHA-512	hash				symbol
+CryptoKit	SHA512	SHA-512	hash			primitive=hash	symbol
 CryptoKit	SHA512.Digest	SHA-512	digest			related_material=digest	symbol
 CryptoKit	SHA512.Digest.byteCount	SHA-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA512.Digest.description	SHA-512	digest	inspect		related_material=digest	symbol
@@ -626,11 +626,11 @@ CryptoKit	SHA512.Digest.hash		library				symbol
 CryptoKit	SHA512.Digest.hashValue		library				symbol
 CryptoKit	SHA512.Digest.makeIterator	SHA-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA512.Digest.withUnsafeBytes	SHA-512	digest	inspect		related_material=digest	symbol
-CryptoKit	SHA512.blockByteCount	SHA-512	hash	inspect			symbol
-CryptoKit	SHA512.byteCount	SHA-512	hash	inspect			symbol
-CryptoKit	SHA512.finalize	SHA-512	hash	hash			symbol
-CryptoKit	SHA512.hash	SHA-512	hash	hash			symbol
-CryptoKit	SHA512.update	SHA-512	hash	hash			symbol
+CryptoKit	SHA512.blockByteCount	SHA-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA512.byteCount	SHA-512	hash	inspect		primitive=hash	symbol
+CryptoKit	SHA512.finalize	SHA-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA512.hash	SHA-512	hash	hash		primitive=hash	symbol
+CryptoKit	SHA512.update	SHA-512	hash	hash		primitive=hash	symbol
 CryptoKit	SHA512Digest	SHA-512	digest			related_material=digest	symbol
 CryptoKit	SHA512Digest.byteCount	SHA-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA512Digest.description	SHA-512	digest	inspect		related_material=digest	symbol
@@ -639,36 +639,36 @@ CryptoKit	SHA512Digest.hashValue		library				symbol
 CryptoKit	SHA512Digest.makeIterator	SHA-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SHA512Digest.withUnsafeBytes	SHA-512	digest	inspect		related_material=digest	symbol
 CryptoKit	SecureEnclave		library				symbol
-CryptoKit	SecureEnclave.MLDSA65	ML-DSA-65	signature		192		symbol
+CryptoKit	SecureEnclave.MLDSA65	ML-DSA-65	signature		192	primitive=signature	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey	ML-DSA-65	private key		192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey.dataRepresentation	ML-DSA-65	private key	serialize	192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey.publicKey	ML-DSA-65	public key	inspect	192	related_material=public-key	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192	primitive=signature	symbol
-CryptoKit	SecureEnclave.MLDSA87	ML-DSA-87	signature		256		symbol
+CryptoKit	SecureEnclave.MLDSA87	ML-DSA-87	signature		256	primitive=signature	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey	ML-DSA-87	private key		256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey.dataRepresentation	ML-DSA-87	private key	serialize	256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey.publicKey	ML-DSA-87	public key	inspect	256	related_material=public-key	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256	primitive=signature	symbol
-CryptoKit	SecureEnclave.MLKEM1024	ML-KEM-1024	KEM		256		symbol
+CryptoKit	SecureEnclave.MLKEM1024	ML-KEM-1024	KEM		256	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey	ML-KEM-1024	private key		256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.PublicKey	ML-KEM-1024	public key		256	related_material=public-key	symbol
-CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256		symbol
+CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.PublicKey.encapsulate	ML-KEM-1024	KEM	encapsulate	256	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.PublicKey.rawRepresentation	ML-KEM-1024	public key	serialize	256	related_material=public-key;material_format=raw	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.dataRepresentation	ML-KEM-1024	private key	serialize	256	related_material=private-key	symbol
-CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256		symbol
+CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.decapsulate	ML-KEM-1024	KEM	decapsulate	256	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.generate	ML-KEM-1024	private key	generate-key	256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.publicKey	ML-KEM-1024	public key	inspect	256	related_material=public-key	symbol
-CryptoKit	SecureEnclave.MLKEM768	ML-KEM-768	KEM		192		symbol
+CryptoKit	SecureEnclave.MLKEM768	ML-KEM-768	KEM		192	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey	ML-KEM-768	private key		192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey.PublicKey	ML-KEM-768	public key		192	related_material=public-key	symbol
-CryptoKit	SecureEnclave.MLKEM768.PrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192		symbol
+CryptoKit	SecureEnclave.MLKEM768.PrivateKey.PublicKey.encapsulate	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey.PublicKey.rawRepresentation	ML-KEM-768	public key	serialize	192	related_material=public-key;material_format=raw	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey.dataRepresentation	ML-KEM-768	private key	serialize	192	related_material=private-key	symbol
-CryptoKit	SecureEnclave.MLKEM768.PrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192		symbol
+CryptoKit	SecureEnclave.MLKEM768.PrivateKey.decapsulate	ML-KEM-768	KEM	decapsulate	192	primitive=kem	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey.generate	ML-KEM-768	private key	generate-key	192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLKEM768.PrivateKey.publicKey	ML-KEM-768	public key	inspect	192	related_material=public-key	symbol
 CryptoKit	SecureEnclave.P256	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-CryptoKit	SecureEnclave.P256.KeyAgreement	ECDH-P-256	key agreement		128	curve=P-256	symbol
+CryptoKit	SecureEnclave.P256.KeyAgreement	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey	ECDH-P-256	public key		128	curve=P-256;related_material=public-key	symbol
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.EphemeralPrivateKey	ECDH-P-256	private key		128	curve=P-256;related_material=private-key	symbol
@@ -682,8 +682,8 @@ CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.rawRepresentation
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.x963Representation	ECDH-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.dataRepresentation	ECDH-P-256	private key	serialize	128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.publicKey	ECDH-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
-CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	curve=P-256	symbol
-CryptoKit	SecureEnclave.P256.Signing	ECDSA-P-256	signature		128	curve=P-256	symbol
+CryptoKit	SecureEnclave.P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement	ECDH-P-256	key agreement	derive-key	128	primitive=key-agreement;curve=P-256	symbol
+CryptoKit	SecureEnclave.P256.Signing	ECDSA-P-256	signature		128	primitive=signature;curve=P-256	symbol
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey	ECDSA-P-256	private key		128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey.dataRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey.publicKey	ECDSA-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
@@ -693,9 +693,9 @@ CryptoKit	SharedSecret		shared secret			related_material=shared-secret	symbol
 CryptoKit	SharedSecret.description		shared secret	inspect		related_material=shared-secret	symbol
 CryptoKit	SharedSecret.hash		library				symbol
 CryptoKit	SharedSecret.hashValue		library				symbol
-CryptoKit	SharedSecret.hkdfDerivedSymmetricKey	HKDF	KDF	derive-key		key_bits=selected-by-argument:4;hash=selected-by-argument:1	symbol
+CryptoKit	SharedSecret.hkdfDerivedSymmetricKey	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:1	symbol
 CryptoKit	SharedSecret.withUnsafeBytes		shared secret	serialize		related_material=shared-secret;material_format=raw	symbol
-CryptoKit	SharedSecret.x963DerivedSymmetricKey	ANSI-KDF	KDF	derive-key		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+CryptoKit	SharedSecret.x963DerivedSymmetricKey	ANSI-KDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
 CryptoKit	SymmetricKey		secret key			key_bits=selected-by-argument:1;related_material=secret-key	symbol
 CryptoKit	SymmetricKey.bitCount		secret key	inspect		key_bits=selected-by-receiver;related_material=secret-key	symbol
 CryptoKit	SymmetricKey.bytes		secret key	serialize		key_bits=selected-by-receiver;related_material=secret-key;material_format=raw	symbol
@@ -746,14 +746,14 @@ CryptoKit	XWingMLKEM768X25519.PublicKey.HPKEEphemeralPrivateKey.seedRepresentati
 CryptoKit	XWingMLKEM768X25519.PublicKey.encapsulate	X-Wing		encapsulate			symbol
 CryptoKit	XWingMLKEM768X25519.PublicKey.hpkeRepresentation	X-Wing	public key	serialize		related_material=public-key;material_format=raw	symbol
 CryptoKit	XWingMLKEM768X25519.PublicKey.rawRepresentation	X-Wing	public key	serialize		related_material=public-key;material_format=raw	symbol
-CryptoKit	HKDF.deriveKey #4 integer → key_bits	HKDF	KDF	derive-key		key_bits=selected-by-argument:4;hash=selected-by-type-argument:1	symbol
-CryptoKit	HKDF.expand #3 integer → key_bits	HKDF	KDF	derive-key		key_bits=selected-by-argument:3;hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF.deriveKey #4 integer → key_bits	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-type-argument:1	symbol
+CryptoKit	HKDF.expand #3 integer → key_bits	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-type-argument:1	symbol
 CryptoKit	HPKE.Ciphersuite #1 table hpke-kem-suite					algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 CryptoKit	HPKE.Ciphersuite #2 table hpke-kdf-suite					algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 CryptoKit	HPKE.Recipient #2 table hpke-ciphersuites			decapsulate		algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
 CryptoKit	HPKE.Sender #2 table hpke-ciphersuites			encapsulate		algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
-CryptoKit	SharedSecret.hkdfDerivedSymmetricKey #4 integer → key_bits	HKDF	KDF	derive-key		key_bits=selected-by-argument:4;hash=selected-by-argument:1	symbol
-CryptoKit	SharedSecret.x963DerivedSymmetricKey #3 integer → key_bits	ANSI-KDF	KDF	derive-key		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+CryptoKit	SharedSecret.hkdfDerivedSymmetricKey #4 integer → key_bits	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:1	symbol
+CryptoKit	SharedSecret.x963DerivedSymmetricKey #3 integer → key_bits	ANSI-KDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
 CryptoKit	SymmetricKey #1 table symmetric-key-sizes		secret key			key_bits=selected-by-argument:1;related_material=secret-key	symbol
 CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly	HPKE-Curve25519-SHA-256	public-key encryption	decapsulate	128	curve=Curve25519;hash=SHA-256	symbol
 CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.P256_SHA256_AES_GCM_256	HPKE-P-256-SHA-256	public-key encryption	decapsulate	128	curve=P-256;hash=SHA-256	symbol

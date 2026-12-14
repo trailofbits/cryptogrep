@@ -142,6 +142,8 @@ T = TypeVar("T", bound=Hashable)
 # (one per algorithm of a set), an Unknown, or None.
 Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
+# The facts an algorithm can fix (X25519's curve, AES-GCM's mode).
+FIXED = ("mode", "padding", "key_bits", "curve", "hash")
 # The facts the registry lists as an algorithm's parameters.
 PARAMETERS = ("mode", "padding", "key_bits", "curve", "group", "hash")
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
@@ -319,6 +321,28 @@ class Classification:
             Unknown("runtime-value"),
         )
 
+    def given_or_fixed(
+        self, name: str, registry: Registry
+    ) -> str | int | Unknown | frozenset[str | int | None] | None:
+        """
+        The value of fact `name`: the classification's, else for `mode`,
+        `padding`, `key_bits`, `curve` and `hash` the one its algorithm
+        fixes (X25519's curve), or of a set of algorithms each one's.
+        """
+        value = getattr(self, name)
+        if value is not None or name not in FIXED:
+            return value
+        if isinstance(self.algorithm, str):
+            return getattr(registry.algorithm(self.algorithm), name)
+        if isinstance(self.algorithm, frozenset):
+            values: frozenset[str | int | None] = frozenset(
+                getattr(registry.algorithm(a), name) for a in self.algorithm
+            )
+            if values == {None}:
+                return None
+            return _single(values)
+        return None
+
     def to_dict(self, registry: Registry) -> dict[str, Any]:
         """The classification and its derived facts as JSON-compatible data."""
         facts: dict[str, Any] = {
@@ -327,12 +351,12 @@ class Classification:
             "algorithm": self.algorithm,
             "family": self.family(registry),
             "operation": self.operation,
-            "mode": self.mode,
-            "padding": self.padding,
-            "key_bits": self.key_bits,
-            "curve": self.curve,
+            "mode": self.given_or_fixed("mode", registry),
+            "padding": self.given_or_fixed("padding", registry),
+            "key_bits": self.given_or_fixed("key_bits", registry),
+            "curve": self.given_or_fixed("curve", registry),
             "group": self.group,
-            "hash": self.hash,
+            "hash": self.given_or_fixed("hash", registry),
             "security_bits": self.security_bits(registry),
             "basis": self.resolved_basis(registry),
             "quantum_safe": self.quantum_safe(registry),
@@ -1297,6 +1321,6 @@ def json_value(value: object) -> object:
     if isinstance(value, Unknown):
         return value.to_dict()
     if isinstance(value, frozenset):
-        # Numbers sort numerically, before strings.
-        return sorted(value, key=lambda v: (isinstance(v, str), v))
+        # None first, then numbers sorted numerically, then strings.
+        return sorted(value, key=lambda v: (v is not None, isinstance(v, str), v))
     return value

@@ -300,7 +300,6 @@ CLASSIFICATION_FACTS = (
     "related_material",
     "material_format",
 )
-FIXED = ("mode", "padding", "key_bits", "curve", "hash")  # an algorithm can fix these
 # Conditions on these are false unless the value is known to match.
 PARAMETERS = ("key_bits", "security_bits", "curve", "group", "mode", "padding", "hash")
 
@@ -335,20 +334,7 @@ def _fact(c: Classification, name: str, registry: Registry) -> Fact:
             return c.security_bits(registry)
         case "quantum_safe":
             return c.quantum_safe(registry)
-    value = getattr(c, name)
-    if value is None and name in FIXED:
-        return _fixed(c, name, registry)
-    return value
-
-
-def _fixed(c: Classification, name: str, registry: Registry) -> Fact:
-    """The value of `name` that the classification's algorithm or algorithms fix."""
-    if isinstance(c.algorithm, str):
-        return getattr(registry.algorithm(c.algorithm), name)
-    if isinstance(c.algorithm, frozenset):
-        values = frozenset(getattr(registry.algorithm(a), name) for a in c.algorithm)
-        return next(iter(values)) if len(values) == 1 else values
-    return None
+    return c.given_or_fixed(name, registry)
 
 
 class Status(enum.Enum):

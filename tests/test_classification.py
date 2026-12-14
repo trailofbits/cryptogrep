@@ -469,6 +469,24 @@ def test_type_shows_the_written_primitive(data: dict[str, Any], expected: str) -
     assert columns(found(data), default_registry()).type == expected
 
 
+def test_json_shows_the_facts_an_algorithm_fixes() -> None:
+    # Policies and JSON read the same facts: X25519's curve, AES-GCM's mode.
+    registry = default_registry()
+    x25519 = found({"primitive": "key-agreement", "algorithm": "X25519"})
+    assert x25519.to_dict(registry)["curve"] == "Curve25519"
+    gcm = found({"primitive": "aead", "algorithm": "AES-GCM", "key_bits": 128})
+    assert gcm.to_dict(registry)["mode"] == "gcm"
+    rsa = found({"primitive": "signature", "algorithm": ["RSASSA-PKCS1", "RSASSA-PSS"]})
+    assert rsa.to_dict(registry)["padding"] == ["pkcs1v15", "pss"]
+    # One algorithm fixes it, the other does not: one of them.
+    either = found({"primitive": "signature", "algorithm": ["Ed25519", "ECDSA"]})
+    assert either.to_dict(registry)["curve"] == [None, "Edwards25519"]
+    # The classification's own value wins.
+    assert "curve" not in found({"primitive": "aead", "algorithm": "AES"}).to_dict(
+        registry
+    )
+
+
 def test_unclassified_columns() -> None:
     assert columns(None, default_registry()) == Columns("", "unclassified", "", "")
 

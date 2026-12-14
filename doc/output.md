@@ -272,8 +272,8 @@ highlighted:
 - `text`: the matched source text.
 - `library`, `module` and `symbol`: the catalog symbol that matched.
 - `classification`: the facts from the classification file, plus those
-  derived from cryptogrep's algorithm list (`family`, `security_bits`,
-  `basis`, `quantum_safe`).
+  from cryptogrep's algorithm list: `family`, `security_bits`, `basis`,
+  `quantum_safe`, and the parameters the algorithm fixes.
   - Facts that do not apply are left out.
   - A fact that applies but is not known is `{"unknown": "<reason>"}`, with
     one of the reasons under [Unknown values](#unknown-values).

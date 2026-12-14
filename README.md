@@ -165,7 +165,7 @@ A policy is given by a list of rules, and each rule specifies when it applies, i
 The top-level policy has four fields:
 
 - `name`: a unique policy name.
-- `description`: describes the policy. and an optional
+- `description`: describes the policy.
 - `source`: optional field used for source references.
 - `rules`: the list of rules.
 
@@ -194,6 +194,8 @@ Each condition names a fact of the finding:
 - Boolean facts: facts like `quantum_safe`.
   - Give a boolean value: E.g. `quantum_safe`: `false`.
 - `any`: a list of two or more sets of conditions. At least one set must hold.
+
+Note that the condition `"key_bits": {"lt": 2048}` evaluates to false if `key_bits` is either 1024 or 2048 for a particular finding. The same is true if `key_bits` is unknown. To include unknown findings, set `"flag_unknown": true` on the policy or rule.
 
 ## Adding a library
 

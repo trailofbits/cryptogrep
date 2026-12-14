@@ -97,6 +97,9 @@ explain why in a comment when you do.
   not to derive the primitive from the algorithm when a policy is checked.
   Only facts that depend on the scanned code, such as argument values and
   receiver types, are worked out during the scan.
+  Facts of an algorithm, curve or group are read from the algorithm
+  registry; facts of a use (its primitive, operation and algorithm) are
+  written in the classification.
 - Matching is exact: a usage site either names a catalog symbol under one of
   its candidate modules or it does not. Do not add fuzzy or heuristic
   matching.

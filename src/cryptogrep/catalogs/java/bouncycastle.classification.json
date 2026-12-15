@@ -769,13 +769,13 @@
                 "DES-CBC": {
                     "algorithm": "DES",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 56
                 },
                 "DES-ECB": {
                     "algorithm": "DES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 56
                 },
                 "DES-CFB": {
@@ -793,13 +793,13 @@
                 "DES-EDE-CBC": {
                     "algorithm": "3DES-2KEY",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 112
                 },
                 "DES-EDE-ECB": {
                     "algorithm": "3DES-2KEY",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 112
                 },
                 "DES-EDE-CFB": {
@@ -817,13 +817,13 @@
                 "DES-EDE3-CBC": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 168
                 },
                 "DES-EDE3-ECB": {
                     "algorithm": "3DES-3KEY",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 168
                 },
                 "DES-EDE3-CFB": {
@@ -841,13 +841,13 @@
                 "BF-CBC": {
                     "algorithm": "Blowfish",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "BF-ECB": {
                     "algorithm": "Blowfish",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "BF-CFB": {
@@ -865,13 +865,13 @@
                 "RC2-CBC": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "RC2-ECB": {
                     "algorithm": "RC2",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "RC2-CFB": {
@@ -889,13 +889,13 @@
                 "RC2-40-CBC": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 40
                 },
                 "RC2-40-ECB": {
                     "algorithm": "RC2",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 40
                 },
                 "RC2-40-CFB": {
@@ -913,13 +913,13 @@
                 "RC2-64-CBC": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 64
                 },
                 "RC2-64-ECB": {
                     "algorithm": "RC2",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 64
                 },
                 "RC2-64-CFB": {
@@ -937,13 +937,13 @@
                 "AES-128-CBC": {
                     "algorithm": "AES",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "AES-128-ECB": {
                     "algorithm": "AES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "AES-128-CFB": {
@@ -961,13 +961,13 @@
                 "AES-192-CBC": {
                     "algorithm": "AES",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 192
                 },
                 "AES-192-ECB": {
                     "algorithm": "AES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 192
                 },
                 "AES-192-CFB": {
@@ -985,13 +985,13 @@
                 "AES-256-CBC": {
                     "algorithm": "AES",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 256
                 },
                 "AES-256-ECB": {
                     "algorithm": "AES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 256
                 },
                 "AES-256-CFB": {
@@ -1009,13 +1009,13 @@
                 "SM4-CBC": {
                     "algorithm": "SM4",
                     "mode": "cbc",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "SM4-ECB": {
                     "algorithm": "SM4",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "SM4-CFB": {
@@ -1033,13 +1033,13 @@
                 "DES-EDE": {
                     "algorithm": "3DES-2KEY",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 112
                 },
                 "DES-EDE3": {
                     "algorithm": "3DES-3KEY",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "key_bits": 168
                 }
             }

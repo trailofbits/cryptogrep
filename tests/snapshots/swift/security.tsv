@@ -1725,7 +1725,7 @@ Security	kSecPaddingKey		library				symbol
 Security	kSecPaddingNoneKey		library				symbol
 Security	kSecPaddingOAEPKey	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 Security	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
-Security	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs5	symbol
+Security	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security	kSecPaddingPKCS7Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security	kSecPolicyAppleCodeSigning		library				symbol
 Security	kSecPolicyAppleEAP		library				symbol

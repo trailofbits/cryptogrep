@@ -1628,7 +1628,7 @@ Security/Security.h	kSecPaddingPKCS1SHA224	ECDSA-SHA-224 or RSASSA-PKCS1-SHA-224
 Security/Security.h	kSecPaddingPKCS1SHA256	ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
 Security/Security.h	kSecPaddingPKCS1SHA384	ECDSA-SHA-384 or RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
 Security/Security.h	kSecPaddingPKCS1SHA512	ECDSA-SHA-512 or RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
-Security/Security.h	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs5	symbol
+Security/Security.h	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security/Security.h	kSecPaddingPKCS7Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security/Security.h	kSecPaddingSigRaw		library				symbol
 Security/Security.h	kSecPasswordChangedEvent		library				symbol

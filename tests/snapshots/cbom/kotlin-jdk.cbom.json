@@ -23,7 +23,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/AES-ECB@980aa986",
+            "bom-ref": "algorithm/AES-ECB@3021f309",
             "name": "AES-ECB",
             "cryptoProperties": {
                 "assetType": "algorithm",
@@ -31,7 +31,7 @@
                     "primitive": "block-cipher",
                     "algorithmFamily": "AES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "cryptoFunctions": [
                         "decrypt",
                         "unknown"
@@ -311,7 +311,7 @@
         {
             "ref": "library/JDK",
             "provides": [
-                "algorithm/AES-ECB@980aa986",
+                "algorithm/AES-ECB@3021f309",
                 "algorithm/AES-GCM@54233db7",
                 "algorithm/MD5@ddb08b5a",
                 "algorithm/RSA-1024@1ac75ac1",

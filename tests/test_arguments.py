@@ -500,7 +500,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
                         "primitive": "block-cipher",
                         "algorithm": "AES",
                         "mode": "ecb",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                     },
                     "RSA/ECB/OAEPWithSHA-256AndMGF1Padding": {
                         "primitive": "public-key-encryption",
@@ -825,7 +825,7 @@ def test_whole_entry_wins_over_split() -> None:
         "primitive": "block-cipher",
         "algorithm": "AES",
         "mode": "ecb",
-        "padding": "pkcs5",
+        "padding": "pkcs7",
         "hash": None,
     }
     # The part "AES" of a longer name is looked up alone, without ECB.

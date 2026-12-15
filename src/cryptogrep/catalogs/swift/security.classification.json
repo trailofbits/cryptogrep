@@ -10258,7 +10258,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "note": "a padding for kSecPaddingKey of an encrypt or decrypt transform"
                 },
                 "kSecPaddingPKCS7Key": {

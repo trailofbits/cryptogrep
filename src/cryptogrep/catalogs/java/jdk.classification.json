@@ -3760,7 +3760,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBEWithMD5AndDES/CBC/PKCS5Padding": [
@@ -3770,7 +3770,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBE": [
@@ -3780,7 +3780,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBE/CBC/PKCS5Padding": [
@@ -3790,7 +3790,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "1.2.840.113549.1.5.3": [
@@ -3800,7 +3800,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "OID.1.2.840.113549.1.5.3": [
@@ -3810,7 +3810,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "AES": {
@@ -3819,14 +3819,14 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "DES": {
                     "algorithm": "DES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3836,7 +3836,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3846,7 +3846,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3856,7 +3856,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3866,7 +3866,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3876,7 +3876,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3886,7 +3886,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -4764,7 +4764,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                     }
                 ],
@@ -4774,7 +4774,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                     }
                 ],
@@ -4784,7 +4784,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                     }
                 ],
@@ -4794,7 +4794,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                     }
                 ],
@@ -4804,7 +4804,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                     }
                 ],
@@ -4814,7 +4814,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                     }
                 ],
@@ -4824,7 +4824,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                     }
                 ],
@@ -4834,7 +4834,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                     }
                 ],
@@ -4844,7 +4844,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                     }
                 ],
@@ -4854,7 +4854,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                     }
                 ],
@@ -4864,7 +4864,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                     }
                 ],
@@ -4874,7 +4874,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                     }
                 ],
@@ -4884,7 +4884,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                     }
                 ],
@@ -4894,7 +4894,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                     }
                 ],
@@ -4904,7 +4904,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                     }
                 ],
@@ -4914,7 +4914,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                     }
                 ],
@@ -4924,7 +4924,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                     }
                 ],
@@ -4934,7 +4934,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                     }
                 ],
@@ -4944,7 +4944,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                     }
                 ],
@@ -4954,7 +4954,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                     }
                 ],
@@ -4964,7 +4964,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                     }
                 ],
@@ -4974,7 +4974,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                     }
                 ],
@@ -4984,7 +4984,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                     }
                 ],
@@ -4994,7 +4994,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                     }
                 ],
@@ -5006,28 +5006,28 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "UNSURE: the SunJCE's own scheme (not PKCS #5): a key from the password with MD5, then Triple DES in CBC mode",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndDESede": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.3": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.3": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndRC2_40": {
                     "algorithm": "RC2",
@@ -5035,7 +5035,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.6": {
                     "algorithm": "RC2",
@@ -5043,7 +5043,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.6": {
                     "algorithm": "RC2",
@@ -5051,7 +5051,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndRC2_128": {
                     "algorithm": "RC2",
@@ -5059,7 +5059,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.5": {
                     "algorithm": "RC2",
@@ -5067,7 +5067,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.5": {
                     "algorithm": "RC2",
@@ -5075,7 +5075,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 }
             },
             "strings": {
@@ -5671,7 +5671,7 @@
                     "padding": "none"
                 },
                 "PKCS5Padding": {
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "ISO10126Padding": {
                     "padding": "iso10126"

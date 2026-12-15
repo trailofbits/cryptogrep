@@ -156,7 +156,7 @@ def test_uses_name_the_variant_when_a_familys_variants_differ() -> None:
 def _rules(data: object) -> Iterator[dict[str, Any]]:
     """Every classification in a file, also in tables and argument values."""
     if isinstance(data, dict):
-        if "primitive" in data or "algorithm" in data:
+        if "primitive" in data or "algorithm" in data or "padding" in data:
             yield data
         for value in data.values():
             yield from _rules(value)
@@ -181,6 +181,20 @@ def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
             ):
                 both.append(f"{language}/{path.name} {c}")
     assert both == []
+
+
+def test_no_use_has_pkcs5_padding() -> None:
+    # PKCS #5 padding is PKCS #7 padding on 8-byte blocks, so every
+    # catalog writes pkcs7 (the JDK's PKCS5Padding too).
+    pkcs5: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        for c in _rules(json.loads(path.read_text())):
+            padding = c.get("padding")
+            if padding == "pkcs5" or (isinstance(padding, list) and "pkcs5" in padding):
+                pkcs5.append(f"{language}/{path.name} {c}")
+    assert pkcs5 == []
 
 
 def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:

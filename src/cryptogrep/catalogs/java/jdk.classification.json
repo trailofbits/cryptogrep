@@ -3778,11 +3778,10 @@
                     }
                 ],
                 "AES": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
                     "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
@@ -3835,21 +3834,19 @@
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "2.16.840.1.101.3.4.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
                     "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "OID.2.16.840.1.101.3.4.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
                     "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
@@ -3889,357 +3886,269 @@
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 128,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 128,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.2": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.2": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.3": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 128,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.3": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 128,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.4": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 128,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.4": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 128,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.5": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.5": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.6": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 128,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.6": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 128,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.8": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.8": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.21": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 192,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.21": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 192,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.22": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.22": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.23": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 192,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.23": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 192,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.24": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 192,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.24": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 192,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.25": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.25": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.26": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 192,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.26": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 192,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.28": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.28": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.41": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 256,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.41": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 256,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.42": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.42": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.43": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 256,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.43": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 256,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.44": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 256,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.44": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 256,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.45": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.45": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.46": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.46": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.48": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.48": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_128": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_192": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_256": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_128": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_192": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_256": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "RSA": {

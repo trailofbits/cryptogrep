@@ -301,7 +301,7 @@ highlighted:
     "classification": {
         "asset_type": "algorithm",
         "primitive": "aead",
-        "algorithm": "AES",
+        "algorithm": "AES-GCM",
         "family": "AES",
         "mode": "gcm",
         "key_bits": {"unknown": "not-stated"},

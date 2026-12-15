@@ -198,6 +198,25 @@ def test_no_use_has_pkcs5_padding() -> None:
     assert pkcs5 == []
 
 
+def test_uses_with_a_mode_name_the_variant_with_that_mode() -> None:
+    # AES with mode gcm is AES-GCM, as OpenSSL's EVP_aes_256_gcm names it.
+    registry = default_registry()
+    named: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        for c in _rules(json.loads(path.read_text())):
+            algorithm, mode = c.get("algorithm"), c.get("mode")
+            if (
+                isinstance(algorithm, str)
+                and algorithm in registry
+                and isinstance(mode, str)
+                and registry.mode_variant(algorithm, mode) is not None
+            ):
+                named.append(f"{language}/{path.name} {c}")
+    assert named == []
+
+
 def test_keys_of_symmetric_algorithms_are_secret_keys() -> None:
     # Only HKDF's input keying material (any secret, such as a shared
     # secret) and a secret-sharing scheme's secret stay a plain key.

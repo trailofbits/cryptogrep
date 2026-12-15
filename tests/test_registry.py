@@ -1454,6 +1454,25 @@ def test_no_single_algorithm_is_both_a_hash_and_an_xof() -> None:
     assert both == []
 
 
+@pytest.mark.parametrize(
+    ("id", "mode", "expected"),
+    [
+        ("AES", "gcm", "AES-GCM"),
+        ("AES-256", "gcm", "AES-GCM"),
+        # The plain mode, not a composite that uses it.
+        ("AES", "cbc", "AES-CBC"),
+        ("AES", "ctr", "AES-CTR"),
+        # An algorithm that fixes a mode, or a family without that variant.
+        ("AES-GCM", "gcm", None),
+        ("AES-GCM", "cbc", None),
+        ("CAMELLIA", "gcm", None),
+    ],
+)
+def test_mode_variant(id: str, mode: str, expected: str | None) -> None:
+    variant = default_registry().mode_variant(id, mode)
+    assert (variant.id if variant else None) == expected
+
+
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():

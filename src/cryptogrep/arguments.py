@@ -206,7 +206,10 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
+        A cipher and a mode that its family has a variant for name that
+        variant (see `_named_by_mode`).
         """
+        c = _named_by_mode(self.registry, c)
         dropped = {
             name: None
             for name, value in _facts(c).items()
@@ -702,6 +705,48 @@ def _fill(
         if isinstance(current, frozenset) and value is not None and value is not KEEP:
             changes[name] = value
     return dataclasses.replace(c, **changes)
+
+
+def _named_by_mode(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` naming the variant that its mode selects, when values gave the
+    cipher and the mode separately: AES from `aes.NewCipher` and `gcm` from
+    `cipher.NewGCM` is AES-GCM, as a catalog names `EVP_aes_256_gcm`. The
+    variant fixes the mode, and the use keeps only the primitives it has and
+    no padding `none` if the variant takes no padding (`AES/GCM/NoPadding`,
+    like the catalog's AES-GCM). A use none of whose primitives the variant
+    has stays as it is.
+    """
+    algorithm, mode = c.algorithm, c.mode
+    if not (isinstance(algorithm, str) and algorithm in registry):
+        return c
+    if not isinstance(mode, str):
+        return c
+    variant = registry.mode_variant(algorithm, mode)
+    if variant is None:
+        return c
+    primitives = _as_set(c.primitive) & variant.primitives
+    if c.primitive is not None and not isinstance(c.primitive, Unknown):
+        if not primitives:
+            return c
+        primitive = next(iter(primitives)) if len(primitives) == 1 else primitives
+    else:
+        primitive = c.primitive
+    # A variant for a key length (AES-256) gives its length to the use.
+    key_bits = c.key_bits
+    if key_bits is None:
+        key_bits = registry.algorithm(algorithm).key_bits
+    padding = c.padding
+    if padding == "none" and "padding" not in variant.parameters:
+        padding = None
+    return dataclasses.replace(
+        c,
+        algorithm=variant.id,
+        mode=None,
+        primitive=primitive,
+        key_bits=key_bits,
+        padding=padding,
+    )
 
 
 def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:

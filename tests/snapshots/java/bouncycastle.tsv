@@ -9041,9 +9041,9 @@ org.bouncycastle.openssl	PEMParser.readObject			parse		algorithm=runtime-value;r
 org.bouncycastle.openssl	PEMWriter					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl	PEMWriter.writeObject			serialize		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl	PKCS8Generator		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl	PKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
@@ -9089,9 +9089,9 @@ org.bouncycastle.openssl.jcajce	JcaPEMKeyConverter.setProvider		library				symbo
 org.bouncycastle.openssl.jcajce	JcaPEMWriter					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl.jcajce	JcaPEMWriter.writeObject			serialize		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
@@ -9129,9 +9129,9 @@ org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder		library
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder.build			decrypt		primitive=block-cipher,stream-cipher;algorithm=runtime-value;material_format=pkcs8	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder.setProvider		library				symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder					primitive=block-cipher,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
@@ -10052,18 +10052,18 @@ org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha384'	PBMAC1-SHA-384	
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512'	PBMAC1-SHA-512	MAC			primitive=mac;hash=SHA-512;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512-224'	PBMAC1-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512-256'	PBMAC1-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;material_format=pkcs12	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CBC'	AES-128-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CFB'	AES-128-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-ECB'	AES-128-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-OFB'	AES-128-OFB	block cipher	decrypt	128	primitive=block-cipher;mode=ofb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CBC'	AES-192-CBC	block cipher	decrypt	192	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CFB'	AES-192-CFB	block cipher	decrypt	192	primitive=block-cipher;mode=cfb;padding=none;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-ECB'	AES-192-ECB	block cipher	decrypt	192	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-OFB'	AES-192-OFB	block cipher	decrypt	192	primitive=block-cipher;mode=ofb;padding=none;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CBC'	AES-256-CBC	block cipher	decrypt	256	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CFB'	AES-256-CFB	block cipher	decrypt	256	primitive=block-cipher;mode=cfb;padding=none;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-ECB'	AES-256-ECB	block cipher	decrypt	256	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-OFB'	AES-256-OFB	block cipher	decrypt	256	primitive=block-cipher;mode=ofb;padding=none;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CBC'	AES-128-CBC	block cipher	decrypt	128	primitive=block-cipher;padding=pkcs7;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CFB'	AES-128-CFB	block cipher	decrypt	128	primitive=block-cipher;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-ECB'	AES-128-ECB	block cipher	decrypt	128	primitive=block-cipher;padding=pkcs7;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-OFB'	AES-128-OFB	block cipher	decrypt	128	primitive=block-cipher;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CBC'	AES-192-CBC	block cipher	decrypt	192	primitive=block-cipher;padding=pkcs7;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CFB'	AES-192-CFB	block cipher	decrypt	192	primitive=block-cipher;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-ECB'	AES-192-ECB	block cipher	decrypt	192	primitive=block-cipher;padding=pkcs7;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-OFB'	AES-192-OFB	block cipher	decrypt	192	primitive=block-cipher;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CBC'	AES-256-CBC	block cipher	decrypt	256	primitive=block-cipher;padding=pkcs7;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CFB'	AES-256-CFB	block cipher	decrypt	256	primitive=block-cipher;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-ECB'	AES-256-ECB	block cipher	decrypt	256	primitive=block-cipher;padding=pkcs7;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-OFB'	AES-256-OFB	block cipher	decrypt	256	primitive=block-cipher;key_bits=256;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-CBC'	Blowfish-128-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-CFB'	Blowfish-128-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-ECB'	Blowfish-128-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=128;material_format=pem	symbol

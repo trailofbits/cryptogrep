@@ -22,6 +22,7 @@ from cryptogrep.model import (
     Symbol,
     UsageSite,
 )
+from cryptogrep.registry import default_registry
 
 SYMBOLS = [
     "Get",
@@ -743,6 +744,9 @@ def test_transfer_from_a_site() -> None:
     ]
     [_, [found]] = resolved(call("NewCipher"), call("NewGCM", SiteValue(0)))
     assert found.classification is not None
+    # The mode names the variant of the cipher the source gives.
+    assert found.classification.algorithm == "AES-GCM"
+    assert found.classification.mode is None
     # An unknown that the source gives is more precise.
     assert found.classification.key_bits == Unknown("runtime-value")
     assert found.evidence == (
@@ -813,27 +817,30 @@ def test_split_merge_combines_the_parts() -> None:
 
 
 def jca(name: str) -> dict[str, object]:
+    """The facts of a JCA name, with those its algorithm fixes (AES-GCM's mode)."""
     [[found]] = resolved(call("Jca", Literal(name)))
-    assert found.classification is not None
+    c = found.classification
+    assert c is not None
     facts = ("primitive", "algorithm", "mode", "padding", "hash")
-    return {fact: getattr(found.classification, fact) for fact in facts}
+    return {fact: c.given_or_fixed(fact, default_registry()) for fact in facts}
 
 
 def test_whole_entry_wins_over_split() -> None:
     # AES takes no hash.
     assert jca("AES") == {
         "primitive": "block-cipher",
-        "algorithm": "AES",
+        "algorithm": "AES-ECB",
         "mode": "ecb",
         "padding": "pkcs7",
         "hash": None,
     }
-    # The part "AES" of a longer name is looked up alone, without ECB.
+    # The part "AES" of a longer name is looked up alone, without ECB; the
+    # mode names the variant, which has one primitive and takes no padding.
     assert jca("AES/GCM/NoPadding") == {
-        "primitive": frozenset({"aead", "block-cipher", "key-wrap"}),
-        "algorithm": "AES",
+        "primitive": "aead",
+        "algorithm": "AES-GCM",
         "mode": "gcm",
-        "padding": "none",
+        "padding": None,
         "hash": None,
     }
 
@@ -1520,10 +1527,8 @@ def test_flags_merge() -> None:
     both = ArrayValue((SiteValue(0), SiteValue(1)))
     [found] = generic_resolved(call("ECB"), call("PKCS7"), call("Crypt", both))[2]
     assert found.classification is not None
-    assert (found.classification.mode, found.classification.padding) == (
-        "ecb",
-        "pkcs7",
-    )
+    assert found.classification.algorithm == "AES-ECB"
+    assert found.classification.padding == "pkcs7"
     assert len(found.evidence) == 2
 
 
@@ -1534,7 +1539,7 @@ def test_flags_of_a_single_value() -> None:
     assert found.classification.mode == Unknown("selected-by-argument", 1)
     [found] = generic_resolved(call("Crypt", Literal(2)))[0]
     assert found.classification is not None
-    assert found.classification.mode == "ecb"
+    assert found.classification.algorithm == "AES-ECB"
 
 
 def test_flags_that_match_nothing_are_ignored() -> None:

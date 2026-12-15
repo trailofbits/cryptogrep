@@ -935,75 +935,57 @@
                     "key_bits": 64
                 },
                 "AES-128-CBC": {
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "AES-128-ECB": {
-                    "algorithm": "AES",
-                    "mode": "ecb",
+                    "algorithm": "AES-ECB",
                     "padding": "pkcs7",
                     "key_bits": 128
                 },
                 "AES-128-CFB": {
-                    "algorithm": "AES",
-                    "mode": "cfb",
-                    "padding": "none",
+                    "algorithm": "AES-CFB",
                     "key_bits": 128
                 },
                 "AES-128-OFB": {
-                    "algorithm": "AES",
-                    "mode": "ofb",
-                    "padding": "none",
+                    "algorithm": "AES-OFB",
                     "key_bits": 128
                 },
                 "AES-192-CBC": {
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "padding": "pkcs7",
                     "key_bits": 192
                 },
                 "AES-192-ECB": {
-                    "algorithm": "AES",
-                    "mode": "ecb",
+                    "algorithm": "AES-ECB",
                     "padding": "pkcs7",
                     "key_bits": 192
                 },
                 "AES-192-CFB": {
-                    "algorithm": "AES",
-                    "mode": "cfb",
-                    "padding": "none",
+                    "algorithm": "AES-CFB",
                     "key_bits": 192
                 },
                 "AES-192-OFB": {
-                    "algorithm": "AES",
-                    "mode": "ofb",
-                    "padding": "none",
+                    "algorithm": "AES-OFB",
                     "key_bits": 192
                 },
                 "AES-256-CBC": {
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "padding": "pkcs7",
                     "key_bits": 256
                 },
                 "AES-256-ECB": {
-                    "algorithm": "AES",
-                    "mode": "ecb",
+                    "algorithm": "AES-ECB",
                     "padding": "pkcs7",
                     "key_bits": 256
                 },
                 "AES-256-CFB": {
-                    "algorithm": "AES",
-                    "mode": "cfb",
-                    "padding": "none",
+                    "algorithm": "AES-CFB",
                     "key_bits": 256
                 },
                 "AES-256-OFB": {
-                    "algorithm": "AES",
-                    "mode": "ofb",
-                    "padding": "none",
+                    "algorithm": "AES-OFB",
                     "key_bits": 256
                 },
                 "SM4-CBC": {
@@ -45093,22 +45075,19 @@
                 },
                 "PKCS8Generator.AES_128_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
                     "note": "PBES2 encryption scheme"
                 },
                 "PKCS8Generator.AES_192_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
                     "note": "PBES2 encryption scheme"
                 },
                 "PKCS8Generator.AES_256_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
                     "note": "PBES2 encryption scheme"
                 },
@@ -45447,22 +45426,19 @@
                 },
                 "JcaPKCS8Generator.AES_128_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
                     "note": "PBES2 encryption scheme"
                 },
                 "JcaPKCS8Generator.AES_192_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
                     "note": "PBES2 encryption scheme"
                 },
                 "JcaPKCS8Generator.AES_256_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
                     "note": "PBES2 encryption scheme"
                 },
@@ -45704,22 +45680,19 @@
                 },
                 "JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
                     "note": "a String OID of PBES2 encryption scheme"
                 },
                 "JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
                     "note": "a String OID of PBES2 encryption scheme"
                 },
                 "JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC": {
                     "primitive": "block-cipher",
-                    "algorithm": "AES",
-                    "mode": "cbc",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
                     "note": "a String OID of PBES2 encryption scheme"
                 },

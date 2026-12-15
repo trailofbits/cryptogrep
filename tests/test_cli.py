@@ -120,7 +120,7 @@ def test_scan_prints_json_findings() -> None:
     # `block` is AES in Encrypt and a parameter in Seal.
     aes, parameter = [f for f in findings if f["text"] == "cipher.NewGCM"]
     assert aes["symbol"] == "NewGCM"
-    assert aes["classification"]["algorithm"] == "AES"
+    assert aes["classification"]["algorithm"] == "AES-GCM"
     assert aes["arguments"] == [
         {
             "position": 1,

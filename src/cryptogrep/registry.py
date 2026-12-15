@@ -244,6 +244,23 @@ class Registry:
         """The family and its variants."""
         return [a for a in self._algorithms.values() if a.family == family]
 
+    def mode_variant(self, id: str, mode: str) -> Algorithm | None:
+        """
+        The variant of algorithm `id`'s family that fixes `mode` and is not
+        built from other algorithms (AES with `gcm` is AES-GCM, with `cbc`
+        AES-CBC rather than AES-CBC-HMAC-SHA-1), or None if `id` fixes a
+        mode itself or the family has no such variant.
+        """
+        if self._algorithms[id].mode is not None:
+            return None
+        family = self._algorithms[id].family
+        found = [
+            a
+            for a in self.members(family)
+            if a.mode == mode and not a.is_family and not a.components
+        ]
+        return found[0] if len(found) == 1 else None
+
     def security_bits(
         self,
         id: str,

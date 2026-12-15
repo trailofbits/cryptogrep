@@ -119,3 +119,13 @@ def test_facts_that_cannot_apply_are_dropped(tmp_path: Path) -> None:
         # ML-DSA takes a pre-hash, which generateKey does not give.
         "SubtleCrypto.generateKey": (Unknown("selected-by-argument", 1), None),
     }
+
+
+@pytest.mark.parametrize(
+    "symbol", ["SubtleCrypto.generateKey", "SubtleCrypto.exportKey"]
+)
+def test_webcrypto_kdf_keys_are_neither_generated_nor_exported(symbol: str) -> None:
+    # PBKDF2, HKDF and Argon2 keys are only imported (and derived from).
+    path = JAVASCRIPT / "webcrypto.classification.json"
+    use = json.loads(path.read_text())["modules"]["globalThis"]["symbols"][symbol]
+    assert not {"kdf", "password-hash"} & set(use["primitive"])

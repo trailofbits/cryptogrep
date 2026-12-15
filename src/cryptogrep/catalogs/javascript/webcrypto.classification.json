@@ -143,6 +143,127 @@
                 }
             }
         },
+        "webcrypto-key-generation": {
+            "case": "insensitive",
+            "strings": {
+                "RSASSA-PKCS1-v1_5": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "primitive": "signature"
+                },
+                "RSA-PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "primitive": "signature"
+                },
+                "RSA-OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "primitive": "public-key-encryption"
+                },
+                "ECDSA": {
+                    "algorithm": "ECDSA",
+                    "primitive": "signature",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDH": {
+                    "algorithm": "ECDH",
+                    "primitive": "key-agreement"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519",
+                    "primitive": "signature"
+                },
+                "Ed448": {
+                    "algorithm": "Ed448",
+                    "primitive": "signature"
+                },
+                "X25519": {
+                    "algorithm": "X25519",
+                    "primitive": "key-agreement"
+                },
+                "X448": {
+                    "algorithm": "X448",
+                    "primitive": "key-agreement"
+                },
+                "AES-CTR": {
+                    "algorithm": "AES-CTR",
+                    "primitive": "block-cipher"
+                },
+                "AES-CBC": {
+                    "algorithm": "AES-CBC",
+                    "primitive": "block-cipher"
+                },
+                "AES-GCM": {
+                    "algorithm": "AES-GCM",
+                    "primitive": "aead"
+                },
+                "AES-OCB": {
+                    "algorithm": "AES-OCB",
+                    "primitive": "aead"
+                },
+                "AES-KW": {
+                    "algorithm": "AES-KW",
+                    "primitive": "key-wrap"
+                },
+                "ChaCha20-Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "primitive": "aead"
+                },
+                "HMAC": {
+                    "algorithm": "HMAC",
+                    "primitive": "mac"
+                },
+                "KMAC128": {
+                    "algorithm": "KMAC128",
+                    "primitive": "mac"
+                },
+                "KMAC256": {
+                    "algorithm": "KMAC256",
+                    "primitive": "mac"
+                },
+                "ML-DSA-44": {
+                    "algorithm": "ML-DSA-44",
+                    "primitive": "signature"
+                },
+                "ML-DSA-65": {
+                    "algorithm": "ML-DSA-65",
+                    "primitive": "signature"
+                },
+                "ML-DSA-87": {
+                    "algorithm": "ML-DSA-87",
+                    "primitive": "signature"
+                },
+                "ML-KEM-512": {
+                    "algorithm": "ML-KEM-512",
+                    "primitive": "kem"
+                },
+                "ML-KEM-768": {
+                    "algorithm": "ML-KEM-768",
+                    "primitive": "kem"
+                },
+                "ML-KEM-1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "primitive": "kem"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-key-generation"
+                },
+                "length": {
+                    "integer": "key_bits"
+                },
+                "modulusLength": {
+                    "integer": "key_bits"
+                },
+                "namedCurve": {
+                    "table": "webcrypto-curve"
+                },
+                "hash": {
+                    "table": "webcrypto-hash"
+                }
+            }
+        },
         "webcrypto-ciphers": {
             "case": "insensitive",
             "strings": {
@@ -755,8 +876,6 @@
                 "SubtleCrypto.exportKey": {
                     "primitive": [
                         "aead",
-                        "kdf",
-                        "password-hash",
                         "block-cipher",
                         "key-agreement",
                         "key-wrap",
@@ -795,8 +914,6 @@
                 "SubtleCrypto.generateKey": {
                     "primitive": [
                         "aead",
-                        "kdf",
-                        "password-hash",
                         "block-cipher",
                         "key-agreement",
                         "key-wrap",
@@ -824,7 +941,7 @@
                     },
                     "arguments": {
                         "1": {
-                            "table": "webcrypto-algorithm"
+                            "table": "webcrypto-key-generation"
                         }
                     }
                 },

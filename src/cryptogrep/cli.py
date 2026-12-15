@@ -453,7 +453,7 @@ def main() -> None:
 )
 def scan(options: ScanOptions, output_format: str) -> None:
     """
-    Scan files, directories or remote Git repositories, (default '.') and
+    Scan files, directories or remote Git repositories (default '.') and
     print findings as JSON, or as a CycloneDX CBOM.
     """
     run = options.run()

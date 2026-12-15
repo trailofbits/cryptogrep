@@ -1618,7 +1618,7 @@ def test_scan_help() -> None:
     assert result.exit_code == 0, result.output
     text = " ".join(result.output.split())
     assert (
-        "Scan files, directories or remote Git repositories, (default '.') and "
+        "Scan files, directories or remote Git repositories (default '.') and "
         "print findings as JSON, or as a CycloneDX CBOM." in text
     )
     assert (

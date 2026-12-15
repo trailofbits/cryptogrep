@@ -1418,6 +1418,12 @@ def test_every_primitive_is_an_algorithms_primitive() -> None:
     assert set(vocabulary.PRIMITIVES) - used == set()
 
 
+@pytest.mark.parametrize("id", ["Keccak-224", "Keccak-256", "Keccak-384", "Keccak-512"])
+def test_keccak_sizes_are_hashes(id: str) -> None:
+    # Fixed-length hashes; only the bare Keccak sponge is also an XOF.
+    assert default_registry().algorithm(id).primitives == {"hash"}
+
+
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():

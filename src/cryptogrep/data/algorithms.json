@@ -2546,10 +2546,18 @@
             "addition": "Keccak with its pre-SHA-3 padding, as used by Ethereum (go-ethereum Keccak256, OpenSSL KECCAK-256).",
             "source": "The Keccak reference, version 3.0 (2011)",
             "variants": {
-                "Keccak-224": {},
-                "Keccak-256": {},
-                "Keccak-384": {},
-                "Keccak-512": {},
+                "Keccak-224": {
+                    "primitive": "hash"
+                },
+                "Keccak-256": {
+                    "primitive": "hash"
+                },
+                "Keccak-384": {
+                    "primitive": "hash"
+                },
+                "Keccak-512": {
+                    "primitive": "hash"
+                },
                 "Keccak-288": {
                     "primitive": "hash",
                     "source": "Bertoni et al., The Keccak reference, version 3.0 (2011); Bouncy Castle KeccakDigest(288)"

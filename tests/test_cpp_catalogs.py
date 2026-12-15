@@ -170,3 +170,58 @@ def test_libsodium_modules_record_the_release() -> None:
     assert all(
         "sodium.h" in e.get("paths", ["sodium.h"]) for e in data["modules"].values()
     )
+
+
+WINDOWS = {name: Catalog() for name in ("windows-cryptoapi", "windows-cng")}
+for _name, _catalog in WINDOWS.items():
+    _catalog.add_symbols_file(OPENSSL.parent / f"{_name}.json")
+
+
+@pytest.mark.parametrize(
+    ("library", "name", "header"),
+    [
+        # An alias of CryptAcquireContextW in a UNICODE build.
+        ("windows-cryptoapi", "CryptAcquireContext", "Windows.h"),
+        ("windows-cryptoapi", "CryptAcquireContextW", "windows.h"),
+        # A constant that is an expression of other constants.
+        ("windows-cryptoapi", "CALG_AES_256", "wincrypt.h"),
+        ("windows-cryptoapi", "CryptProtectData", "Windows.h"),
+        ("windows-cryptoapi", "SP_PROT_TLS1_0_CLIENT", "schannel.h"),
+        ("windows-cryptoapi", "SCH_CREDENTIALS", "schannel.h"),
+        ("windows-cryptoapi", "WinVerifyTrust", "wintrust.h"),
+        ("windows-cng", "BCryptOpenAlgorithmProvider", "Windows.h"),
+        ("windows-cng", "BCRYPT_AES_ALGORITHM", "bcrypt.h"),
+        ("windows-cng", "BCRYPT_MLKEM_ALGORITHM", "bcrypt.h"),
+        ("windows-cng", "NCryptCreatePersistedKey", "wincrypt.h"),
+    ],
+)
+def test_windows_declares(library: str, name: str, header: str) -> None:
+    assert WINDOWS[library].declares(symbol(name, header))
+
+
+def test_windows_header_names_are_matched_exactly() -> None:
+    # The SDK's spelling and lower case only; CNG is not in CryptoAPI.
+    cryptoapi = WINDOWS["windows-cryptoapi"]
+    assert not cryptoapi.declares(symbol("CryptAcquireContext", "WINDOWS.H"))
+    assert not cryptoapi.declares(symbol("CryptAcquireContext", "bcrypt.h"))
+    assert not cryptoapi.declares(symbol("BCryptOpenAlgorithmProvider", "Windows.h"))
+
+
+@pytest.mark.parametrize(
+    "name", ["HRESULT", "NTSTATUS", "PNTSTATUS", "SECURITY_STATUS"]
+)
+def test_windows_status_types_are_not_symbols(name: str) -> None:
+    for catalog in WINDOWS.values():
+        assert not catalog.declares(symbol(name, "Windows.h", "bcrypt.h", "wincrypt.h"))
+
+
+def test_cng_algorithm_constants_have_values() -> None:
+    cng = WINDOWS["windows-cng"]
+    assert cng.value(symbol("BCRYPT_AES_ALGORITHM", "bcrypt.h")) == "AES"
+    assert cng.value(symbol("BCRYPT_MLKEM_ALGORITHM", "bcrypt.h")) == "ML-KEM"
+
+
+def test_windows_modules_record_the_sdk() -> None:
+    for name in WINDOWS:
+        data = json.loads((OPENSSL.parent / f"{name}.json").read_text(encoding="utf-8"))
+        assert {e["version"] for e in data["modules"].values()} == {"10.0.28000.0"}

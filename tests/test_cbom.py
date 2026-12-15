@@ -81,7 +81,7 @@ def test_every_value_has_a_cyclonedx_value(
     table: Mapping[str, str], values: tuple[str, ...], target: tuple[str, ...]
 ) -> None:
     assert set(table) == set(values)
-    assert set(table.values()) <= crypto_enum(*target) - {"unknown"}
+    assert set(table.values()) - {None} <= crypto_enum(*target) - {"unknown"}
 
 
 @pytest.mark.parametrize(
@@ -106,6 +106,17 @@ def test_same_values_keep_their_name() -> None:
     assert (cbom.PROTOCOLS["tls"], cbom.PROTOCOLS["ocsp"]) == ("tls", "other")
     assert (cbom.MATERIALS["salt"], cbom.MATERIALS["key-pair"]) == ("salt", "other")
     assert (cbom.FUNCTIONS["hash"], cbom.FUNCTIONS["zeroize"]) == ("digest", "other")
+
+
+def test_no_padding_is_left_out() -> None:
+    c = Classification(
+        asset_type="algorithm", primitive="aead", algorithm="AES-GCM", padding="none"
+    )
+    assert "padding" not in algorithm_properties(c)
+    without = Classification(
+        asset_type="algorithm", primitive="aead", algorithm="AES-GCM"
+    )
+    assert cbom.asset(c, REGISTRY) == cbom.asset(without, REGISTRY)
 
 
 def algorithm_properties(c: Classification) -> dict[str, Any]:

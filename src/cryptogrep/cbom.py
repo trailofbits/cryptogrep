@@ -95,9 +95,13 @@ def _same_or_other(values: tuple[str, ...], cyclonedx: set[str]) -> dict[str, st
 MODES = _same_or_other(
     vocabulary.MODES, {"cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr"}
 )
-PADDINGS = _same_or_other(
-    vocabulary.PADDINGS, {"pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw"}
-)
+# No padding is left out: CycloneDX's `other` is a padding it does not list.
+PADDINGS: dict[str, str | None] = {
+    **_same_or_other(
+        vocabulary.PADDINGS, {"pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw"}
+    ),
+    "none": None,
+}
 PROTOCOLS = _same_or_other(
     vocabulary.PROTOCOLS,
     {
@@ -442,10 +446,11 @@ def _name(c: Classification, registry: Registry) -> str:
     return shown.algorithm or shown.type or UNKNOWN
 
 
-def _enum(value: object, table: Mapping[str, str]) -> str | None:
+def _enum(value: object, table: Mapping[str, str | None]) -> str | None:
     """
     The CycloneDX value of a fact whose CycloneDX field has `unknown`:
-    unknown for an unknown fact or several values, None if absent.
+    unknown for an unknown fact or several values, None if absent or if
+    `table` leaves the value out.
     """
     if value is None:
         return None

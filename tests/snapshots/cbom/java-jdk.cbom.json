@@ -63,7 +63,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/AES-GCM@5ddd89b2",
+            "bom-ref": "algorithm/AES-GCM@54233db7",
             "name": "AES-GCM",
             "cryptoProperties": {
                 "assetType": "algorithm",
@@ -71,7 +71,6 @@
                     "primitive": "ae",
                     "algorithmFamily": "AES",
                     "mode": "gcm",
-                    "padding": "other",
                     "cryptoFunctions": [
                         "encrypt",
                         "unknown"
@@ -313,7 +312,7 @@
             "ref": "library/JDK",
             "provides": [
                 "algorithm/AES-ECB@980aa986",
-                "algorithm/AES-GCM@5ddd89b2",
+                "algorithm/AES-GCM@54233db7",
                 "algorithm/MD5@ddb08b5a",
                 "algorithm/RSA-1024@1ac75ac1",
                 "algorithm/RSA@cbf304ee",

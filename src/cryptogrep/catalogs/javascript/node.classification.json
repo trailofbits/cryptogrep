@@ -7279,7 +7279,7 @@
                 },
                 "DES3-WRAP": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "DESX": {
                     "algorithm": "DESX",
@@ -7353,7 +7353,7 @@
                 },
                 "id-smime-alg-CMS3DESwrap": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "IDEA": {
                     "algorithm": "IDEA",

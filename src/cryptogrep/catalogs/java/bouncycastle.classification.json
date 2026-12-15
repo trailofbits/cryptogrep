@@ -14725,7 +14725,7 @@
                     }
                 },
                 "ARIAWrapEngine.": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14734,7 +14734,7 @@
                     "note": "UNSURE: RFC 3394 key wrap with ARIA (RFC 5794); the registry gives ARIA no key-wrap primitive, so the primitive is block-cipher with mode kw"
                 },
                 "ARIAWrapPadEngine.": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15035,10 +15035,7 @@
                     }
                 },
                 "RFC3211WrapEngine.": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -15538,7 +15535,7 @@
                     "note": "resets the object's state; not a use on its own"
                 },
                 "ARIAWrapEngine": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15547,7 +15544,7 @@
                     "note": "UNSURE: RFC 3394 key wrap with ARIA (RFC 5794); the registry gives ARIA no key-wrap primitive, so the primitive is block-cipher with mode kw"
                 },
                 "ARIAWrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15556,7 +15553,7 @@
                     "operation": "inspect"
                 },
                 "ARIAWrapEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15565,7 +15562,7 @@
                     "operation": "configure"
                 },
                 "ARIAWrapEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15574,7 +15571,7 @@
                     "operation": "unwrap-key"
                 },
                 "ARIAWrapEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15583,7 +15580,7 @@
                     "operation": "wrap-key"
                 },
                 "ARIAWrapPadEngine": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15592,7 +15589,7 @@
                     "note": "UNSURE: RFC 5649 key wrap with padding, with ARIA; the registry gives ARIA no key-wrap primitive, so the primitive is block-cipher with mode kwp"
                 },
                 "ARIAWrapPadEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15601,7 +15598,7 @@
                     "operation": "inspect"
                 },
                 "ARIAWrapPadEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15610,7 +15607,7 @@
                     "operation": "configure"
                 },
                 "ARIAWrapPadEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15619,7 +15616,7 @@
                     "operation": "unwrap-key"
                 },
                 "ARIAWrapPadEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16009,7 +16006,7 @@
                     "note": "UNSURE: RFC 3394 key wrap with Camellia (RFC 3657)"
                 },
                 "CamelliaWrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "CAMELLIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16018,7 +16015,7 @@
                     "operation": "inspect"
                 },
                 "CamelliaWrapEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "CAMELLIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16027,7 +16024,7 @@
                     "operation": "configure"
                 },
                 "CamelliaWrapEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "CAMELLIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16036,7 +16033,7 @@
                     "operation": "unwrap-key"
                 },
                 "CamelliaWrapEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "CAMELLIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16263,23 +16260,23 @@
                     "note": "UNSURE: CryptoPro key wrap of RFC 4357 (with key diversification)"
                 },
                 "CryptoProWrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "inspect"
                 },
                 "CryptoProWrapEngine.init": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "configure"
                 },
                 "CryptoProWrapEngine.unwrap": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "unwrap-key"
                 },
                 "CryptoProWrapEngine.wrap": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "wrap-key"
                 },
                 "DESEngine": {
@@ -16378,7 +16375,7 @@
                     "note": "UNSURE: triple-DES key wrap of RFC 3217"
                 },
                 "DESedeWrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16386,7 +16383,7 @@
                     "operation": "inspect"
                 },
                 "DESedeWrapEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16394,7 +16391,7 @@
                     "operation": "configure"
                 },
                 "DESedeWrapEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16402,7 +16399,7 @@
                     "operation": "unwrap-key"
                 },
                 "DESedeWrapEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -16667,23 +16664,23 @@
                     "note": "UNSURE: GOST 28147-89 key wrap of RFC 4357"
                 },
                 "GOST28147WrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "inspect"
                 },
                 "GOST28147WrapEngine.init": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "configure"
                 },
                 "GOST28147WrapEngine.unwrap": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "unwrap-key"
                 },
                 "GOST28147WrapEngine.wrap": {
-                    "primitive": "block-cipher",
-                    "algorithm": "GOST28147",
+                    "primitive": "key-wrap",
+                    "algorithm": "GOST28147-KW",
                     "operation": "wrap-key"
                 },
                 "GOST3412_2015Engine": {
@@ -17384,7 +17381,7 @@
                     "note": "UNSURE: RC2 key wrap of RFC 3217"
                 },
                 "RC2WrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "RC2",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -17392,7 +17389,7 @@
                     "operation": "inspect"
                 },
                 "RC2WrapEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "RC2",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -17400,7 +17397,7 @@
                     "operation": "configure"
                 },
                 "RC2WrapEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "RC2",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -17408,7 +17405,7 @@
                     "operation": "unwrap-key"
                 },
                 "RC2WrapEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "RC2",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -17596,10 +17593,7 @@
                     "note": "resets the object's state; not a use on its own"
                 },
                 "RFC3211WrapEngine": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -17607,40 +17601,28 @@
                     "note": "the password-based key wrap of RFC 3211 (CMS PWRI); argument 1 is the block cipher engine, used in CBC mode"
                 },
                 "RFC3211WrapEngine.getAlgorithmName": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
                 "RFC3211WrapEngine.init": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "operation": "configure"
                 },
                 "RFC3211WrapEngine.unwrap": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "operation": "unwrap-key"
                 },
                 "RFC3211WrapEngine.wrap": {
-                    "primitive": [
-                        "block-cipher",
-                        "key-wrap"
-                    ],
+                    "primitive": "key-wrap",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -18049,25 +18031,25 @@
                     "note": "UNSURE: RFC 3394 key wrap with SEED (RFC 4010)"
                 },
                 "SEEDWrapEngine.getAlgorithmName": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "SEED",
                     "mode": "kw",
                     "operation": "inspect"
                 },
                 "SEEDWrapEngine.init": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "SEED",
                     "mode": "kw",
                     "operation": "configure"
                 },
                 "SEEDWrapEngine.unwrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "SEED",
                     "mode": "kw",
                     "operation": "unwrap-key"
                 },
                 "SEEDWrapEngine.wrap": {
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "algorithm": "SEED",
                     "mode": "kw",
                     "operation": "wrap-key"
@@ -39657,7 +39639,7 @@
                     "related_material": "initialization-vector"
                 },
                 "GOST28147WrapParameterSpec.": {
-                    "algorithm": "GOST28147",
+                    "algorithm": "GOST28147-KW",
                     "asset_type": "related-crypto-material",
                     "note": "UNSURE: the S-box and user keying material for GOST 28147-89 key wrap",
                     "operation": "inspect",
@@ -40315,7 +40297,7 @@
                 "GOST28147WrapParameterSpec": {
                     "asset_type": "related-crypto-material",
                     "related_material": "salt",
-                    "algorithm": "GOST28147",
+                    "algorithm": "GOST28147-KW",
                     "note": "UNSURE: the S-box and user keying material for GOST 28147-89 key wrap"
                 },
                 "GOST3410ParameterSpec": {

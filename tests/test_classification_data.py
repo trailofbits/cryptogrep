@@ -1,6 +1,7 @@
 """Checks the shipped classification files."""
 
 import json
+import re
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -195,6 +196,43 @@ def test_no_use_has_pkcs5_padding() -> None:
             if padding == "pkcs5" or (isinstance(padding, list) and "pkcs5" in padding):
                 pkcs5.append(f"{language}/{path.name} {c}")
     assert pkcs5 == []
+
+
+# Names of key-wrap algorithms: Bouncy Castle's wrap engines and their
+# methods, OpenSSL's EVP_aes_128_wrap and DES3-WRAP, the JDK's DESedeWrap.
+KEY_WRAP_NAME = re.compile(r"Wrap(Pad)?Engine|[-_]wrap([-_]pad)?$|wrap$", re.I)
+
+
+def _named_uses(data: object) -> Iterator[tuple[str, dict[str, Any]]]:
+    """The uses of every symbol, prefix and table string, with their names."""
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if key in ("symbols", "prefixes", "strings") and isinstance(value, dict):
+                for name, uses in value.items():
+                    for use in uses if isinstance(uses, list) else [uses]:
+                        if isinstance(use, dict):
+                            yield name, use
+            yield from _named_uses(value)
+    elif isinstance(data, list):
+        for value in data:
+            yield from _named_uses(value)
+
+
+def test_key_wrap_algorithms_are_key_wrap() -> None:
+    # A key-wrap algorithm is a key wrap, not the block cipher it is built
+    # on (ARIAWrapEngine like AESWrapEngine). A general cipher used to wrap
+    # a key (Cipher.wrap, WebCrypto's wrapKey with AES-GCM) keeps its own.
+    wrong: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        for name, use in _named_uses(json.loads(path.read_text())):
+            if KEY_WRAP_NAME.search(name.split(".")[0]) and (
+                "primitive" in use or "algorithm" in use
+            ):
+                if use.get("primitive") != "key-wrap":
+                    wrong.append(f"{language}/{path.name} {name}")
+    assert wrong == []
 
 
 def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:

@@ -1049,7 +1049,7 @@ crypto	table evp-ciphers: 'des-ede3-ecb'	3DES-3KEY-ECB	block cipher	encrypt	112	
 crypto	table evp-ciphers: 'des-ede3-ofb'	3DES-3KEY-OFB	block cipher	encrypt	112	primitive=block-cipher;mode=ofb	symbol
 crypto	table evp-ciphers: 'des-ofb'	DES-OFB	block cipher	encrypt	56	primitive=block-cipher;mode=ofb	symbol
 crypto	table evp-ciphers: 'des3'	3DES-3KEY-CBC	block cipher	encrypt	112	primitive=block-cipher;mode=cbc	symbol
-crypto	table evp-ciphers: 'des3-wrap'	3DES-3KEY	block cipher	encrypt	112	primitive=block-cipher;mode=selected-by-argument:1	symbol
+crypto	table evp-ciphers: 'des3-wrap'	3DES-3KEY	key wrap	encrypt	112	primitive=key-wrap;mode=selected-by-argument:1	symbol
 crypto	table evp-ciphers: 'desx'	DESX-CBC	block cipher	encrypt	80	primitive=block-cipher;mode=cbc	symbol
 crypto	table evp-ciphers: 'desx-cbc'	DESX-CBC	block cipher	encrypt	80	primitive=block-cipher;mode=cbc	symbol
 crypto	table evp-ciphers: 'id-aes128-ccm'	AES-128-CCM	AEAD	encrypt	128	primitive=aead;key_bits=128	symbol
@@ -1064,7 +1064,7 @@ crypto	table evp-ciphers: 'id-aes256-ccm'	AES-256-CCM	AEAD	encrypt	256	primitive
 crypto	table evp-ciphers: 'id-aes256-gcm'	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	symbol
 crypto	table evp-ciphers: 'id-aes256-wrap'	AES-256-KW	key wrap	encrypt	256	primitive=key-wrap;key_bits=256	symbol
 crypto	table evp-ciphers: 'id-aes256-wrap-pad'	AES-256-KWP	key wrap	encrypt	256	primitive=key-wrap;key_bits=256	symbol
-crypto	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	block cipher	encrypt	112	primitive=block-cipher;mode=selected-by-argument:1	symbol
+crypto	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	key wrap	encrypt	112	primitive=key-wrap;mode=selected-by-argument:1	symbol
 crypto	table evp-ciphers: 'idea'	IDEA-CBC	block cipher	encrypt	128	primitive=block-cipher;mode=cbc	symbol
 crypto	table evp-ciphers: 'idea-cbc'	IDEA-CBC	block cipher	encrypt	128	primitive=block-cipher;mode=cbc	symbol
 crypto	table evp-ciphers: 'idea-cfb'	IDEA-CFB	block cipher	encrypt	128	primitive=block-cipher;mode=cfb	symbol

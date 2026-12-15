@@ -1320,9 +1320,8 @@ def test_java_registry_additions() -> None:
     }
     for id, family in variants.items():
         assert registry.algorithm(id).family == family, id
-    for id in ("CAMELLIA", "SEED", "3DES", "RC2"):
+    for id in ("ARIA", "CAMELLIA", "SEED", "3DES", "RC2"):
         assert "key-wrap" in registry.algorithm(id).primitives, id
-    assert "key-wrap" not in registry.algorithm("ARIA").primitives
     # A longer BLAKE3 output is hashing all the same, not a separate use.
     assert registry.algorithm("BLAKE3").primitives == {"hash", "mac"}
     assert "xof" in registry.algorithm("BLAKE2").primitives

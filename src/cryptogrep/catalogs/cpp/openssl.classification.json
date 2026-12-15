@@ -11268,7 +11268,7 @@
                         "wrap-key"
                     ],
                     "note": "the CMS Triple-DES key wrap (RFC 3217)",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "EVP_des_ede_cbc": {
                     "algorithm": "3DES-2KEY",
@@ -32550,7 +32550,7 @@
                 },
                 "DES3-WRAP": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "DESX": {
                     "algorithm": "DESX",
@@ -32624,7 +32624,7 @@
                 },
                 "id-smime-alg-CMS3DESwrap": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "IDEA": {
                     "algorithm": "IDEA",

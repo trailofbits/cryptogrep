@@ -1551,7 +1551,8 @@
         "ARIA": {
             "primitives": [
                 "aead",
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "parameters": [
                 "mode",

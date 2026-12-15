@@ -2873,7 +2873,7 @@ javax.crypto	table jca-transformations: 'ctr'		block cipher			primitive=block-ci
 javax.crypto	table jca-transformations: 'cts'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc-cts;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'des'	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'desede'	3DES				primitive=block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'desedewrap'	3DES-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=none;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'desedewrap'	3DES-CBC	key wrap			primitive=key-wrap;mode=cbc;padding=none;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'eax'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=eax;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'ecb'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ecb;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'gcm'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol

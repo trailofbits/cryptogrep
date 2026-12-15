@@ -5209,7 +5209,7 @@
                     },
                     "mode": "cbc",
                     "padding": "none",
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "note": "the Triple DES key wrap of RFC 3217 (CBC twice)"
                 },
                 "PBEWithMD5AndTripleDES": {

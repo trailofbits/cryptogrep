@@ -5336,7 +5336,7 @@ openssl/evp.h	EVP_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	primitive=block
 openssl/evp.h	EVP_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	primitive=block-cipher;mode=ecb	symbol
 openssl/evp.h	EVP_des_ede3_ofb	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
-openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	block cipher	unwrap-key or wrap-key	112	primitive=block-cipher	symbol
+openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	key wrap	unwrap-key or wrap-key	112	primitive=key-wrap	symbol
 openssl/evp.h	EVP_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	EVP_des_ede_cfb	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
@@ -12999,7 +12999,7 @@ openssl/evp.h	table evp-ciphers: 'des-ede3-ecb'	3DES-3KEY-ECB	block cipher		112	
 openssl/evp.h	table evp-ciphers: 'des-ede3-ofb'	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'des-ofb'	DES-OFB	block cipher		56	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'des3'	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-openssl/evp.h	table evp-ciphers: 'des3-wrap'	3DES-3KEY	block cipher		112	primitive=block-cipher;mode=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'des3-wrap'	3DES-3KEY	key wrap		112	primitive=key-wrap;mode=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'desx'	DESX-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'desx-cbc'	DESX-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes128-ccm'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
@@ -13014,7 +13014,7 @@ openssl/evp.h	table evp-ciphers: 'id-aes256-ccm'	AES-256-CCM	AEAD		256	primitive
 openssl/evp.h	table evp-ciphers: 'id-aes256-gcm'	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes256-wrap'	AES-256-KW	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes256-wrap-pad'	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
-openssl/evp.h	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	block cipher		112	primitive=block-cipher;mode=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	key wrap		112	primitive=key-wrap;mode=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'idea'	IDEA-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'idea-cbc'	IDEA-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'idea-cfb'	IDEA-CFB	block cipher		128	primitive=block-cipher;mode=cfb	symbol

@@ -437,6 +437,25 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "mode": RECEIVER,
     },
     "Write": {"primitive": RECEIVER, "algorithm": RECEIVER, "operation": RECEIVER},
+    "KeyFor": {
+        "asset_type": "related-crypto-material",
+        "related_material": "key",
+        "operation": "generate-key",
+        "algorithm": unknown(1),
+        "arguments": {
+            "1": {
+                "strings": {
+                    "aes-gcm": {"algorithm": "AES-GCM"},
+                    "hmac": {"algorithm": "HMAC"},
+                    "ecdsa": {"algorithm": "ECDSA"},
+                    "hkdf": {"algorithm": "HKDF"},
+                    "shamir": {"algorithm": "Shamir-SSS"},
+                    "aes-or-hmac": {"algorithm": ["AES", "HMAC"]},
+                    "aes-or-rsa": {"algorithm": ["AES", "RSA"]},
+                }
+            }
+        },
+    },
     "P224": {
         "asset_type": "related-crypto-material",
         "related_material": "domain-parameters",
@@ -1017,6 +1036,38 @@ def test_a_fact_the_algorithm_could_have_stays_unknown() -> None:
     [_, [seal]] = resolved(call("NewCipher"), call("Seal", receiver=SiteValue(0)))
     assert seal.classification is not None
     assert seal.classification.mode == Unknown("selected-by-receiver")
+
+
+@pytest.mark.parametrize(
+    ("name", "material"),
+    [
+        ("aes-gcm", "secret-key"),
+        ("hmac", "secret-key"),
+        ("aes-or-hmac", "secret-key"),
+        # A key pair, a key of a known asymmetric algorithm among others,
+        # HKDF's input keying material (any secret) and a shared secret
+        # stay a key, and so does a key whose algorithm is not resolved.
+        ("ecdsa", "key"),
+        ("aes-or-rsa", "key"),
+        ("hkdf", "key"),
+        ("shamir", "key"),
+        ("nope", "key"),
+    ],
+)
+def test_a_key_of_a_symmetric_algorithm_is_a_secret_key(
+    name: str, material: str
+) -> None:
+    [[found]] = resolved(call("KeyFor", Literal(name)))
+    assert found.classification is not None
+    assert found.classification.related_material == material
+
+
+def test_a_key_whose_algorithm_comes_from_another_site_is_a_secret_key() -> None:
+    # Tink's keyset.NewHandle(aead.AES256GCMKeyTemplate()).
+    [_, [found]] = resolved(call("Template"), call("NewHandle", SiteValue(0)))
+    assert found.classification is not None
+    assert found.classification.algorithm == "AES-GCM"
+    assert found.classification.related_material == "secret-key"
 
 
 # Object and array values ---------------------------------------------------

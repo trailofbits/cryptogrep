@@ -530,12 +530,12 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@75ccf843",
-            "name": "ChaCha20-Poly1305 key",
+            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 secret key@f28a078a",
+            "name": "ChaCha20-Poly1305 secret key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
-                    "type": "key",
+                    "type": "secret-key",
                     "size": 256,
                     "relatedCryptographicAssets": [
                         {
@@ -792,7 +792,7 @@
                 "algorithm/ECDSA-P-384-SHA-512@57ac9c04",
                 "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
                 "algorithm/RSASSA-PSS-3072-SHA-256@eb0a7c18",
-                "related-crypto-material/ChaCha20-Poly1305 key@75ccf843",
+                "related-crypto-material/ChaCha20-Poly1305 secret key@f28a078a",
                 "related-crypto-material/key@54e2e2bf"
             ]
         },

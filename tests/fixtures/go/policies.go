@@ -49,7 +49,7 @@ func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey
 }
 
 func Tink() {
-	keyset.NewHandle(aead.ChaCha20Poly1305KeyTemplate())  // expect: ChaCha20-Poly1305 | key | generate-key | 256, ChaCha20-Poly1305 | AEAD | | 256
+	keyset.NewHandle(aead.ChaCha20Poly1305KeyTemplate())  // expect: ChaCha20-Poly1305 | secret key | generate-key | 256, ChaCha20-Poly1305 | AEAD | | 256
 	mac.AESCMACTag128KeyTemplate()  // expect: AES-256-CMAC | MAC | | 256
 	signature.ECDSAP384KeyWithoutPrefixTemplate()  // expect: ECDSA-P-384-SHA-512 | signature | | 192
 	signature.RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template()  // expect: RSASSA-PSS-3072-SHA-256 | signature | | 128

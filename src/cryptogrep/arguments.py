@@ -207,9 +207,10 @@ class _Resolver:
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
         A cipher and a mode that its family has a variant for name that
-        variant (see `_named_by_mode`).
+        variant (see `_named_by_mode`), and a key of symmetric algorithms
+        is a secret key (see `_secret_key`).
         """
-        c = _named_by_mode(self.registry, c)
+        c = _secret_key(self.registry, _named_by_mode(self.registry, c))
         dropped = {
             name: None
             for name, value in _facts(c).items()
@@ -747,6 +748,36 @@ def _named_by_mode(registry: Registry, c: Classification) -> Classification:
         key_bits=key_bits,
         padding=padding,
     )
+
+
+def _secret_key(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` as a secret key when it is a key and its algorithms, which values
+    resolved, are all known and symmetric: Tink's `keyset.NewHandle` with
+    an AES-GCM template makes a secret key, with an ECDSA template a key
+    pair. HKDF's input keying material (any secret, such as a shared
+    secret) and a secret-sharing scheme's secret stay a key.
+    """
+    if c.related_material != "key":
+        return c
+    algorithm = c.algorithm
+    if isinstance(algorithm, str):
+        ids: frozenset[str] = frozenset({algorithm})
+    elif isinstance(algorithm, frozenset):
+        ids = algorithm
+    else:
+        return c
+    if not all(id in registry for id in ids):
+        return c
+    for id in ids:
+        known = registry.algorithm(id)
+        if (
+            known.basis != {"symmetric"}
+            or known.family == "HKDF"
+            or "secret-sharing" in known.primitives
+        ):
+            return c
+    return dataclasses.replace(c, related_material="secret-key")
 
 
 def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:

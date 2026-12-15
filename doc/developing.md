@@ -105,9 +105,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    classification and the three report columns (`classification.py`). A
    symbol with several classifications gives one finding per
    classification at the same site.
-7. `scan` prints findings as JSON. The reports (`report.py`) render them as
-   tables. `build` (`build.py`) asks a plugin for a library's definitions and
-   writes them as a catalog.
+7. `scan` prints findings as JSON, or as a CycloneDX CBOM (`cbom.py`). The
+   reports (`report.py`) render them as tables. `build` (`build.py`) asks a
+   plugin for a library's definitions and writes them as a catalog.
 
 ## What the plugins support
 

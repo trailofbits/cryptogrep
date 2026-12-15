@@ -1,7 +1,8 @@
 # Output
 
 This page explains what cryptogrep prints: the report columns, unknown
-values, how policies treat them, and the JSON that `cryptogrep scan` prints.
+values, how policies treat them, the JSON that `cryptogrep scan` prints,
+and the CycloneDX CBOM it prints with `--format cbom`.
 
 ## Report columns
 

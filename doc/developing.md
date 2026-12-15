@@ -474,6 +474,12 @@ C++ name lookup and re-parsing macro bodies.
   the scanned project, so a project that includes its own headers that way
   (nginx) only matches uses in files that include the library's headers
   themselves.
+- Windows header names are matched as the Windows SDK and lower case spell
+  them (`<Windows.h>`, `<windows.h>`). Other spellings, such as
+  `<WINDOWS.H>`, are not matched.
+- C handles do not carry their algorithm (`BCRYPT_KEY_HANDLE`,
+  `mbedtls_cipher_context_t`). Calls on them show the algorithm as set
+  elsewhere.
 - When `#if` branches split a statement, tree-sitter cannot parse the
   surrounding function; its calls are still reported, but the types of its
   local variables are unknown.

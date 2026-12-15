@@ -177,6 +177,12 @@ Options for every language:
   compiler.
 - `scripts/catalogs/cpp-libsodium.sh` builds the libsodium catalog. It
   needs git and a C compiler.
+- `scripts/catalogs/cpp-windows.sh` builds the Windows CryptoAPI and CNG
+  catalogs from the Windows SDK headers of the NuGet package
+  `Microsoft.Windows.SDK.CPP`, whose SHA-512 it checks. To use an
+  installed SDK of the same version instead, set `WINDOWS_SDK` to its
+  directory. It needs curl, unzip, jq and a C compiler, and runs on any
+  system.
 - `scripts/catalogs/merge.py --union` joins several releases of one
   library: a header in several releases gets every name they declare, and
   its `version` lists the releases, newest first (`4.3.0, 3.6.8, 2.28.10`).

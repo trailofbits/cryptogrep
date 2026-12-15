@@ -997,7 +997,10 @@
                 "crypto_pwhash_argon2i_str_verify",
                 "crypto_pwhash_argon2i_strbytes",
                 "crypto_pwhash_argon2i_strprefix"
-            ]
+            ],
+            "values": {
+                "crypto_pwhash_argon2i_ALG_ARGON2I13": 1
+            }
         },
         "sodium/crypto_pwhash_argon2id.h": {
             "version": "1.0.22",
@@ -1031,7 +1034,10 @@
                 "crypto_pwhash_argon2id_str_verify",
                 "crypto_pwhash_argon2id_strbytes",
                 "crypto_pwhash_argon2id_strprefix"
-            ]
+            ],
+            "values": {
+                "crypto_pwhash_argon2id_ALG_ARGON2ID13": 2
+            }
         },
         "sodium/crypto_pwhash_scryptsalsa208sha256.h": {
             "version": "1.0.22",

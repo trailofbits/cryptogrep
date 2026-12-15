@@ -53,9 +53,13 @@ uv run python scripts/catalogs/flatten_headers.py "$inc" . "$stubs" "$stage" \
     -DNTDDI_VERSION=0x0A000010 -DWINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP \
     -DUNICODE -D_UNICODE -DSCHANNEL_USE_BLACKLISTS -include winapifamily.h -include sal.h
 # Constants listed: algorithm identifiers (CALG_*, BCRYPT_*_ALGORITHM,
-# NCRYPT_*_ALGORITHM), chaining modes, curve names, signature paddings,
-# provider types and names, the schannel protocol and credential flags,
-# the key-size flags of CryptGenKey and the chain policies.
+# NCRYPT_*_ALGORITHM and their groups, the Windows 10 algorithm handles,
+# CNG's key derivations and parameter sets), chaining modes, curve names,
+# paddings, provider types and names, key pair kinds (AT_*), the schannel
+# protocol and credential flags, the key-size flags of CryptGenKey, the
+# chain policies, the controls of CryptMsgControl, and the flags that make a
+# hash handle HMAC or pick the system's random generator. Fields listed:
+# those of the schannel credentials that choose protocols and checks.
 # Each library is built from all the headers, so that a header's paths
 # include the headers of the other library that include it (wincrypt.h
 # includes bcrypt.h), and keeps only its own modules.
@@ -67,6 +71,18 @@ build() {
         --constant '*.h.NCRYPT_*_ALGORITHM' \
         --constant '*.h.SP_PROT_*' --constant '*.h.SCH_CRED_*' \
         --constant '*.h.RSA*BIT_KEY' --constant '*.h.CERT_CHAIN_POLICY_*' \
+        --constant '*.h.BCRYPT_KDF_*' --constant '*.h.BCRYPT_*_ALG_HANDLE' \
+        --constant '*.h.BCRYPT_*_PARAMETER_SET_*' --constant '*.h.NCRYPT_*_ALGORITHM_GROUP' \
+        --constant '*.h.BCRYPT_BLOCK_PADDING' --constant '*.h.NCRYPT_PAD_*_FLAG' \
+        --constant '*.h.BCRYPT_ALG_HANDLE_HMAC_FLAG' \
+        --constant '*.h.BCRYPT_USE_SYSTEM_PREFERRED_RNG' \
+        --constant '*.h.CRYPT_OAEP' --constant '*.h.AT_KEYEXCHANGE' \
+        --constant '*.h.AT_SIGNATURE' --constant '*.h.CMSG_CTRL_*' \
+        --field 'schannel.h.SCHANNEL_CRED::grbitEnabledProtocols' \
+        --field 'schannel.h.SCHANNEL_CRED::dwMinimumCipherStrength' \
+        --field 'schannel.h.SCHANNEL_CRED::dwFlags' \
+        --field 'schannel.h.SCH_CREDENTIALS::dwFlags' \
+        --field 'schannel.h.TLS_PARAMETERS::grbitDisabledProtocols' \
         "$stage" >"$tmp/build.json"
     shift
     # Not crypto: status types that every Windows API uses. Names that two

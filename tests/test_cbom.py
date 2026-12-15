@@ -851,6 +851,20 @@ def test_a_key_has_the_same_bom_ref_whatever_its_link_goes_to() -> None:
     assert alone["bom-ref"] == linked["RSA-2048 private key"]["bom-ref"]
 
 
+def test_keys_whose_facts_the_cbom_writes_alike_are_one_component() -> None:
+    # A key length that is not stated and one known only at run time are
+    # both left out.
+    key = {
+        "asset_type": "related-crypto-material",
+        "algorithm": "RSA",
+        "related_material": "private-key",
+    }
+    runtime = {**key, "key_bits": {"unknown": "runtime-value"}}
+    result = document([finding(key), finding(runtime, line=2)])
+    (material,) = [c for c in result["components"] if c["name"] == "RSA private key"]
+    assert len(material["evidence"]["occurrences"]) == 2
+
+
 def test_a_remote_file_has_a_permalink() -> None:
     root = Path("/tmp/checkout")
     origin = GitOrigin("https://github.com/o/r", "a" * 40, root, Host.GITHUB)

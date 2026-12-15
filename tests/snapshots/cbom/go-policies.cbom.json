@@ -530,7 +530,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@d7f6897e",
+            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@75ccf843",
             "name": "ChaCha20-Poly1305 key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -558,7 +558,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/DSA private key@19529614",
+            "bom-ref": "related-crypto-material/DSA private key@0cb2121a",
             "name": "DSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -585,7 +585,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDSA private key@3ad7c22b",
+            "bom-ref": "related-crypto-material/ECDSA private key@299ec27e",
             "name": "ECDSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -612,7 +612,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/Ed25519 private key@92a78bd9",
+            "bom-ref": "related-crypto-material/Ed25519 private key@4adfba97",
             "name": "Ed25519 private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -681,7 +681,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/RSA private key@ea034084",
+            "bom-ref": "related-crypto-material/RSA private key@0017e077",
             "name": "RSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -709,7 +709,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/RSA private key@edb1929e",
+            "bom-ref": "related-crypto-material/RSA private key@51623347",
             "name": "RSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -736,7 +736,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/RSA public key@66a6a506",
+            "bom-ref": "related-crypto-material/RSA public key@4eaee553",
             "name": "RSA public key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -792,7 +792,7 @@
                 "algorithm/ECDSA-P-384-SHA-512@57ac9c04",
                 "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
                 "algorithm/RSASSA-PSS-3072-SHA-256@eb0a7c18",
-                "related-crypto-material/ChaCha20-Poly1305 key@d7f6897e",
+                "related-crypto-material/ChaCha20-Poly1305 key@75ccf843",
                 "related-crypto-material/key@54e2e2bf"
             ]
         },
@@ -813,14 +813,14 @@
                 "algorithm/RSASSA-PSS-SHA-256@3f95dcae",
                 "algorithm/SHA-1@a8ffd28b",
                 "algorithm/SHA-256@63d2187c",
-                "related-crypto-material/DSA private key@19529614",
-                "related-crypto-material/ECDSA private key@3ad7c22b",
-                "related-crypto-material/Ed25519 private key@92a78bd9",
+                "related-crypto-material/DSA private key@0cb2121a",
+                "related-crypto-material/ECDSA private key@299ec27e",
+                "related-crypto-material/Ed25519 private key@4adfba97",
                 "related-crypto-material/P-224 domain parameters@936da4b9",
                 "related-crypto-material/P-256 domain parameters@bf126459",
-                "related-crypto-material/RSA private key@ea034084",
-                "related-crypto-material/RSA private key@edb1929e",
-                "related-crypto-material/RSA public key@66a6a506"
+                "related-crypto-material/RSA private key@0017e077",
+                "related-crypto-material/RSA private key@51623347",
+                "related-crypto-material/RSA public key@4eaee553"
             ]
         }
     ]

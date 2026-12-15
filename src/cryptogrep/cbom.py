@@ -428,7 +428,8 @@ def linked_algorithm(
 def _linked_facts(c: Classification, registry: Registry) -> tuple[object, ...]:
     """
     The facts of an algorithm that `linked_algorithm` keeps, given or fixed,
-    with every unknown fact alike, as the CBOM writes them.
+    with every fact that is unknown or not given alike, as the CBOM writes
+    them: it leaves both out.
     """
     facts = (
         c.algorithm,
@@ -437,7 +438,9 @@ def _linked_facts(c: Classification, registry: Registry) -> tuple[object, ...]:
             for name in ("key_bits", "curve", "group", "hash")
         ),
     )
-    return tuple(UNKNOWN if isinstance(fact, Unknown) else fact for fact in facts)
+    return tuple(
+        UNKNOWN if fact is None or isinstance(fact, Unknown) else fact for fact in facts
+    )
 
 
 def _name(c: Classification, registry: Registry) -> str:

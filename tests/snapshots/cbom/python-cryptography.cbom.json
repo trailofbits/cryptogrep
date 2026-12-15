@@ -621,35 +621,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/EC private key@4042e2f2",
-            "name": "EC private key",
-            "cryptoProperties": {
-                "assetType": "related-crypto-material",
-                "relatedCryptoMaterialProperties": {
-                    "type": "private-key",
-                    "format": "pkcs8",
-                    "relatedCryptographicAssets": [
-                        {
-                            "type": "algorithm",
-                            "ref": "algorithm/EC@07c8728b"
-                        }
-                    ]
-                }
-            },
-            "evidence": {
-                "occurrences": [
-                    {
-                        "location": "file:///FIXTURES/python/cryptography.py#L43",
-                        "line": 43,
-                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_bytes",
-                        "additionalContext": "key.private_bytes"
-                    }
-                ]
-            }
-        },
-        {
-            "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/EC private key@5053ed43",
+            "bom-ref": "related-crypto-material/EC private key@5094b740",
             "name": "EC private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -682,7 +654,35 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/RSA private key@edb1929e",
+            "bom-ref": "related-crypto-material/EC private key@6277a15f",
+            "name": "EC private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "format": "pkcs8",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/EC@07c8728b"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L43",
+                        "line": 43,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_bytes",
+                        "additionalContext": "key.private_bytes"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/RSA private key@51623347",
             "name": "RSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -776,9 +776,9 @@
                 "algorithm/block cipher@06b5d8a8",
                 "certificate/certificate@01a33b10",
                 "certificate/certificate@40d15b6a",
-                "related-crypto-material/EC private key@4042e2f2",
-                "related-crypto-material/EC private key@5053ed43",
-                "related-crypto-material/RSA private key@edb1929e",
+                "related-crypto-material/EC private key@5094b740",
+                "related-crypto-material/EC private key@6277a15f",
+                "related-crypto-material/RSA private key@51623347",
                 "related-crypto-material/private key@5999f6a5",
                 "related-crypto-material/public key@335e822a"
             ]

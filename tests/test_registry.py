@@ -1424,6 +1424,39 @@ def test_keccak_sizes_are_hashes(id: str) -> None:
     assert default_registry().algorithm(id).primitives == {"hash"}
 
 
+def test_a_variant_may_have_several_primitives() -> None:
+    family = {
+        "primitives": ["hash", "mac", "xof"],
+        "basis": "symmetric",
+        "quantum_safe": True,
+        "variants": {"B": {"primitive": ["hash", "mac"]}, "X": {"primitive": "xof"}},
+    }
+    data = registry_data(A=family)
+    assert check(data) == []
+    registry = Registry.from_data(data)
+    assert registry.algorithm("B").primitives == {"hash", "mac"}
+    assert registry.algorithm("X").primitives == {"xof"}
+
+
+@pytest.mark.parametrize("id", ["BLAKE2b", "BLAKE2s"])
+def test_blake2b_and_blake2s_are_hashes_and_macs(id: str) -> None:
+    # Only BLAKE2X is an XOF.
+    assert default_registry().algorithm(id).primitives == {"hash", "mac"}
+
+
+def test_no_single_algorithm_is_both_a_hash_and_an_xof() -> None:
+    # A fixed-length hash and an XOF are different algorithms, so only a
+    # family whose variants differ (SHA-3, the bare Keccak sponge) has both.
+    registry = default_registry()
+    both = [
+        a.id
+        for a in registry.algorithms()
+        if {"hash", "xof"} <= a.primitives
+        and not (a.is_family and len(registry.members(a.id)) > 1)
+    ]
+    assert both == []
+
+
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():

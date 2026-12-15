@@ -137,8 +137,11 @@
             "unevaluatedProperties": false,
             "properties": {
                 "primitive": {
-                    "description": "Narrows the family's primitives for this variant.",
-                    "$ref": "#/$defs/primitive"
+                    "description": "Narrows the family's primitives for this variant: one, or a list of several (BLAKE2b hashes and computes MACs).",
+                    "oneOf": [
+                        {"$ref": "#/$defs/primitive"},
+                        {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}}
+                    ]
                 },
                 "key_sizes": {
                     "description": "The key lengths of a variant whose keys differ from its family's (AES-SIV's are twice as long).",

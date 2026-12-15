@@ -1681,8 +1681,18 @@
             "source": "RFC 7693",
             "cyclonedx": "BLAKE2",
             "variants": {
-                "BLAKE2b": {},
-                "BLAKE2s": {},
+                "BLAKE2b": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
+                },
+                "BLAKE2s": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
+                },
                 "BLAKE2bp": {
                     "primitive": "hash",
                     "parameters": [],

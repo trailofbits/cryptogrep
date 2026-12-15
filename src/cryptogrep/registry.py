@@ -320,15 +320,15 @@ def _algorithm(
     facts = {key: variant.get(key, family.get(key)) for key in _INHERITED}
     if not facts["quantum_safe"]:
         facts["nist_quantum_level"] = 0
-    primitives = (
-        [variant["primitive"]] if "primitive" in variant else family["primitives"]
-    )
+    primitives = variant.get("primitive", family["primitives"])
     basis = variant.get("basis", family["basis"])
     entry = variant if id != family_id else family
     return Algorithm(
         id=id,
         family=family_id,
-        primitives=frozenset(primitives),
+        primitives=frozenset(
+            [primitives] if isinstance(primitives, str) else primitives
+        ),
         basis=frozenset([basis] if isinstance(basis, str) else basis),
         key_sizes=tuple(entry.get("key_sizes", ())),
         max_key_bits=family.get("max_key_bits") if id == family_id else None,

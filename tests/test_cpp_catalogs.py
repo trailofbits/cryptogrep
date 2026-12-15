@@ -1,4 +1,4 @@
-"""The built-in OpenSSL catalog."""
+"""The built-in OpenSSL and libsodium catalogs."""
 
 import json
 from pathlib import Path
@@ -129,3 +129,39 @@ def test_openssl_cipher_names_with_a_fixed_key_length(name: str, bits: int) -> N
     [[found]] = resolve(catalog, [site])
     assert found.classification is not None
     assert found.classification.key_bits == bits
+
+
+LIBSODIUM = OPENSSL.parent / "libsodium.json"
+SODIUM = Catalog()
+SODIUM.add_symbols_file(LIBSODIUM)
+
+
+@pytest.mark.parametrize(
+    ("name", "header"),
+    [
+        ("crypto_secretbox_easy", "sodium.h"),
+        ("crypto_box_seal", "sodium/crypto_box.h"),
+        ("crypto_aead_aegis256_encrypt", "sodium.h"),
+        ("crypto_kem_mlkem768_keypair", "sodium.h"),
+        # A constant, listed because crypto_pwhash's last argument selects it.
+        ("crypto_pwhash_ALG_ARGON2ID13", "sodium.h"),
+        ("crypto_generichash_state", "sodium.h"),
+        ("randombytes_buf", "sodium/randombytes.h"),
+    ],
+)
+def test_libsodium_declares(name: str, header: str) -> None:
+    assert SODIUM.declares(symbol(name, header))
+
+
+def test_libsodium_sizes_are_not_symbols() -> None:
+    assert not SODIUM.declares(symbol("crypto_box_NONCEBYTES", "sodium.h"))
+
+
+def test_libsodium_modules_record_the_release() -> None:
+    data = json.loads(LIBSODIUM.read_text(encoding="utf-8"))
+    assert {(e["version"], e.get("commit")) for e in data["modules"].values()} == {
+        ("1.0.22", "77e1ce5d6dee871c49ef211222ba18ef0c486bda")
+    }
+    assert all(
+        "sodium.h" in e.get("paths", ["sodium.h"]) for e in data["modules"].values()
+    )

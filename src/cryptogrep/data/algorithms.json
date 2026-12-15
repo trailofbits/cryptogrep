@@ -743,7 +743,8 @@
             "aliases": [
                 "PasswordBasedMac"
             ],
-            "source": "RFC 4211, Section 4.4"
+            "source": "RFC 4211, Section 4.4",
+            "addition": "the password-based MAC of CRMF, which CycloneDX does not name"
         },
         "UMAC": {
             "primitives": [
@@ -1261,7 +1262,8 @@
             "aliases": [
                 "X942KDF"
             ],
-            "source": "ANSI X9.42-2003, Section 7.7; RFC 2631, Section 2.1.2"
+            "source": "ANSI X9.42-2003, Section 7.7; RFC 2631, Section 2.1.2",
+            "addition": "the X9.42 key derivation of RFC 2631, which CycloneDX does not name"
         },
         "SSH-KDF": {
             "primitives": [
@@ -2811,6 +2813,7 @@
             ],
             "quantum_safe": true,
             "source": "RFC 4226",
+            "addition": "HMAC-based one-time passwords, which CycloneDX does not name",
             "basis": "symmetric"
         },
         "TOTP": {
@@ -2823,6 +2826,7 @@
             ],
             "quantum_safe": true,
             "source": "RFC 6238",
+            "addition": "time-based one-time passwords, which CycloneDX does not name",
             "basis": "symmetric"
         },
         "Kalyna": {

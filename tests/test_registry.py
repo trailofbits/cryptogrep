@@ -1367,6 +1367,33 @@ def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
         assert not ("addition" in family and "cyclonedx" in family), id
 
 
+# Families in CycloneDX's registry that its algorithmFamiliesEnum lacks:
+# in the 1.7.2 schema, or only on CycloneDX's master branch.
+NOT_IN_THE_ENUM = {
+    "RSA-X931",
+    "ANSI-KDF",
+    "SSH-KDF",
+    "TLS-PRF",
+    "SP800-56C",
+    "Falcon",
+    "HQC",
+    "FrodoKEM",
+    "Classic-McEliece",
+    "BIKE",
+    "Composite-ML-DSA",
+}
+
+
+def test_a_family_without_a_cyclonedx_name_is_an_addition() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    unnamed = {
+        id
+        for id, family in data["families"].items()
+        if "cyclonedx" not in family and "addition" not in family
+    }
+    assert unnamed == NOT_IN_THE_ENUM
+
+
 def _cyclonedx_curves(curve: Curve) -> set[str]:
     """The CycloneDX curves whose name, without its group, is one of `curve`'s."""
     names = {normalise(name) for name in (curve.id, *curve.aliases)}

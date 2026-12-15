@@ -105,3 +105,64 @@ def test_merge_keeps_every_table(tmp_path: Path) -> None:
     result = run("L", first, second)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["modules"]["p"] == full
+
+
+def test_union_joins_releases_of_one_library(tmp_path: Path) -> None:
+    ctx = {"module": "lib/a.h", "name": "ctx"}
+    old_ctx = {"module": "lib/old.h", "name": "ctx"}
+    newest = write(
+        tmp_path / "2.json",
+        "L",
+        {
+            "lib/a.h": {
+                "version": "2.0",
+                "commit": "bbb",
+                "paths": ["lib.h", "lib/a.h"],
+                "symbols": ["ctx", "f", "g"],
+                "types": {"ctx": []},
+                "returns": {"f": [ctx]},
+                "values": {"g": 2},
+            },
+            "lib/new.h": {"version": "2.0", "commit": "bbb", "symbols": ["n"]},
+        },
+    )
+    oldest = write(
+        tmp_path / "1.json",
+        "L",
+        {
+            "lib/a.h": {
+                "version": "1.0",
+                "commit": "aaa",
+                "paths": ["lib/a.h", "lib/all.h"],
+                "symbols": ["ctx", "f", "g", "gone"],
+                "types": {"ctx": []},
+                "returns": {"f": [old_ctx], "gone": [ctx]},
+                "values": {"g": 1},
+            },
+            "lib/old.h": {"version": "1.0", "commit": "aaa", "symbols": ["o"]},
+        },
+    )
+    result = run("--union", "L", newest, oldest)
+    assert result.returncode == 0, result.stderr
+    modules = json.loads(result.stdout)["modules"]
+    # A module of several releases has every name, the newest release's
+    # facts of each name, all paths and no single commit.
+    assert modules["lib/a.h"] == {
+        "version": "2.0, 1.0",
+        "paths": ["lib.h", "lib/a.h", "lib/all.h"],
+        "symbols": ["ctx", "f", "g", "gone"],
+        "types": {"ctx": []},
+        "returns": {"f": [ctx], "gone": [ctx]},
+        "values": {"g": 2},
+    }
+    # A module of one release keeps its version and commit.
+    assert modules["lib/new.h"] == {"version": "2.0", "commit": "bbb", "symbols": ["n"]}
+    assert modules["lib/old.h"] == {"version": "1.0", "commit": "aaa", "symbols": ["o"]}
+
+
+def test_union_rejects_another_library(tmp_path: Path) -> None:
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
+    b = write(tmp_path / "b.json", "y", {"x/a": {"version": "2", "symbols": []}})
+    result = run("--union", "x", a, b)
+    assert result.returncode != 0
+    assert result.stdout == ""

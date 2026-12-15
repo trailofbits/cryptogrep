@@ -49,14 +49,16 @@ class Definitions:
     defined) with their result types, variables, typedefs, the fields of
     typedef'd structs (`KEY::rounds`), function-like macros, and
     object-like macros defined as another name (aliases, e.g.
-    `#define EVP_MD_size EVP_MD_get_size`). Other object-like macros are
-    constants, which are not listed. Declarations in every branch of `#if`
-    and in `extern "C"` blocks count.
+    `#define EVP_MD_size EVP_MD_get_size`). Object-like macros defined as a
+    literal and enum values are constants, which `build` lists only when
+    asked to. Declarations in every branch of `#if` and in `extern "C"`
+    blocks count.
 
     With `cpp`, also C++ declarations: names are qualified by their
     namespaces and classes (`Botan::HashFunction::create`; inline
     namespaces add nothing, anonymous ones are skipped), classes, structs,
-    enums and `using` aliases are types, classes list their public bases,
+    enums and `using` aliases are types (the values of an `enum class` are
+    qualified by its name, `E::A`), classes list their public bases,
     methods and data members, and a method that returns a
     `std::unique_ptr<T>` or `std::shared_ptr<T>` is recorded as returning
     `T`. Constructors, destructors and operators are not listed.
@@ -194,6 +196,8 @@ class Definitions:
 
     def type_definition(self, node: tree_sitter.Node, prefix: str) -> None:
         specifier = node.child_by_field_name("type")
+        if specifier is not None and specifier.type == "enum_specifier":
+            self.type_specifier(specifier, prefix)
         for declarator in node.children_by_field_name("declarator"):
             name = declared_name(declarator)
             if name is None:
@@ -215,15 +219,18 @@ class Definitions:
         self.add(prefix + self.text(name), is_type=True, bases=(base,) if base else ())
 
     def type_specifier(self, node: tree_sitter.Node, prefix: str) -> None:
-        """A C++ class, struct, union or enum with a name and a body."""
+        """
+        An enum with a body, or a C++ class, struct or union with a name and
+        a body.
+        """
         name = node.child_by_field_name("name")
         body = node.child_by_field_name("body")
+        if node.type == "enum_specifier" and body is not None:
+            self.enum(name, body, prefix, node)
+            return
         if not self.cpp or name is None or body is None:
             return
         full = prefix + qualified_name(self.data, name)
-        if node.type == "enum_specifier":
-            self.add(full, is_type=True)
-            return
         public = node.type != "class_specifier"
         bases: list[TypeRef] = []
         for clause in node.named_children:
@@ -237,6 +244,33 @@ class Definitions:
                     bases.append(ref)
         self.add(full, is_type=True, bases=tuple(bases))
         self.members(full, body, public)
+
+    def enum(
+        self,
+        name: tree_sitter.Node | None,
+        body: tree_sitter.Node,
+        prefix: str,
+        node: tree_sitter.Node,
+    ) -> None:
+        """
+        An enum's values, which are constants: in the enclosing scope, or in
+        the enum's own for a C++ `enum class`. A named C++ enum is a type.
+        """
+        if self.cpp and name is not None:
+            full = prefix + qualified_name(self.data, name)
+            self.add(full, is_type=True)
+            if any(child.type in ("class", "struct") for child in node.children):
+                prefix = f"{full}::"
+        self.enumerators(body, prefix)
+
+    def enumerators(self, body: tree_sitter.Node, prefix: str) -> None:
+        for child in body.named_children:
+            if child.type == "enumerator":
+                name = child.child_by_field_name("name")
+                if name is not None:
+                    self.add(prefix + self.text(name), is_constant=True)
+            elif child.type in CONTAINERS:
+                self.enumerators(child, prefix)
 
     def members(self, owner: str, body: tree_sitter.Node, public: bool) -> None:
         """The public members of a struct or class body."""

@@ -102,9 +102,9 @@ def build_catalog(
     matches one of the `fields` patterns; the others keep their type, so
     that plugins can follow them, but are not reported. A pattern that
     matches no field is logged as a warning. Constants that are object-like
-    macros (C and C++) are listed only if `<module>.<name>` matches one of
-    the `constants` patterns, as are aliases of constants; a pattern that
-    matches none is logged as a warning.
+    macros or enum values (C and C++) are listed only if `<module>.<name>`
+    matches one of the `constants` patterns, as are aliases of constants; a
+    pattern that matches none is logged as a warning.
 
     `grammar` parses every file with that grammar of the plugin instead of
     the one its extension selects. An alias (an object-like macro defined as

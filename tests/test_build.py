@@ -772,6 +772,21 @@ def test_build_lists_selected_constants(tmp_path: Path) -> None:
     ]
 
 
+def test_build_lists_enumerators_matching_constant(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "typedef enum { MD_NONE = 0, MD_SHA256 = 9, MD_SHA512 } md_type_t;\n",
+    )
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", constants=["lib/a.h.MD_SHA*"]
+    )
+    assert json.loads(result.catalog)["modules"]["lib/a.h"]["symbols"] == [
+        "MD_SHA256",
+        "MD_SHA512",
+        "md_type_t",
+    ]
+
+
 def test_build_lists_no_constants_by_default(tmp_path: Path) -> None:
     write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
     result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")

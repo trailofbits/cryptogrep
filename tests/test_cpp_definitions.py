@@ -197,7 +197,9 @@ def test_aliases_and_enums(tmp_path: Path) -> None:
         ),
         Definition(MODULE, "N::T", is_type=True, bases=(TypeRef("", "Other"),)),
         Definition(MODULE, "N::E", is_type=True),
+        Definition(MODULE, "N::E::a", is_constant=True),
         Definition(MODULE, "N::F", is_type=True),
+        Definition(MODULE, "N::b", is_constant=True),
         Definition(MODULE, "N::C", is_type=True),
         Definition(MODULE, "N::C::Ptr", is_type=True, bases=(TypeRef("", "Other"),)),
     ]
@@ -251,4 +253,39 @@ def test_object_like_macros_with_constant_values_are_constants(
         Definition(MODULE, "SN_sha256", is_constant=True),
         Definition(MODULE, "NEGATIVE", is_constant=True),
         Definition(MODULE, "LONG", is_constant=True),
+    ]
+
+
+def test_enumerators_are_constants(tmp_path: Path) -> None:
+    found = definitions(
+        tmp_path,
+        "typedef enum { MD_NONE = 0, MD_SHA256 = 9, MD_SHA512 } md_type_t;\n"
+        "enum mode { MODE_ECB, MODE_CBC };\n"
+        "enum { ANONYMOUS = 1 };\n",
+    )
+    assert found == [
+        Definition(MODULE, "MD_NONE", is_constant=True),
+        Definition(MODULE, "MD_SHA256", is_constant=True),
+        Definition(MODULE, "MD_SHA512", is_constant=True),
+        Definition(MODULE, "md_type_t", is_type=True),
+        Definition(MODULE, "MODE_ECB", is_constant=True),
+        Definition(MODULE, "MODE_CBC", is_constant=True),
+        Definition(MODULE, "ANONYMOUS", is_constant=True),
+    ]
+
+
+def test_scoped_enumerators_are_qualified(tmp_path: Path) -> None:
+    found = cpp(
+        tmp_path,
+        "namespace N {\nenum class E { A };\nenum U { B };\n"
+        "struct S { enum K { C }; };\n}\n",
+    )
+    assert found == [
+        Definition(MODULE, "N::E", is_type=True),
+        Definition(MODULE, "N::E::A", is_constant=True),
+        Definition(MODULE, "N::U", is_type=True),
+        Definition(MODULE, "N::B", is_constant=True),
+        Definition(MODULE, "N::S", is_type=True),
+        Definition(MODULE, "N::S::K", is_type=True),
+        Definition(MODULE, "N::S::C", is_constant=True),
     ]

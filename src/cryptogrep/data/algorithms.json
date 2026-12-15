@@ -1704,8 +1704,7 @@
         "BLAKE3": {
             "primitives": [
                 "hash",
-                "mac",
-                "xof"
+                "mac"
             ],
             "parameters": [
                 "key_bits"

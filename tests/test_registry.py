@@ -1323,7 +1323,8 @@ def test_java_registry_additions() -> None:
     for id in ("CAMELLIA", "SEED", "3DES", "RC2"):
         assert "key-wrap" in registry.algorithm(id).primitives, id
     assert "key-wrap" not in registry.algorithm("ARIA").primitives
-    assert {"mac", "xof"} <= registry.algorithm("BLAKE3").primitives
+    # A longer BLAKE3 output is hashing all the same, not a separate use.
+    assert registry.algorithm("BLAKE3").primitives == {"hash", "mac"}
     assert "xof" in registry.algorithm("BLAKE2").primitives
     assert not registry.algorithm("Dual_EC_DRBG").quantum_safe
     for curve, bits in (("secp192k1", 80), ("secp224k1", 112), ("FRP256v1", 128)):

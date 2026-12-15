@@ -420,101 +420,101 @@ sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_state	Poly1305	
 sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_statebytes	Poly1305	MAC	inspect		primitive=mac	default
 sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_update	Poly1305	MAC	authenticate		primitive=mac	symbol
 sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_verify	Poly1305	MAC	verify		primitive=mac	symbol
-sodium/crypto_pwhash.h	crypto_pwhash		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:8;basis=symmetric	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2I13	Argon2i	KDF			primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2ID13	Argon2id	KDF			primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_ALG_DEFAULT	Argon2id	KDF			primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2i13	Argon2i	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2id13	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_alg_default	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_bytes_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_bytes_
-sodium/crypto_pwhash.h	crypto_pwhash_bytes_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_bytes_
-sodium/crypto_pwhash.h	crypto_pwhash_memlimit_interactive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_memlimit_
-sodium/crypto_pwhash.h	crypto_pwhash_memlimit_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_memlimit_
-sodium/crypto_pwhash.h	crypto_pwhash_memlimit_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_memlimit_
-sodium/crypto_pwhash.h	crypto_pwhash_memlimit_moderate	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_memlimit_
-sodium/crypto_pwhash.h	crypto_pwhash_memlimit_sensitive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_memlimit_
-sodium/crypto_pwhash.h	crypto_pwhash_opslimit_interactive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_opslimit_
-sodium/crypto_pwhash.h	crypto_pwhash_opslimit_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_opslimit_
-sodium/crypto_pwhash.h	crypto_pwhash_opslimit_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_opslimit_
-sodium/crypto_pwhash.h	crypto_pwhash_opslimit_moderate	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_opslimit_
-sodium/crypto_pwhash.h	crypto_pwhash_opslimit_sensitive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_opslimit_
-sodium/crypto_pwhash.h	crypto_pwhash_passwd_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_passwd_
-sodium/crypto_pwhash.h	crypto_pwhash_passwd_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_passwd_
-sodium/crypto_pwhash.h	crypto_pwhash_primitive	Argon2i or Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_saltbytes	Argon2id	KDF	inspect		primitive=kdf	symbol
+sodium/crypto_pwhash.h	crypto_pwhash		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:8;basis=symmetric	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2I13	Argon2i	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2ID13	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_DEFAULT	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2i13	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2id13	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_default	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_bytes_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_bytes_
+sodium/crypto_pwhash.h	crypto_pwhash_bytes_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_bytes_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_passwd_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_passwd_
+sodium/crypto_pwhash.h	crypto_pwhash_passwd_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_passwd_
+sodium/crypto_pwhash.h	crypto_pwhash_primitive	Argon2i or Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_saltbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash.h	crypto_pwhash_str	Argon2id	password hash	hash		primitive=password-hash	symbol
 sodium/crypto_pwhash.h	crypto_pwhash_str_alg		password hash	hash		primitive=password-hash;algorithm=selected-by-argument:6;basis=symmetric	symbol
 sodium/crypto_pwhash.h	crypto_pwhash_str_needs_rehash	Argon2i or Argon2id	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash.h	crypto_pwhash_str_verify	Argon2i or Argon2id	password hash	verify		primitive=password-hash	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_strbytes	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash.h	crypto_pwhash_strprefix	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i	Argon2i	KDF	derive-key		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	KDF			primitive=kdf	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_alg_argon2i13	Argon2i	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_max	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_bytes_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_min	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_bytes_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_interactive	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_memlimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_max	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_memlimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_min	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_memlimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_moderate	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_memlimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_sensitive	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_memlimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_interactive	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_opslimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_max	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_opslimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_min	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_opslimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_moderate	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_opslimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_sensitive	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_opslimit_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_max	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_passwd_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_min	Argon2i	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2i_passwd_
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_saltbytes	Argon2i	KDF	inspect		primitive=kdf	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_strbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_strprefix	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i	Argon2i	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_alg_argon2i13	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_bytes_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_bytes_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_interactive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_moderate	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_sensitive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_interactive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_moderate	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_sensitive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_passwd_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_passwd_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_saltbytes	Argon2i	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str	Argon2i	password hash	hash		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str_needs_rehash	Argon2i	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str_verify	Argon2i	password hash	verify		primitive=password-hash	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strbytes	Argon2i	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strprefix	Argon2i	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id	Argon2id	KDF	derive-key		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	KDF			primitive=kdf	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_alg_argon2id13	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_bytes_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_bytes_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_interactive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_memlimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_memlimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_memlimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_moderate	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_memlimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_sensitive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_memlimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_interactive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_opslimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_opslimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_opslimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_moderate	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_opslimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_sensitive	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_opslimit_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_max	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_passwd_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_min	Argon2id	KDF	inspect		primitive=kdf	prefix:crypto_pwhash_argon2id_passwd_
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_saltbytes	Argon2id	KDF	inspect		primitive=kdf	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strbytes	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strprefix	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id	Argon2id	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_alg_argon2id13	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_bytes_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_bytes_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_passwd_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_passwd_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_saltbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str	Argon2id	password hash	hash		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str_needs_rehash	Argon2id	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str_verify	Argon2id	password hash	verify		primitive=password-hash	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strbytes	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strprefix	Argon2id	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256	scrypt	KDF	derive-key		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_max	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_min	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_ll	scrypt	KDF	derive-key		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_interactive	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_max	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_min	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_interactive	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_max	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_min	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_max	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_min	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_saltbytes	scrypt	KDF	inspect		primitive=kdf	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strprefix	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256	scrypt	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_ll	scrypt	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_interactive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_interactive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_saltbytes	scrypt	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str	scrypt	password hash	hash		primitive=password-hash	symbol
 sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str_needs_rehash	scrypt	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str_verify	scrypt	password hash	verify		primitive=password-hash	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strbytes	scrypt	KDF	inspect		primitive=kdf	symbol
-sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strprefix	scrypt	KDF	inspect		primitive=kdf	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strbytes	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strprefix	scrypt	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_scalarmult.h	crypto_scalarmult	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 sodium/crypto_scalarmult.h	crypto_scalarmult_base	X25519	public key		128	related_material=public-key	symbol
 sodium/crypto_scalarmult.h	crypto_scalarmult_bytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
@@ -791,12 +791,12 @@ sodium/version.h	sodium_library_minimal		library				default
 sodium/version.h	sodium_library_version_major		library				default
 sodium/version.h	sodium_library_version_minor		library				default
 sodium/version.h	sodium_version_string		library				default
-sodium/crypto_pwhash.h	crypto_pwhash #8 table pwhash-algorithms		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:8;basis=symmetric	symbol
+sodium/crypto_pwhash.h	crypto_pwhash #8 table pwhash-algorithms		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:8;basis=symmetric	symbol
 sodium/crypto_pwhash.h	crypto_pwhash_str_alg #6 table pwhash-algorithms		password hash	hash		primitive=password-hash;algorithm=selected-by-argument:6;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: 1	Argon2i	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: 2	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2I13	Argon2i	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2ID13	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_DEFAULT	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: 1	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: 2	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2I13	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2ID13	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_DEFAULT	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol

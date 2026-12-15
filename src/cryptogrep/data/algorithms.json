@@ -2108,7 +2108,6 @@
         },
         "Argon2": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2126,7 +2125,6 @@
         },
         "PBKDF1": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2140,7 +2138,6 @@
         },
         "PBKDF2": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2155,7 +2152,7 @@
         "PBES1": {
             "primitives": [
                 "block-cipher",
-                "kdf"
+                "password-hash"
             ],
             "parameters": [
                 "mode",
@@ -2171,7 +2168,7 @@
         "PBES2": {
             "primitives": [
                 "block-cipher",
-                "kdf"
+                "password-hash"
             ],
             "parameters": [
                 "mode",
@@ -2199,7 +2196,6 @@
         },
         "bcrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2211,14 +2207,12 @@
             "cyclonedx": "bcrypt",
             "variants": {
                 "bcrypt-pbkdf": {
-                    "primitive": "kdf",
                     "source": "OpenBSD lib/libutil/bcrypt_pbkdf.c; OpenSSH PROTOCOL.key"
                 }
             }
         },
         "scrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2231,7 +2225,6 @@
         },
         "yescrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2785,7 +2778,7 @@
         },
         "PKCS12-KDF": {
             "primitives": [
-                "kdf"
+                "password-hash"
             ],
             "parameters": [
                 "key_bits",
@@ -3359,7 +3352,6 @@
         },
         "EVP_BytesToKey": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [

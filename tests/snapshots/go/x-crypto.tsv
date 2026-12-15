@@ -106,9 +106,9 @@ golang.org/x/crypto/acme/autocert	Manager.Listener	ACME	protocol	configure		prot
 golang.org/x/crypto/acme/autocert	Manager.Prompt	ACME	protocol	configure		protocol=acme	symbol
 golang.org/x/crypto/acme/autocert	Manager.TLSConfig	ACME	protocol	configure		protocol=acme	symbol
 golang.org/x/crypto/acme/autocert	NewListener	ACME	protocol	configure		protocol=acme	symbol
-golang.org/x/crypto/argon2	IDKey	Argon2id	KDF	derive-key		primitive=kdf	symbol
-golang.org/x/crypto/argon2	Key	Argon2i	KDF	derive-key		primitive=kdf	symbol
-golang.org/x/crypto/argon2	Version	Argon2i or Argon2id	KDF	inspect		primitive=kdf	symbol
+golang.org/x/crypto/argon2	IDKey	Argon2id	password hash	derive-key		primitive=password-hash	symbol
+golang.org/x/crypto/argon2	Key	Argon2i	password hash	derive-key		primitive=password-hash	symbol
+golang.org/x/crypto/argon2	Version	Argon2i or Argon2id	password hash	inspect		primitive=password-hash	symbol
 golang.org/x/crypto/bcrypt	CompareHashAndPassword	bcrypt	password hash	verify		primitive=password-hash	symbol
 golang.org/x/crypto/bcrypt	Cost	bcrypt	password hash	inspect		primitive=password-hash	symbol
 golang.org/x/crypto/bcrypt	DefaultCost	bcrypt	password hash	inspect		primitive=password-hash	symbol
@@ -439,7 +439,7 @@ golang.org/x/crypto/otr	SMPComplete		library				symbol
 golang.org/x/crypto/otr	SMPFailed		library				symbol
 golang.org/x/crypto/otr	SMPSecretNeeded		library				symbol
 golang.org/x/crypto/otr	SecurityChange		library				symbol
-golang.org/x/crypto/pbkdf2	Key	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
+golang.org/x/crypto/pbkdf2	Key	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
 golang.org/x/crypto/pkcs12	Decode		private key	parse		related_material=private-key;material_format=pkcs12	symbol
 golang.org/x/crypto/pkcs12	ErrDecryption		library				symbol
 golang.org/x/crypto/pkcs12	ErrIncorrectPassword		library				symbol
@@ -463,7 +463,7 @@ golang.org/x/crypto/salsa20/salsa	Core208		library				symbol
 golang.org/x/crypto/salsa20/salsa	HSalsa20	XSalsa20	stream cipher	derive-key	256	primitive=stream-cipher	symbol
 golang.org/x/crypto/salsa20/salsa	Sigma	Salsa20	stream cipher	inspect		primitive=stream-cipher	symbol
 golang.org/x/crypto/salsa20/salsa	XORKeyStream	Salsa20-256	stream cipher		256	primitive=stream-cipher;key_bits=256	symbol
-golang.org/x/crypto/scrypt	Key	scrypt	KDF	derive-key		primitive=kdf	symbol
+golang.org/x/crypto/scrypt	Key	scrypt	password hash	derive-key		primitive=password-hash	symbol
 golang.org/x/crypto/sha3	New224	SHA3-224	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/sha3	New256	SHA3-256	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/sha3	New384	SHA3-384	hash	hash		primitive=hash	symbol

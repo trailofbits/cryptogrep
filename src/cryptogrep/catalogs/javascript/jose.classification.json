@@ -169,17 +169,17 @@
                     "hash": "SHA-512"
                 },
                 "PBES2-HS256": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-256"
                 },
                 "PBES2-HS384": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-384"
                 },
                 "PBES2-HS512": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512"
                 }
@@ -260,17 +260,17 @@
                     "hash": "SHA-512"
                 },
                 "PBES2-HS256": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-256"
                 },
                 "PBES2-HS384": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-384"
                 },
                 "PBES2-HS512": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512"
                 }
@@ -715,7 +715,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -763,7 +763,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {
@@ -936,7 +936,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "decrypt",
                     "algorithm": {
@@ -1042,7 +1042,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1151,7 +1151,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1359,7 +1359,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1564,7 +1564,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {
@@ -1762,7 +1762,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "decrypt",
                     "algorithm": {
@@ -1906,7 +1906,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1928,7 +1928,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1963,7 +1963,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1986,7 +1986,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {

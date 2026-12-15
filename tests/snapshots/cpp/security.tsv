@@ -326,7 +326,7 @@ Security/Security.h	SecKeyCreateRandomKey			generate-key		primitive=key-agreemen
 Security/Security.h	SecKeyCreateSignature		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateWithData		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security/Security.h	SecKeyDecrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	SecKeyDeriveFromPassword	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
+Security/Security.h	SecKeyDeriveFromPassword	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyGenerate		secret key	generate-key		algorithm=selected-by-argument:2;key_bits=selected-by-argument:3;related_material=secret-key	symbol
 Security/Security.h	SecKeyGeneratePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
@@ -2075,7 +2075,7 @@ Security/Security.h	SecKeyCreateRandomKey #1 table sec-key-pair-attributes			gen
 Security/Security.h	SecKeyCreateSignature #2 table sec-signature-algorithms		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateWithData #2 table sec-key-attributes		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security/Security.h	SecKeyDecrypt #2 table sec-encryption-paddings		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	SecKeyDeriveFromPassword #2 table sec-prf-attributes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
+Security/Security.h	SecKeyDeriveFromPassword #2 table sec-prf-attributes	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyEncrypt #2 table sec-encryption-paddings		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyGenerate #3 integer → key_bits		secret key	generate-key		algorithm=selected-by-argument:2;key_bits=selected-by-argument:3;related_material=secret-key	symbol
 Security/Security.h	SecKeyGeneratePair #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol

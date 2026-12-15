@@ -153,6 +153,36 @@ def test_uses_name_the_variant_when_a_familys_variants_differ() -> None:
     assert named == []
 
 
+def _rules(data: object) -> Iterator[dict[str, Any]]:
+    """Every classification in a file, also in tables and argument values."""
+    if isinstance(data, dict):
+        if "primitive" in data or "algorithm" in data:
+            yield data
+        for value in data.values():
+            yield from _rules(value)
+    elif isinstance(data, list):
+        for value in data:
+            yield from _rules(value)
+
+
+def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
+    # A password-based KDF is a password hash; only a use whose algorithm
+    # is not known can be either (WebCrypto's deriveBits: HKDF or PBKDF2).
+    both: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        for c in _rules(json.loads(path.read_text())):
+            primitive = c.get("primitive")
+            if (
+                isinstance(primitive, list)
+                and {"kdf", "password-hash"} <= set(primitive)
+                and not isinstance(c.get("algorithm"), dict)
+            ):
+                both.append(f"{language}/{path.name} {c}")
+    assert both == []
+
+
 def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:
     for _, path in catalog_files():
         text = path.read_text()

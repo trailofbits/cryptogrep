@@ -11,9 +11,9 @@ void f(unsigned char *c, const unsigned char *m, unsigned long long n,
   crypto_sign_detached(c, NULL, m, n, sk);  // expect: Ed25519 | signature | sign | 128
   crypto_generichash(c, 32, m, n, NULL, 0);  // expect: BLAKE2b |  | hash |
   crypto_hash_sha256(c, m, n);  // expect: SHA-256 | hash | hash |
-  crypto_pwhash(k, 32, pw, 8, nonce, crypto_pwhash_OPSLIMIT_INTERACTIVE,  // expect: Argon2i | KDF | derive-key |
-                crypto_pwhash_MEMLIMIT_INTERACTIVE, crypto_pwhash_ALG_ARGON2I13);  // expect: Argon2i | KDF |  |
-  crypto_pwhash(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_ALG_DEFAULT);  // expect: Argon2id | KDF |  |, Argon2id | KDF | derive-key |
+  crypto_pwhash(k, 32, pw, 8, nonce, crypto_pwhash_OPSLIMIT_INTERACTIVE,  // expect: Argon2i | password hash | derive-key |
+                crypto_pwhash_MEMLIMIT_INTERACTIVE, crypto_pwhash_ALG_ARGON2I13);  // expect: Argon2i | password hash |  |
+  crypto_pwhash(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_ALG_DEFAULT);  // expect: Argon2id | password hash |  |, Argon2id | password hash | derive-key |
   crypto_kem_mlkem768_keypair(pk, sk);  // expect: ML-KEM-768 | KEM | generate-key | 192
   crypto_secretbox_noncebytes();  // expect: XSalsa20-Poly1305 | AEAD | inspect | 256
   randombytes_buf(k, 32);  // expect:  | RNG | generate-random |
@@ -51,9 +51,9 @@ void attention(unsigned char *c, const unsigned char *m, unsigned long long n,
   crypto_pwhash_str(str, pw, 8, crypto_pwhash_OPSLIMIT_INTERACTIVE,  // expect: Argon2id | password hash | hash |
                     crypto_pwhash_MEMLIMIT_INTERACTIVE);
   crypto_pwhash_str_verify(str, pw, 8);  // expect: Argon2i or Argon2id | password hash | verify |
-  crypto_pwhash_scryptsalsa208sha256(k, 32, pw, 8, nonce, 524288, 16777216);  // expect: scrypt | KDF | derive-key |
-  crypto_pwhash_argon2id(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_argon2id_ALG_ARGON2ID13);  // expect: Argon2id | KDF |  |, Argon2id | KDF | derive-key |
-  crypto_pwhash(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_alg_argon2i13());  // expect: Argon2i | KDF | derive-key |, Argon2i | KDF | inspect |
+  crypto_pwhash_scryptsalsa208sha256(k, 32, pw, 8, nonce, 524288, 16777216);  // expect: scrypt | password hash | derive-key |
+  crypto_pwhash_argon2id(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_argon2id_ALG_ARGON2ID13);  // expect: Argon2id | password hash |  |, Argon2id | password hash | derive-key |
+  crypto_pwhash(k, 32, pw, 8, nonce, 2, 67108864, crypto_pwhash_alg_argon2i13());  // expect: Argon2i | password hash | derive-key |, Argon2i | password hash | inspect |
   crypto_kdf_derive_from_key(k, 32, 1, "context_", sk);  // expect: BLAKE2b | MAC | derive-key |
   crypto_stream_salsa208_xor(c, m, n, nonce, k);  // expect: Salsa20-256-8 | stream cipher | decrypt or encrypt | 256
   randombytes_buf_deterministic(k, 32, sk);  // expect: ChaCha20 | stream cipher | generate-random | 256

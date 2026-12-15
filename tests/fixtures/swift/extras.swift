@@ -29,8 +29,8 @@ func aes(_ message: Data, _ key: SymmetricKey) throws -> Data {  // expect:  | s
 }
 
 func derive(_ password: Data, _ salt: Data) throws -> [SymmetricKey] {  // expect:  | secret key |  |
-    let a = try KDF.Insecure.PBKDF2.deriveKey(from: password, salt: salt, using: .insecureSHA1, outputByteCount: 16, unsafeUncheckedRounds: 1000)  // expect: PBKDF2-SHA-1 | KDF | derive-key |, PBKDF2-SHA-1 | KDF |  |
-    let b = try KDF.Scrypt.deriveKey(from: password, salt: salt, outputByteCount: 32, rounds: 16384, blockSize: 8, parallelism: 1)  // expect: scrypt | KDF | derive-key |
+    let a = try KDF.Insecure.PBKDF2.deriveKey(from: password, salt: salt, using: .insecureSHA1, outputByteCount: 16, unsafeUncheckedRounds: 1000)  // expect: PBKDF2-SHA-1 | password hash | derive-key |, PBKDF2-SHA-1 | password hash |  |
+    let b = try KDF.Scrypt.deriveKey(from: password, salt: salt, outputByteCount: 32, rounds: 16384, blockSize: 8, parallelism: 1)  // expect: scrypt | password hash | derive-key |
     return [a, b]
 }
 

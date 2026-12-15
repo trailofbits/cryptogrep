@@ -5082,7 +5082,7 @@
                     "note": "argument 2 is a SecPadding: .PKCS1, .OAEP (with SHA-1) or [] for raw RSA"
                 },
                 "SecKeyDeriveFromPassword": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",

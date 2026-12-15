@@ -31,7 +31,7 @@ func macAndKeys(key: [UInt8], password: String, salt: [UInt8], data: [UInt8]) {
     var mac = [UInt8](repeating: 0, count: 32)
     CCHmac(CCHmacAlgorithm(kCCHmacAlgSHA256), key, key.count, data, data.count, &mac)  // expect: HMAC-SHA-256 | MAC | authenticate |, HMAC-SHA-256 | MAC |  |
     var derived = [UInt8](repeating: 0, count: 32)
-    CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), password, password.utf8.count, salt, salt.count, CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA1), 1000, &derived, derived.count)  // expect: PBKDF2-SHA-1 | KDF | derive-key |, PBKDF2 | KDF |  |, HMAC-SHA-1 | MAC |  |
+    CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), password, password.utf8.count, salt, salt.count, CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA1), 1000, &derived, derived.count)  // expect: PBKDF2-SHA-1 | password hash | derive-key |, PBKDF2 | password hash |  |, HMAC-SHA-1 | MAC |  |
     var random = [UInt8](repeating: 0, count: 16)
     CCRandomGenerateBytes(&random, random.count)  // expect: OS-RNG | RNG | generate-random |
     var wrapped = [UInt8](repeating: 0, count: 40)

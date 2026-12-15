@@ -580,19 +580,19 @@
             "version": "v0.61.0",
             "symbols": {
                 "IDKey": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Version": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": [
                         "Argon2i",
                         "Argon2id"
@@ -2163,7 +2163,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "operation": "derive-key",
                     "hash": {
@@ -2313,7 +2313,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 }

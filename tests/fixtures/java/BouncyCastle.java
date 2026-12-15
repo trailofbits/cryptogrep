@@ -56,6 +56,6 @@ class BouncyCastle {
 
     void argon2(int type) {
         new org.bouncycastle.crypto.params.Argon2Parameters.Builder(type).withIterations(3);  // expect: Argon2d or Argon2i or Argon2id | password hash |  |, Argon2d or Argon2i or Argon2id | password hash | configure |
-        new org.bouncycastle.crypto.params.Argon2Parameters.Builder(org.bouncycastle.crypto.params.Argon2Parameters.ARGON2_id).withIterations(3);  // expect: Argon2id | password hash |  |, Argon2id | password hash | configure |, Argon2id |  |  |
+        new org.bouncycastle.crypto.params.Argon2Parameters.Builder(org.bouncycastle.crypto.params.Argon2Parameters.ARGON2_id).withIterations(3);  // expect: Argon2id | password hash |  |, Argon2id | password hash | configure |, Argon2id | password hash |  |
     }
 }

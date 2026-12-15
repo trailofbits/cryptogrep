@@ -1895,29 +1895,29 @@
             "version": "1.0.22",
             "prefixes": {
                 "crypto_pwhash_bytes_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_memlimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_opslimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_passwd_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 }
             },
             "symbols": {
                 "crypto_pwhash": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 8
@@ -1932,37 +1932,37 @@
                     "note": "derives a key from a password"
                 },
                 "crypto_pwhash_ALG_ARGON2I13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i"
                 },
                 "crypto_pwhash_ALG_ARGON2ID13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id"
                 },
                 "crypto_pwhash_ALG_DEFAULT": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id"
                 },
                 "crypto_pwhash_alg_argon2i13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect",
                     "note": "returns the algorithm's number"
                 },
                 "crypto_pwhash_alg_argon2id13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect",
                     "note": "returns the algorithm's number"
                 },
                 "crypto_pwhash_alg_default": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect",
                     "note": "returns the algorithm's number"
                 },
                 "crypto_pwhash_primitive": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": [
                         "Argon2i",
                         "Argon2id"
@@ -1971,7 +1971,7 @@
                     "note": "returns \"argon2id,argon2i\""
                 },
                 "crypto_pwhash_saltbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
@@ -2015,12 +2015,12 @@
                     "note": "the stored string names the variant"
                 },
                 "crypto_pwhash_strbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_strprefix": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 }
@@ -2030,45 +2030,45 @@
             "version": "1.0.22",
             "prefixes": {
                 "crypto_pwhash_argon2i_bytes_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2i_memlimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2i_opslimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2i_passwd_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 }
             },
             "symbols": {
                 "crypto_pwhash_argon2i": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "crypto_pwhash_argon2i_ALG_ARGON2I13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i"
                 },
                 "crypto_pwhash_argon2i_alg_argon2i13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect",
                     "note": "returns the algorithm's number"
                 },
                 "crypto_pwhash_argon2i_saltbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 },
@@ -2090,12 +2090,12 @@
                     "operation": "verify"
                 },
                 "crypto_pwhash_argon2i_strbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2i_strprefix": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "inspect"
                 }
@@ -2105,45 +2105,45 @@
             "version": "1.0.22",
             "prefixes": {
                 "crypto_pwhash_argon2id_bytes_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2id_memlimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2id_opslimit_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2id_passwd_": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 }
             },
             "symbols": {
                 "crypto_pwhash_argon2id": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "crypto_pwhash_argon2id_ALG_ARGON2ID13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id"
                 },
                 "crypto_pwhash_argon2id_alg_argon2id13": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect",
                     "note": "returns the algorithm's number"
                 },
                 "crypto_pwhash_argon2id_saltbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
@@ -2165,12 +2165,12 @@
                     "operation": "verify"
                 },
                 "crypto_pwhash_argon2id_strbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 },
                 "crypto_pwhash_argon2id_strprefix": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "inspect"
                 }
@@ -2180,91 +2180,91 @@
             "version": "1.0.22",
             "symbols": {
                 "crypto_pwhash_scryptsalsa208sha256": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_bytes_max": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_bytes_min": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_ll": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from; takes N, r and p directly"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_memlimit_interactive": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_memlimit_max": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_memlimit_min": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_opslimit_interactive": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_opslimit_max": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_opslimit_min": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_passwd_max": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_passwd_min": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_saltbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
@@ -2288,13 +2288,13 @@
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_strbytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
                 },
                 "crypto_pwhash_scryptsalsa208sha256_strprefix": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "inspect",
                     "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"

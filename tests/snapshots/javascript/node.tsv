@@ -295,12 +295,12 @@ crypto	SLHDSAKeyPairOptions		library				symbol
 crypto	SLHDSAKeyPairOptions.privateKeyEncoding	SLH-DSA	private key	serialize		related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	SLHDSAKeyPairOptions.publicKeyEncoding	SLH-DSA	public key	serialize		related_material=public-key;material_format=selected-by-argument:1	symbol
 crypto	ScryptOptions		library				symbol
-crypto	ScryptOptions.N	scrypt	KDF	configure		primitive=kdf	symbol
-crypto	ScryptOptions.blockSize	scrypt	KDF	configure		primitive=kdf	symbol
-crypto	ScryptOptions.cost	scrypt	KDF	configure		primitive=kdf	symbol
-crypto	ScryptOptions.p	scrypt	KDF	configure		primitive=kdf	symbol
-crypto	ScryptOptions.parallelization	scrypt	KDF	configure		primitive=kdf	symbol
-crypto	ScryptOptions.r	scrypt	KDF	configure		primitive=kdf	symbol
+crypto	ScryptOptions.N	scrypt	password hash	configure		primitive=password-hash	symbol
+crypto	ScryptOptions.blockSize	scrypt	password hash	configure		primitive=password-hash	symbol
+crypto	ScryptOptions.cost	scrypt	password hash	configure		primitive=password-hash	symbol
+crypto	ScryptOptions.p	scrypt	password hash	configure		primitive=password-hash	symbol
+crypto	ScryptOptions.parallelization	scrypt	password hash	configure		primitive=password-hash	symbol
+crypto	ScryptOptions.r	scrypt	password hash	configure		primitive=password-hash	symbol
 crypto	SecretKeyOptions		library				symbol
 crypto	SecureHeapUsage		library				symbol
 crypto	Sign		signature			primitive=signature;algorithm=set-elsewhere;hash=selected-by-receiver	symbol
@@ -386,8 +386,8 @@ crypto	X509Certificate.toLegacyObject		certificate	inspect		algorithm=runtime-va
 crypto	X509Certificate.toString		certificate	serialize		algorithm=runtime-value;material_format=pem	symbol
 crypto	X509Certificate.verify		certificate	verify		algorithm=runtime-value	symbol
 crypto	X509CheckOptions		library				symbol
-crypto	argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-crypto	argon2Sync		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2Sync		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	checkPrime		library				symbol
 crypto	checkPrimeSync		library				symbol
 crypto	constants		library				symbol
@@ -480,8 +480,8 @@ crypto	getRandomValues		RNG	generate-random		primitive=rng;algorithm=library-def
 crypto	hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	hkdf	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	hkdfSync	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-crypto	pbkdf2	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
-crypto	pbkdf2Sync	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
+crypto	pbkdf2	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
+crypto	pbkdf2Sync	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
 crypto	privateDecrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;hash=selected-by-argument:1	symbol
 crypto	privateEncrypt		signature	sign		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:1	symbol
 crypto	pseudoRandomBytes		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
@@ -493,8 +493,8 @@ crypto	randomFillSync		RNG	generate-random		primitive=rng;algorithm=library-defa
 crypto	randomInt		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 crypto	randomUUID		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 crypto	randomUUIDv7		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
-crypto	scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
-crypto	scryptSync	scrypt	KDF	derive-key		primitive=kdf	symbol
+crypto	scrypt	scrypt	password hash	derive-key		primitive=password-hash	symbol
+crypto	scryptSync	scrypt	password hash	derive-key		primitive=password-hash	symbol
 crypto	secureHeapUsed		library				symbol
 crypto	setEngine		library				symbol
 crypto	setFips		library				symbol
@@ -742,8 +742,8 @@ crypto	X25519KeyPairOptions.privateKeyEncoding #1 table node-key-encoding	X25519
 crypto	X25519KeyPairOptions.publicKeyEncoding #1 table node-key-encoding	X25519	public key	serialize	128	related_material=public-key;material_format=selected-by-argument:1	symbol
 crypto	X448KeyPairOptions.privateKeyEncoding #1 table node-key-encoding	X448	private key	serialize	224	related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	X448KeyPairOptions.publicKeyEncoding #1 table node-key-encoding	X448	public key	serialize	224	related_material=public-key;material_format=selected-by-argument:1	symbol
-crypto	argon2 #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-crypto	argon2Sync #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2 #1 table node-argon2		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2Sync #1 table node-argon2		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	createCipheriv #1 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	createDecipheriv #1 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	createDiffieHellman #1 integer → key_bits	FFDH	key agreement			primitive=key-agreement;key_bits=selected-by-argument:1;group=runtime-value	symbol
@@ -770,8 +770,8 @@ crypto	getDiffieHellman #1 table node-dh-groups	FFDH	key agreement			primitive=k
 crypto	hash #1 table evp-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	hkdf #1 table evp-hashes	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	hkdfSync #1 table evp-hashes	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-crypto	pbkdf2 #5 table evp-hashes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
-crypto	pbkdf2Sync #5 table evp-hashes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
+crypto	pbkdf2 #5 table evp-hashes	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
+crypto	pbkdf2Sync #5 table evp-hashes	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
 crypto	privateDecrypt #1 table node-rsa-encryption-key		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;hash=selected-by-argument:1	symbol
 crypto	privateEncrypt #1 table node-rsa-raw-key		signature	sign		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:1	symbol
 crypto	publicDecrypt #1 table node-rsa-raw-key		signature	verify		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:1	symbol
@@ -1357,9 +1357,9 @@ crypto	table evp-hashes: 'sm3withrsaencryption'	RSAES-OAEP-SM3	public-key encryp
 crypto	table evp-hashes: 'ssl3-md5'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
 crypto	table evp-hashes: 'ssl3-sha1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'whirlpool'	RSAES-OAEP-Whirlpool	public-key encryption			primitive=public-key-encryption;hash=Whirlpool	symbol
-crypto	table node-argon2: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-crypto	table node-argon2: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
-crypto	table node-argon2: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
+crypto	table node-argon2: 'argon2d'	Argon2d	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+crypto	table node-argon2: 'argon2i'	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+crypto	table node-argon2: 'argon2id'	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
 crypto	table node-dh-groups: 'modp1'	FFDH-modp768	key agreement	generate-key	80	primitive=key-agreement;group=modp768	symbol
 crypto	table node-dh-groups: 'modp14'	FFDH-modp2048	key agreement	generate-key	112	primitive=key-agreement;group=modp2048	symbol
 crypto	table node-dh-groups: 'modp15'	FFDH-modp3072	key agreement	generate-key	128	primitive=key-agreement;group=modp3072	symbol

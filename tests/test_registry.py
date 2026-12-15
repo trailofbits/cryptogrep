@@ -686,20 +686,6 @@ def test_curve_sources() -> None:
     assert "prime256v1" in registry.curve("P-256").aliases
 
 
-def test_password_hashes() -> None:
-    registry = default_registry()
-    for id in (
-        "Argon2",
-        "Argon2id",
-        "bcrypt",
-        "scrypt",
-        "yescrypt",
-        "PBKDF1",
-        "PBKDF2",
-    ):
-        assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id
-
-
 @pytest.mark.parametrize(
     ("id", "hash"),
     [("MD5-crypt", "MD5"), ("SHA256-crypt", "SHA-256"), ("SHA512-crypt", "SHA-512")],
@@ -766,9 +752,9 @@ def test_one_time_passwords() -> None:
         assert algorithm.quantum_safe
 
 
-def test_bcrypt_pbkdf_is_a_kdf_of_the_bcrypt_family() -> None:
+def test_bcrypt_pbkdf_is_a_password_hash_of_the_bcrypt_family() -> None:
     algorithm = default_registry().algorithm("bcrypt-pbkdf")
-    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"kdf"})
+    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"password-hash"})
 
 
 def test_find_curve_resolves_aliases() -> None:
@@ -1300,7 +1286,7 @@ def test_java_registry_additions() -> None:
         "Owl": {"key-agreement"},
         "MGF1": {"kdf"},
         "ISO18033-KDF1": {"kdf"},
-        "EVP_BytesToKey": {"kdf", "password-hash"},
+        "EVP_BytesToKey": {"password-hash"},
         "BSI-KDF": {"kdf"},
         "Dual_EC_DRBG": {"rng"},
         "ANSI-X9.31-RNG": {"rng"},
@@ -1378,6 +1364,45 @@ def test_cyclonedx_family_names() -> None:
     assert registry.algorithm("A5-1").cyclonedx == "A5/1"
     assert registry.algorithm("Falcon").cyclonedx is None
     assert registry.algorithm("X-Wing").cyclonedx is None
+
+
+PASSWORD_BASED = (
+    "Argon2",
+    "PBKDF1",
+    "PBKDF2",
+    "PKCS12-KDF",
+    "bcrypt",
+    "scrypt",
+    "yescrypt",
+    "crypt",
+    "EVP_BytesToKey",
+)
+
+
+@pytest.mark.parametrize("id", PASSWORD_BASED)
+def test_password_based_kdfs_are_password_hashes(id: str) -> None:
+    # Deriving a key from a password and hashing a password are one use,
+    # so these are never KDFs.
+    registry = default_registry()
+    for algorithm in registry.members(id):
+        assert algorithm.primitives == {"password-hash"}, algorithm.id
+
+
+@pytest.mark.parametrize("id", ["PBES1", "PBES2"])
+def test_password_based_encryption_derives_with_a_password_hash(id: str) -> None:
+    assert default_registry().algorithm(id).primitives == {
+        "block-cipher",
+        "password-hash",
+    }
+
+
+def test_no_algorithm_is_both_a_kdf_and_a_password_hash() -> None:
+    both = [
+        a.id
+        for a in default_registry().algorithms()
+        if {"kdf", "password-hash"} <= a.primitives
+    ]
+    assert both == []
 
 
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:

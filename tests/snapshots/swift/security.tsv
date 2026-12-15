@@ -576,7 +576,7 @@ Security	SecKeyCreateRandomKey			generate-key		primitive=key-agreement,public-ke
 Security	SecKeyCreateSignature		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	SecKeyCreateWithData		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security	SecKeyDecrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	SecKeyDeriveFromPassword	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
+Security	SecKeyDeriveFromPassword	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:2	symbol
 Security	SecKeyEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	SecKeyGeneratePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security	SecKeyGeneratePairAsync			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
@@ -2056,7 +2056,7 @@ Security	SecKeyCreateRandomKey #1 table sec-key-pair-attributes			generate-key		
 Security	SecKeyCreateSignature #2 table sec-signature-algorithms		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	SecKeyCreateWithData #2 table sec-key-attributes		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security	SecKeyDecrypt #2 table sec-encryption-paddings		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	SecKeyDeriveFromPassword #2 table sec-prf-attributes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
+Security	SecKeyDeriveFromPassword #2 table sec-prf-attributes	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:2	symbol
 Security	SecKeyEncrypt #2 table sec-encryption-paddings		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	SecKeyGeneratePair #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security	SecKeyGeneratePairAsync #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol

@@ -4,10 +4,10 @@ jose	CompactEncrypt		AEAD			primitive=aead;algorithm=set-elsewhere;key_bits=set-
 jose	CompactEncrypt.encrypt		AEAD	encrypt		primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
 jose	CompactEncrypt.setContentEncryptionKey		secret key			algorithm=set-elsewhere;key_bits=runtime-value;related_material=secret-key	symbol
 jose	CompactEncrypt.setInitializationVector		IV			algorithm=set-elsewhere;related_material=initialization-vector	symbol
-jose	CompactEncrypt.setKeyManagementParameters			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	CompactEncrypt.setKeyManagementParameters			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 jose	CompactEncrypt.setProtectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	CompactJWEHeaderParameters		library				symbol
-jose	CompactJWEHeaderParameters.alg			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	CompactJWEHeaderParameters.alg			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	CompactJWEHeaderParameters.enc		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	CompactJWSHeaderParameters		library				symbol
 jose	CompactJWSHeaderParameters.alg			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -20,7 +20,7 @@ jose	CritOption		library				symbol
 jose	CryptoKey		key			algorithm=set-elsewhere;related_material=key	symbol
 jose	DecryptOptions		library				symbol
 jose	DecryptOptions.contentEncryptionAlgorithms		AEAD	decrypt		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-jose	DecryptOptions.keyManagementAlgorithms			decrypt		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	DecryptOptions.keyManagementAlgorithms			decrypt		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	EmbeddedJWK		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=jwk	symbol
 jose	EncryptJWT		AEAD			primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
 jose	EncryptJWT.encrypt		AEAD	encrypt		primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
@@ -34,7 +34,7 @@ jose	EncryptJWT.setInitializationVector		IV			algorithm=set-elsewhere;related_ma
 jose	EncryptJWT.setIssuedAt		library				symbol
 jose	EncryptJWT.setIssuer		library				symbol
 jose	EncryptJWT.setJti		library				symbol
-jose	EncryptJWT.setKeyManagementParameters			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	EncryptJWT.setKeyManagementParameters			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 jose	EncryptJWT.setNotBefore		library				symbol
 jose	EncryptJWT.setProtectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	EncryptJWT.setSubject		library				symbol
@@ -47,7 +47,7 @@ jose	FlattenedEncrypt.encrypt		AEAD	encrypt		primitive=aead;algorithm=set-elsewh
 jose	FlattenedEncrypt.setAdditionalAuthenticatedData		additional data			algorithm=set-elsewhere;related_material=additional-data	symbol
 jose	FlattenedEncrypt.setContentEncryptionKey		secret key			algorithm=set-elsewhere;key_bits=runtime-value;related_material=secret-key	symbol
 jose	FlattenedEncrypt.setInitializationVector		IV			algorithm=set-elsewhere;related_material=initialization-vector	symbol
-jose	FlattenedEncrypt.setKeyManagementParameters			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	FlattenedEncrypt.setKeyManagementParameters			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 jose	FlattenedEncrypt.setProtectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	FlattenedEncrypt.setSharedUnprotectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	FlattenedEncrypt.setUnprotectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
@@ -63,7 +63,7 @@ jose	FlattenedVerifyResult		library				symbol
 jose	GeneralDecryptGetKey		library				symbol
 jose	GeneralDecryptResult		library				symbol
 jose	GeneralEncrypt		AEAD			primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
-jose	GeneralEncrypt.addRecipient					primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	GeneralEncrypt.addRecipient					primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 jose	GeneralEncrypt.encrypt		AEAD	encrypt		primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
 jose	GeneralEncrypt.setAdditionalAuthenticatedData		additional data			algorithm=set-elsewhere;related_material=additional-data	symbol
 jose	GeneralEncrypt.setProtectedHeader		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
@@ -86,7 +86,7 @@ jose	GenerateSecretOptions.extractable		library				symbol
 jose	GetKeyFunction		library				symbol
 jose	JSONWebKeySet		library				symbol
 jose	JWEHeaderParameters		library				symbol
-jose	JWEHeaderParameters.alg			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	JWEHeaderParameters.alg			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	JWEHeaderParameters.enc		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	JWEKeyManagementHeaderParameters		library				symbol
 jose	JWK		key			algorithm=runtime-value;related_material=key;material_format=jwk	symbol
@@ -106,7 +106,7 @@ jose	JWTClaimVerificationOptions		library				symbol
 jose	JWTDecryptGetKey		library				symbol
 jose	JWTDecryptOptions		library				symbol
 jose	JWTDecryptOptions.contentEncryptionAlgorithms		AEAD	decrypt		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-jose	JWTDecryptOptions.keyManagementAlgorithms			decrypt		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	JWTDecryptOptions.keyManagementAlgorithms			decrypt		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	JWTDecryptResult		library				symbol
 jose	JWTHeaderParameters		library				symbol
 jose	JWTHeaderParameters.alg			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -128,12 +128,12 @@ jose	ProduceJWT.setJti		library				symbol
 jose	ProduceJWT.setNotBefore		library				symbol
 jose	ProduceJWT.setSubject		library				symbol
 jose	RawPublicKeyImportOptions		library				symbol
-jose	Recipient					primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-jose	Recipient.addRecipient					primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	Recipient					primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	Recipient.addRecipient					primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 jose	Recipient.done		library				symbol
 jose	Recipient.encrypt		AEAD	encrypt		primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
-jose	Recipient.setKeyManagementParameters			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-jose	Recipient.setUnprotectedHeader			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	Recipient.setKeyManagementParameters			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=set-elsewhere;padding=set-elsewhere;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+jose	Recipient.setUnprotectedHeader			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	RemoteJWKSet		library				symbol
 jose	RemoteJWKSetOptions		library				symbol
 jose	ResolvedKey		library				symbol
@@ -213,12 +213,12 @@ jose/errors	JWTClaimValidationFailed		library				default
 jose/errors	JWTClaimValidationFailure		library				default
 jose/errors	JWTExpired		library				default
 jose/errors	JWTInvalid		library				default
-jose	CompactJWEHeaderParameters.alg #1 table jwe-algorithms			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	CompactJWEHeaderParameters.alg #1 table jwe-algorithms			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	CompactJWEHeaderParameters.enc #1 table jwe-encryption		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	CompactJWSHeaderParameters.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	GenerateKeyPairOptions.crv #1 table jose-curves		domain parameters	configure		curve=selected-by-argument:1;related_material=domain-parameters	symbol
 jose	GenerateKeyPairOptions.modulusLength #1 integer → key_bits		key pair	configure		algorithm=set-elsewhere;key_bits=selected-by-argument:1;related_material=key-pair	symbol
-jose	JWEHeaderParameters.alg #1 table jwe-algorithms			configure		primitive=aead,kdf,key-agreement,key-wrap,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	JWEHeaderParameters.alg #1 table jwe-algorithms			configure		primitive=aead,key-agreement,key-wrap,password-hash,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	JWEHeaderParameters.enc #1 table jwe-encryption		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	JWSHeaderParameters.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	JWTHeaderParameters.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -318,9 +318,9 @@ jose	table jwe-algorithms: 'A256GCMKW'	AES-256-GCM	AEAD	configure	256	primitive=
 jose	table jwe-algorithms: 'A256KW'	AES-256-KW	key wrap	configure	256	primitive=key-wrap;key_bits=256	symbol
 jose	table jwe-algorithms: 'ECDH-ES'	ECDH	key agreement	configure		primitive=key-agreement	symbol
 jose	table jwe-algorithms: 'ECDH-ES'	SP800-56C-SHA-256	KDF	configure		primitive=kdf;hash=SHA-256	symbol
-jose	table jwe-algorithms: 'PBES2-HS256'	PBKDF2-SHA-256	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-256	symbol
-jose	table jwe-algorithms: 'PBES2-HS384'	PBKDF2-SHA-384	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-384	symbol
-jose	table jwe-algorithms: 'PBES2-HS512'	PBKDF2-SHA-512	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-512	symbol
+jose	table jwe-algorithms: 'PBES2-HS256'	PBKDF2-SHA-256	password hash	configure		primitive=password-hash;key_bits=selected-by-argument:1;hash=SHA-256	symbol
+jose	table jwe-algorithms: 'PBES2-HS384'	PBKDF2-SHA-384	password hash	configure		primitive=password-hash;key_bits=selected-by-argument:1;hash=SHA-384	symbol
+jose	table jwe-algorithms: 'PBES2-HS512'	PBKDF2-SHA-512	password hash	configure		primitive=password-hash;key_bits=selected-by-argument:1;hash=SHA-512	symbol
 jose	table jwe-algorithms: 'RSA-OAEP'	RSAES-OAEP-SHA-1	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=selected-by-argument:1;hash=SHA-1	symbol
 jose	table jwe-algorithms: 'RSA-OAEP-256'	RSAES-OAEP-SHA-256	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=selected-by-argument:1;hash=SHA-256	symbol
 jose	table jwe-algorithms: 'RSA-OAEP-384'	RSAES-OAEP-SHA-384	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=selected-by-argument:1;hash=SHA-384	symbol

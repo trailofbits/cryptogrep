@@ -4796,7 +4796,7 @@
             "version": "go1.27.5",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",

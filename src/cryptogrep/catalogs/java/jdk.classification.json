@@ -2885,7 +2885,7 @@
                     "hash": "SHA-1",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                 },
@@ -2894,7 +2894,7 @@
                     "hash": "SHA-1",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                 },
@@ -2903,7 +2903,7 @@
                     "hash": "SHA-224",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                 },
@@ -2912,7 +2912,7 @@
                     "hash": "SHA-224",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                 },
@@ -2921,7 +2921,7 @@
                     "hash": "SHA-256",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                 },
@@ -2930,7 +2930,7 @@
                     "hash": "SHA-256",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                 },
@@ -2939,7 +2939,7 @@
                     "hash": "SHA-512",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                 },
@@ -2948,7 +2948,7 @@
                     "hash": "SHA-512",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                 },
@@ -2957,7 +2957,7 @@
                     "hash": "SHA-512-224",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                 },
@@ -2966,7 +2966,7 @@
                     "hash": "SHA-512-224",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                 },
@@ -2975,7 +2975,7 @@
                     "hash": "SHA-512-256",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                 },
@@ -2984,50 +2984,50 @@
                     "hash": "SHA-512-256",
                     "primitive": [
                         "block-cipher",
-                        "kdf"
+                        "password-hash"
                     ],
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                 },
                 "PBKDF2WithHmacSHA1": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA224": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-224",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA256": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-256",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512/224": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512-224",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512/256": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512-256",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "1.2.840.113549.1.5.12": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "note": "the PBKDF2 OID; the SunJCE registers it for PBKDF2WithHmacSHA1"
                 },
                 "OID.1.2.840.113549.1.5.12": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "note": "the PBKDF2 OID; the SunJCE registers it for PBKDF2WithHmacSHA1"
                 },
                 "HmacSHA1": {
@@ -13188,7 +13188,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13205,7 +13205,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13229,7 +13229,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13250,7 +13250,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13267,7 +13267,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13284,7 +13284,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13304,7 +13304,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13321,7 +13321,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13342,7 +13342,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13359,7 +13359,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"

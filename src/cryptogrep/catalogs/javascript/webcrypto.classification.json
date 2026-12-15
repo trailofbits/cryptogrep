@@ -86,19 +86,19 @@
                 },
                 "PBKDF2": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2d": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2i": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2id": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "ML-DSA-44": {
                     "algorithm": "ML-DSA-44",
@@ -356,19 +356,19 @@
                 },
                 "PBKDF2": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2d": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2i": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "Argon2id": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 }
             },
             "properties": {
@@ -621,6 +621,7 @@
                 "SubtleCrypto.deriveBits": {
                     "primitive": [
                         "kdf",
+                        "password-hash",
                         "key-agreement"
                     ],
                     "operation": "derive-key",
@@ -646,6 +647,7 @@
                     {
                         "primitive": [
                             "kdf",
+                            "password-hash",
                             "key-agreement"
                         ],
                         "operation": "derive-key",
@@ -671,6 +673,7 @@
                         "primitive": [
                             "aead",
                             "kdf",
+                            "password-hash",
                             "block-cipher",
                             "key-agreement",
                             "key-wrap",
@@ -753,6 +756,7 @@
                     "primitive": [
                         "aead",
                         "kdf",
+                        "password-hash",
                         "block-cipher",
                         "key-agreement",
                         "key-wrap",
@@ -792,6 +796,7 @@
                     "primitive": [
                         "aead",
                         "kdf",
+                        "password-hash",
                         "block-cipher",
                         "key-agreement",
                         "key-wrap",
@@ -827,6 +832,7 @@
                     "primitive": [
                         "aead",
                         "kdf",
+                        "password-hash",
                         "block-cipher",
                         "key-agreement",
                         "key-wrap",
@@ -935,6 +941,7 @@
                         "primitive": [
                             "aead",
                             "kdf",
+                            "password-hash",
                             "block-cipher",
                             "key-agreement",
                             "key-wrap",

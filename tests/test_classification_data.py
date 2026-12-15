@@ -17,6 +17,7 @@ from cryptogrep.validate import validate
 
 # The libraries whose classification covers every symbol of their catalog.
 COMPLETE = {
+    ("cpp", "libsodium"),
     ("cpp", "openssl"),
     ("go", "crypto"),
     ("go", "tink"),

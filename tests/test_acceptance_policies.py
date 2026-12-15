@@ -280,6 +280,51 @@ def test_argument_values_are_evidence() -> None:
     assert actual == ARGUMENT_STATUSES
 
 
+SODIUM_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "sodium.c"
+# libsodium's findings that are not ok under some policy; every other
+# finding of the fixture is ok under all three. X25519 and Ed25519 have
+# 128-bit security, which ecc-128 flags. randombytes_buf names no generator.
+SODIUM_ECC = (OK, "ECC-128", QV)
+SODIUM_STATUSES: list[tuple[int, str, tuple[str, str, str]]] = [
+    (8, "crypto_box_keypair", SODIUM_ECC),
+    (9, "crypto_box_easy", SODIUM_ECC),
+    (11, "crypto_sign_detached", SODIUM_ECC),
+    (19, "randombytes_buf", (UNKNOWN, OK, OK)),
+    (26, "crypto_box_beforenm", SODIUM_ECC),
+    (29, "crypto_box_curve25519xchacha20poly1305_easy", SODIUM_ECC),
+    (30, "crypto_box_seal", SODIUM_ECC),
+    # Two uses: X25519 is flagged, the BLAKE2b hash of the keys is not.
+    (31, "crypto_kx_client_session_keys", SODIUM_ECC),
+    (40, "crypto_core_ed25519_add", SODIUM_ECC),
+    (44, "crypto_scalarmult_base", SODIUM_ECC),
+    (45, "crypto_scalarmult", SODIUM_ECC),
+    (46, "crypto_scalarmult_ed25519_base", SODIUM_ECC),
+    (47, "crypto_sign_ed25519_pk_to_curve25519", SODIUM_ECC),
+]
+
+
+def test_status_of_every_libsodium_finding_under_each_policy() -> None:
+    code, findings, _ = scan(fixture=SODIUM_FIXTURE)
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert len(statuses) == 52
+    assert [s for s in statuses if s[2] != (OK, OK, OK)] == SODIUM_STATUSES
+    # The plan's rows: ML-KEM and Argon2 are ok under all three.
+    assert (17, "crypto_kem_mlkem768_keypair", (OK, OK, OK)) in statuses
+    assert (14, "crypto_pwhash", (OK, OK, OK)) in statuses
+    assert (15, "crypto_pwhash_ALG_ARGON2I13", (OK, OK, OK)) in statuses
+
+
+def test_libsodium_fail_on_counts() -> None:
+    code, _, stderr = scan(
+        "--fail-on", "violations", "--fail-on", "unknown", fixture=SODIUM_FIXTURE
+    )
+    assert code == 3
+    assert stderr.endswith(
+        "12 findings violate policies\n1 finding has an unknown policy status\n"
+    )
+
+
 JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
 # The JDK's algorithm names, read from getInstance arguments, and two
 # Bouncy Castle generators.

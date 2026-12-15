@@ -347,6 +347,7 @@ def test_packet_numbers_the_parameters_that_the_catalog_names(catalogs: Path) ->
 
 SNAPSHOTTED = [
     ("cpp", "commoncrypto"),
+    ("cpp", "libsodium"),
     ("cpp", "openssl"),
     ("cpp", "security"),
     ("go", "crypto"),

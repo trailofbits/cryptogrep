@@ -25,13 +25,13 @@ from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
-# The fixtures without go/policies.go and cpp/policies.c, whose many policy
-# results test_acceptance_policies.py pins, and go/methods.go,
+# The fixtures without go/policies.go, cpp/policies.c and cpp/sodium.c,
+# whose many policy results test_acceptance_policies.py pins, and go/methods.go,
 # cpp/constants.c, the arguments fixtures, the Python library and flow
 # fixtures and the Java, Kotlin, JavaScript, Swift and Objective-C fixtures,
 # whose TLS versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
-    *("--exclude", "policies.*", "--exclude", "methods.go"),
+    *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
     *("--exclude", "python/stdlib.py", "--exclude", "python/flow.py"),
     *("--exclude", "python/cryptography.py", "--exclude", "java/"),

@@ -1,0 +1,3735 @@
+{
+    "library": "libsodium",
+    "version": 3,
+    "modules": {
+        "sodium/core.h": {
+            "version": "1.0.22",
+            "default": {
+                "note": "library initialisation and the misuse handler"
+            }
+        },
+        "sodium/crypto_aead_aegis128l.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "AEGIS-128L",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_aead_aegis128l_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-128L",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aegis128l_decrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-128L",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aegis128l_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-128L",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_aegis128l_encrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-128L",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_aegis128l_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-128L",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "sodium/crypto_aead_aegis256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "AEGIS-256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_aead_aegis256_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-256",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aegis256_decrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-256",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aegis256_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-256",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_aegis256_encrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-256",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_aegis256_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "AEGIS-256",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "sodium/crypto_aead_aes256gcm.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "AES-GCM",
+                "key_bits": 256,
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_aead_aes256gcm_beforenm": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "configure",
+                    "note": "expands the key into a crypto_aead_aes256gcm_state for the *_afternm functions"
+                },
+                "crypto_aead_aes256gcm_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aes256gcm_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "encrypt"
+                },
+                "crypto_aead_aes256gcm_is_available": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "inspect",
+                    "note": "whether the CPU has the instructions this implementation needs"
+                },
+                "crypto_aead_aes256gcm_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "generate-key"
+                },
+                "crypto_aead_aes256gcm_state": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                }
+            },
+            "prefixes": {
+                "crypto_aead_aes256gcm_decrypt_": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "decrypt"
+                },
+                "crypto_aead_aes256gcm_encrypt_": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "encrypt"
+                }
+            }
+        },
+        "sodium/crypto_aead_chacha20poly1305.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_aead_chacha20poly1305_abytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_decrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_encrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_ietf_abytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_aead_chacha20poly1305_ietf_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_chacha20poly1305_ietf_decrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_chacha20poly1305_ietf_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_chacha20poly1305_ietf_encrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_chacha20poly1305_ietf_keybytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_aead_chacha20poly1305_ietf_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_aead_chacha20poly1305_ietf_messagebytes_max": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_aead_chacha20poly1305_ietf_npubbytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_aead_chacha20poly1305_ietf_nsecbytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_aead_chacha20poly1305_keybytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "generate-key",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_messagebytes_max": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_npubbytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                },
+                "crypto_aead_chacha20poly1305_nsecbytes": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the original construction with a 64-bit nonce, before RFC 8439"
+                }
+            }
+        },
+        "sodium/crypto_aead_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "XChaCha20-Poly1305",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_aead_xchacha20poly1305_ietf_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_xchacha20poly1305_ietf_decrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_aead_xchacha20poly1305_ietf_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_xchacha20poly1305_ietf_encrypt_detached": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_aead_xchacha20poly1305_ietf_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "sodium/crypto_auth.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "HMAC",
+                "hash": "SHA-512",
+                "operation": "inspect",
+                "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+            },
+            "symbols": {
+                "crypto_auth": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "generate-key",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_verify": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "verify",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                }
+            }
+        },
+        "sodium/crypto_auth_hmacsha256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "HMAC",
+                "hash": "SHA-256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_auth_hmacsha256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha256_final": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha256_init": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha256_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "generate-key"
+                },
+                "crypto_auth_hmacsha256_state": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256"
+                },
+                "crypto_auth_hmacsha256_update": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha256_verify": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "operation": "verify"
+                }
+            }
+        },
+        "sodium/crypto_auth_hmacsha512.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "HMAC",
+                "hash": "SHA-512",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_auth_hmacsha512": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha512_final": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha512_init": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha512_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "generate-key"
+                },
+                "crypto_auth_hmacsha512_state": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512"
+                },
+                "crypto_auth_hmacsha512_update": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate"
+                },
+                "crypto_auth_hmacsha512_verify": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "verify"
+                }
+            }
+        },
+        "sodium/crypto_auth_hmacsha512256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "HMAC",
+                "hash": "SHA-512",
+                "operation": "inspect",
+                "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+            },
+            "symbols": {
+                "crypto_auth_hmacsha512256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_final": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_init": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "generate-key",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_state": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_update": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "authenticate",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                },
+                "crypto_auth_hmacsha512256_verify": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "operation": "verify",
+                    "note": "crypto_auth: HMAC-SHA-512 truncated to 256 bits"
+                }
+            }
+        },
+        "sodium/crypto_box.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "public-key-encryption",
+                "algorithm": "NaCl-box",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_box": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "encrypt"
+                },
+                "crypto_box_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_beforenm": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "derive-key",
+                    "note": "computes the X25519 shared key for the *_afternm functions"
+                },
+                "crypto_box_detached": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "encrypt"
+                },
+                "crypto_box_detached_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_easy": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "encrypt"
+                },
+                "crypto_box_easy_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "generate-key"
+                },
+                "crypto_box_open": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "decrypt"
+                },
+                "crypto_box_open_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_open_detached": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "decrypt"
+                },
+                "crypto_box_open_detached_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_open_easy": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "decrypt"
+                },
+                "crypto_box_open_easy_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_seal": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "encrypt"
+                },
+                "crypto_box_seal_open": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "decrypt"
+                },
+                "crypto_box_seed_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                }
+            }
+        },
+        "sodium/crypto_box_curve25519xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_box_curve25519xchacha20poly1305_beforenm": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "derive-key",
+                    "note": "computes the X25519 shared key for the *_afternm functions"
+                },
+                "crypto_box_curve25519xchacha20poly1305_beforenmbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_detached": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_detached_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_curve25519xchacha20poly1305 with the key from its beforenm: the XChaCha20-Poly1305 secretbox construction"
+                },
+                "crypto_box_curve25519xchacha20poly1305_easy": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_easy_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_curve25519xchacha20poly1305 with the key from its beforenm: the XChaCha20-Poly1305 secretbox construction"
+                },
+                "crypto_box_curve25519xchacha20poly1305_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_box_curve25519xchacha20poly1305_macbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_messagebytes_max": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_noncebytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_open_detached": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_open_detached_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_curve25519xchacha20poly1305 with the key from its beforenm: the XChaCha20-Poly1305 secretbox construction"
+                },
+                "crypto_box_curve25519xchacha20poly1305_open_easy": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_open_easy_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_curve25519xchacha20poly1305 with the key from its beforenm: the XChaCha20-Poly1305 secretbox construction"
+                },
+                "crypto_box_curve25519xchacha20poly1305_publickeybytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_seal": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_seal_open": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "decrypt"
+                },
+                "crypto_box_curve25519xchacha20poly1305_sealbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_secretkeybytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xchacha20poly1305_seed_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                },
+                "crypto_box_curve25519xchacha20poly1305_seedbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "curve25519xchacha20poly1305",
+                    "operation": "inspect",
+                    "note": "the sizes of crypto_box with XChaCha20-Poly1305; Curve25519, XChaCha20 and Poly1305 are its parts"
+                }
+            }
+        },
+        "sodium/crypto_box_curve25519xsalsa20poly1305.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_box_curve25519xsalsa20poly1305": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "encrypt"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_beforenm": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "derive-key",
+                    "note": "computes the X25519 shared key for the *_afternm functions"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_beforenmbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_boxzerobytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "generate-key"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_macbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_messagebytes_max": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_noncebytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_open": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "decrypt"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_open_afternm": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from crypto_box_beforenm"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_publickeybytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_secretkeybytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_seed_keypair": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_seedbytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                },
+                "crypto_box_curve25519xsalsa20poly1305_zerobytes": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "NaCl-box",
+                    "operation": "inspect",
+                    "note": "NaCl-box's sizes; Curve25519, XSalsa20 and Poly1305 are its parts"
+                }
+            }
+        },
+        "sodium/crypto_core_ed25519.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_core_ed25519_add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_from_hash": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters; deprecated since 2019"
+                },
+                "crypto_core_ed25519_from_uniform": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_hashbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_is_valid_point": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_nonreducedscalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_random": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_complement": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_invert": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_mul": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_negate": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_random": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_reduce": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalar_sub": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_scalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_sub": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ed25519_uniformbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the edwards25519 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                }
+            }
+        },
+        "sodium/crypto_core_hchacha20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "XChaCha20",
+                "operation": "inspect",
+                "note": "HChaCha20's sizes"
+            },
+            "symbols": {
+                "crypto_core_hchacha20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XChaCha20",
+                    "operation": "derive-key",
+                    "note": "HChaCha20: derives XChaCha20's subkey from a key and a 16-byte input"
+                }
+            }
+        },
+        "sodium/crypto_core_hsalsa20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "XSalsa20",
+                "operation": "inspect",
+                "note": "HSalsa20's sizes"
+            },
+            "symbols": {
+                "crypto_core_hsalsa20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": "derive-key",
+                    "note": "HSalsa20: derives XSalsa20's subkey from a key and a 16-byte input"
+                }
+            }
+        },
+        "sodium/crypto_core_keccak1600.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": [
+                    "hash",
+                    "xof"
+                ],
+                "algorithm": "Keccak",
+                "operation": "hash",
+                "note": "UNSURE: the Keccak-f[1600] permutation and sponge state, a building block of SHA-3, SHAKE and TurboSHAKE; the registry has no entry for the permutation alone"
+            },
+            "symbols": {
+                "crypto_core_keccak1600_state": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": "Keccak",
+                    "note": "UNSURE: the Keccak-f[1600] permutation and sponge state, a building block of SHA-3, SHAKE and TurboSHAKE; the registry has no entry for the permutation alone"
+                },
+                "crypto_core_keccak1600_statebytes": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": "Keccak",
+                    "operation": "inspect",
+                    "note": "UNSURE: the Keccak-f[1600] permutation and sponge state, a building block of SHA-3, SHAKE and TurboSHAKE; the registry has no entry for the permutation alone"
+                }
+            }
+        },
+        "sodium/crypto_core_ristretto255.h": {
+            "version": "1.0.22",
+            "default": {
+                "asset_type": "related-crypto-material",
+                "related_material": "domain-parameters",
+                "curve": "ristretto255",
+                "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+            },
+            "prefixes": {
+                "crypto_core_ristretto255_scalar_": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                }
+            },
+            "symbols": {
+                "crypto_core_ristretto255_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ristretto255_hashbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ristretto255_nonreducedscalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                },
+                "crypto_core_ristretto255_scalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect",
+                    "note": "UNSURE: arithmetic on the ristretto255 group's points and scalars (the name's ed25519 or ristretto255 is the group), a building block for custom protocols; no vocabulary value fits, so it shows as the curve's domain parameters"
+                }
+            }
+        },
+        "sodium/crypto_core_salsa20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20",
+                "key_bits": 256,
+                "operation": "inspect",
+                "note": "the Salsa20 core function's sizes"
+            },
+            "symbols": {
+                "crypto_core_salsa20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20",
+                    "key_bits": 256,
+                    "note": "UNSURE: the Salsa20 core function: one 64-byte keystream block from a key and a 16-byte input, a building block rather than encryption on its own"
+                }
+            }
+        },
+        "sodium/crypto_core_salsa2012.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20-12",
+                "key_bits": 256,
+                "operation": "inspect",
+                "note": "the Salsa20/12 core function's sizes"
+            },
+            "symbols": {
+                "crypto_core_salsa2012": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-12",
+                    "key_bits": 256,
+                    "note": "UNSURE: the Salsa20/12 core function: one 64-byte keystream block from a key and a 16-byte input, a building block rather than encryption on its own"
+                }
+            }
+        },
+        "sodium/crypto_core_salsa208.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20-8",
+                "key_bits": 256,
+                "operation": "inspect",
+                "note": "the Salsa20/8 core function's sizes"
+            },
+            "symbols": {
+                "crypto_core_salsa208": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-8",
+                    "key_bits": 256,
+                    "note": "UNSURE: the Salsa20/8 core function: one 64-byte keystream block from a key and a 16-byte input, a building block rather than encryption on its own"
+                }
+            }
+        },
+        "sodium/crypto_generichash.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": [
+                    "hash",
+                    "mac"
+                ],
+                "algorithm": "BLAKE2b",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_generichash": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_final": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash"
+                },
+                "crypto_generichash_init": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "BLAKE2b",
+                    "operation": "generate-key"
+                },
+                "crypto_generichash_state": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b"
+                },
+                "crypto_generichash_update": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_generichash_blake2b.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": [
+                    "hash",
+                    "mac"
+                ],
+                "algorithm": "BLAKE2b",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_generichash_blake2b": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_blake2b_final": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash"
+                },
+                "crypto_generichash_blake2b_init": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_blake2b_init_salt_personal": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_blake2b_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "BLAKE2b",
+                    "operation": "generate-key"
+                },
+                "crypto_generichash_blake2b_salt_personal": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                },
+                "crypto_generichash_blake2b_state": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b"
+                },
+                "crypto_generichash_blake2b_update": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_hash.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "hash",
+                "algorithm": "SHA-512",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_hash": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_hash_sha256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "hash",
+                "algorithm": "SHA-256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_hash_sha256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha256_final": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha256_init": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha256_state": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "crypto_hash_sha256_update": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_hash_sha3.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_hash_sha3256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3256_bytes": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "inspect"
+                },
+                "crypto_hash_sha3256_final": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3256_init": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3256_state": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256"
+                },
+                "crypto_hash_sha3256_statebytes": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "inspect"
+                },
+                "crypto_hash_sha3256_update": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3512_bytes": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "inspect"
+                },
+                "crypto_hash_sha3512_final": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3512_init": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha3512_state": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512"
+                },
+                "crypto_hash_sha3512_statebytes": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "inspect"
+                },
+                "crypto_hash_sha3512_update": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_hash_sha512.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "hash",
+                "algorithm": "SHA-512",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_hash_sha512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha512_final": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha512_init": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "crypto_hash_sha512_state": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "crypto_hash_sha512_update": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_ipcrypt.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_ipcrypt_bytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-deterministic",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-deterministic",
+                    "operation": "decrypt"
+                },
+                "crypto_ipcrypt_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-deterministic",
+                    "operation": "encrypt"
+                },
+                "crypto_ipcrypt_keybytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-deterministic",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_keygen": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-deterministic",
+                    "operation": "generate-key"
+                },
+                "crypto_ipcrypt_nd_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "decrypt"
+                },
+                "crypto_ipcrypt_nd_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "encrypt"
+                },
+                "crypto_ipcrypt_nd_inputbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_nd_keybytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_nd_keygen": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "generate-key"
+                },
+                "crypto_ipcrypt_nd_outputbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_nd_tweakbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-nd",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_ndx_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "decrypt"
+                },
+                "crypto_ipcrypt_ndx_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "encrypt"
+                },
+                "crypto_ipcrypt_ndx_inputbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_ndx_keybytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_ndx_keygen": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "generate-key"
+                },
+                "crypto_ipcrypt_ndx_outputbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_ndx_tweakbytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-ndx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_pfx_bytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-pfx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_pfx_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-pfx",
+                    "operation": "decrypt"
+                },
+                "crypto_ipcrypt_pfx_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-pfx",
+                    "operation": "encrypt"
+                },
+                "crypto_ipcrypt_pfx_keybytes": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-pfx",
+                    "operation": "inspect"
+                },
+                "crypto_ipcrypt_pfx_keygen": {
+                    "primitive": "block-cipher",
+                    "algorithm": "ipcrypt-pfx",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "sodium/crypto_kdf.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "BLAKE2b",
+                "operation": "inspect",
+                "note": "sizes of the BLAKE2b key derivation"
+            },
+            "symbols": {
+                "crypto_kdf_derive_from_key": {
+                    "primitive": "mac",
+                    "algorithm": "BLAKE2b",
+                    "operation": "derive-key",
+                    "note": "keyed BLAKE2b with the subkey ID and context as salt and personalization, used as a KDF"
+                },
+                "crypto_kdf_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "BLAKE2b",
+                    "operation": "generate-key",
+                    "note": "generates the master key of crypto_kdf_derive_from_key"
+                }
+            }
+        },
+        "sodium/crypto_kdf_blake2b.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "BLAKE2b",
+                "operation": "inspect",
+                "note": "sizes of the BLAKE2b key derivation"
+            },
+            "symbols": {
+                "crypto_kdf_blake2b_derive_from_key": {
+                    "primitive": "mac",
+                    "algorithm": "BLAKE2b",
+                    "operation": "derive-key",
+                    "note": "keyed BLAKE2b with the subkey ID and context as salt and personalization, used as a KDF"
+                }
+            }
+        },
+        "sodium/crypto_kdf_hkdf_sha256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "kdf",
+                "algorithm": "HKDF",
+                "hash": "SHA-256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kdf_hkdf_sha256_expand": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "operation": "derive-key"
+                },
+                "crypto_kdf_hkdf_sha256_extract": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "operation": "derive-key"
+                },
+                "crypto_kdf_hkdf_sha256_keygen": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "operation": "generate-key",
+                    "note": "generates a random pseudorandom key (PRK) for expand"
+                },
+                "crypto_kdf_hkdf_sha256_state": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256"
+                }
+            },
+            "prefixes": {
+                "crypto_kdf_hkdf_sha256_extract_": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "operation": "derive-key"
+                }
+            }
+        },
+        "sodium/crypto_kdf_hkdf_sha512.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "kdf",
+                "algorithm": "HKDF",
+                "hash": "SHA-512",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kdf_hkdf_sha512_expand": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "operation": "derive-key"
+                },
+                "crypto_kdf_hkdf_sha512_extract": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "operation": "derive-key"
+                },
+                "crypto_kdf_hkdf_sha512_keygen": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "operation": "generate-key",
+                    "note": "generates a random pseudorandom key (PRK) for expand"
+                },
+                "crypto_kdf_hkdf_sha512_state": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512"
+                }
+            },
+            "prefixes": {
+                "crypto_kdf_hkdf_sha512_extract_": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "operation": "derive-key"
+                }
+            }
+        },
+        "sodium/crypto_kem.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "kem",
+                "algorithm": "X-Wing",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kem_dec": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "decapsulate"
+                },
+                "crypto_kem_enc": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "encapsulate"
+                },
+                "crypto_kem_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "generate-key"
+                },
+                "crypto_kem_seed_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                }
+            }
+        },
+        "sodium/crypto_kem_mlkem768.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "kem",
+                "algorithm": "ML-KEM-768",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kem_mlkem768_dec": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "decapsulate"
+                },
+                "crypto_kem_mlkem768_enc": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "encapsulate"
+                },
+                "crypto_kem_mlkem768_enc_deterministic": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "encapsulate",
+                    "note": "takes the encapsulation randomness as an argument"
+                },
+                "crypto_kem_mlkem768_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "generate-key"
+                },
+                "crypto_kem_mlkem768_seed_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                }
+            }
+        },
+        "sodium/crypto_kem_xwing.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "kem",
+                "algorithm": "X-Wing",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kem_xwing_dec": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "decapsulate"
+                },
+                "crypto_kem_xwing_enc": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "encapsulate"
+                },
+                "crypto_kem_xwing_enc_deterministic": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "encapsulate",
+                    "note": "takes the encapsulation randomness as an argument"
+                },
+                "crypto_kem_xwing_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "generate-key"
+                },
+                "crypto_kem_xwing_seed_keypair": {
+                    "primitive": "kem",
+                    "algorithm": "X-Wing",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                }
+            }
+        },
+        "sodium/crypto_kx.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "key-agreement",
+                "algorithm": "X25519",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_kx_client_session_keys": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "X25519",
+                        "operation": "derive-key"
+                    },
+                    {
+                        "primitive": "hash",
+                        "algorithm": "BLAKE2b",
+                        "operation": "derive-key",
+                        "note": "hashes the shared secret and both public keys into the two session keys"
+                    }
+                ],
+                "crypto_kx_keypair": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "generate-key"
+                },
+                "crypto_kx_primitive": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "inspect",
+                    "note": "returns \"x25519blake2b\""
+                },
+                "crypto_kx_seed_keypair": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed (hashed with BLAKE2b)"
+                },
+                "crypto_kx_server_session_keys": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "X25519",
+                        "operation": "derive-key"
+                    },
+                    {
+                        "primitive": "hash",
+                        "algorithm": "BLAKE2b",
+                        "operation": "derive-key",
+                        "note": "hashes the shared secret and both public keys into the two session keys"
+                    }
+                ]
+            }
+        },
+        "sodium/crypto_onetimeauth.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "Poly1305",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_onetimeauth": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_final": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_init": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_onetimeauth_state": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305"
+                },
+                "crypto_onetimeauth_update": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_verify": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "verify"
+                }
+            }
+        },
+        "sodium/crypto_onetimeauth_poly1305.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "Poly1305",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_onetimeauth_poly1305": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_poly1305_final": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_poly1305_init": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_poly1305_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_onetimeauth_poly1305_state": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305"
+                },
+                "crypto_onetimeauth_poly1305_update": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "crypto_onetimeauth_poly1305_verify": {
+                    "primitive": "mac",
+                    "algorithm": "Poly1305",
+                    "operation": "verify"
+                }
+            }
+        },
+        "sodium/crypto_pwhash.h": {
+            "version": "1.0.22",
+            "prefixes": {
+                "crypto_pwhash_bytes_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_memlimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_opslimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_passwd_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "crypto_pwhash": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "basis": "symmetric",
+                    "arguments": {
+                        "8": {
+                            "table": "pwhash-algorithms"
+                        }
+                    },
+                    "operation": "derive-key",
+                    "note": "derives a key from a password"
+                },
+                "crypto_pwhash_ALG_ARGON2I13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i"
+                },
+                "crypto_pwhash_ALG_ARGON2ID13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id"
+                },
+                "crypto_pwhash_ALG_DEFAULT": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id"
+                },
+                "crypto_pwhash_alg_argon2i13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect",
+                    "note": "returns the algorithm's number"
+                },
+                "crypto_pwhash_alg_argon2id13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect",
+                    "note": "returns the algorithm's number"
+                },
+                "crypto_pwhash_alg_default": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect",
+                    "note": "returns the algorithm's number"
+                },
+                "crypto_pwhash_primitive": {
+                    "primitive": "kdf",
+                    "algorithm": [
+                        "Argon2i",
+                        "Argon2id"
+                    ],
+                    "operation": "inspect",
+                    "note": "returns \"argon2id,argon2i\""
+                },
+                "crypto_pwhash_saltbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_str": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2id",
+                    "operation": "hash",
+                    "note": "returns a string with the parameters"
+                },
+                "crypto_pwhash_str_alg": {
+                    "primitive": "password-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "basis": "symmetric",
+                    "arguments": {
+                        "6": {
+                            "table": "pwhash-algorithms"
+                        }
+                    },
+                    "operation": "hash",
+                    "note": "returns a string with the parameters"
+                },
+                "crypto_pwhash_str_needs_rehash": {
+                    "primitive": "password-hash",
+                    "algorithm": [
+                        "Argon2i",
+                        "Argon2id"
+                    ],
+                    "operation": "inspect",
+                    "note": "checks a stored string's parameters; the string names the variant"
+                },
+                "crypto_pwhash_str_verify": {
+                    "primitive": "password-hash",
+                    "algorithm": [
+                        "Argon2i",
+                        "Argon2id"
+                    ],
+                    "operation": "verify",
+                    "note": "the stored string names the variant"
+                },
+                "crypto_pwhash_strbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_strprefix": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_pwhash_argon2i.h": {
+            "version": "1.0.22",
+            "prefixes": {
+                "crypto_pwhash_argon2i_bytes_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2i_memlimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2i_opslimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2i_passwd_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "crypto_pwhash_argon2i": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "derive-key",
+                    "note": "derives a key from a password"
+                },
+                "crypto_pwhash_argon2i_ALG_ARGON2I13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i"
+                },
+                "crypto_pwhash_argon2i_alg_argon2i13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect",
+                    "note": "returns the algorithm's number"
+                },
+                "crypto_pwhash_argon2i_saltbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2i_str": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2i",
+                    "operation": "hash",
+                    "note": "returns a string with the parameters"
+                },
+                "crypto_pwhash_argon2i_str_needs_rehash": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect",
+                    "note": "checks a stored string's parameters"
+                },
+                "crypto_pwhash_argon2i_str_verify": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2i",
+                    "operation": "verify"
+                },
+                "crypto_pwhash_argon2i_strbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2i_strprefix": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2i",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_pwhash_argon2id.h": {
+            "version": "1.0.22",
+            "prefixes": {
+                "crypto_pwhash_argon2id_bytes_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2id_memlimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2id_opslimit_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2id_passwd_": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "crypto_pwhash_argon2id": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "derive-key",
+                    "note": "derives a key from a password"
+                },
+                "crypto_pwhash_argon2id_ALG_ARGON2ID13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id"
+                },
+                "crypto_pwhash_argon2id_alg_argon2id13": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect",
+                    "note": "returns the algorithm's number"
+                },
+                "crypto_pwhash_argon2id_saltbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2id_str": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2id",
+                    "operation": "hash",
+                    "note": "returns a string with the parameters"
+                },
+                "crypto_pwhash_argon2id_str_needs_rehash": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect",
+                    "note": "checks a stored string's parameters"
+                },
+                "crypto_pwhash_argon2id_str_verify": {
+                    "primitive": "password-hash",
+                    "algorithm": "Argon2id",
+                    "operation": "verify"
+                },
+                "crypto_pwhash_argon2id_strbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                },
+                "crypto_pwhash_argon2id_strprefix": {
+                    "primitive": "kdf",
+                    "algorithm": "Argon2id",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_pwhash_scryptsalsa208sha256.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_pwhash_scryptsalsa208sha256": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "derive-key",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_bytes_max": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_bytes_min": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_ll": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "derive-key",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from; takes N, r and p directly"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_interactive": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_max": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_min": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_interactive": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_max": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_min": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_passwd_max": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_passwd_min": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_saltbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_str": {
+                    "primitive": "password-hash",
+                    "algorithm": "scrypt",
+                    "operation": "hash",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_str_needs_rehash": {
+                    "primitive": "password-hash",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_str_verify": {
+                    "primitive": "password-hash",
+                    "algorithm": "scrypt",
+                    "operation": "verify",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_strbytes": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                },
+                "crypto_pwhash_scryptsalsa208sha256_strprefix": {
+                    "primitive": "kdf",
+                    "algorithm": "scrypt",
+                    "operation": "inspect",
+                    "note": "scrypt: its name lists Salsa20/8 and SHA-256, the parts scrypt is built from"
+                }
+            }
+        },
+        "sodium/crypto_scalarmult.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "key-agreement",
+                "algorithm": "X25519",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_scalarmult": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "derive-key"
+                },
+                "crypto_scalarmult_base": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "note": "computes the public key of a private key"
+                }
+            }
+        },
+        "sodium/crypto_scalarmult_curve25519.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_scalarmult_curve25519": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "derive-key"
+                },
+                "crypto_scalarmult_curve25519_base": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "note": "computes the public key of a private key"
+                },
+                "crypto_scalarmult_curve25519_bytes": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "inspect",
+                    "note": "X25519's sizes; Curve25519 is its curve"
+                },
+                "crypto_scalarmult_curve25519_scalarbytes": {
+                    "primitive": "key-agreement",
+                    "algorithm": "X25519",
+                    "operation": "inspect",
+                    "note": "X25519's sizes; Curve25519 is its curve"
+                }
+            }
+        },
+        "sodium/crypto_scalarmult_ed25519.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_scalarmult_ed25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "curve": "Edwards25519",
+                    "note": "multiplies a point by a scalar on edwards25519"
+                },
+                "crypto_scalarmult_ed25519_base": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "curve": "Edwards25519",
+                    "note": "computes the public point of a scalar on edwards25519"
+                },
+                "crypto_scalarmult_ed25519_base_noclamp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "curve": "Edwards25519",
+                    "note": "computes the public point of a scalar on edwards25519, without clamping the scalar"
+                },
+                "crypto_scalarmult_ed25519_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect"
+                },
+                "crypto_scalarmult_ed25519_noclamp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "curve": "Edwards25519",
+                    "note": "multiplies a point by a scalar on edwards25519, without clamping the scalar"
+                },
+                "crypto_scalarmult_ed25519_scalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Edwards25519",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_scalarmult_ristretto255.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_scalarmult_ristretto255": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "curve": "ristretto255",
+                    "note": "multiplies a point by a scalar on ristretto255"
+                },
+                "crypto_scalarmult_ristretto255_base": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "curve": "ristretto255",
+                    "note": "computes the public point of a scalar on ristretto255"
+                },
+                "crypto_scalarmult_ristretto255_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect"
+                },
+                "crypto_scalarmult_ristretto255_scalarbytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ristretto255",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_secretbox.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "XSalsa20-Poly1305",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_secretbox": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_secretbox_detached": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_secretbox_easy": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_secretbox_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_secretbox_open": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt"
+                }
+            },
+            "prefixes": {
+                "crypto_secretbox_open_": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt"
+                }
+            }
+        },
+        "sodium/crypto_secretbox_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_secretbox_xchacha20poly1305_detached": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_easy": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_keybytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_macbytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_messagebytes_max": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_noncebytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_open_detached": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                },
+                "crypto_secretbox_xchacha20poly1305_open_easy": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "the secretbox construction with XChaCha20 (no additional data), not the IETF AEAD construction"
+                }
+            }
+        },
+        "sodium/crypto_secretbox_xsalsa20poly1305.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "aead",
+                "algorithm": "XSalsa20-Poly1305",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_secretbox_xsalsa20poly1305": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "crypto_secretbox_xsalsa20poly1305_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "generate-key"
+                },
+                "crypto_secretbox_xsalsa20poly1305_open": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt"
+                }
+            }
+        },
+        "sodium/crypto_secretstream_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "prefixes": {
+                "crypto_secretstream_xchacha20poly1305_tag_": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect",
+                    "note": "returns a message tag value"
+                }
+            },
+            "symbols": {
+                "crypto_secretstream_xchacha20poly1305_abytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_secretstream_xchacha20poly1305_headerbytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_secretstream_xchacha20poly1305_init_pull": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_init_push": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_keybytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_secretstream_xchacha20poly1305_keygen": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "generate-key",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_messagebytes_max": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect"
+                },
+                "crypto_secretstream_xchacha20poly1305_pull": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_push": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_rekey": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "derive-key",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_state": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "note": "secretstream: a stream of messages under XChaCha20-Poly1305 with automatic rekeying"
+                },
+                "crypto_secretstream_xchacha20poly1305_statebytes": {
+                    "primitive": "aead",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "sodium/crypto_shorthash.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "mac",
+                "algorithm": "SipHash",
+                "operation": "inspect",
+                "note": "SipHash-2-4 with a 64-bit output"
+            },
+            "symbols": {
+                "crypto_shorthash": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "authenticate",
+                    "note": "SipHash-2-4 with a 64-bit output"
+                },
+                "crypto_shorthash_keygen": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "generate-key",
+                    "note": "SipHash-2-4 with a 64-bit output"
+                }
+            }
+        },
+        "sodium/crypto_shorthash_siphash24.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_shorthash_siphash24": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "authenticate",
+                    "note": "SipHash-2-4 with a 64-bit output"
+                },
+                "crypto_shorthash_siphashx24": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "authenticate",
+                    "note": "SipHash-2-4 with a 128-bit output"
+                }
+            },
+            "prefixes": {
+                "crypto_shorthash_siphash24_": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "inspect",
+                    "note": "SipHash-2-4 with a 64-bit output"
+                },
+                "crypto_shorthash_siphashx24_": {
+                    "primitive": "mac",
+                    "algorithm": "SipHash",
+                    "operation": "inspect",
+                    "note": "SipHash-2-4 with a 128-bit output"
+                }
+            }
+        },
+        "sodium/crypto_sign.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "signature",
+                "algorithm": "Ed25519",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_sign": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "crypto_sign_detached": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "crypto_sign_final_create": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_final_verify": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_init": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_keypair": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "generate-key"
+                },
+                "crypto_sign_open": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify",
+                    "note": "verifies a signed message and returns the message"
+                },
+                "crypto_sign_seed_keypair": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                },
+                "crypto_sign_state": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_statebytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_update": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_verify_detached": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
+                }
+            }
+        },
+        "sodium/crypto_sign_ed25519.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_sign_ed25519": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "crypto_sign_ed25519_bytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "crypto_sign_ed25519_detached": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "crypto_sign_ed25519_keypair": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "generate-key"
+                },
+                "crypto_sign_ed25519_messagebytes_max": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "crypto_sign_ed25519_open": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify",
+                    "note": "verifies a signed message and returns the message"
+                },
+                "crypto_sign_ed25519_pk_to_curve25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "derive-key",
+                    "note": "converts an Ed25519 public key into an X25519 public key"
+                },
+                "crypto_sign_ed25519_publickeybytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "crypto_sign_ed25519_secretkeybytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "crypto_sign_ed25519_seed_keypair": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "generate-key",
+                    "note": "generates the key pair from a seed"
+                },
+                "crypto_sign_ed25519_seedbytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "crypto_sign_ed25519_sk_to_curve25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "derive-key",
+                    "note": "converts an Ed25519 secret key into an X25519 private key"
+                },
+                "crypto_sign_ed25519_sk_to_pk": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect",
+                    "note": "copies the public key out of the secret key"
+                },
+                "crypto_sign_ed25519_sk_to_seed": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect",
+                    "note": "copies the seed out of the secret key"
+                },
+                "crypto_sign_ed25519_verify_detached": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
+                },
+                "crypto_sign_ed25519ph_final_create": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_ed25519ph_final_verify": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "verify",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_ed25519ph_init": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_ed25519ph_state": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_ed25519ph_statebytes": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                },
+                "crypto_sign_ed25519ph_update": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "operation": "sign",
+                    "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
+                }
+            }
+        },
+        "sodium/crypto_sign_edwards25519sha512batch.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_sign_edwards25519sha512batch": {
+                    "primitive": "signature",
+                    "algorithm": "EdDSA",
+                    "curve": "Edwards25519",
+                    "hash": "SHA-512",
+                    "operation": "sign",
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                },
+                "crypto_sign_edwards25519sha512batch_keypair": {
+                    "primitive": "signature",
+                    "algorithm": "EdDSA",
+                    "curve": "Edwards25519",
+                    "hash": "SHA-512",
+                    "operation": "generate-key",
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                },
+                "crypto_sign_edwards25519sha512batch_open": {
+                    "primitive": "signature",
+                    "algorithm": "EdDSA",
+                    "curve": "Edwards25519",
+                    "hash": "SHA-512",
+                    "operation": "verify",
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                }
+            }
+        },
+        "sodium/crypto_stream.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "XSalsa20",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": "generate-key"
+                },
+                "crypto_stream_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_stream_chacha20.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_stream_chacha20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "the original ChaCha20 with a 64-bit nonce; writes the keystream"
+                },
+                "crypto_stream_chacha20_ietf": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "RFC 8439 (96-bit nonce); writes the keystream"
+                },
+                "crypto_stream_chacha20_ietf_keybytes": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_ietf_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "generate-key",
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_ietf_messagebytes_max": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_ietf_noncebytes": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_ietf_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_ietf_xor_ic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "RFC 8439 (96-bit nonce)"
+                },
+                "crypto_stream_chacha20_keybytes": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                },
+                "crypto_stream_chacha20_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "generate-key",
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                },
+                "crypto_stream_chacha20_messagebytes_max": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                },
+                "crypto_stream_chacha20_noncebytes": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                },
+                "crypto_stream_chacha20_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                },
+                "crypto_stream_chacha20_xor_ic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "the original ChaCha20 with a 64-bit nonce"
+                }
+            }
+        },
+        "sodium/crypto_stream_salsa20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20",
+                "key_bits": 256,
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream_salsa20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_salsa20_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20",
+                    "key_bits": 256,
+                    "operation": "generate-key"
+                },
+                "crypto_stream_salsa20_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "crypto_stream_salsa20_xor_ic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_stream_salsa2012.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20-12",
+                "key_bits": 256,
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream_salsa2012": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-12",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_salsa2012_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-12",
+                    "key_bits": 256,
+                    "operation": "generate-key"
+                },
+                "crypto_stream_salsa2012_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-12",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_stream_salsa208.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "Salsa20-8",
+                "key_bits": 256,
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream_salsa208": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-8",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_salsa208_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-8",
+                    "key_bits": 256,
+                    "operation": "generate-key"
+                },
+                "crypto_stream_salsa208_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "Salsa20-8",
+                    "key_bits": 256,
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_stream_xchacha20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "XChaCha20",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream_xchacha20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_xchacha20_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XChaCha20",
+                    "operation": "generate-key"
+                },
+                "crypto_stream_xchacha20_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "crypto_stream_xchacha20_xor_ic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XChaCha20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_stream_xsalsa20.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "stream-cipher",
+                "algorithm": "XSalsa20",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_stream_xsalsa20": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ],
+                    "note": "writes the keystream"
+                },
+                "crypto_stream_xsalsa20_keygen": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": "generate-key"
+                },
+                "crypto_stream_xsalsa20_xor": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "crypto_stream_xsalsa20_xor_ic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "XSalsa20",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                }
+            }
+        },
+        "sodium/crypto_verify_16.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_verify_16": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "crypto_verify_16_bytes": {
+                    "asset_type": "utility",
+                    "operation": "inspect",
+                    "note": "the length crypto_verify compares"
+                }
+            }
+        },
+        "sodium/crypto_verify_32.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_verify_32": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "crypto_verify_32_bytes": {
+                    "asset_type": "utility",
+                    "operation": "inspect",
+                    "note": "the length crypto_verify compares"
+                }
+            }
+        },
+        "sodium/crypto_verify_64.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "crypto_verify_64": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "crypto_verify_64_bytes": {
+                    "asset_type": "utility",
+                    "operation": "inspect",
+                    "note": "the length crypto_verify compares"
+                }
+            }
+        },
+        "sodium/crypto_xof_shake128.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "xof",
+                "algorithm": "SHAKE128",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_xof_shake128": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake128_domain_standard": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "inspect",
+                    "note": "returns the standard domain byte"
+                },
+                "crypto_xof_shake128_init": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake128_init_with_domain": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "hash",
+                    "note": "with a caller-chosen domain byte instead of the standard one"
+                },
+                "crypto_xof_shake128_squeeze": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake128_state": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128"
+                },
+                "crypto_xof_shake128_update": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_xof_shake256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "xof",
+                "algorithm": "SHAKE256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_xof_shake256": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake256_domain_standard": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "inspect",
+                    "note": "returns the standard domain byte"
+                },
+                "crypto_xof_shake256_init": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake256_init_with_domain": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "hash",
+                    "note": "with a caller-chosen domain byte instead of the standard one"
+                },
+                "crypto_xof_shake256_squeeze": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_shake256_state": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256"
+                },
+                "crypto_xof_shake256_update": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_xof_turboshake128.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "xof",
+                "algorithm": "TurboSHAKE128",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_xof_turboshake128": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake128_domain_standard": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "inspect",
+                    "note": "returns the standard domain byte"
+                },
+                "crypto_xof_turboshake128_init": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake128_init_with_domain": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "hash",
+                    "note": "with a caller-chosen domain byte instead of the standard one"
+                },
+                "crypto_xof_turboshake128_squeeze": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake128_state": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128"
+                },
+                "crypto_xof_turboshake128_update": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE128",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/crypto_xof_turboshake256.h": {
+            "version": "1.0.22",
+            "default": {
+                "primitive": "xof",
+                "algorithm": "TurboSHAKE256",
+                "operation": "inspect"
+            },
+            "symbols": {
+                "crypto_xof_turboshake256": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake256_domain_standard": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "inspect",
+                    "note": "returns the standard domain byte"
+                },
+                "crypto_xof_turboshake256_init": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake256_init_with_domain": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "hash",
+                    "note": "with a caller-chosen domain byte instead of the standard one"
+                },
+                "crypto_xof_turboshake256_squeeze": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "hash"
+                },
+                "crypto_xof_turboshake256_state": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256"
+                },
+                "crypto_xof_turboshake256_update": {
+                    "primitive": "xof",
+                    "algorithm": "TurboSHAKE256",
+                    "operation": "hash"
+                }
+            }
+        },
+        "sodium/export.h": {
+            "version": "1.0.22",
+            "default": {
+                "note": "helper macros for declarations"
+            }
+        },
+        "sodium/randombytes.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "randombytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "the OS random source unless randombytes_set_implementation installed another"
+                },
+                "randombytes_buf": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "the OS random source unless randombytes_set_implementation installed another"
+                },
+                "randombytes_buf_deterministic": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "generate-random",
+                    "note": "deterministic bytes from a 32-byte seed: the ChaCha20 (RFC 8439) keystream"
+                },
+                "randombytes_close": {
+                    "note": "closes the random source"
+                },
+                "randombytes_implementation": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "note": "type: the functions of a random generator"
+                },
+                "randombytes_implementation_name": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "inspect",
+                    "note": "returns the name of the generator in use"
+                },
+                "randombytes_random": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "the OS random source unless randombytes_set_implementation installed another"
+                },
+                "randombytes_seedbytes": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "the seed size of randombytes_buf_deterministic"
+                },
+                "randombytes_set_implementation": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "basis": "symmetric",
+                    "operation": "configure"
+                },
+                "randombytes_stir": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "configure",
+                    "note": "reseeds the generator"
+                },
+                "randombytes_uniform": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "the OS random source unless randombytes_set_implementation installed another"
+                }
+            }
+        },
+        "sodium/randombytes_internal_random.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "randombytes_internal_implementation": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "note": "UNSURE: libsodium's own random generator, built on ChaCha20 and seeded from the OS; passed to randombytes_set_implementation; the registry has no ChaCha20 generator"
+                },
+                "randombytes_salsa20_implementation": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "ChaCha20",
+                    "note": "UNSURE: libsodium's own random generator, built on ChaCha20 and seeded from the OS; passed to randombytes_set_implementation; the registry has no ChaCha20 generator"
+                }
+            }
+        },
+        "sodium/randombytes_sysrandom.h": {
+            "version": "1.0.22",
+            "symbols": {
+                "randombytes_sysrandom_implementation": {
+                    "primitive": "rng",
+                    "algorithm": "OS-RNG",
+                    "note": "the OS random source, passed to randombytes_set_implementation"
+                }
+            }
+        },
+        "sodium/runtime.h": {
+            "version": "1.0.22",
+            "default": {
+                "note": "CPU feature checks"
+            }
+        },
+        "sodium/utils.h": {
+            "version": "1.0.22",
+            "prefixes": {
+                "sodium_base64_": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_mprotect_": {
+                    "note": "guarded memory allocation, locking and page protection"
+                }
+            },
+            "symbols": {
+                "SODIUM_C99": {
+                    "note": "a declaration helper macro"
+                },
+                "_sodium_alloc_init": {
+                    "note": "guarded memory allocation, locking and page protection"
+                },
+                "sodium_add": {
+                    "note": "constant-time arithmetic on little-endian numbers, such as nonces"
+                },
+                "sodium_allocarray": {
+                    "note": "guarded memory allocation, locking and page protection"
+                },
+                "sodium_base642bin": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_bin2base64": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_bin2hex": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_bin2ip": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_compare": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "sodium_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing or unlocking it"
+                },
+                "sodium_hex2bin": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_increment": {
+                    "note": "constant-time arithmetic on little-endian numbers, such as nonces"
+                },
+                "sodium_ip2bin": {
+                    "note": "hex, Base64 and IP address encoding"
+                },
+                "sodium_is_zero": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "sodium_malloc": {
+                    "note": "guarded memory allocation, locking and page protection"
+                },
+                "sodium_memcmp": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "sodium_memzero": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears memory"
+                },
+                "sodium_mlock": {
+                    "note": "guarded memory allocation, locking and page protection"
+                },
+                "sodium_munlock": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing or unlocking it"
+                },
+                "sodium_pad": {
+                    "note": "ISO/IEC 7816-4 padding of a buffer to a block size, to hide its length"
+                },
+                "sodium_stackzero": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears memory"
+                },
+                "sodium_sub": {
+                    "note": "constant-time arithmetic on little-endian numbers, such as nonces"
+                },
+                "sodium_unpad": {
+                    "note": "ISO/IEC 7816-4 padding of a buffer to a block size, to hide its length"
+                }
+            }
+        },
+        "sodium/version.h": {
+            "version": "1.0.22",
+            "default": {
+                "note": "the library's version"
+            }
+        }
+    },
+    "tables": {
+        "pwhash-algorithms": {
+            "constants": {
+                "crypto_pwhash_ALG_ARGON2I13": {
+                    "algorithm": "Argon2i"
+                },
+                "crypto_pwhash_ALG_ARGON2ID13": {
+                    "algorithm": "Argon2id"
+                },
+                "crypto_pwhash_ALG_DEFAULT": {
+                    "algorithm": "Argon2id",
+                    "note": "the default in 1.0.22; libsodium may change it"
+                },
+                "crypto_pwhash_argon2i_ALG_ARGON2I13": {
+                    "algorithm": "Argon2i"
+                },
+                "crypto_pwhash_argon2id_ALG_ARGON2ID13": {
+                    "algorithm": "Argon2id"
+                }
+            },
+            "integers": {
+                "1": {
+                    "algorithm": "Argon2i",
+                    "note": "the value of crypto_pwhash_ALG_ARGON2I13"
+                },
+                "2": {
+                    "algorithm": "Argon2id",
+                    "note": "the value of crypto_pwhash_ALG_ARGON2ID13"
+                }
+            }
+        }
+    }
+}

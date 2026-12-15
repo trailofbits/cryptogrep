@@ -69,9 +69,16 @@ build() {
         --constant '*.h.RSA*BIT_KEY' --constant '*.h.CERT_CHAIN_POLICY_*' \
         "$stage" >"$tmp/build.json"
     shift
-    # Not crypto: status types that every Windows API uses.
+    # Not crypto: status types that every Windows API uses. Names that two
+    # headers declare are listed once, or one use would give two findings:
+    # CryptoAPI's handle types, which ncrypt.h repeats, stay in wincrypt.h,
+    # and the blob types stay in dpapi.h, which wincrypt.h includes.
+    jq -r '.modules["dpapi.h"].symbols[] | "wincrypt.h." + .' "$tmp/build.json" >"$tmp/repeated"
+    # shellcheck disable=SC2046
     uv run scripts/catalogs/edit.py drop "$tmp/build.json" \
-        '*.HRESULT' '*.NTSTATUS' '*.PNTSTATUS' '*.SECURITY_STATUS' >"$tmp/dropped.json"
+        '*.HRESULT' '*.NTSTATUS' '*.PNTSTATUS' '*.SECURITY_STATUS' \
+        'ncrypt.h.HCRYPTPROV' 'ncrypt.h.HCRYPTKEY' 'ncrypt.h.HCRYPTHASH' \
+        $(cat "$tmp/repeated") >"$tmp/dropped.json"
     uv run scripts/catalogs/edit.py keep "$tmp/dropped.json" "$@" >"$tmp/kept.json"
     # Windows file names are case-insensitive, and code writes both the
     # SDK's spelling and lower case: each module's paths get the lower-case

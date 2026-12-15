@@ -225,3 +225,17 @@ def test_windows_modules_record_the_sdk() -> None:
     for name in WINDOWS:
         data = json.loads((OPENSSL.parent / f"{name}.json").read_text(encoding="utf-8"))
         assert {e["version"] for e in data["modules"].values()} == {"10.0.28000.0"}
+
+
+def test_windows_names_are_listed_once() -> None:
+    # ncrypt.h repeats CryptoAPI's handle types and wincrypt.h the blob types
+    # of dpapi.h, which it includes: one use would give two findings.
+    seen: dict[str, str] = {}
+    for name in WINDOWS:
+        data = json.loads((OPENSSL.parent / f"{name}.json").read_text(encoding="utf-8"))
+        for module, entry in data["modules"].items():
+            for symbol_name in entry["symbols"]:
+                assert symbol_name not in seen, (symbol_name, seen[symbol_name], module)
+                seen[symbol_name] = module
+    assert seen["HCRYPTPROV"] == "wincrypt.h"
+    assert seen["DATA_BLOB"] == "dpapi.h"

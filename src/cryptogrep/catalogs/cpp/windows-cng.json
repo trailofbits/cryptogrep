@@ -586,9 +586,6 @@
                 "wintrust.h"
             ],
             "symbols": [
-                "HCRYPTHASH",
-                "HCRYPTKEY",
-                "HCRYPTPROV",
                 "MS_KEY_STORAGE_PROVIDER",
                 "MS_NGC_KEY_STORAGE_PROVIDER",
                 "MS_PLATFORM_KEY_STORAGE_PROVIDER",
@@ -729,9 +726,6 @@
                 "PNCryptBufferDesc"
             ],
             "types": {
-                "HCRYPTHASH": [],
-                "HCRYPTKEY": [],
-                "HCRYPTPROV": [],
                 "NCRYPT_ALLOC_PARA": [],
                 "NCRYPT_CIPHER_PADDING_INFO": [],
                 "NCRYPT_EXPORTED_ISOLATED_KEY_ENVELOPE": [],

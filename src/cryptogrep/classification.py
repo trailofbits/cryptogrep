@@ -65,7 +65,6 @@ PRIMITIVE_NAMES = {
     "kdf": "KDF",
     "password-hash": "password hash",
     "key-wrap": "key wrap",
-    "combiner": "combiner",
     "non-cryptographic-hash": "non-cryptographic hash",
     "secret-sharing": "secret sharing",
     "oprf": "OPRF",

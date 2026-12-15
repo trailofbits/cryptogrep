@@ -34,7 +34,6 @@ PRIMITIVES = (
     "kdf",
     "password-hash",
     "key-wrap",
-    "combiner",
     "non-cryptographic-hash",
     "secret-sharing",
     "oprf",

@@ -2658,7 +2658,6 @@
         },
         "ECDH-MLKEM": {
             "primitives": [
-                "combiner",
                 "kem"
             ],
             "parameters": [
@@ -2701,12 +2700,9 @@
         },
         "X-Wing": {
             "primitives": [
-                "combiner",
                 "kem"
             ],
-            "parameters": [
-                "hash"
-            ],
+            "hash": "SHA3-256",
             "basis": [
                 "elliptic-curve",
                 "lattice"

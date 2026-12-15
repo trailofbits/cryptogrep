@@ -52,7 +52,6 @@ PRIMITIVES = {
     # CycloneDX has no primitive for password hashes, which derive keys.
     "password-hash": "kdf",
     "key-wrap": "key-wrap",
-    "combiner": "combiner",
     "non-cryptographic-hash": OTHER,
     "secret-sharing": OTHER,
     "oprf": OTHER,

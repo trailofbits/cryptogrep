@@ -437,7 +437,6 @@ def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> N
         ("key-agreement", "key agreement"),
         ("password-hash", "password hash"),
         ("key-wrap", "key wrap"),
-        ("combiner", "combiner"),
         ("non-cryptographic-hash", "non-cryptographic hash"),
         ("secret-sharing", "secret sharing"),
         ("oprf", "OPRF"),

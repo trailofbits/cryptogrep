@@ -759,7 +759,7 @@ CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly
 CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.P256_SHA256_AES_GCM_256	HPKE-P-256-SHA-256	public-key encryption	decapsulate	128	primitive=public-key-encryption;curve=P-256;hash=SHA-256	symbol
 CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.P384_SHA384_AES_GCM_256	HPKE-P-384-SHA-384	public-key encryption	decapsulate	192	primitive=public-key-encryption;curve=P-384;hash=SHA-384	symbol
 CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.P521_SHA512_AES_GCM_256	HPKE-P-521-SHA-512	public-key encryption	decapsulate	256	primitive=public-key-encryption;curve=P-521;hash=SHA-512	symbol
-CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.XWingMLKEM768X25519_SHA256_AES_GCM_256	X-Wing	KEM	decapsulate		primitive=kem;hash=selected-by-argument:2	symbol
+CryptoKit	table hpke-ciphersuites: HPKE.Ciphersuite.XWingMLKEM768X25519_SHA256_AES_GCM_256	X-Wing	KEM	decapsulate		primitive=kem	symbol
 CryptoKit	table hpke-kdf-suite: HPKE.KDF.HKDF_SHA256					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
 CryptoKit	table hpke-kdf-suite: HPKE.KDF.HKDF_SHA384					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
 CryptoKit	table hpke-kdf-suite: HPKE.KDF.HKDF_SHA512					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol

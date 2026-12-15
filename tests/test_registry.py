@@ -1405,6 +1405,18 @@ def test_no_algorithm_is_both_a_kdf_and_a_password_hash() -> None:
     assert both == []
 
 
+@pytest.mark.parametrize("id", ["X-Wing", "ECDH-MLKEM"])
+def test_hybrid_kems_are_kems(id: str) -> None:
+    for algorithm in default_registry().members(id):
+        assert algorithm.primitives == {"kem"}, algorithm.id
+
+
+def test_every_primitive_is_an_algorithms_primitive() -> None:
+    # A primitive no algorithm has is a second name for one that some have.
+    used = {p for a in default_registry().algorithms() for p in a.primitives}
+    assert set(vocabulary.PRIMITIVES) - used == set()
+
+
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():

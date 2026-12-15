@@ -43,7 +43,7 @@ class Android {
     }
 
     fun legacy() {
-        KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_3DES)  // expect: 3DES |  |  |, 3DES |  |  |
+        KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_3DES)  // expect: 3DES | block cipher |  |, 3DES |  |  |
         KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests(KeyProperties.DIGEST_MD5)  // expect:  | key storage | configure |,  |  | configure |,  | library |  |, MD5 | hash |  |
         Cipher.getInstance("RSA/ECB/" + KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1)  // expect: RSAES-PKCS1 | public-key encryption |  |, RSAES-PKCS1 | public-key encryption |  |
     }

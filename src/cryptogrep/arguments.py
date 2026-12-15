@@ -248,7 +248,11 @@ class _Resolver:
         elif isinstance(value, Literal):
             self.literal(table, position, value, found, path)
         elif isinstance(value, SiteValue):
-            outcome = None if table is None else self.constant(hit, table, value)
+            outcome = None
+            if table is not None:
+                outcome = self.constant(hit, table, value)
+                if outcome is None:
+                    outcome = self.constant_value(table, value)
             effect = None
             if outcome is None:
                 effect = self.transfer(selected, value.site)
@@ -377,6 +381,17 @@ class _Resolver:
             ):
                 return table.constants[other.symbol]
         return None
+
+    def constant_value(self, table: ValueTable, value: SiteValue) -> Outcome | None:
+        """
+        The outcome of the value that the catalog records for a library
+        constant, if `table` lists it as a string or integer: one table reads
+        `BCRYPT_AES_ALGORITHM` and `L"AES"` alike.
+        """
+        found = self.catalog.value(self.sites[value.site].target)
+        if isinstance(found, str):
+            return table.string(found) if table.separator is None else None
+        return None if found is None else table.integers.get(found)
 
     def key_length(self, table: ValueTable, value: int) -> Effect:
         """

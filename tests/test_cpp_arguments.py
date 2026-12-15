@@ -367,6 +367,74 @@ def test_a_macro_call_passed_as_an_argument_gives_its_facts(tmp_path: Path) -> N
     )
 
 
+def test_library_constant_values_read_by_string_tables(tmp_path: Path) -> None:
+    # One table reads both BCRYPT_ECDSA_P256_ALGORITHM and L"ECDSA_P256":
+    # the catalog records the constant's value. A constants table that names
+    # the constant wins.
+    catalog = catalog_of(
+        ["open", "BCRYPT_ECDSA_P256_ALGORITHM", "BCRYPT_AES_ALGORITHM"],
+        values={
+            "BCRYPT_ECDSA_P256_ALGORITHM": "ECDSA_P256",
+            "BCRYPT_AES_ALGORITHM": "AES",
+        },
+    )
+    names = {"note": "a name of an algorithm"}
+    selected = {"unknown": "selected-by-argument", "argument": 2}
+    catalog.add_classification(
+        {
+            "library": "test",
+            "version": 3,
+            "modules": {
+                MODULE: {
+                    "version": "1",
+                    "symbols": {
+                        "open": {
+                            "primitive": ["signature", "block-cipher"],
+                            "algorithm": selected,
+                            "curve": selected,
+                            "arguments": {"2": {"table": "algorithms"}},
+                        },
+                        "BCRYPT_ECDSA_P256_ALGORITHM": names,
+                        "BCRYPT_AES_ALGORITHM": names,
+                    },
+                }
+            },
+            "tables": {
+                "algorithms": {
+                    "strings": {
+                        "ECDSA_P256": {
+                            "primitive": "signature",
+                            "algorithm": "ECDSA",
+                            "curve": "P-256",
+                        },
+                        "AES": {"primitive": "block-cipher", "algorithm": "DES"},
+                    },
+                    "constants": {
+                        "BCRYPT_AES_ALGORITHM": {
+                            "primitive": "block-cipher",
+                            "algorithm": "AES",
+                        }
+                    },
+                }
+            },
+        },
+        "test",
+    )
+    text = (
+        "void f(void *h) {\n"
+        'open(&h, BCRYPT_ECDSA_P256_ALGORITHM);\nopen(&h, L"ECDSA_P256");\n'
+        "open(&h, BCRYPT_AES_ALGORITHM);\n}\n"
+    )
+    sites = scan(tmp_path, text, catalog)
+    found = [
+        found.columns.algorithm
+        for site, results in zip(sites, resolve(catalog, sites), strict=True)
+        if site.text == "open"
+        for found in results
+    ]
+    assert found == ["ECDSA-P-256", "ECDSA-P-256", "AES"]
+
+
 CPP_C_CATALOG = catalog_of(
     ["RSA_generate_key_ex", "EVP_DigestInit_ex", "EVP_sha256"],
 )

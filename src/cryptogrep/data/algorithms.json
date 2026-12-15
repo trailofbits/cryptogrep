@@ -1276,8 +1276,7 @@
             "aliases": [
                 "X942KDF"
             ],
-            "source": "ANSI X9.42-2003, Section 7.7; RFC 2631, Section 2.1.2",
-            "addition": "the X9.42 key derivation of RFC 2631, which CycloneDX does not name"
+            "source": "ANSI X9.42-2003, Section 7.7; RFC 2631, Section 2.1.2"
         },
         "SSH-KDF": {
             "primitives": [

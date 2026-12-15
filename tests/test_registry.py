@@ -1391,6 +1391,8 @@ def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
 NOT_IN_THE_ENUM = {
     "RSA-X931",
     "ANSI-KDF",
+    # A variant of CycloneDX's ANSI-KDF.
+    "X9.42-KDF",
     "SSH-KDF",
     "TLS-PRF",
     "SP800-56C",

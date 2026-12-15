@@ -2161,8 +2161,7 @@
         },
         "PBES1": {
             "primitives": [
-                "block-cipher",
-                "password-hash"
+                "block-cipher"
             ],
             "parameters": [
                 "mode",
@@ -2177,8 +2176,7 @@
         },
         "PBES2": {
             "primitives": [
-                "block-cipher",
-                "password-hash"
+                "block-cipher"
             ],
             "parameters": [
                 "mode",

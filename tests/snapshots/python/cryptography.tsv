@@ -703,7 +703,7 @@ cryptography.hazmat.primitives.serialization	load_ssh_public_key		public key	par
 cryptography.hazmat.primitives.serialization	ssh_key_fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES		library				symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv1SHA1And3KeyTripleDESCBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
-cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256				primitive=block-cipher,password-hash;hash=SHA-256	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256	block cipher			primitive=block-cipher;hash=SHA-256	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PKCS12Certificate		certificate			algorithm=runtime-value	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PKCS12KeyAndCertificates		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	load_key_and_certificates		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol

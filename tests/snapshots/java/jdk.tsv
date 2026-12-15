@@ -2505,18 +2505,18 @@ javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.12.1.6'	RC2	b
 javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.5.12'	PBKDF2-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.5.3'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
 javax.crypto	table jca-secret-key-factories: 'pbe'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_128'	PBES2-SHA-1				primitive=block-cipher,password-hash;hash=SHA-1	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_256'	PBES2-SHA-1				primitive=block-cipher,password-hash;hash=SHA-1	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_128'	PBES2-SHA-224				primitive=block-cipher,password-hash;hash=SHA-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_256'	PBES2-SHA-224				primitive=block-cipher,password-hash;hash=SHA-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_128'	PBES2-SHA-256				primitive=block-cipher,password-hash;hash=SHA-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_256'	PBES2-SHA-256				primitive=block-cipher,password-hash;hash=SHA-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_128'	PBES2-SHA-512-224				primitive=block-cipher,password-hash;hash=SHA-512-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_256'	PBES2-SHA-512-224				primitive=block-cipher,password-hash;hash=SHA-512-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_128'	PBES2-SHA-512-256				primitive=block-cipher,password-hash;hash=SHA-512-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_256'	PBES2-SHA-512-256				primitive=block-cipher,password-hash;hash=SHA-512-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_128'	PBES2-SHA-512				primitive=block-cipher,password-hash;hash=SHA-512	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_256'	PBES2-SHA-512				primitive=block-cipher,password-hash;hash=SHA-512	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_128'	PBES2-SHA-1	block cipher			primitive=block-cipher;hash=SHA-1	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_256'	PBES2-SHA-1	block cipher			primitive=block-cipher;hash=SHA-1	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_128'	PBES2-SHA-224	block cipher			primitive=block-cipher;hash=SHA-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_256'	PBES2-SHA-224	block cipher			primitive=block-cipher;hash=SHA-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_128'	PBES2-SHA-256	block cipher			primitive=block-cipher;hash=SHA-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_256'	PBES2-SHA-256	block cipher			primitive=block-cipher;hash=SHA-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_128'	PBES2-SHA-512-224	block cipher			primitive=block-cipher;hash=SHA-512-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_256'	PBES2-SHA-512-224	block cipher			primitive=block-cipher;hash=SHA-512-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_128'	PBES2-SHA-512-256	block cipher			primitive=block-cipher;hash=SHA-512-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_256'	PBES2-SHA-512-256	block cipher			primitive=block-cipher;hash=SHA-512-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_128'	PBES2-SHA-512	block cipher			primitive=block-cipher;hash=SHA-512	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_256'	PBES2-SHA-512	block cipher			primitive=block-cipher;hash=SHA-512	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithmd5anddes'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithmd5andtripledes'	3DES	block cipher			primitive=block-cipher	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithsha1anddesede'	3DES-3KEY	block cipher		112	primitive=block-cipher	symbol

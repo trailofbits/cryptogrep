@@ -1389,11 +1389,9 @@ def test_password_based_kdfs_are_password_hashes(id: str) -> None:
 
 
 @pytest.mark.parametrize("id", ["PBES1", "PBES2"])
-def test_password_based_encryption_derives_with_a_password_hash(id: str) -> None:
-    assert default_registry().algorithm(id).primitives == {
-        "block-cipher",
-        "password-hash",
-    }
+def test_password_based_encryption_is_encryption(id: str) -> None:
+    # A PBES use always encrypts; the password hash runs inside it.
+    assert default_registry().algorithm(id).primitives == {"block-cipher"}
 
 
 def test_no_algorithm_is_both_a_kdf_and_a_password_hash() -> None:

@@ -2883,109 +2883,73 @@
                 "PBEWithHmacSHA1AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-1",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA1AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-1",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA224AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-224",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA224AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-224",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA256AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA256AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512/224AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-224",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512/224AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-224",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512/256AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-256",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512/256AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-256",
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                 },
                 "PBKDF2WithHmacSHA1": {

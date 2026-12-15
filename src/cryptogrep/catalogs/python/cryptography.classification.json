@@ -5671,10 +5671,7 @@
                     "note": "UNSURE: PKCS #12 pbeWithSHAAnd3-KeyTripleDES-CBC: the PKCS #12 KDF with SHA-1 and 3DES-CBC; one algorithm fact cannot name both"
                 },
                 "PBES.PBESv2SHA256AndAES256CBC": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
                     "note": "PBES2 with PBKDF2-HMAC-SHA-256 and AES-256-CBC"

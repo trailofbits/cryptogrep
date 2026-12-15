@@ -11701,7 +11701,7 @@
                 },
                 "PKCS5_PBE_keyivgen": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES1",
+                    "algorithm": "PBKDF1",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 6
@@ -11711,7 +11711,7 @@
                 },
                 "PKCS5_PBE_keyivgen_ex": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES1",
+                    "algorithm": "PBKDF1",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 6
@@ -11736,25 +11736,31 @@
                 },
                 "PKCS5_v2_PBE_keyivgen": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES2",
+                    "algorithm": [
+                        "PBKDF2",
+                        "scrypt"
+                    ],
                     "operation": "derive-key",
                     "note": "derives the key with the KDF named in the parameters and initialises the cipher"
                 },
                 "PKCS5_v2_PBE_keyivgen_ex": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES2",
+                    "algorithm": [
+                        "PBKDF2",
+                        "scrypt"
+                    ],
                     "operation": "derive-key",
                     "note": "derives the key with the KDF named in the parameters and initialises the cipher"
                 },
                 "PKCS5_v2_scrypt_keyivgen": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES2",
+                    "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "PBES2 with scrypt as the KDF"
                 },
                 "PKCS5_v2_scrypt_keyivgen_ex": {
                     "primitive": "password-hash",
-                    "algorithm": "PBES2",
+                    "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "PBES2 with scrypt as the KDF"
                 },
@@ -15289,10 +15295,7 @@
                     }
                 ],
                 "NID_pbes2": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "identifies the password-based encryption scheme; the KDF and cipher are set elsewhere"
                 },
@@ -26556,10 +26559,7 @@
                     "note": "a Netscape signed public key and challenge (SPKAC)"
                 },
                 "PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -27132,18 +27132,12 @@
                     "note": "frees a list of certificates"
                 },
                 "PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
                 "PBE2PARAM_free": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -27151,10 +27145,7 @@
                     "note": "ASN.1 item table"
                 },
                 "PBE2PARAM_new": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -27236,37 +27227,25 @@
                     "operation": "inspect"
                 },
                 "PKCS5_pbe2_set": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher"
                 },
                 "PKCS5_pbe2_set_iv": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_iv_ex": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_scrypt": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "PBES2 with scrypt; argument 1 selects the cipher"
@@ -28567,10 +28546,7 @@
                     "material_format": "der"
                 },
                 "d2i_PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "parse",
@@ -29075,10 +29051,7 @@
                     "material_format": "der"
                 },
                 "i2d_PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "password-hash"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "serialize",

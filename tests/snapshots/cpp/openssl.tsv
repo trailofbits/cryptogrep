@@ -5417,14 +5417,14 @@ openssl/evp.h	OpenSSL_add_all_algorithms		library				symbol
 openssl/evp.h	OpenSSL_add_all_ciphers		library				symbol
 openssl/evp.h	OpenSSL_add_all_digests		library				symbol
 openssl/evp.h	PKCS5_PBE_add		library				symbol
-openssl/evp.h	PKCS5_PBE_keyivgen	PBES1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
-openssl/evp.h	PKCS5_PBE_keyivgen_ex	PBES1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/evp.h	PKCS5_PBE_keyivgen	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/evp.h	PKCS5_PBE_keyivgen_ex	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
 openssl/evp.h	PKCS5_PBKDF2_HMAC	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
 openssl/evp.h	PKCS5_PBKDF2_HMAC_SHA1	PBKDF2-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
-openssl/evp.h	PKCS5_v2_PBE_keyivgen	PBES2	password hash	derive-key		primitive=password-hash	symbol
-openssl/evp.h	PKCS5_v2_PBE_keyivgen_ex	PBES2	password hash	derive-key		primitive=password-hash	symbol
-openssl/evp.h	PKCS5_v2_scrypt_keyivgen	PBES2	password hash	derive-key		primitive=password-hash	symbol
-openssl/evp.h	PKCS5_v2_scrypt_keyivgen_ex	PBES2	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_PBE_keyivgen	PBKDF2 or scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_PBE_keyivgen_ex	PBKDF2 or scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_scrypt_keyivgen	scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_scrypt_keyivgen_ex	scrypt	password hash	derive-key		primitive=password-hash	symbol
 openssl/evp.h	d2i_AutoPrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=der	symbol
 openssl/evp.h	d2i_AutoPrivateKey_ex		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=der	symbol
 openssl/evp.h	d2i_KeyParams		domain parameters	parse		algorithm=selected-by-argument:1;related_material=domain-parameters;material_format=der	symbol
@@ -6075,7 +6075,7 @@ openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	PKCS12-KDF-SHA-1	password hash
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
-openssl/obj_mac.h	NID_pbes2	PBES2				primitive=block-cipher,password-hash	symbol
+openssl/obj_mac.h	NID_pbes2	PBES2	block cipher			primitive=block-cipher	symbol
 openssl/obj_mac.h	NID_pbmac1	PBMAC1	MAC			primitive=mac	symbol
 openssl/obj_mac.h	NID_poly1305	Poly1305	MAC			primitive=mac	symbol
 openssl/obj_mac.h	NID_rc2_40_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
@@ -9457,10 +9457,10 @@ openssl/x509.h	NETSCAPE_SPKI_set_pubkey		public key	configure		algorithm=runtime
 openssl/x509.h	NETSCAPE_SPKI_sign		CSR	sign		algorithm=runtime-value;hash=selected-by-argument:3;related_material=certificate-signing-request	symbol
 openssl/x509.h	NETSCAPE_SPKI_verify		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	OSSL_STACK_OF_X509_free		certificate			algorithm=runtime-value	symbol
-openssl/x509.h	PBE2PARAM	PBES2				primitive=block-cipher,password-hash	symbol
-openssl/x509.h	PBE2PARAM_free	PBES2				primitive=block-cipher,password-hash	symbol
+openssl/x509.h	PBE2PARAM	PBES2	block cipher			primitive=block-cipher	symbol
+openssl/x509.h	PBE2PARAM_free	PBES2	block cipher			primitive=block-cipher	symbol
 openssl/x509.h	PBE2PARAM_it		library				symbol
-openssl/x509.h	PBE2PARAM_new	PBES2				primitive=block-cipher,password-hash	symbol
+openssl/x509.h	PBE2PARAM_new	PBES2	block cipher			primitive=block-cipher	symbol
 openssl/x509.h	PBEPARAM		password hash			primitive=password-hash;algorithm=runtime-value;basis=symmetric	symbol
 openssl/x509.h	PBEPARAM_free		password hash			primitive=password-hash;algorithm=runtime-value;basis=symmetric	symbol
 openssl/x509.h	PBEPARAM_it		library				symbol
@@ -9474,10 +9474,10 @@ openssl/x509.h	PBMAC1PARAM_free	PBMAC1	MAC			primitive=mac	symbol
 openssl/x509.h	PBMAC1PARAM_it		library				symbol
 openssl/x509.h	PBMAC1PARAM_new	PBMAC1	MAC			primitive=mac	symbol
 openssl/x509.h	PBMAC1_get1_pbkdf2_param	PBMAC1	MAC	inspect		primitive=mac	symbol
-openssl/x509.h	PKCS5_pbe2_set	PBES2		configure		primitive=block-cipher,password-hash	symbol
-openssl/x509.h	PKCS5_pbe2_set_iv	PBES2		configure		primitive=block-cipher,password-hash	symbol
-openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2		configure		primitive=block-cipher,password-hash	symbol
-openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2		configure		primitive=block-cipher,password-hash	symbol
+openssl/x509.h	PKCS5_pbe2_set	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_iv	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2	block cipher	configure		primitive=block-cipher	symbol
 openssl/x509.h	PKCS5_pbe_set		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 openssl/x509.h	PKCS5_pbe_set0_algor		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 openssl/x509.h	PKCS5_pbe_set0_algor_ex		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
@@ -9879,7 +9879,7 @@ openssl/x509.h	d2i_EC_PUBKEY_fp	EC	public key	parse		related_material=public-key
 openssl/x509.h	d2i_NETSCAPE_CERT_SEQUENCE		certificate	parse		algorithm=runtime-value	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKAC		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKI		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	d2i_PBE2PARAM	PBES2		parse		primitive=block-cipher,password-hash;material_format=der	symbol
+openssl/x509.h	d2i_PBE2PARAM	PBES2	block cipher	parse		primitive=block-cipher;material_format=der	symbol
 openssl/x509.h	d2i_PBEPARAM		password hash	parse		primitive=password-hash;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
 openssl/x509.h	d2i_PBKDF2PARAM	PBKDF2	password hash	parse		primitive=password-hash;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	d2i_PBMAC1PARAM	PBMAC1	MAC	parse		primitive=mac;material_format=der	symbol
@@ -9946,7 +9946,7 @@ openssl/x509.h	i2d_EC_PUBKEY_fp	EC	public key	serialize		related_material=public
 openssl/x509.h	i2d_NETSCAPE_CERT_SEQUENCE		certificate	serialize		algorithm=runtime-value	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKAC		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKI		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	i2d_PBE2PARAM	PBES2		serialize		primitive=block-cipher,password-hash;material_format=der	symbol
+openssl/x509.h	i2d_PBE2PARAM	PBES2	block cipher	serialize		primitive=block-cipher;material_format=der	symbol
 openssl/x509.h	i2d_PBEPARAM		password hash	serialize		primitive=password-hash;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
 openssl/x509.h	i2d_PBKDF2PARAM	PBKDF2	password hash	serialize		primitive=password-hash;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	i2d_PBMAC1PARAM	PBMAC1	MAC	serialize		primitive=mac;material_format=der	symbol

@@ -97,9 +97,7 @@ MODES = _same_or_other(
 )
 # No padding is left out: CycloneDX's `other` is a padding it does not list.
 PADDINGS: dict[str, str | None] = {
-    **_same_or_other(
-        vocabulary.PADDINGS, {"pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw"}
-    ),
+    **_same_or_other(vocabulary.PADDINGS, {"pkcs7", "pkcs1v15", "oaep", "raw"}),
     "none": None,
 }
 PROTOCOLS = _same_or_other(

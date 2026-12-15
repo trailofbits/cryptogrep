@@ -128,6 +128,21 @@ def test_check_reports_schema_violations() -> None:
     ]
 
 
+def test_check_rejects_pkcs5_padding() -> None:
+    data = registry_data(
+        RSAES={
+            "primitives": ["public-key-encryption"],
+            "basis": "integer-factorization",
+            "quantum_safe": False,
+            "padding": "pkcs5",
+        }
+    )
+    assert (
+        "$.families.RSAES.padding: 'pkcs5' is not one of "
+        + repr(list(vocabulary.PADDINGS))
+    ) in check(data)
+
+
 def test_check_reports_unknown_references() -> None:
     data = registry_data(
         ECDSA={

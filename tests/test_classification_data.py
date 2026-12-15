@@ -186,20 +186,6 @@ def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
     assert both == []
 
 
-def test_no_use_has_pkcs5_padding() -> None:
-    # PKCS #5 padding is PKCS #7 padding on 8-byte blocks, so every
-    # catalog writes pkcs7 (the JDK's PKCS5Padding too).
-    pkcs5: list[str] = []
-    for language, path in catalog_files():
-        if not path.name.endswith(".classification.json"):
-            continue
-        for c in _rules(json.loads(path.read_text())):
-            padding = c.get("padding")
-            if padding == "pkcs5" or (isinstance(padding, list) and "pkcs5" in padding):
-                pkcs5.append(f"{language}/{path.name} {c}")
-    assert pkcs5 == []
-
-
 def test_uses_with_a_mode_name_the_variant_with_that_mode() -> None:
     # AES with mode gcm is AES-GCM, as OpenSSL's EVP_aes_256_gcm names it.
     registry = default_registry()

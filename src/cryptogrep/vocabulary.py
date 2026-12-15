@@ -87,7 +87,6 @@ MODES = (
     "kwp",
 )
 PADDINGS = (
-    "pkcs5",
     "pkcs7",
     "pkcs1v15",
     "oaep",

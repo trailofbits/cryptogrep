@@ -48,7 +48,7 @@
             "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "non-cryptographic-hash", "secret-sharing", "oprf", "anonymous-credential"]
         },
         "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr", "xts", "cbc-cts", "ocb", "eax", "siv", "gcm-siv", "kw", "kwp"]},
-        "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw", "pss", "none", "iso10126", "ansi-x923", "iso7816-4", "zero"]},
+        "padding": {"enum": ["pkcs7", "pkcs1v15", "oaep", "raw", "pss", "none", "iso10126", "ansi-x923", "iso7816-4", "zero"]},
         "operation": {"enum": ["generate-random", "generate-key", "encrypt", "decrypt", "hash", "authenticate", "derive-key", "sign", "verify", "encapsulate", "decapsulate", "blind", "evaluate", "finalize", "issue", "present", "inspect", "parse", "configure", "serialize", "wrap-key", "unwrap-key", "validate", "compare", "zeroize"]},
         "operations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/operation"}},
         "basis": {

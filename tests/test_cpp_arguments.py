@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.arguments import resolve
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
@@ -313,6 +314,52 @@ def test_casts_drop_integer_literals_of_locals(tmp_path: Path) -> None:
         "int bits = (unsigned char)1024;\nRSA_generate_key_ex(r, bits, e, NULL);"
     )
     assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == ()
+
+
+def test_a_macro_call_passed_as_an_argument_gives_its_facts(tmp_path: Path) -> None:
+    # PSA names its algorithms with function-like macros: the MAC call takes
+    # HMAC and, through the macro's own argument, SHA-256 from the macro
+    # call, as EVP_DigestInit_ex(ctx, EVP_md5(), NULL) takes MD5 from a
+    # function call. The call reads only the facts it selects by argument.
+    catalog = catalog_of(["psa_mac_compute", "PSA_ALG_HMAC", "PSA_ALG_SHA_256"])
+    selected = {"unknown": "selected-by-argument", "argument": 1}
+    catalog.add_classification(
+        {
+            "library": "test",
+            "version": 3,
+            "modules": {
+                MODULE: {
+                    "version": "1",
+                    "symbols": {
+                        "psa_mac_compute": {
+                            "primitive": "mac",
+                            "operation": "authenticate",
+                            "algorithm": {**selected, "argument": 2},
+                            "hash": {**selected, "argument": 2},
+                        },
+                        "PSA_ALG_HMAC": {
+                            "primitive": "mac",
+                            "algorithm": "HMAC",
+                            "hash": selected,
+                        },
+                        "PSA_ALG_SHA_256": {
+                            "primitive": "hash",
+                            "algorithm": "SHA-256",
+                        },
+                    },
+                }
+            },
+        },
+        "test",
+    )
+    text = "void f(int k) { psa_mac_compute(k, PSA_ALG_HMAC(PSA_ALG_SHA_256), 0); }"
+    sites = scan(tmp_path, text, catalog)
+    [mac] = [i for i, site in enumerate(sites) if site.text == "psa_mac_compute"]
+    [found] = resolve(catalog, sites)[mac]
+    assert (found.columns.algorithm, found.columns.operation) == (
+        "HMAC-SHA-256",
+        "authenticate",
+    )
 
 
 CPP_C_CATALOG = catalog_of(

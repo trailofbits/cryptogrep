@@ -265,6 +265,40 @@ def test_npm_package_checks_the_integrity(tmp_path: Path) -> None:
     assert result.stdout == ""
 
 
+def nuget_package(src: Path, digest: str) -> subprocess.CompletedProcess[str]:
+    """
+    Runs common.sh's `nuget_package` of `Lib.Sdk` 1.0 from the package in
+    `src`, unpacking only `c/Include/`, and lists the unpacked files.
+    """
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f". \"{COMMON}\"\nnuget_package Lib.Sdk 1.0 {digest} sdk 'c/Include/*'\n"
+        'cd "$src/sdk" && find . -type f | sort\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "SRC": str(src)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_nuget_package_checks_the_digest(tmp_path: Path) -> None:
+    import base64
+
+    package = tmp_path / "lib.sdk.1.0.nupkg"
+    with zipfile.ZipFile(package, "w") as archive:
+        archive.writestr("c/Include/1.0/um/a.h", "int a(void);\n")
+        archive.writestr("c/bin/tool.exe", "")
+    digest = base64.b64encode(hashlib.sha512(package.read_bytes()).digest())
+    result = nuget_package(tmp_path, digest.decode("ascii"))
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "./c/Include/1.0/um/a.h\n"
+    result = nuget_package(tmp_path, "AAAA")
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
 def run_script(name: str, *arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(SCRIPTS / name), *arguments],
@@ -525,6 +559,46 @@ def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
         "returns": {"SecKeyCreateRandomKey": [key], "SecKeyFromCode": [key]},
         "parameters": {"SecKeyFromCode": ["_"]},
     }
+
+
+def test_edit_keep_leaves_out_the_other_modules(tmp_path: Path) -> None:
+    handle = {"module": "bcrypt.h", "name": "HANDLE"}
+    catalog = tmp_path / "windows.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "W",
+                "version": 3,
+                "modules": {
+                    "bcrypt.h": {
+                        "version": "1",
+                        "paths": ["Windows.h", "bcrypt.h", "wincrypt.h"],
+                        "symbols": ["HANDLE", "open"],
+                        "types": {"HANDLE": []},
+                        "returns": {"open": [handle]},
+                    },
+                    "wincrypt.h": {
+                        "version": "1",
+                        "symbols": ["acquire"],
+                        "returns": {"acquire": [handle]},
+                    },
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "keep", str(catalog), "wincrypt.h")
+    assert result.returncode == 0, result.stderr
+    # A reference to a type of a module left out becomes unknown.
+    assert json.loads(result.stdout)["modules"] == {
+        "wincrypt.h": {"version": "1", "symbols": ["acquire"]}
+    }
+    result = run_script("edit.py", "keep", str(catalog), "bcrypt.h")
+    assert list(json.loads(result.stdout)["modules"]) == ["bcrypt.h"]
+    assert json.loads(result.stdout)["modules"]["bcrypt.h"]["paths"] == [
+        "Windows.h",
+        "bcrypt.h",
+        "wincrypt.h",
+    ]
 
 
 def test_edit_paths_sets_the_paths_of_a_module(tmp_path: Path) -> None:

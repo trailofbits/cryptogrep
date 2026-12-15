@@ -2,12 +2,14 @@
 Prints a catalog with names dropped or module paths set.
 
     uv run scripts/catalogs/edit.py drop CATALOG PATTERN...
+    uv run scripts/catalogs/edit.py keep CATALOG MODULE...
     uv run scripts/catalogs/edit.py paths CATALOG MODULE FILE
     uv run scripts/catalogs/edit.py prefix-paths CATALOG FROM TO
 
 `drop` leaves out every name whose `<module>.<name>` matches one of the
 patterns (fnmatch), with the members of dropped types; references to a
-dropped type become unknown. `paths` sets the paths of MODULE to the
+dropped type become unknown. `keep` leaves out every module but the named
+ones, in the same way. `paths` sets the paths of MODULE to the
 lines of FILE (`-` reads standard input), sorted. `prefix-paths` gives
 every module whose name is FROM or starts with `FROM.` the path with FROM
 replaced by TO, besides its own paths.
@@ -150,6 +152,13 @@ def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
     return modules
 
 
+def keep(data: dict[str, Any], kept: list[str]) -> dict[str, ModuleEntry]:
+    """The modules of `data` named in `kept`, without the others."""
+    others = [f"{m}.*" for m in data["modules"] if m not in kept]
+    modules = drop(data, others)
+    return {m: e for m, e in modules.items() if m in kept}
+
+
 def prefix_paths(data: dict[str, Any], old: str, new: str) -> dict[str, ModuleEntry]:
     """The modules of `data`, those under the package `old` also under `new`."""
     modules = {m: _entry(e) for m, e in data["modules"].items()}
@@ -166,6 +175,9 @@ def main() -> None:
     dropping = commands.add_parser("drop")
     dropping.add_argument("catalog", type=Path)
     dropping.add_argument("patterns", nargs="+")
+    keeping = commands.add_parser("keep")
+    keeping.add_argument("catalog", type=Path)
+    keeping.add_argument("modules", nargs="+")
     setting = commands.add_parser("paths")
     setting.add_argument("catalog", type=Path)
     setting.add_argument("module")
@@ -178,6 +190,8 @@ def main() -> None:
     data = json.loads(arguments.catalog.read_text("utf-8"))
     if arguments.command == "drop":
         modules = drop(data, arguments.patterns)
+    elif arguments.command == "keep":
+        modules = keep(data, arguments.modules)
     elif arguments.command == "prefix-paths":
         modules = prefix_paths(data, arguments.old, arguments.new)
     else:

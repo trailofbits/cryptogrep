@@ -165,23 +165,46 @@ def document(
     """
     components: dict[str, _Component] = {}
     provides: dict[str, set[str]] = {}
+    # The algorithm components of findings, by the facts a link names.
+    found: dict[tuple[object, ...], dict[str, _Component]] = {}
 
-    def add(classification: Classification) -> _Component:
+    def add(classification: Classification, link: _Component | None) -> _Component:
         data = asset(classification, registry)
-        linked = linked_algorithm(classification)
-        link = None if linked is None else add(linked)
         key = json.dumps([data, None if link is None else link.key], sort_keys=True)
         return components.setdefault(key, _Component(key, data, link))
 
-    for finding in sorted(findings, key=Finding.sort_key):
-        c = finding.classification
-        if c is None or c.asset_type not in ASSET_TYPES:
-            continue
-        for one in split(c, registry):
-            component = add(one)
-            component.functions |= functions(one)
-            component.occur(finding)
-            provides.setdefault(finding.library, set()).add(component.key)
+    def link(classification: Classification) -> _Component | None:
+        """
+        The component of the algorithm of related material or a certificate:
+        the one findings gave that algorithm with its facts if there is
+        exactly one, else one of its own.
+        """
+        linked = linked_algorithm(classification, registry)
+        if linked is None:
+            return None
+        matches = found.get(_linked_facts(linked, registry), {})
+        if len(matches) == 1:
+            return next(iter(matches.values()))
+        return add(linked, None)
+
+    uses = [
+        (finding, one)
+        for finding in sorted(findings, key=Finding.sort_key)
+        if (c := finding.classification) is not None and c.asset_type in ASSET_TYPES
+        for one in split(c, registry)
+    ]
+    # Algorithms first, so that links find them.
+    for finding, one in sorted(uses, key=lambda use: use[1].asset_type != "algorithm"):
+        if one.asset_type == "algorithm":
+            component = add(one, None)
+            found.setdefault(_linked_facts(one, registry), {})[component.key] = (
+                component
+            )
+        else:
+            component = add(one, link(one))
+        component.functions |= functions(one)
+        component.occur(finding)
+        provides.setdefault(finding.library, set()).add(component.key)
 
     assets = sorted(
         (component.to_dict() for component in components.values()),
@@ -362,26 +385,46 @@ def functions(classification: Classification) -> set[str]:
     return {FUNCTIONS[o] for o in operation}
 
 
-def linked_algorithm(classification: Classification) -> Classification | None:
+def linked_algorithm(
+    classification: Classification, registry: Registry
+) -> Classification | None:
     """
     The algorithm of related material, or the signing algorithm of a
     certificate, as an algorithm with the facts of the key (algorithm, key
-    length, curve, group and hash), or None if it is not known or the
-    classification is neither.
+    length, curve, group and hash) and its primitive if the registry gives
+    it only one, or None if it is not known or the classification is
+    neither.
     """
     c = classification
     if c.asset_type not in ("related-crypto-material", "certificate"):
         return None
     if not isinstance(c.algorithm, str):
         return None
+    primitives = registry.algorithm(c.algorithm).primitives
     return Classification(
         asset_type="algorithm",
+        primitive=next(iter(primitives)) if len(primitives) == 1 else None,
         algorithm=c.algorithm,
         key_bits=c.key_bits,
         curve=c.curve,
         group=c.group,
         hash=c.hash,
     )
+
+
+def _linked_facts(c: Classification, registry: Registry) -> tuple[object, ...]:
+    """
+    The facts of an algorithm that `linked_algorithm` keeps, given or fixed,
+    with every unknown fact alike, as the CBOM writes them.
+    """
+    facts = (
+        c.algorithm,
+        *(
+            c.given_or_fixed(name, registry)
+            for name in ("key_bits", "curve", "group", "hash")
+        ),
+    )
+    return tuple(UNKNOWN if isinstance(fact, Unknown) else fact for fact in facts)
 
 
 def _name(c: Classification, registry: Registry) -> str:

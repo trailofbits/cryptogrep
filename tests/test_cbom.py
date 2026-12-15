@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import re
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta, timezone
@@ -432,15 +433,16 @@ def test_the_algorithm_of_material_and_certificates() -> None:
         curve="P-256",
         related_material="private-key",
     )
-    linked = cbom.linked_algorithm(key)
+    linked = cbom.linked_algorithm(key, REGISTRY)
     assert linked == Classification(
-        asset_type="algorithm", algorithm="ECDSA", curve="P-256"
+        asset_type="algorithm", primitive="signature", algorithm="ECDSA", curve="P-256"
     )
     assert cbom.asset(linked, REGISTRY) == {
         "name": "ECDSA-P-256",
         "cryptoProperties": {
             "assetType": "algorithm",
             "algorithmProperties": {
+                "primitive": "signature",
                 "algorithmFamily": "ECDSA",
                 "ellipticCurve": "nist/P-256",
                 "classicalSecurityLevel": 128,
@@ -451,15 +453,23 @@ def test_the_algorithm_of_material_and_certificates() -> None:
     certificate = Classification(
         asset_type="certificate", algorithm="RSASSA-PKCS1", hash="SHA-256"
     )
-    assert cbom.linked_algorithm(certificate) == Classification(
-        asset_type="algorithm", algorithm="RSASSA-PKCS1", hash="SHA-256"
+    assert cbom.linked_algorithm(certificate, REGISTRY) == Classification(
+        asset_type="algorithm",
+        primitive="signature",
+        algorithm="RSASSA-PKCS1",
+        hash="SHA-256",
+    )
+    # RSA has several primitives.
+    rsa = dataclasses.replace(key, algorithm="RSA", curve=None, key_bits=2048)
+    assert cbom.linked_algorithm(rsa, REGISTRY) == Classification(
+        asset_type="algorithm", algorithm="RSA", key_bits=2048
     )
     unknown = Classification(asset_type="related-crypto-material", algorithm=RUNTIME)
-    assert cbom.linked_algorithm(unknown) is None
+    assert cbom.linked_algorithm(unknown, REGISTRY) is None
     algorithm = Classification(
         asset_type="algorithm", primitive="hash", algorithm="SHA-256"
     )
-    assert cbom.linked_algorithm(algorithm) is None
+    assert cbom.linked_algorithm(algorithm, REGISTRY) is None
 
 
 # The document
@@ -694,20 +704,65 @@ def test_material_refers_to_its_algorithm() -> None:
     assert dependency["provides"] == [found["RSA-2048 private key"]["bom-ref"]]
 
 
+def links(component: dict[str, Any]) -> list[dict[str, str]]:
+    properties = component["cryptoProperties"]
+    kind = cbom.PROPERTIES[properties["assetType"]]
+    return properties[kind].get("relatedCryptographicAssets", [])
+
+
 def test_a_link_to_an_algorithm_a_finding_has_is_that_component() -> None:
     key = {
         "asset_type": "related-crypto-material",
-        "algorithm": "X25519",
+        "algorithm": "Ed25519",
         "related_material": "private-key",
+        "operation": "generate-key",
     }
-    result = document([finding(key), finding({"algorithm": "X25519"})])
+    sign = {"primitive": "signature", "algorithm": "Ed25519", "operation": "sign"}
+    result = document([finding(key), finding(sign, line=2)])
     found = assets(result)
-    assert set(found) == {"X25519 private key", "X25519"}
-    links = found["X25519 private key"]["cryptoProperties"][
-        "relatedCryptoMaterialProperties"
-    ]["relatedCryptographicAssets"]
-    assert links == [{"type": "algorithm", "ref": found["X25519"]["bom-ref"]}]
-    assert len(found["X25519"]["evidence"]["occurrences"]) == 1
+    assert set(found) == {"Ed25519 private key", "Ed25519"}
+    assert links(found["Ed25519 private key"]) == [
+        {"type": "algorithm", "ref": found["Ed25519"]["bom-ref"]}
+    ]
+    assert len(found["Ed25519"]["evidence"]["occurrences"]) == 1
+
+
+def test_a_link_to_one_of_several_found_components_is_its_own() -> None:
+    key = {
+        "asset_type": "related-crypto-material",
+        "algorithm": "AES",
+        "key_bits": 256,
+        "related_material": "secret-key",
+    }
+    result = document(
+        [
+            finding(key),
+            finding({"primitive": "aead", "algorithm": "AES", "key_bits": 256}),
+            finding({"primitive": "mac", "algorithm": "AES", "key_bits": 256}),
+        ]
+    )
+    components = result["components"]
+    (material,) = [c for c in components if c["name"] == "AES-256 secret key"]
+    (link,) = links(material)
+    (linked,) = [c for c in components if c["bom-ref"] == link["ref"]]
+    assert "evidence" not in linked
+    assert "primitive" not in linked["cryptoProperties"]["algorithmProperties"]
+
+
+def test_a_link_to_a_component_with_other_facts_is_its_own() -> None:
+    certificate = {"asset_type": "certificate", "algorithm": "ECDSA", "hash": "SHA-256"}
+    sign = {
+        "primitive": "signature",
+        "algorithm": "ECDSA",
+        "operation": "sign",
+        "hash": "SHA-384",
+    }
+    result = document([finding(certificate), finding(sign, line=2)])
+    found = assets(result)
+    assert set(found) == {"certificate", "ECDSA-SHA-256", "ECDSA-SHA-384"}
+    assert links(found["certificate"]) == [
+        {"type": "signature", "ref": found["ECDSA-SHA-256"]["bom-ref"]}
+    ]
 
 
 def test_certificates_refer_to_their_signing_algorithm() -> None:

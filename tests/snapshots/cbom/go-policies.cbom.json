@@ -119,19 +119,6 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/ChaCha20-Poly1305@4b47ef62",
-            "name": "ChaCha20-Poly1305",
-            "cryptoProperties": {
-                "assetType": "algorithm",
-                "algorithmProperties": {
-                    "algorithmFamily": "ChaCha20",
-                    "parameterSetIdentifier": "256",
-                    "classicalSecurityLevel": 256
-                }
-            }
-        },
-        {
-            "type": "cryptographic-asset",
             "bom-ref": "algorithm/ChaCha20-Poly1305@9dccb21a",
             "name": "ChaCha20-Poly1305",
             "cryptoProperties": {
@@ -176,18 +163,6 @@
                         "additionalContext": "des.NewCipher"
                     }
                 ]
-            }
-        },
-        {
-            "type": "cryptographic-asset",
-            "bom-ref": "algorithm/DSA@9a453bce",
-            "name": "DSA",
-            "cryptoProperties": {
-                "assetType": "algorithm",
-                "algorithmProperties": {
-                    "algorithmFamily": "DSA",
-                    "nistQuantumSecurityLevel": 0
-                }
             }
         },
         {
@@ -243,18 +218,6 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/ECDSA@0a0ad621",
-            "name": "ECDSA",
-            "cryptoProperties": {
-                "assetType": "algorithm",
-                "algorithmProperties": {
-                    "algorithmFamily": "ECDSA",
-                    "nistQuantumSecurityLevel": 0
-                }
-            }
-        },
-        {
-            "type": "cryptographic-asset",
             "bom-ref": "algorithm/ECDSA@b5070d76",
             "name": "ECDSA",
             "cryptoProperties": {
@@ -305,20 +268,6 @@
                         "additionalContext": "ed25519.Sign"
                     }
                 ]
-            }
-        },
-        {
-            "type": "cryptographic-asset",
-            "bom-ref": "algorithm/Ed25519@99499166",
-            "name": "Ed25519",
-            "cryptoProperties": {
-                "assetType": "algorithm",
-                "algorithmProperties": {
-                    "algorithmFamily": "EdDSA",
-                    "ellipticCurve": "other/Ed25519",
-                    "classicalSecurityLevel": 128,
-                    "nistQuantumSecurityLevel": 0
-                }
             }
         },
         {
@@ -581,7 +530,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@450f91dd",
+            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@e0ebf012",
             "name": "ChaCha20-Poly1305 key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -591,7 +540,7 @@
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ChaCha20-Poly1305@4b47ef62"
+                            "ref": "algorithm/ChaCha20-Poly1305@9dccb21a"
                         }
                     ]
                 }
@@ -609,7 +558,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/DSA private key@e0b81f39",
+            "bom-ref": "related-crypto-material/DSA private key@7c31865b",
             "name": "DSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -618,7 +567,7 @@
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/DSA@9a453bce"
+                            "ref": "algorithm/DSA@fa8e30d3"
                         }
                     ]
                 }
@@ -636,7 +585,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDSA private key@179caca9",
+            "bom-ref": "related-crypto-material/ECDSA private key@fd3abc0a",
             "name": "ECDSA private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -645,7 +594,7 @@
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ECDSA@0a0ad621"
+                            "ref": "algorithm/ECDSA@b5070d76"
                         }
                     ]
                 }
@@ -663,7 +612,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/Ed25519 private key@edbb9770",
+            "bom-ref": "related-crypto-material/Ed25519 private key@d3d6bba7",
             "name": "Ed25519 private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -672,7 +621,7 @@
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/Ed25519@99499166"
+                            "ref": "algorithm/Ed25519@8ab801bc"
                         }
                     ]
                 }
@@ -843,7 +792,7 @@
                 "algorithm/ECDSA-P-384-SHA-512@57ac9c04",
                 "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
                 "algorithm/RSASSA-PSS-3072-SHA-256@eb0a7c18",
-                "related-crypto-material/ChaCha20-Poly1305 key@450f91dd",
+                "related-crypto-material/ChaCha20-Poly1305 key@e0ebf012",
                 "related-crypto-material/key@54e2e2bf"
             ]
         },
@@ -864,9 +813,9 @@
                 "algorithm/RSASSA-PSS-SHA-256@3f95dcae",
                 "algorithm/SHA-1@a8ffd28b",
                 "algorithm/SHA-256@63d2187c",
-                "related-crypto-material/DSA private key@e0b81f39",
-                "related-crypto-material/ECDSA private key@179caca9",
-                "related-crypto-material/Ed25519 private key@edbb9770",
+                "related-crypto-material/DSA private key@7c31865b",
+                "related-crypto-material/ECDSA private key@fd3abc0a",
+                "related-crypto-material/Ed25519 private key@d3d6bba7",
                 "related-crypto-material/P-224 domain parameters@936da4b9",
                 "related-crypto-material/P-256 domain parameters@bf126459",
                 "related-crypto-material/RSA private key@103fbab3",

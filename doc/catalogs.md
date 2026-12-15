@@ -162,10 +162,24 @@ Options for every language:
   `scripts/catalogs/cpp-openssl.sh` selects the protocol versions, the
   identifiers of hashes, curves, groups, key types and signature schemes,
   padding and direction selectors, and cipher modes.
+- Enum values (`MBEDTLS_MD_SHA256`) count as constants, like object-like
+  macros: `build` lists them only if they match a `--constant` pattern.
+- A macro is a constant also when its value is a cast literal
+  (`((psa_algorithm_t) 0x02000009)`), a wide string (`L"AES"`), or an
+  expression of other constants of the library
+  (`(ALG_CLASS_HASH | ALG_TYPE_ANY | ALG_SID_MD5)`).
+- String and integer constants keep their value in the catalog
+  (`"values": {"BCRYPT_AES_ALGORITHM": "AES"}`), so a rule that reads
+  strings also reads the constant.
 - Headers generated at build time, or that declare functions through
   macros, must be generated and preprocessed first.
   `scripts/catalogs/cpp-openssl.sh` shows how. It needs perl, make and a C
   compiler.
+- `scripts/catalogs/cpp-libsodium.sh` builds the libsodium catalog. It
+  needs git and a C compiler.
+- `scripts/catalogs/merge.py --union` joins several releases of one
+  library: a header in several releases gets every name they declare, and
+  its `version` lists the releases, newest first (`4.3.0, 3.6.8, 2.28.10`).
 
 ### Python
 

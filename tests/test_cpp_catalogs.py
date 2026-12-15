@@ -239,3 +239,50 @@ def test_windows_names_are_listed_once() -> None:
                 seen[symbol_name] = module
     assert seen["HCRYPTPROV"] == "wincrypt.h"
     assert seen["DATA_BLOB"] == "dpapi.h"
+
+
+MBEDTLS = OPENSSL.parent / "mbedtls.json"
+MBED = Catalog()
+MBED.add_symbols_file(MBEDTLS)
+MBED_MODULES = json.loads(MBEDTLS.read_text(encoding="utf-8"))["modules"]
+
+
+@pytest.mark.parametrize(
+    ("name", "header", "version"),
+    [
+        ("mbedtls_ssl_setup", "mbedtls/ssl.h", "4.3.0, 3.6.8, 2.28.10"),
+        # Gone in 4.x, but its header is not.
+        ("mbedtls_ssl_conf_min_version", "mbedtls/ssl.h", "4.3.0, 3.6.8, 2.28.10"),
+        # Private in 4.x.
+        ("mbedtls_aes_crypt_ecb", "mbedtls/aes.h", "3.6.8, 2.28.10"),
+        # A 2.x name.
+        ("mbedtls_sha256_ret", "mbedtls/sha256.h", "3.6.8, 2.28.10"),
+        ("mbedtls_arc4_crypt", "mbedtls/arc4.h", "2.28.10"),
+        ("psa_aead_encrypt", "psa/crypto.h", "4.3.0, 3.6.8, 2.28.10"),
+        # A constant written as a cast, declared in crypto_values.h.
+        ("PSA_ALG_SHA_256", "psa/crypto.h", None),
+        # A function-like macro.
+        ("PSA_ALG_HMAC", "psa/crypto.h", None),
+        # Enum values.
+        ("MBEDTLS_CIPHER_AES_128_ECB", "mbedtls/cipher.h", "3.6.8, 2.28.10"),
+        ("MBEDTLS_ECP_DP_SECP192R1", "mbedtls/ecp.h", "3.6.8, 2.28.10"),
+    ],
+)
+def test_mbedtls_declares(name: str, header: str, version: str | None) -> None:
+    assert MBED.declares(symbol(name, header))
+    if version is not None:
+        assert MBED_MODULES[header]["version"] == version
+        # A header of several releases has no single commit.
+        assert ("commit" in MBED_MODULES[header]) == ("," not in version)
+
+
+def test_mbedtls_leaves_out_1_3_aliases_and_private_headers() -> None:
+    assert not MBED.declares(symbol("aes_init", "mbedtls/compat-1.3.h"))
+    assert not any(module.startswith("mbedtls/private/") for module in MBED_MODULES)
+
+
+def test_mbedtls_modules_of_one_release_keep_its_commit() -> None:
+    assert MBED_MODULES["mbedtls/arc4.h"]["commit"] == (
+        "2fc8413bfcb51354c8e679141b17b3f1a5942561"
+    )
+    assert "commit" not in MBED_MODULES["mbedtls/ssl.h"]

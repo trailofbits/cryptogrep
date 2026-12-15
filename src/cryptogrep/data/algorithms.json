@@ -865,6 +865,20 @@
                         "secretbox"
                     ],
                     "key_bits": 256
+                },
+                "Salsa20-12": {
+                    "primitive": "stream-cipher",
+                    "aliases": [
+                        "Salsa20/12"
+                    ],
+                    "source": "Bernstein, Salsa20/8 and Salsa20/12 (eSTREAM, 2006)"
+                },
+                "Salsa20-8": {
+                    "primitive": "stream-cipher",
+                    "aliases": [
+                        "Salsa20/8"
+                    ],
+                    "source": "Bernstein, Salsa20/8 and Salsa20/12 (eSTREAM, 2006)"
                 }
             },
             "basis": "symmetric",
@@ -2370,7 +2384,16 @@
             ],
             "source": "https://nacl.cr.yp.to/box.html",
             "addition": "NaCl's and libsodium's crypto_box, which CycloneDX does not name",
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "variants": {
+                "curve25519xchacha20poly1305": {
+                    "components": [
+                        "X25519",
+                        "XChaCha20-Poly1305"
+                    ],
+                    "source": "libsodium documentation: Public-key authenticated encryption, crypto_box_curve25519xchacha20poly1305"
+                }
+            }
         },
         "CRC-32": {
             "primitives": [
@@ -3506,6 +3529,62 @@
             "basis": "elliptic-curve",
             "addition": "Anonymous Rate-Limited Credentials, keyed-verification anonymous credentials, in swift-crypto's CryptoExtras (P256._ARCV1).",
             "source": "draft-yun-cfrg-arc"
+        },
+        "AEGIS": {
+            "primitives": [
+                "aead"
+            ],
+            "parameters": [
+                "key_bits"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                256
+            ],
+            "basis": "symmetric",
+            "variants": {
+                "AEGIS-128L": {
+                    "key_bits": 128
+                },
+                "AEGIS-256": {
+                    "key_bits": 256
+                }
+            },
+            "addition": "The AEGIS authenticated ciphers, in libsodium (crypto_aead_aegis128l, crypto_aead_aegis256).",
+            "source": "draft-irtf-cfrg-aegis-aead"
+        },
+        "ipcrypt": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "parameters": [],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "basis": "symmetric",
+            "variants": {
+                "ipcrypt-deterministic": {
+                    "key_bits": 128,
+                    "source": "draft-denis-ipcrypt (AES-128 on the 16-byte address)"
+                },
+                "ipcrypt-nd": {
+                    "key_bits": 128,
+                    "source": "draft-denis-ipcrypt (KIASU-BC with an 8-byte tweak)"
+                },
+                "ipcrypt-ndx": {
+                    "key_bits": 256,
+                    "strength": "double-length",
+                    "source": "draft-denis-ipcrypt (AES-XTS with a 16-byte tweak)"
+                },
+                "ipcrypt-pfx": {
+                    "key_bits": 256,
+                    "strength": "double-length",
+                    "source": "draft-denis-ipcrypt (prefix-preserving, two AES-128 keys)"
+                }
+            },
+            "addition": "IP address encryption, in libsodium (crypto_ipcrypt_*).",
+            "source": "draft-denis-ipcrypt"
         }
     },
     "curves": {

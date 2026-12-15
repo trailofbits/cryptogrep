@@ -1138,6 +1138,25 @@ KEY_LENGTHS |= {
     "Threefish": ((256, 512, 1024), None),
     "Rijndael": ((128, 160, 192, 224, 256), None),
 }
+# libsodium (phase 7b): AEGIS, IP address encryption, reduced-round Salsa20
+# and crypto_box with XChaCha20-Poly1305.
+QUANTUM_VULNERABLE |= {"curve25519xchacha20poly1305"}
+CURVE_BASED |= {"curve25519xchacha20poly1305"}
+FAMILY_STRENGTHS["symmetric"] |= {"AEGIS", "ipcrypt"}
+STRENGTH_FACTS |= {
+    "AEGIS": ("symmetric", None, None, None),
+    "AEGIS-128L": ("symmetric", None, 128, None),
+    "AEGIS-256": ("symmetric", None, 256, None),
+    "ipcrypt": ("symmetric", None, None, None),
+    "ipcrypt-deterministic": ("symmetric", None, 128, None),
+    "ipcrypt-nd": ("symmetric", None, 128, None),
+    "ipcrypt-ndx": ("double-length", None, 256, None),
+    "ipcrypt-pfx": ("double-length", None, 256, None),
+    "Salsa20-12": ("symmetric", None, None, None),
+    "Salsa20-8": ("symmetric", None, None, None),
+    "curve25519xchacha20poly1305": ("curve", "Curve25519", None, None),
+}
+KEY_LENGTHS |= {"AEGIS": ((128, 256), None)}
 
 
 def test_quantum_vulnerable_algorithms() -> None:
@@ -1438,3 +1457,13 @@ def test_cyclonedx_curve_names_are_curves_of_the_same_name() -> None:
 )
 def test_cyclonedx_curve_names(id: str, cyclonedx: str | None) -> None:
     assert default_registry().curve(id).cyclonedx == cyclonedx
+
+
+def test_libsodium_registry_additions() -> None:
+    registry = default_registry()
+    assert registry.algorithm("AEGIS-256").family == "AEGIS"
+    assert registry.algorithm("ipcrypt-ndx").family == "ipcrypt"
+    assert registry.algorithm("Salsa20-8").family == "Salsa20"
+    box = registry.algorithm("curve25519xchacha20poly1305")
+    assert box.family == "NaCl-box"
+    assert box.components == ("X25519", "XChaCha20-Poly1305")

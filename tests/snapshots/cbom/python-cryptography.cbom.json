@@ -362,12 +362,12 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/RSAES-PKCS1@22eea9ea",
+            "bom-ref": "algorithm/RSAES-PKCS1@48ec8f81",
             "name": "RSAES-PKCS1",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
-                    "primitive": "unknown",
+                    "primitive": "pke",
                     "algorithmFamily": "RSAES-PKCS1",
                     "padding": "pkcs1v15",
                     "nistQuantumSecurityLevel": 0
@@ -437,12 +437,12 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/RSASSA-PKCS1@a23f126a",
+            "bom-ref": "algorithm/RSASSA-PKCS1@22e7811c",
             "name": "RSASSA-PKCS1",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
-                    "primitive": "unknown",
+                    "primitive": "signature",
                     "algorithmFamily": "RSASSA-PKCS1",
                     "padding": "pkcs1v15",
                     "nistQuantumSecurityLevel": 0
@@ -766,10 +766,10 @@
                 "algorithm/HKDF-SHA-256@f32c26a1",
                 "algorithm/HPKE@84ad7396",
                 "algorithm/PBKDF2-SHA-1@87ea854f",
-                "algorithm/RSAES-PKCS1@22eea9ea",
+                "algorithm/RSAES-PKCS1@48ec8f81",
                 "algorithm/RSASSA-PKCS1-SHA-1@e7078016",
                 "algorithm/RSASSA-PKCS1-SHA-256@353a54a3",
-                "algorithm/RSASSA-PKCS1@a23f126a",
+                "algorithm/RSASSA-PKCS1@22e7811c",
                 "algorithm/SHA-1@a8ffd28b",
                 "algorithm/SHA-256@63d2187c",
                 "algorithm/TOTP-SHA-1@de970d36",

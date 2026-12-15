@@ -23,9 +23,9 @@ from typing import Any
 from uuid import UUID
 
 from . import vocabulary
-from .classification import Classification, Unknown, columns
+from .classification import PARAMETERS, Classification, Unknown, columns
 from .model import Finding
-from .registry import Registry
+from .registry import Algorithm, Registry
 
 SPEC_VERSION = "1.7"
 
@@ -177,7 +177,7 @@ def document(
         c = finding.classification
         if c is None or c.asset_type not in ASSET_TYPES:
             continue
-        for one in split(c):
+        for one in split(c, registry):
             component = add(one)
             component.functions |= functions(one)
             component.occur(finding)
@@ -293,17 +293,38 @@ def _library_ref(name: str) -> str:
     return f"library/{name}"
 
 
-def split(classification: Classification) -> list[Classification]:
+def split(classification: Classification, registry: Registry) -> list[Classification]:
     """
     One classification per possible algorithm, so that the facts derived
-    from the algorithm belong to that algorithm.
+    from the algorithm belong to that algorithm. Each keeps only the
+    settings its algorithm takes, so that one it fixes shows, and the
+    primitives of a set that its algorithm has: ECDSA of `ECDSA or RSA`
+    has no padding.
     """
-    if isinstance(classification.algorithm, frozenset):
-        return [
-            dataclasses.replace(classification, algorithm=id)
-            for id in sorted(classification.algorithm)
-        ]
-    return [classification]
+    if not isinstance(classification.algorithm, frozenset):
+        return [classification]
+    return [
+        _only(classification, registry.algorithm(id))
+        for id in sorted(classification.algorithm)
+    ]
+
+
+def _only(classification: Classification, algorithm: Algorithm) -> Classification:
+    """`classification` for `algorithm` alone, one of the set it names."""
+    primitive = classification.primitive
+    if isinstance(primitive, frozenset):
+        own = primitive & algorithm.primitives
+        if own:
+            primitive = next(iter(own)) if len(own) == 1 else own
+    cleared = {
+        name: None
+        for name in PARAMETERS
+        if getattr(classification, name) is not None
+        and name not in algorithm.parameters
+    }
+    return dataclasses.replace(
+        classification, algorithm=algorithm.id, primitive=primitive, **cleared
+    )
 
 
 def asset(classification: Classification, registry: Registry) -> dict[str, Any]:

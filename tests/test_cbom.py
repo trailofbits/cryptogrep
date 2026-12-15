@@ -360,12 +360,51 @@ def test_split_gives_one_classification_per_algorithm() -> None:
     c = Classification(
         primitive="signature", algorithm=frozenset({"RSA", "ECDSA"}), operation="sign"
     )
-    assert cbom.split(c) == [
+    assert cbom.split(c, REGISTRY) == [
         Classification(primitive="signature", algorithm="ECDSA", operation="sign"),
         Classification(primitive="signature", algorithm="RSA", operation="sign"),
     ]
     one = Classification(primitive="hash", algorithm="SHA-256")
-    assert cbom.split(one) == [one]
+    assert cbom.split(one, REGISTRY) == [one]
+
+
+def test_split_clears_what_an_algorithm_does_not_take() -> None:
+    # ECDSA takes no padding and only signs; RSA takes a padding and also
+    # encrypts.
+    c = Classification(
+        primitive=frozenset({"signature", "public-key-encryption"}),
+        algorithm=frozenset({"RSA", "ECDSA"}),
+        operation=frozenset({"sign", "encrypt"}),
+        padding=RUNTIME,
+        hash="SHA-256",
+    )
+    assert cbom.split(c, REGISTRY) == [
+        Classification(
+            primitive="signature",
+            algorithm="ECDSA",
+            operation=frozenset({"sign", "encrypt"}),
+            hash="SHA-256",
+        ),
+        Classification(
+            primitive=frozenset({"signature", "public-key-encryption"}),
+            algorithm="RSA",
+            operation=frozenset({"sign", "encrypt"}),
+            padding=RUNTIME,
+            hash="SHA-256",
+        ),
+    ]
+    # RSASSA-PKCS1 fixes its padding, which a set of algorithms cannot.
+    fixed = Classification(
+        primitive="signature",
+        algorithm=frozenset({"RSASSA-PKCS1", "ECDSA"}),
+        padding=RUNTIME,
+    )
+    assert [
+        one.setting("padding", REGISTRY) for one in cbom.split(fixed, REGISTRY)
+    ] == [
+        None,
+        "pkcs1v15",
+    ]
 
 
 @pytest.mark.parametrize(

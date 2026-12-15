@@ -291,3 +291,51 @@ You classify the symbols of the library below for cryptogrep. Write
   the steps are related material `token`.
 - Integer and string type aliases, helper types and sizes are `{}` with a
   note.
+
+## C libraries: libsodium
+
+- A function is classified by what calling it does; the generic APIs take
+  the algorithm their `*_PRIMITIVE` names (`crypto_box_*` is
+  `curve25519xsalsa20poly1305`, `crypto_auth` HMAC-SHA-512-256,
+  `crypto_kem_*` X-Wing, `crypto_hash` SHA-512, `crypto_stream` XSalsa20).
+- `crypto_box_*` is `NaCl-box` (`encrypt`, `decrypt`, `generate-key`);
+  `crypto_box_beforenm` is `derive-key` (the X25519 shared key), and the
+  `*_afternm` functions are `XSalsa20-Poly1305` AEAD with a note, as Go's
+  `box.SealAfterPrecomputation`. `crypto_box_curve25519xchacha20poly1305_*`
+  is the variant `curve25519xchacha20poly1305`.
+- `crypto_secretbox_*` is `XSalsa20-Poly1305`; `crypto_aead_*` and
+  `crypto_secretstream_*` are their AEAD (`crypto_aead_aes256gcm_*` is
+  `AES-GCM` with `key_bits` 256); the original
+  `crypto_aead_chacha20poly1305_*` (64-bit nonce) is `ChaCha20-Poly1305`
+  with a note.
+- `crypto_sign_*` is `Ed25519`; `crypto_sign_init`/`update`/`final_*` and
+  `crypto_sign_ed25519ph_*` are Ed25519 with a note (Ed25519ph).
+- `crypto_scalarmult` is X25519 `derive-key` and `crypto_scalarmult_base`
+  an X25519 `public-key`. The edwards25519 and ristretto255 group
+  functions (`crypto_core_ed25519_add`, `crypto_scalarmult_ed25519`) are
+  related material with their `curve`.
+- `crypto_kx_*_session_keys` are two uses: X25519 `derive-key` and BLAKE2b
+  hashing the shared secret into the session keys.
+- `crypto_generichash*` is BLAKE2b with the primitives `hash` and `mac`,
+  as Go's `blake2b.New`; `crypto_kdf_*` is BLAKE2b `mac` with `derive-key`;
+  `crypto_kdf_hkdf_sha256_*` is HKDF with the hash SHA-256.
+- `crypto_pwhash` is a `kdf` with the algorithm by argument 8 through the
+  table `pwhash-algorithms` (`crypto_pwhash_ALG_ARGON2I13` is Argon2i,
+  `crypto_pwhash_ALG_DEFAULT` Argon2id; the values 1 and 2 too).
+  `crypto_pwhash_str` is a
+  `password-hash` `hash` (Argon2id), `crypto_pwhash_str_verify` `verify`;
+  `crypto_pwhash_scryptsalsa208sha256*` is scrypt.
+- HSalsa20 and HChaCha20 (`crypto_core_hsalsa20`) are XSalsa20 and
+  XChaCha20 with `derive-key`, as Go's `salsa.HSalsa20`.
+- Size helpers name their algorithm with `inspect`:
+  `crypto_secretbox_noncebytes()` is XSalsa20-Poly1305, `*_primitive()`
+  too. Key generation (`*_keygen`, `*_keypair`, `*_seed_keypair`) is
+  `generate-key`; state types (`crypto_generichash_state`) name the
+  algorithm with no operation.
+- `randombytes_buf` is `rng` `generate-random` with the algorithm
+  `set-elsewhere` (`randombytes_set_implementation`);
+  `randombytes_sysrandom_implementation` is `OS-RNG`.
+- `sodium_memzero`, `sodium_free` and `sodium_munlock` (which zero the
+  memory first) are `utility` `zeroize`, `sodium_memcmp` and
+  `crypto_verify_32` `utility` `compare`. `sodium_init`, `sodium_malloc`,
+  `sodium_bin2hex`, `sodium_pad` and the CPU checks are `{}` with a note.

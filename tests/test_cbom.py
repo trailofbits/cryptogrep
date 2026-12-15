@@ -394,7 +394,7 @@ def test_split_clears_what_an_algorithm_does_not_take() -> None:
     c = Classification(
         primitive=frozenset({"signature", "public-key-encryption"}),
         algorithm=frozenset({"RSA", "ECDSA"}),
-        operation=frozenset({"sign", "encrypt"}),
+        operation="sign",
         padding=RUNTIME,
         hash="SHA-256",
     )
@@ -402,13 +402,13 @@ def test_split_clears_what_an_algorithm_does_not_take() -> None:
         Classification(
             primitive="signature",
             algorithm="ECDSA",
-            operation=frozenset({"sign", "encrypt"}),
+            operation="sign",
             hash="SHA-256",
         ),
         Classification(
             primitive=frozenset({"signature", "public-key-encryption"}),
             algorithm="RSA",
-            operation=frozenset({"sign", "encrypt"}),
+            operation="sign",
             padding=RUNTIME,
             hash="SHA-256",
         ),

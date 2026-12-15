@@ -3588,6 +3588,65 @@
             },
             "addition": "IP address encryption, in libsodium (crypto_ipcrypt_*).",
             "source": "draft-denis-ipcrypt"
+        },
+        "KEA": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "key_bits": 1024,
+            "basis": "finite-field",
+            "addition": "the Fortezza Key Exchange Algorithm, in Windows CryptoAPI (CALG_KEA_KEYX)",
+            "source": "SKIPJACK and KEA Algorithm Specifications (NIST, 1998)"
+        },
+        "CBC-MAC": {
+            "primitives": [
+                "mac"
+            ],
+            "parameters": [
+                "key_bits"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the CBC-MAC of a block cipher, in Windows CryptoAPI (CALG_MAC)",
+            "source": "ISO/IEC 9797-1:2011, MAC algorithm 1; FIPS 113"
+        },
+        "CAPI-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the key derivation of CryptoAPI's CryptDeriveKey, also in CNG (BCRYPT_CAPI_KDF_ALGORITHM)",
+            "source": "Microsoft: CryptDeriveKey function (wincrypt.h), Remarks"
+        },
+        "FIPS186-RNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the DSA random number generator of FIPS 186-2, in Windows CNG (BCRYPT_RNG_FIPS186_DSA_ALGORITHM)",
+            "source": "FIPS 186-2 (2000), Appendix 3"
+        },
+        "Composite-ML-KEM": {
+            "primitives": [
+                "kem"
+            ],
+            "parameters": [],
+            "quantum_safe": true,
+            "basis": [
+                "elliptic-curve",
+                "integer-factorization",
+                "lattice"
+            ],
+            "addition": "composite ML-KEM, in Windows CNG (BCRYPT_COMPOSITE_MLKEM_ALGORITHM)",
+            "source": "draft-ietf-lamps-pq-composite-kem"
         }
     },
     "curves": {
@@ -4059,6 +4118,100 @@
             "field_bits": 256,
             "basis": "elliptic-curve",
             "cyclonedx": "anssi/FRP256v1"
+        },
+        "secp160k1": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160k1"
+        },
+        "secp160r2": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160r2"
+        },
+        "prime192v2": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime192v2"
+        },
+        "prime192v3": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime192v3"
+        },
+        "prime239v1": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v1"
+        },
+        "prime239v2": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v2"
+        },
+        "prime239v3": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v3"
+        },
+        "wtls7": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve"
+        },
+        "wtls9": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve"
+        },
+        "wtls12": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 224,
+            "basis": "elliptic-curve"
+        },
+        "numsP256t1": {
+            "security_bits": 128,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
+            "field_bits": 256,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp256t1"
+        },
+        "numsP384t1": {
+            "security_bits": 192,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 384-511)",
+            "field_bits": 384,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp384t1"
+        },
+        "numsP512t1": {
+            "security_bits": 256,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 512+)",
+            "field_bits": 512,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp512t1"
+        },
+        "ec192wapi": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
+            "basis": "elliptic-curve"
         }
     },
     "groups": {

@@ -1143,6 +1143,28 @@ STRENGTH_FACTS |= {
     "curve25519xchacha20poly1305": ("curve", "Curve25519", None, None),
 }
 KEY_LENGTHS |= {"AEGIS": ((128, 256), None)}
+# Windows (phase 7b): KEA, CBC-MAC, CAPI-KDF, FIPS186-RNG, Composite-ML-KEM
+# and the curves that CNG names.
+QUANTUM_VULNERABLE |= {"KEA"}
+CURVE_BASED |= {"Composite-ML-KEM"}
+FAMILY_STRENGTHS["modulus"] |= {"KEA"}
+STRENGTH_FACTS |= {"KEA": ("modulus", None, 1024, None)}
+CURVE_STRENGTHS |= {
+    "secp160k1": 80,
+    "secp160r2": 80,
+    "prime192v2": 80,
+    "prime192v3": 80,
+    "prime239v1": 112,
+    "prime239v2": 112,
+    "prime239v3": 112,
+    "wtls7": 80,
+    "wtls9": 80,
+    "wtls12": 112,
+    "numsP256t1": 128,
+    "numsP384t1": 192,
+    "numsP512t1": 256,
+    "ec192wapi": 80,
+}
 
 
 def test_quantum_vulnerable_algorithms() -> None:

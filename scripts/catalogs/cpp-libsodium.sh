@@ -35,5 +35,9 @@ done
 # selects. Sizes and limits (crypto_box_NONCEBYTES) are not uses.
 uv run cryptogrep build -l cpp -n libsodium --library-version 1.0.22 --grammar c \
     --constant 'sodium/crypto_pwhash*.h.crypto_pwhash*_ALG_*' \
-    "$stage" >"$tmp/libsodium.json"
+    "$stage" >"$tmp/build.json"
+# Not libsodium's: sodium/export.h defines the compiler keyword
+# __attribute__ away for compilers other than GCC and Clang.
+uv run scripts/catalogs/edit.py drop "$tmp/build.json" 'sodium/export.h.__attribute__' \
+    >"$tmp/libsodium.json"
 mv "$tmp/libsodium.json" src/cryptogrep/catalogs/cpp/libsodium.json

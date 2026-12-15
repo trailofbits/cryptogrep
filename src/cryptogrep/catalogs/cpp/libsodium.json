@@ -1684,8 +1684,7 @@
             ],
             "symbols": [
                 "CRYPTO_ALIGN",
-                "SODIUM_MIN",
-                "__attribute__"
+                "SODIUM_MIN"
             ]
         },
         "sodium/randombytes.h": {

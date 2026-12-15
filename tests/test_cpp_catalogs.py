@@ -157,6 +157,11 @@ def test_libsodium_sizes_are_not_symbols() -> None:
     assert not SODIUM.declares(symbol("crypto_box_NONCEBYTES", "sodium.h"))
 
 
+def test_libsodium_leaves_out_compiler_keywords() -> None:
+    # sodium/export.h defines __attribute__ away for other compilers.
+    assert not SODIUM.declares(symbol("__attribute__", "sodium.h"))
+
+
 def test_libsodium_modules_record_the_release() -> None:
     data = json.loads(LIBSODIUM.read_text(encoding="utf-8"))
     assert {(e["version"], e.get("commit")) for e in data["modules"].values()} == {

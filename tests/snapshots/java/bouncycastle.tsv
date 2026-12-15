@@ -5597,27 +5597,27 @@ org.bouncycastle.crypto.params	IESWithCipherParameters.getEncodingV		public-key 
 org.bouncycastle.crypto.params	IESWithCipherParameters.getMacKeySize		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	prefix:IESWithCipherParameters.
 org.bouncycastle.crypto.params	ISO18033KDFParameters		shared secret			algorithm=set-elsewhere;related_material=shared-secret	symbol
 org.bouncycastle.crypto.params	ISO18033KDFParameters.getSeed		seed	inspect		algorithm=selected-by-receiver;related_material=seed	symbol
-org.bouncycastle.crypto.params	KDFCounterParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterPrefix	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterSuffix	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithoutCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.useCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithoutCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterPrefix	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterSuffix	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithoutCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.useCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithoutCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
 org.bouncycastle.crypto.params	KDFFeedbackParameters.getIV	SP800-108	IV	inspect		related_material=initialization-vector	symbol
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.useCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.useCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
 org.bouncycastle.crypto.params	KDFParameters		shared secret			algorithm=set-elsewhere;related_material=shared-secret	symbol
 org.bouncycastle.crypto.params	KDFParameters.getIV		IV	inspect		related_material=initialization-vector	symbol
 org.bouncycastle.crypto.params	KDFParameters.getSharedSecret		shared secret	inspect		algorithm=selected-by-receiver;related_material=shared-secret	symbol
@@ -6086,28 +6086,28 @@ org.bouncycastle.crypto.params	SM9SigUserKeyParametersGenerator.generateUserKey	
 org.bouncycastle.crypto.params	SRP6GroupParameters	SRP	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.params	SRP6GroupParameters.getG	SRP	domain parameters	inspect		group=runtime-value;related_material=domain-parameters	prefix:SRP6GroupParameters.
 org.bouncycastle.crypto.params	SRP6GroupParameters.getN	SRP	domain parameters	inspect		group=runtime-value;related_material=domain-parameters	prefix:SRP6GroupParameters.
-org.bouncycastle.crypto.params	SkeinParameters	Skein	key			related_material=key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.Builder	Skein	key	configure		related_material=key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.Builder.build	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.set	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setKey	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setKeyIdentifier	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setNonce	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setPersonalisation	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setPublicKey	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_CONFIG	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY_IDENTIFIER	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_MESSAGE	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_NONCE	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_OUTPUT	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PERSONALISATION	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PUBLIC_KEY	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters	Skein	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	SkeinParameters.Builder	Skein	secret key	configure		related_material=secret-key	symbol
+org.bouncycastle.crypto.params	SkeinParameters.Builder.build	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.set	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setKeyIdentifier	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setNonce	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setPersonalisation	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setPublicKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_CONFIG	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY_IDENTIFIER	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_MESSAGE	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_NONCE	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_OUTPUT	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PERSONALISATION	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PUBLIC_KEY	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getKey	Skein	secret key	inspect		related_material=secret-key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.getKeyIdentifier	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getKeyIdentifier	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getNonce	Skein	nonce	inspect		related_material=nonce	symbol
-org.bouncycastle.crypto.params	SkeinParameters.getParameters	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.getPersonalisation	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getParameters	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getPersonalisation	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getPublicKey	Skein	public key	inspect		related_material=public-key	symbol
 org.bouncycastle.crypto.params	TweakableBlockCipherParameters		secret key			algorithm=set-elsewhere;related_material=secret-key	symbol
 org.bouncycastle.crypto.params	TweakableBlockCipherParameters.getKey		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	prefix:TweakableBlockCipherParameters.
@@ -7874,13 +7874,13 @@ org.bouncycastle.jcajce.spec	HybridValueParameterSpec.isPrependedT		shared secre
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec	ECIES	public-key encryption			primitive=public-key-encryption	symbol
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec.getRecipientInfo	ECIES	public-key encryption	inspect		primitive=public-key-encryption	prefix:IESKEMParameterSpec.
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec.hasUsePointCompression	ECIES	public-key encryption	inspect		primitive=public-key-encryption	prefix:IESKEMParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec	SP800-108	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getCounterBits	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getCounterBits	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
 org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getIV	SP800-108	IV	inspect		related_material=initialization-vector	symbol
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getKeyIn	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getOutputLength	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.withIV	SP800-108	key	configure		related_material=key	symbol
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getKeyIn	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getOutputLength	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.withIV	SP800-108	secret key	configure		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec		KEM			primitive=kem;algorithm=set-elsewhere	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec.Builder		KEM	configure		primitive=kem;algorithm=set-elsewhere	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec.Builder.build		KEM	configure		primitive=kem;algorithm=selected-by-receiver	prefix:KEMExtractSpec.Builder.
@@ -7917,11 +7917,11 @@ org.bouncycastle.jcajce.spec	KEMParameterSpec.getKeySize		KEM	inspect		primitive
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getKeySizeInBits		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getOtherInfo		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getParameterSpec		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec	KMAC128 or KMAC256	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getContext	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getCustomization	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getOutputLength	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getSecret	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec	KMAC128 or KMAC256	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getContext	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getCustomization	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getOutputLength	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getSecret	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
 org.bouncycastle.jcajce.spec	KMACParameterSpec	KMAC128 or KMAC256	MAC			primitive=mac	symbol
 org.bouncycastle.jcajce.spec	KMACParameterSpec.getCustomizationString	KMAC128 or KMAC256	MAC	inspect		primitive=mac	prefix:KMACParameterSpec.
 org.bouncycastle.jcajce.spec	KMACParameterSpec.getMacSizeInBits	KMAC128 or KMAC256	MAC	inspect		primitive=mac	prefix:KMACParameterSpec.
@@ -8059,15 +8059,15 @@ org.bouncycastle.jcajce.spec	ScryptKeySpec.getKeyLength	scrypt	password	inspect	
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getParallelizationParameter	scrypt	password	inspect		key_bits=selected-by-receiver;related_material=password	prefix:ScryptKeySpec.
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getPassword	scrypt	password	inspect		key_bits=selected-by-receiver;related_material=password	prefix:ScryptKeySpec.
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getSalt	scrypt	salt	inspect		related_material=salt	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec	Skein	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder	Skein	key	configure		related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.build	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.set	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKey	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKeyIdentifier	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setNonce	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPersonalisation	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPublicKey	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec	Skein	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder	Skein	secret key	configure		related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.build	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.set	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKeyIdentifier	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setNonce	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPersonalisation	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPublicKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_CONFIG		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_KEY		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_KEY_IDENTIFIER		library				symbol
@@ -8077,10 +8077,10 @@ org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_OUTPUT		library				sy
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_PERSONALISATION		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_PUBLIC_KEY		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKey	Skein	secret key	inspect		related_material=secret-key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKeyIdentifier	Skein	key	inspect		related_material=key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKeyIdentifier	Skein	secret key	inspect		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getNonce	Skein	nonce	inspect		related_material=nonce	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getParameters	Skein	key	inspect		related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPersonalisation	Skein	key	inspect		related_material=key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getParameters	Skein	secret key	inspect		related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPersonalisation	Skein	secret key	inspect		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPublicKey	Skein	public key	inspect		related_material=public-key	symbol
 org.bouncycastle.jcajce.spec	TLSKeyMaterialSpec	TLS-PRF	shared secret			related_material=shared-secret	symbol
 org.bouncycastle.jcajce.spec	TLSKeyMaterialSpec.KEY_EXPANSION		library				symbol

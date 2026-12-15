@@ -28172,19 +28172,19 @@
                     "algorithm": "SP800-108",
                     "asset_type": "related-crypto-material",
                     "operation": "inspect",
-                    "related_material": "key"
+                    "related_material": "secret-key"
                 },
                 "KDFDoublePipelineIterationParameters.": {
                     "algorithm": "SP800-108",
                     "asset_type": "related-crypto-material",
                     "operation": "inspect",
-                    "related_material": "key"
+                    "related_material": "secret-key"
                 },
                 "KDFFeedbackParameters.": {
                     "algorithm": "SP800-108",
                     "asset_type": "related-crypto-material",
                     "operation": "inspect",
-                    "related_material": "key"
+                    "related_material": "secret-key"
                 },
                 "KeyParameter.": {
                     "algorithm": {
@@ -28517,13 +28517,13 @@
                     "asset_type": "related-crypto-material",
                     "note": "key, nonce and personalisation for Skein",
                     "operation": "inspect",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "Skein"
                 },
                 "SkeinParameters.Builder.": {
                     "asset_type": "related-crypto-material",
                     "operation": "configure",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "Skein"
                 },
                 "TweakableBlockCipherParameters.": {
@@ -30179,17 +30179,17 @@
                 },
                 "KDFCounterParameters": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "SP800-108"
                 },
                 "KDFDoublePipelineIterationParameters": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "SP800-108"
                 },
                 "KDFFeedbackParameters": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "SP800-108"
                 },
                 "KDFFeedbackParameters.getIV": {
@@ -31445,13 +31445,13 @@
                 },
                 "SkeinParameters": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "note": "key, nonce and personalisation for Skein",
                     "algorithm": "Skein"
                 },
                 "SkeinParameters.Builder": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "operation": "configure",
                     "algorithm": "Skein"
                 },
@@ -39683,7 +39683,7 @@
                     "algorithm": "SP800-108",
                     "asset_type": "related-crypto-material",
                     "operation": "inspect",
-                    "related_material": "key"
+                    "related_material": "secret-key"
                 },
                 "KEMExtractSpec.": {
                     "algorithm": {
@@ -39741,7 +39741,7 @@
                     "asset_type": "related-crypto-material",
                     "note": "the secret, context and customization for a KMAC-based KDF",
                     "operation": "inspect",
-                    "related_material": "key"
+                    "related_material": "secret-key"
                 },
                 "KMACParameterSpec.": {
                     "algorithm": [
@@ -39873,7 +39873,7 @@
                 "SkeinParameterSpec.Builder.": {
                     "asset_type": "related-crypto-material",
                     "operation": "configure",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "Skein"
                 },
                 "TLSKeyMaterialSpec.": {
@@ -40354,7 +40354,7 @@
                 },
                 "KBKDFParameterSpec": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "SP800-108"
                 },
                 "KBKDFParameterSpec.getIV": {
@@ -40365,7 +40365,7 @@
                 },
                 "KBKDFParameterSpec.withIV": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": "SP800-108",
                     "operation": "configure"
                 },
@@ -40447,7 +40447,7 @@
                 },
                 "KMACKDFParameterSpec": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "algorithm": [
                         "KMAC128",
                         "KMAC256"
@@ -41273,13 +41273,13 @@
                 },
                 "SkeinParameterSpec": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "note": "key, nonce and personalisation for Skein",
                     "algorithm": "Skein"
                 },
                 "SkeinParameterSpec.Builder": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "operation": "configure",
                     "algorithm": "Skein"
                 },
@@ -41316,7 +41316,7 @@
                 },
                 "SkeinParameterSpec.getKeyIdentifier": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "note": "key, nonce and personalisation for Skein",
                     "operation": "inspect",
                     "algorithm": "Skein"
@@ -41330,14 +41330,14 @@
                 },
                 "SkeinParameterSpec.getParameters": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "note": "key, nonce and personalisation for Skein",
                     "operation": "inspect",
                     "algorithm": "Skein"
                 },
                 "SkeinParameterSpec.getPersonalisation": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "key",
+                    "related_material": "secret-key",
                     "note": "key, nonce and personalisation for Skein",
                     "operation": "inspect",
                     "algorithm": "Skein"

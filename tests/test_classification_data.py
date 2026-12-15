@@ -198,6 +198,31 @@ def test_no_use_has_pkcs5_padding() -> None:
     assert pkcs5 == []
 
 
+def test_keys_of_symmetric_algorithms_are_secret_keys() -> None:
+    # Only HKDF's input keying material (any secret, such as a shared
+    # secret) and a secret-sharing scheme's secret stay a plain key.
+    registry = default_registry()
+    plain: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        for c in _rules(json.loads(path.read_text())):
+            algorithm = c.get("algorithm")
+            given = algorithm if isinstance(algorithm, list) else [algorithm]
+            ids = [id for id in given if isinstance(id, str) and id in registry]
+            if c.get("related_material") != "key" or len(ids) != len(given):
+                continue
+            algorithms = [registry.algorithm(id) for id in ids]
+            if all(
+                a.basis == {"symmetric"}
+                and a.family != "HKDF"
+                and "secret-sharing" not in a.primitives
+                for a in algorithms
+            ):
+                plain.append(f"{language}/{path.name} {c}")
+    assert plain == []
+
+
 # Names of key-wrap algorithms: Bouncy Castle's wrap engines and their
 # methods, OpenSSL's EVP_aes_128_wrap and DES3-WRAP, the JDK's DESedeWrap.
 KEY_WRAP_NAME = re.compile(r"Wrap(Pad)?Engine|[-_]wrap([-_]pad)?$|wrap$", re.I)

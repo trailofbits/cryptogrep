@@ -350,6 +350,8 @@ SNAPSHOTTED = [
     ("cpp", "libsodium"),
     ("cpp", "openssl"),
     ("cpp", "security"),
+    ("cpp", "windows-cng"),
+    ("cpp", "windows-cryptoapi"),
     ("go", "crypto"),
     ("go", "tink"),
     ("go", "x-crypto"),

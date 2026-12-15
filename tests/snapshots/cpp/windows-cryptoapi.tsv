@@ -1,0 +1,1747 @@
+WinTrust.h	CAT_MEMBERINFO		library				prefix:CAT_
+WinTrust.h	CAT_MEMBERINFO2		library				prefix:CAT_
+WinTrust.h	CAT_NAMEVALUE		library				prefix:CAT_
+WinTrust.h	CRYPT_PROVIDER_CERT		library				symbol
+WinTrust.h	CRYPT_PROVIDER_DATA		library				symbol
+WinTrust.h	CRYPT_PROVIDER_DEFUSAGE		library				symbol
+WinTrust.h	CRYPT_PROVIDER_FUNCTIONS		library				symbol
+WinTrust.h	CRYPT_PROVIDER_PRIVDATA		library				symbol
+WinTrust.h	CRYPT_PROVIDER_REGDEFUSAGE		library				symbol
+WinTrust.h	CRYPT_PROVIDER_SGNR		library				symbol
+WinTrust.h	CRYPT_PROVIDER_SIGSTATE		library				symbol
+WinTrust.h	CRYPT_PROVUI_DATA		library				symbol
+WinTrust.h	CRYPT_PROVUI_FUNCS		library				symbol
+WinTrust.h	CRYPT_REGISTER_ACTIONID		library				symbol
+WinTrust.h	CRYPT_TRUST_REG_ENTRY		library				symbol
+WinTrust.h	HCATADMIN		library				symbol
+WinTrust.h	INTENT_TO_SEAL_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	LPWIN_CERTIFICATE		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	LPWIN_SPUB_TRUSTED_PUBLISHER_DATA		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	LPWIN_TRUST_ACTDATA_CONTEXT_WITH_SUBJECT		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	LPWIN_TRUST_ACTDATA_SUBJECT_ONLY		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	LPWIN_TRUST_SUBJECT_FILE		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	LPWIN_TRUST_SUBJECT_FILE_AND_DISPLAY		signature value			algorithm=runtime-value;related_material=signature	prefix:LPWIN_
+WinTrust.h	OpenPersonalTrustDBDialog		library				symbol
+WinTrust.h	OpenPersonalTrustDBDialogEx		library				symbol
+WinTrust.h	PCAT_MEMBERINFO		library				prefix:PCAT_
+WinTrust.h	PCAT_MEMBERINFO2		library				prefix:PCAT_
+WinTrust.h	PCAT_NAMEVALUE		library				prefix:PCAT_
+WinTrust.h	PCRYPT_PROVIDER_CERT		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_DATA		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_DEFUSAGE		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_FUNCTIONS		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_PRIVDATA		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_REGDEFUSAGE		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_SGNR		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVIDER_SIGSTATE		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVUI_DATA		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_PROVUI_FUNCS		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_REGISTER_ACTIONID		library				prefix:PCRYPT_
+WinTrust.h	PCRYPT_TRUST_REG_ENTRY		library				prefix:PCRYPT_
+WinTrust.h	PFN_ALLOCANDFILLDEFUSAGE		library				prefix:PFN_
+WinTrust.h	PFN_CPD_ADD_CERT		library				prefix:PFN_
+WinTrust.h	PFN_CPD_ADD_PRIVDATA		library				prefix:PFN_
+WinTrust.h	PFN_CPD_ADD_SGNR		library				prefix:PFN_
+WinTrust.h	PFN_CPD_ADD_STORE		library				prefix:PFN_
+WinTrust.h	PFN_CPD_MEM_ALLOC		library				prefix:PFN_
+WinTrust.h	PFN_CPD_MEM_FREE		library				prefix:PFN_
+WinTrust.h	PFN_FREEDEFUSAGE		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_CERTCHKPOLICY_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_CERTTRUST_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_CLEANUP_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_FINALPOLICY_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_INIT_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_OBJTRUST_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_SIGTRUST_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVIDER_TESTFINALPOLICY_CALL		library				prefix:PFN_
+WinTrust.h	PFN_PROVUI_CALL		library				prefix:PFN_
+WinTrust.h	PINTENT_TO_SEAL_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	PPROVDATA_SIP		library				symbol
+WinTrust.h	PROVDATA_SIP		library				symbol
+WinTrust.h	PSEALING_SIGNATURE_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	PSEALING_TIMESTAMP_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	PSPC_FINANCIAL_CRITERIA		library				default
+WinTrust.h	PSPC_IMAGE		library				default
+WinTrust.h	PSPC_INDIRECT_DATA_CONTENT		digest			algorithm=runtime-value;related_material=digest	symbol
+WinTrust.h	PSPC_LINK		library				default
+WinTrust.h	PSPC_PE_IMAGE_DATA		library				default
+WinTrust.h	PSPC_SERIALIZED_OBJECT		library				default
+WinTrust.h	PSPC_SIGINFO		library				default
+WinTrust.h	PSPC_SP_AGENCY_INFO		library				default
+WinTrust.h	PSPC_SP_OPUS_INFO		library				default
+WinTrust.h	PSPC_STATEMENT_TYPE		library				default
+WinTrust.h	PWINTRUST_BLOB_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_CATALOG_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_CERT_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_DATA		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_DETACHED_SIG_BLOBS		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_DETACHED_SIG_FILE_HANDLES		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_DETACHED_SIG_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_FILE_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_SGNR_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	PWINTRUST_SIGNATURE_SETTINGS		signature value			algorithm=runtime-value;related_material=signature	prefix:PWINTRUST_
+WinTrust.h	SEALING_SIGNATURE_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	SEALING_TIMESTAMP_ATTRIBUTE		signature value			algorithm=runtime-value;related_material=signature	symbol
+WinTrust.h	SPC_FINANCIAL_CRITERIA		library				default
+WinTrust.h	SPC_IMAGE		library				default
+WinTrust.h	SPC_INDIRECT_DATA_CONTENT		digest			algorithm=runtime-value;related_material=digest	symbol
+WinTrust.h	SPC_LINK		library				default
+WinTrust.h	SPC_PE_IMAGE_DATA		library				default
+WinTrust.h	SPC_SERIALIZED_OBJECT		library				default
+WinTrust.h	SPC_SIGINFO		library				default
+WinTrust.h	SPC_SP_AGENCY_INFO		library				default
+WinTrust.h	SPC_SP_OPUS_INFO		library				default
+WinTrust.h	SPC_STATEMENT_TYPE		library				default
+WinTrust.h	SPC_UUID		library				default
+WinTrust.h	WINTRUST_BLOB_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_CATALOG_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_CERT_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_DATA		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_DETACHED_SIG_BLOBS		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_DETACHED_SIG_FILE_HANDLES		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_DETACHED_SIG_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_FILE_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_SGNR_INFO		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WINTRUST_SIGNATURE_SETTINGS		signature value			algorithm=runtime-value;related_material=signature	prefix:WINTRUST_
+WinTrust.h	WIN_CERTIFICATE		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_SPUB_TRUSTED_PUBLISHER_DATA		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_TRUST_ACTDATA_CONTEXT_WITH_SUBJECT		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_TRUST_ACTDATA_SUBJECT_ONLY		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_TRUST_SUBJECT		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_TRUST_SUBJECT_FILE		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WIN_TRUST_SUBJECT_FILE_AND_DISPLAY		signature value			algorithm=runtime-value;related_material=signature	prefix:WIN_
+WinTrust.h	WTHelperCertCheckValidSignature		library				prefix:WTHelper
+WinTrust.h	WTHelperCertIsSelfSigned		library				prefix:WTHelper
+WinTrust.h	WTHelperGetProvCertFromChain		library				prefix:WTHelper
+WinTrust.h	WTHelperGetProvPrivateDataFromChain		library				prefix:WTHelper
+WinTrust.h	WTHelperGetProvSignerFromChain		library				prefix:WTHelper
+WinTrust.h	WTHelperProvDataFromStateData		library				prefix:WTHelper
+WinTrust.h	WVT_ISINSTRUCT		library				prefix:WVT_
+WinTrust.h	WVT_IS_CBSTRUCT_GT_MEMBEROFFSET		library				prefix:WVT_
+WinTrust.h	WVT_OFFSETOF		library				prefix:WVT_
+WinTrust.h	WinVerifyTrust		signature	verify		primitive=signature;algorithm=runtime-value	symbol
+WinTrust.h	WinVerifyTrustEx		signature	verify		primitive=signature;algorithm=runtime-value	symbol
+WinTrust.h	WintrustAddActionID		library				symbol
+WinTrust.h	WintrustAddDefaultForUsage		library				symbol
+WinTrust.h	WintrustGetDefaultForUsage		library				symbol
+WinTrust.h	WintrustGetRegPolicyFlags		library				symbol
+WinTrust.h	WintrustLoadFunctionPointers		library				symbol
+WinTrust.h	WintrustRemoveActionID		library				symbol
+WinTrust.h	WintrustSetDefaultIncludePEPageHashes		library				symbol
+WinTrust.h	WintrustSetRegPolicyFlags		signature	configure		primitive=signature;algorithm=runtime-value	symbol
+dpapi.h	CERT_BLOB		library				prefix:CERT_
+dpapi.h	CERT_NAME_BLOB		library				prefix:CERT_
+dpapi.h	CERT_RDN_VALUE_BLOB		library				prefix:CERT_
+dpapi.h	CRL_BLOB		library				default
+dpapi.h	CRYPTPROTECT_PROMPTSTRUCT		library				symbol
+dpapi.h	CRYPT_ATTR_BLOB		library				symbol
+dpapi.h	CRYPT_DATA_BLOB		library				symbol
+dpapi.h	CRYPT_DER_BLOB		library				symbol
+dpapi.h	CRYPT_DIGEST_BLOB		library				symbol
+dpapi.h	CRYPT_HASH_BLOB		library				symbol
+dpapi.h	CRYPT_INTEGER_BLOB		library				symbol
+dpapi.h	CRYPT_OBJID_BLOB		library				symbol
+dpapi.h	CRYPT_UINT_BLOB		library				symbol
+dpapi.h	CryptProtectData		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptProtectDataNoUI		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptProtectMemory		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptUnprotectData		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptUnprotectDataNoUI		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptUnprotectMemory		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptUpdateProtectedState		library				symbol
+dpapi.h	DATA_BLOB		library				default
+dpapi.h	PCERT_BLOB		library				prefix:PCERT_
+dpapi.h	PCERT_NAME_BLOB		library				prefix:PCERT_
+dpapi.h	PCERT_RDN_VALUE_BLOB		library				prefix:PCERT_
+dpapi.h	PCRL_BLOB		library				default
+dpapi.h	PCRYPTPROTECT_PROMPTSTRUCT		library				symbol
+dpapi.h	PCRYPT_ATTR_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_DATA_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_DER_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_DIGEST_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_HASH_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_INTEGER_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_OBJID_BLOB		library				prefix:PCRYPT_
+dpapi.h	PCRYPT_UINT_BLOB		library				prefix:PCRYPT_
+dpapi.h	PDATA_BLOB		library				default
+schannel.h	CRYPTO_SETTINGS	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PCRYPTO_SETTINGS	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PSCHANNEL_CERT_HASH	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:PSCHANNEL_
+schannel.h	PSCHANNEL_CERT_HASH_STORE	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:PSCHANNEL_
+schannel.h	PSCHANNEL_CLIENT_SIGNATURE	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:PSCHANNEL_
+schannel.h	PSCHANNEL_CRED	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:PSCHANNEL_
+schannel.h	PSCH_CRED	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PSCH_CREDENTIALS	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PSCH_CRED_PUBLIC_CERTCHAIN		certificate			algorithm=runtime-value	symbol
+schannel.h	PSCH_CRED_SECRET_CAPI		key storage				symbol
+schannel.h	PSCH_CRED_SECRET_PRIVKEY		private key			algorithm=runtime-value;related_material=private-key	symbol
+schannel.h	PSEND_GENERIC_TLS_EXTENSION	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PSSL_CREDENTIAL_CERTIFICATE		certificate			algorithm=runtime-value	symbol
+schannel.h	PSUBSCRIBE_GENERIC_TLS_EXTENSION	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PSecPkgContext_CertInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_CertificateValidationResult	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_Certificates	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_CipherInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_ClientCertPolicyResult	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_ConnectionInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_ConnectionInfoEx	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_EapKeyBlock	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_EapPrfInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_EarlyStart	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_IssuerListInfoEx	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_KeyingMaterial	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_KeyingMaterialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_KeyingMaterial_Inproc	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_LocalCredenitalInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_LocalCredentialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_MappedCredAttr	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_RemoteCredenitalInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_RemoteCredentialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_SessionAppData	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_SessionInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_SrtpParameters	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_SupportedSignatures	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_TokenBinding	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PSecPkgContext_UiInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:PSecPkgContext_
+schannel.h	PTLS_EXTENSION_SUBSCRIPTION	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PTLS_PARAMETERS	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	PX509Certificate		certificate			algorithm=runtime-value	symbol
+schannel.h	PctPublicKey		public key			algorithm=runtime-value;related_material=public-key	symbol
+schannel.h	SCHANNEL_ALERT_TOKEN	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CERT_HASH	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CERT_HASH_STORE	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CLIENT_SIGNATURE	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CRED	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CRED::dwFlags	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CRED::dwMinimumCipherStrength	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_CRED::grbitEnabledProtocols	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCHANNEL_SESSION_TOKEN	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:SCHANNEL_
+schannel.h	SCH_CRED	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CREDENTIALS	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CREDENTIALS::dwFlags	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CRED_AUTO_CRED_VALIDATION		library				default
+schannel.h	SCH_CRED_CACHE_ONLY_URL_RETRIEVAL		library				default
+schannel.h	SCH_CRED_CACHE_ONLY_URL_RETRIEVAL_ON_CREATE		library				default
+schannel.h	SCH_CRED_CERT_CONTEXT		library				default
+schannel.h	SCH_CRED_DEFERRED_CRED_VALIDATION		library				default
+schannel.h	SCH_CRED_DISABLE_RECONNECTS		library				default
+schannel.h	SCH_CRED_FORMAT_CERT_CONTEXT		library				prefix:SCH_CRED_FORMAT_CERT_
+schannel.h	SCH_CRED_FORMAT_CERT_HASH		library				prefix:SCH_CRED_FORMAT_CERT_
+schannel.h	SCH_CRED_FORMAT_CERT_HASH_STORE		library				prefix:SCH_CRED_FORMAT_CERT_
+schannel.h	SCH_CRED_IGNORE_NO_REVOCATION_CHECK	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CRED_IGNORE_REVOCATION_OFFLINE	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CRED_MANUAL_CRED_VALIDATION	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CRED_MAX_STORE_NAME_SIZE		library				symbol
+schannel.h	SCH_CRED_MAX_SUPPORTED_ALGS		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MAX_SUPPORTED_ALPN_IDS		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MAX_SUPPORTED_CERTS		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MAX_SUPPORTED_CHAINING_MODES		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MAX_SUPPORTED_CRYPTO_SETTINGS		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MAX_SUPPORTED_PARAMETERS		library				prefix:SCH_CRED_MAX_SUPPORTED_
+schannel.h	SCH_CRED_MEMORY_STORE_CERT		library				default
+schannel.h	SCH_CRED_NO_DEFAULT_CREDS		library				default
+schannel.h	SCH_CRED_NO_SERVERNAME_CHECK	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+schannel.h	SCH_CRED_NO_SYSTEM_MAPPER		library				default
+schannel.h	SCH_CRED_PUBLIC_CERTCHAIN		certificate			algorithm=runtime-value	symbol
+schannel.h	SCH_CRED_RESTRICTED_ROOTS		library				default
+schannel.h	SCH_CRED_REVOCATION_CHECK_CACHE_ONLY		library				prefix:SCH_CRED_REVOCATION_CHECK_
+schannel.h	SCH_CRED_REVOCATION_CHECK_CHAIN		library				prefix:SCH_CRED_REVOCATION_CHECK_
+schannel.h	SCH_CRED_REVOCATION_CHECK_CHAIN_EXCLUDE_ROOT		library				prefix:SCH_CRED_REVOCATION_CHECK_
+schannel.h	SCH_CRED_REVOCATION_CHECK_END_CERT		library				prefix:SCH_CRED_REVOCATION_CHECK_
+schannel.h	SCH_CRED_SECRET_CAPI		key storage				symbol
+schannel.h	SCH_CRED_SECRET_PRIVKEY		private key			algorithm=runtime-value;related_material=private-key	symbol
+schannel.h	SCH_CRED_SNI_CREDENTIAL		library				default
+schannel.h	SCH_CRED_SNI_ENABLE_OCSP		library				default
+schannel.h	SCH_CRED_USE_DEFAULT_CREDS		library				default
+schannel.h	SCH_CRED_V1		library				default
+schannel.h	SCH_CRED_V2		library				default
+schannel.h	SCH_CRED_V3		library				default
+schannel.h	SCH_CRED_VERSION		library				default
+schannel.h	SCH_CRED_X509_CAPI		library				default
+schannel.h	SCH_CRED_X509_CERTCHAIN		library				default
+schannel.h	SCH_EXTENSION_DATA	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SEND_GENERIC_TLS_EXTENSION	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SP_PROT_ALL	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_ALL	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_ALL	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_ALL	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_ALL	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_ALL	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_ALL	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_ALL	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_CLIENTS	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_CLIENTS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_CLIENTS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_0	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_0_CLIENT	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_0_SERVER	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_2	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS1_2_CLIENT	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS1_2_SERVER	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS1_X	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_X	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS1_X_CLIENT	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_X_CLIENT	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS1_X_SERVER	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS1_X_SERVER	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_DTLS_CLIENT	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_DTLS_SERVER	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_NONE	TLS	protocol			protocol=tls;version=library-default	symbol
+schannel.h	SP_PROT_PCT1		library				symbol
+schannel.h	SP_PROT_PCT1_CLIENT		library				symbol
+schannel.h	SP_PROT_PCT1_SERVER		library				symbol
+schannel.h	SP_PROT_SERVERS	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_SERVERS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SERVERS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL2	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_SSL2_CLIENT	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_SSL2_SERVER	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_SSL3	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_CLIENTS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1_CLIENTS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_SERVERS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1_SERVERS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_X	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1_X	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_X	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_SSL3TLS1_X	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_SSL3TLS1_X	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_CLIENTS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_CLIENTS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_CLIENTS	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_CLIENTS	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_CLIENTS	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_SERVERS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_SERVERS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_SERVERS	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_SERVERS	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_SSL3TLS1_X_SERVERS	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_SSL3_CLIENT	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_SSL3_SERVER	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_TLS1	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_0	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_0_CLIENT	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_0_SERVER	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_1	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_1PLUS	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_1PLUS	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_1PLUS	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_CLIENT	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_CLIENT	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_CLIENT	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_SERVER	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_SERVER	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_1PLUS_SERVER	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_TLS1_1_CLIENT	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_1_SERVER	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_2	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_2_CLIENT	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_2_SERVER	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_3	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_3PLUS	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_3PLUS_CLIENT	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_3PLUS_SERVER	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_3_CLIENT	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_3_SERVER	TLS 1.3	protocol			protocol=tls;version=1.3	prefix:SP_PROT_TLS1_3
+schannel.h	SP_PROT_TLS1_CLIENT	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_SERVER	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_X	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_X	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_X	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_X	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_TLS1_X_CLIENT	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_X_CLIENT	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_X_CLIENT	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_X_CLIENT	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_TLS1_X_SERVER	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_TLS1_X_SERVER	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_TLS1_X_SERVER	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_TLS1_X_SERVER	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_UNI		library				symbol
+schannel.h	SP_PROT_UNI_CLIENT		library				symbol
+schannel.h	SP_PROT_UNI_SERVER		library				symbol
+schannel.h	SP_PROT_X_CLIENTS	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_X_CLIENTS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_X_CLIENTS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_X_CLIENTS	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_X_CLIENTS	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_X_CLIENTS	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_X_CLIENTS	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_X_CLIENTS	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SP_PROT_X_SERVERS	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+schannel.h	SP_PROT_X_SERVERS	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+schannel.h	SP_PROT_X_SERVERS	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+schannel.h	SP_PROT_X_SERVERS	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+schannel.h	SP_PROT_X_SERVERS	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+schannel.h	SP_PROT_X_SERVERS	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+schannel.h	SP_PROT_X_SERVERS	DTLS 1.0	protocol			protocol=dtls;version=1.0	symbol
+schannel.h	SP_PROT_X_SERVERS	DTLS 1.2	protocol			protocol=dtls;version=1.2	symbol
+schannel.h	SSL_CRACK_CERTIFICATE_FN		library				symbol
+schannel.h	SSL_CREDENTIAL_CERTIFICATE		certificate			algorithm=runtime-value	symbol
+schannel.h	SSL_EMPTY_CACHE_FN		library				prefix:SSL_EMPTY_CACHE_
+schannel.h	SSL_EMPTY_CACHE_FN_A		library				prefix:SSL_EMPTY_CACHE_
+schannel.h	SSL_EMPTY_CACHE_FN_W		library				prefix:SSL_EMPTY_CACHE_
+schannel.h	SSL_FREE_CERTIFICATE_FN		library				symbol
+schannel.h	SUBSCRIBE_GENERIC_TLS_EXTENSION	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SchGetExtensionsOptions	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+schannel.h	SecPkgContext_CertInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_CertificateValidationResult	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_Certificates	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_CipherInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_ClientCertPolicyResult	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_ConnectionInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_ConnectionInfoEx	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_EapKeyBlock	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_EapPrfInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_EarlyStart	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_IssuerListInfoEx	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_KeyingMaterial	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_KeyingMaterialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_KeyingMaterial_Inproc	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_LocalCredenitalInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_LocalCredentialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_MappedCredAttr	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_RemoteCredenitalInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_RemoteCredentialInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_SessionAppData	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_SessionInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_SrtpParameters	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_SupportedSignatures	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_TokenBinding	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SecPkgContext_UiInfo	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:SecPkgContext_
+schannel.h	SslCrackCertificate		certificate	parse		algorithm=runtime-value	symbol
+schannel.h	SslDeserializeCertificateStore		certificate	parse		algorithm=runtime-value	symbol
+schannel.h	SslDeserializeCertificateStoreFn		library				symbol
+schannel.h	SslEmptyCache		library				prefix:SslEmpty
+schannel.h	SslEmptyCacheA		library				prefix:SslEmpty
+schannel.h	SslEmptyCacheW		library				prefix:SslEmpty
+schannel.h	SslFreeCertificate		library				symbol
+schannel.h	SslGenerateKeyPair		key pair	generate-key		algorithm=library-default;key_bits=selected-by-argument:4;related_material=key-pair	symbol
+schannel.h	SslGenerateRandomBits		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+schannel.h	SslGetDefaultIssuers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+schannel.h	SslGetExtensions	TLS	protocol	parse		protocol=tls;version=negotiated	symbol
+schannel.h	SslGetExtensionsFn		library				symbol
+schannel.h	SslGetMaximumKeySize		key	inspect		algorithm=library-default;related_material=key	symbol
+schannel.h	SslGetServerIdentity	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+schannel.h	SslGetServerIdentityFn		library				symbol
+schannel.h	TLS_EXTENSION_SUBSCRIPTION	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:TLS_
+schannel.h	TLS_PARAMETERS	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:TLS_
+schannel.h	TLS_PARAMETERS::grbitDisabledProtocols	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:TLS_
+schannel.h	X509Certificate		certificate			algorithm=runtime-value	symbol
+schannel.h	eTlsAlgorithmUsage		library				prefix:eTls
+schannel.h	eTlsHashAlgorithm		library				prefix:eTls
+schannel.h	eTlsSignatureAlgorithm		library				prefix:eTls
+wincrypt.h	ALG_ID		library				symbol
+wincrypt.h	AT_KEYEXCHANGE		key pair			algorithm=set-elsewhere;related_material=key-pair	symbol
+wincrypt.h	AT_SIGNATURE		key pair			algorithm=set-elsewhere;related_material=key-pair	symbol
+wincrypt.h	AUTHENTICODE_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	prefix:AUTHENTICODE_
+wincrypt.h	AUTHENTICODE_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	prefix:AUTHENTICODE_
+wincrypt.h	AUTHENTICODE_TS_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	prefix:AUTHENTICODE_
+wincrypt.h	BLOBHEADER		key			algorithm=runtime-value;related_material=key	symbol
+wincrypt.h	CALG_3DES	3DES-3KEY	block cipher		112	primitive=block-cipher	symbol
+wincrypt.h	CALG_3DES_112	3DES-2KEY	block cipher		80	primitive=block-cipher	symbol
+wincrypt.h	CALG_AES	AES	block cipher			primitive=block-cipher	symbol
+wincrypt.h	CALG_AES_128	AES-128	block cipher		128	primitive=block-cipher	symbol
+wincrypt.h	CALG_AES_192	AES-192	block cipher		192	primitive=block-cipher	symbol
+wincrypt.h	CALG_AES_256	AES-256	block cipher		256	primitive=block-cipher	symbol
+wincrypt.h	CALG_AGREEDKEY_ANY		secret key			algorithm=set-elsewhere;related_material=secret-key	symbol
+wincrypt.h	CALG_CYLINK_MEK	DES	block cipher		56	primitive=block-cipher	symbol
+wincrypt.h	CALG_DES	DES	block cipher		56	primitive=block-cipher	symbol
+wincrypt.h	CALG_DESX	DESX	block cipher		80	primitive=block-cipher	symbol
+wincrypt.h	CALG_DH_EPHEM	FFDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CALG_DH_SF	FFDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CALG_DSS_SIGN	DSA	signature			primitive=signature	symbol
+wincrypt.h	CALG_ECDH	ECDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CALG_ECDH_EPHEM	ECDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CALG_ECDSA	ECDSA	signature			primitive=signature	symbol
+wincrypt.h	CALG_ECMQV	ECMQV	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CALG_HASH_REPLACE_OWF		hash			primitive=hash;algorithm=library-default	symbol
+wincrypt.h	CALG_HMAC	HMAC	MAC			primitive=mac;hash=set-elsewhere	symbol
+wincrypt.h	CALG_HUGHES_MD5	MD5	hash			primitive=hash	symbol
+wincrypt.h	CALG_KEA_KEYX	KEA	key agreement		80	primitive=key-agreement	symbol
+wincrypt.h	CALG_MAC	CBC-MAC	MAC			primitive=mac	symbol
+wincrypt.h	CALG_MD2	MD2	hash			primitive=hash	symbol
+wincrypt.h	CALG_MD4	MD4	hash			primitive=hash	symbol
+wincrypt.h	CALG_MD5	MD5	hash			primitive=hash	symbol
+wincrypt.h	CALG_NO_SIGN	none	signature			primitive=signature	symbol
+wincrypt.h	CALG_NULLCIPHER		library				symbol
+wincrypt.h	CALG_OID_INFO_CNG_ONLY		library				prefix:CALG_OID_INFO_
+wincrypt.h	CALG_OID_INFO_PARAMETERS		library				prefix:CALG_OID_INFO_
+wincrypt.h	CALG_OID_INFO_PQ		library				prefix:CALG_OID_INFO_
+wincrypt.h	CALG_PCT1_MASTER		library				symbol
+wincrypt.h	CALG_RC2	RC2	block cipher			primitive=block-cipher	symbol
+wincrypt.h	CALG_RC4	RC4	stream cipher			primitive=stream-cipher	symbol
+wincrypt.h	CALG_RC5	RC5	block cipher			primitive=block-cipher	symbol
+wincrypt.h	CALG_RSA_KEYX	RSA	public-key encryption			primitive=public-key-encryption	symbol
+wincrypt.h	CALG_RSA_SIGN	RSA	signature			primitive=signature	symbol
+wincrypt.h	CALG_SCHANNEL_ENC_KEY	TLS	protocol			protocol=tls;version=negotiated	prefix:CALG_SCHANNEL_
+wincrypt.h	CALG_SCHANNEL_MAC_KEY	TLS	protocol			protocol=tls;version=negotiated	prefix:CALG_SCHANNEL_
+wincrypt.h	CALG_SCHANNEL_MASTER_HASH	TLS	protocol			protocol=tls;version=negotiated	prefix:CALG_SCHANNEL_
+wincrypt.h	CALG_SEAL		library				symbol
+wincrypt.h	CALG_SHA	SHA-1	hash			primitive=hash	symbol
+wincrypt.h	CALG_SHA1	SHA-1	hash			primitive=hash	symbol
+wincrypt.h	CALG_SHA_256	SHA-256	hash			primitive=hash	symbol
+wincrypt.h	CALG_SHA_384	SHA-384	hash			primitive=hash	symbol
+wincrypt.h	CALG_SHA_512	SHA-512	hash			primitive=hash	symbol
+wincrypt.h	CALG_SKIPJACK	Skipjack	block cipher		80	primitive=block-cipher	symbol
+wincrypt.h	CALG_SSL2_MASTER	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+wincrypt.h	CALG_SSL3_MASTER	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+wincrypt.h	CALG_SSL3_SHAMD5	MD5-SHA1	hash			primitive=hash	symbol
+wincrypt.h	CALG_TEK	Skipjack	block cipher		80	primitive=block-cipher	symbol
+wincrypt.h	CALG_THIRDPARTY_CIPHER					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+wincrypt.h	CALG_THIRDPARTY_HASH		hash			primitive=hash;algorithm=set-elsewhere	symbol
+wincrypt.h	CALG_THIRDPARTY_KEY_EXCHANGE					primitive=key-agreement,public-key-encryption;algorithm=set-elsewhere	symbol
+wincrypt.h	CALG_THIRDPARTY_SIGNATURE		signature			primitive=signature;algorithm=set-elsewhere	symbol
+wincrypt.h	CALG_TLS1PRF	TLS-PRF-MD5-SHA1	KDF			primitive=kdf;hash=MD5-SHA1	symbol
+wincrypt.h	CALG_TLS1_MASTER	TLS	protocol			protocol=tls;version=negotiated	symbol
+wincrypt.h	CCERT_STORE_PROV_FIND_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CCRYPT_OID_INFO		library				symbol
+wincrypt.h	CERT_ACCESS_DESCRIPTION		library				symbol
+wincrypt.h	CERT_ALT_NAME_ENTRY		library				symbol
+wincrypt.h	CERT_ALT_NAME_INFO		library				symbol
+wincrypt.h	CERT_AUTHORITY_INFO_ACCESS		library				prefix:CERT_AUTHORITY_
+wincrypt.h	CERT_AUTHORITY_KEY_ID2_INFO		library				prefix:CERT_AUTHORITY_
+wincrypt.h	CERT_AUTHORITY_KEY_ID_INFO		library				prefix:CERT_AUTHORITY_
+wincrypt.h	CERT_BASIC_CONSTRAINTS2_INFO		library				symbol
+wincrypt.h	CERT_BASIC_CONSTRAINTS_INFO		library				symbol
+wincrypt.h	CERT_BIOMETRIC_DATA		library				symbol
+wincrypt.h	CERT_BIOMETRIC_EXT_INFO		library				symbol
+wincrypt.h	CERT_CHAIN		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_ELEMENT		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_ENGINE_CONFIG		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_FIND_BY_ISSUER_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_FIND_ISSUER_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CHAIN_POLICY_ALLOW_TESTROOT_FLAG		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_ALLOW_UNKNOWN_CA_FLAG		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_AUTHENTICODE		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_AUTHENTICODE_TS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_BASE		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_BASIC_CONSTRAINTS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_CT		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_CANNOT_VALIDATE_SCT		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_INVALID_ISSUER_CERT		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_INVALID_SUBJECT_CERT		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_MISSING_SCT_EXTENSION		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_SCT_VALIDATION_STATUS_INSUFFICIENT		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_SCT_VALIDATION_STATUS_INVALID		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_SCT_VALIDATION_STATUS_UNKNOWN_LOG		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_SCT_VALIDATION_STATUS_UNKNOWN_VERSION		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_UNDECODABLE_SCT_EXTENSION		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_ERROR_UNRETRIEVABLE_SCT_EXTENSION		library				prefix:CERT_CHAIN_POLICY_CT_ERROR_
+wincrypt.h	CERT_CHAIN_POLICY_CT_SUCCESS_SCT_VALIDIDATION_STATUS_VALID		library				symbol
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_BEFORE_CODE_SIGNING_CT_LOGGING		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_CANNOT_CREATE_POLICY		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_CANNOT_CREATE_TEMP_FILE		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_CANNOT_LOAD_CTLOG_STORE_FILE		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_CANNOT_WRITE_TEMP_FILE		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_EXPIRED_ROOT_CTL		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_FAILED_INIT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_HASHING_ERROR		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_INVALID_CHAIN_CONTEXT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_INVALID_CT_EXT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_INVALID_STR		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_INVALID_TEMP_FILE		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_MISSING_CT_EXT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_MISSING_ROOT_CTL		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_NOT_SUPPORTED_CA		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_NOT_THIRD_PARTY_CERT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_OUT_OF_MEMORY		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_UNABLE_TO_DECODE_EXT		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_CT_WARNING_UNABLE_TO_DECODE_PARAMETERS		library				prefix:CERT_CHAIN_POLICY_CT_WARNING_
+wincrypt.h	CERT_CHAIN_POLICY_EV		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_ALL_NOT_TIME_VALID_FLAGS		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_ALL_REV_UNKNOWN_FLAGS		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_CA_REV_UNKNOWN_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_CTL_NOT_TIME_VALID_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_CTL_SIGNER_REV_UNKNOWN_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_END_REV_UNKNOWN_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_INVALID_BASIC_CONSTRAINTS_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_INVALID_NAME_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_INVALID_POLICY_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_NOT_SUPPORTED_CRITICAL_EXT_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_NOT_TIME_NESTED_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_NOT_TIME_VALID_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_PEER_TRUST_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_ROOT_REV_UNKNOWN_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_WEAK_SIGNATURE_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_IGNORE_WRONG_USAGE_FLAG		certificate	validate		algorithm=runtime-value	prefix:CERT_CHAIN_POLICY_IGNORE_
+wincrypt.h	CERT_CHAIN_POLICY_MICROSOFT_ROOT		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_NT_AUTH		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_ERROR_LEVEL		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_NONE_CATEGORY		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_ROOT_PROGRAM_CATEGORY		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_SUCCESS_LEVEL		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_WARNING_LEVEL		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_F12_WEAK_CRYPTO_CATEGORY		library				prefix:CERT_CHAIN_POLICY_SSL_F12_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_HPKP_HEADER		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_HPKP_HEADER	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN_MISMATCH_ERROR		library				prefix:CERT_CHAIN_POLICY_SSL_KEY_PIN_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN_MISMATCH_WARNING		library				prefix:CERT_CHAIN_POLICY_SSL_KEY_PIN_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN_MITM_ERROR		library				prefix:CERT_CHAIN_POLICY_SSL_KEY_PIN_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN_MITM_WARNING		library				prefix:CERT_CHAIN_POLICY_SSL_KEY_PIN_
+wincrypt.h	CERT_CHAIN_POLICY_SSL_KEY_PIN_SUCCESS		library				prefix:CERT_CHAIN_POLICY_SSL_KEY_PIN_
+wincrypt.h	CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_THIRD_PARTY_ROOT		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CHAIN_POLICY_TRUST_TESTROOT_FLAG		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CERT_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CREATE_CONTEXT_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_CRL_CONTEXT_PAIR		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_DH_PARAMETERS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	CERT_DSS_PARAMETERS	DSA	domain parameters			key_bits=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	CERT_ECC_SIGNATURE	ECDSA	signature value			related_material=signature	symbol
+wincrypt.h	CERT_ENHKEY_USAGE		library				symbol
+wincrypt.h	CERT_EXTENSION		library				symbol
+wincrypt.h	CERT_EXTENSIONS		library				symbol
+wincrypt.h	CERT_FORTEZZA_DATA_PROP		library				symbol
+wincrypt.h	CERT_GENERAL_SUBTREE		library				symbol
+wincrypt.h	CERT_HASHED_URL		library				symbol
+wincrypt.h	CERT_ID		library				symbol
+wincrypt.h	CERT_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_ISSUER_SERIAL_NUMBER		library				symbol
+wincrypt.h	CERT_KEYGEN_REQUEST_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
+wincrypt.h	CERT_KEY_ATTRIBUTES_INFO		library				symbol
+wincrypt.h	CERT_KEY_CONTEXT		key storage				symbol
+wincrypt.h	CERT_KEY_USAGE_RESTRICTION_INFO		library				symbol
+wincrypt.h	CERT_LDAP_STORE_OPENED_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_LOGOTYPE_AUDIO		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_AUDIO_INFO		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_DATA		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_DETAILS		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_EXT_INFO		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_IMAGE		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_IMAGE_INFO		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_INFO		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_LOGOTYPE_REFERENCE		library				prefix:CERT_LOGOTYPE_
+wincrypt.h	CERT_NAME_CONSTRAINTS_INFO		library				prefix:CERT_NAME_
+wincrypt.h	CERT_NAME_INFO		library				prefix:CERT_NAME_
+wincrypt.h	CERT_NAME_VALUE		library				prefix:CERT_NAME_
+wincrypt.h	CERT_OR_CRL_BLOB		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_OR_CRL_BUNDLE		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_OTHER_LOGOTYPE_INFO		library				symbol
+wincrypt.h	CERT_OTHER_NAME		library				symbol
+wincrypt.h	CERT_PAIR		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_PHYSICAL_STORE_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_POLICIES_INFO		library				symbol
+wincrypt.h	CERT_POLICY95_QUALIFIER1		library				symbol
+wincrypt.h	CERT_POLICY_CONSTRAINTS_INFO		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_ID		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_INFO		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_MAPPING		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_MAPPINGS_INFO		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_QUALIFIER_INFO		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_QUALIFIER_NOTICE_REFERENCE		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_POLICY_QUALIFIER_USER_NOTICE		library				prefix:CERT_POLICY_
+wincrypt.h	CERT_PRIVATE_KEY_VALIDITY		library				symbol
+wincrypt.h	CERT_PUBLIC_KEY_INFO		public key			algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CERT_QC_STATEMENT		library				symbol
+wincrypt.h	CERT_QC_STATEMENTS_EXT_INFO		library				symbol
+wincrypt.h	CERT_RDN		library				symbol
+wincrypt.h	CERT_RDN_ATTR		library				symbol
+wincrypt.h	CERT_REGISTRY_STORE_CLIENT_GPT_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_REGISTRY_STORE_ROAMING_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_REQUEST_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
+wincrypt.h	CERT_REVOCATION_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_REVOCATION_CRL_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CERT_REVOCATION_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_REVOCATION_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_REVOCATION_STATUS		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SELECT_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SELECT_CRITERIA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SERVER_OCSP_RESPONSE_CONTEXT	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	CERT_SERVER_OCSP_RESPONSE_OPEN_PARA	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	CERT_SIGNED_CONTENT_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SIMPLE_CHAIN		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_STORE_PROV_FIND_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_STORE_PROV_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_STRONG_SIGN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_STRONG_SIGN_SERIALIZED_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SUBJECT_INFO_ACCESS		library				symbol
+wincrypt.h	CERT_SUPPORTED_ALGORITHM_INFO		library				symbol
+wincrypt.h	CERT_SYSTEM_STORE_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_SYSTEM_STORE_RELOCATE_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_TEMPLATE_EXT		library				symbol
+wincrypt.h	CERT_TPM_SPECIFICATION_INFO		library				symbol
+wincrypt.h	CERT_TRUST_LIST_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_TRUST_STATUS		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_USAGE_MATCH		certificate			algorithm=runtime-value	default
+wincrypt.h	CERT_X942_DH_PARAMETERS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	CERT_X942_DH_VALIDATION_PARAMS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	CMC_ADD_ATTRIBUTES_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_ADD_EXTENSIONS_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_DATA_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_PEND_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_RESPONSE_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_STATUS_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_TAGGED_ATTRIBUTE		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_TAGGED_CERT_REQUEST		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_TAGGED_CONTENT_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_TAGGED_OTHER_MSG		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMC_TAGGED_REQUEST		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:CMC_
+wincrypt.h	CMSG_ATTR	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_AUTH_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CMS_RECIPIENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CMS_SIGNER_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CNG_CONTENT_DECRYPT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CONTENT_ENCRYPT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_ADD_ATTR_CERT		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_CERT		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_CMS_SIGNER_INFO		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_CRL		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_SIGNER		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_SIGNER_UNAUTH_ATTR		library				symbol
+wincrypt.h	CMSG_CTRL_ADD_SIGNER_UNAUTH_ATTR_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_DECRYPT		library				symbol
+wincrypt.h	CMSG_CTRL_DECRYPT_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_DEL_ATTR_CERT		library				symbol
+wincrypt.h	CMSG_CTRL_DEL_CERT		library				symbol
+wincrypt.h	CMSG_CTRL_DEL_CRL		library				symbol
+wincrypt.h	CMSG_CTRL_DEL_SIGNER		library				symbol
+wincrypt.h	CMSG_CTRL_DEL_SIGNER_UNAUTH_ATTR		library				symbol
+wincrypt.h	CMSG_CTRL_DEL_SIGNER_UNAUTH_ATTR_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_ENABLE_STRONG_SIGNATURE		library				symbol
+wincrypt.h	CMSG_CTRL_KEM_DECRYPT		library				symbol
+wincrypt.h	CMSG_CTRL_KEM_DECRYPT_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_KEY_AGREE_DECRYPT		library				symbol
+wincrypt.h	CMSG_CTRL_KEY_AGREE_DECRYPT_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_KEY_TRANS_DECRYPT		library				symbol
+wincrypt.h	CMSG_CTRL_KEY_TRANS_DECRYPT_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_MAIL_LIST_DECRYPT		library				symbol
+wincrypt.h	CMSG_CTRL_MAIL_LIST_DECRYPT_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_CTRL_VERIFY_HASH		library				symbol
+wincrypt.h	CMSG_CTRL_VERIFY_SIGNATURE		library				symbol
+wincrypt.h	CMSG_CTRL_VERIFY_SIGNATURE_EX		library				symbol
+wincrypt.h	CMSG_CTRL_VERIFY_SIGNATURE_EX_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_ENCRYPTED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_HASHED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_KEM_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_KEM_RECIPIENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_KEY_AGREE_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_AGREE_
+wincrypt.h	CMSG_KEY_AGREE_KEY_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_AGREE_
+wincrypt.h	CMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_AGREE_
+wincrypt.h	CMSG_KEY_AGREE_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_AGREE_
+wincrypt.h	CMSG_KEY_TRANS_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_TRANS_
+wincrypt.h	CMSG_KEY_TRANS_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_TRANS_
+wincrypt.h	CMSG_KEY_TRANS_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_KEY_TRANS_
+wincrypt.h	CMSG_MAIL_LIST_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_MAIL_LIST_
+wincrypt.h	CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:CMSG_MAIL_LIST_
+wincrypt.h	CMSG_MAIL_LIST_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:CMSG_MAIL_LIST_
+wincrypt.h	CMSG_RC2_AUX_INFO	RC2	block cipher	configure		primitive=block-cipher;key_bits=runtime-value	symbol
+wincrypt.h	CMSG_RC4_AUX_INFO	RC4	stream cipher	configure		primitive=stream-cipher;key_bits=runtime-value	symbol
+wincrypt.h	CMSG_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:CMSG_RECIPIENT_
+wincrypt.h	CMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:CMSG_RECIPIENT_
+wincrypt.h	CMSG_RECIPIENT_ENCRYPTED_KEY_INFO	CMS	protocol			protocol=cms	prefix:CMSG_RECIPIENT_
+wincrypt.h	CMSG_SIGNED_AND_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_SIGNED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_SIGNER_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_SIGNER_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_SP3_COMPATIBLE_AUX_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMSG_STREAM_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CMS_DH_KEY_INFO	FFDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	CMS_KEY_INFO		secret key			algorithm=runtime-value;related_material=secret-key	symbol
+wincrypt.h	CPS_URLS		library				symbol
+wincrypt.h	CRL_CONTEXT		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CRL_DIST_POINT		library				prefix:CRL_DIST_
+wincrypt.h	CRL_DIST_POINTS_INFO		library				prefix:CRL_DIST_
+wincrypt.h	CRL_DIST_POINT_NAME		library				prefix:CRL_DIST_
+wincrypt.h	CRL_ENTRY		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CRL_FIND_ISSUED_FOR_PARA		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CRL_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CRL_ISSUING_DIST_POINT		library				symbol
+wincrypt.h	CRL_REVOCATION_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CROSS_CERT_DIST_POINTS_INFO		library				symbol
+wincrypt.h	CRYPTNET_URL_CACHE_FLUSH_INFO		library				prefix:CRYPTNET_URL_CACHE_
+wincrypt.h	CRYPTNET_URL_CACHE_PRE_FETCH_INFO		library				prefix:CRYPTNET_URL_CACHE_
+wincrypt.h	CRYPTNET_URL_CACHE_RESPONSE_INFO		library				prefix:CRYPTNET_URL_CACHE_
+wincrypt.h	CRYPT_3DES_KEY_STATE	3DES	secret key			related_material=secret-key	symbol
+wincrypt.h	CRYPT_AES_128_KEY_STATE	AES-128	secret key		128	related_material=secret-key	symbol
+wincrypt.h	CRYPT_AES_256_KEY_STATE	AES-256	secret key		256	related_material=secret-key	symbol
+wincrypt.h	CRYPT_ALGORITHM_IDENTIFIER					primitive=runtime-value;algorithm=runtime-value	symbol
+wincrypt.h	CRYPT_ASYNC_RETRIEVAL_COMPLETION		library				symbol
+wincrypt.h	CRYPT_ATTRIBUTE		library				symbol
+wincrypt.h	CRYPT_ATTRIBUTES		library				symbol
+wincrypt.h	CRYPT_ATTRIBUTE_TYPE_VALUE		library				symbol
+wincrypt.h	CRYPT_BIT_BLOB		library				symbol
+wincrypt.h	CRYPT_BLOB_ARRAY		library				symbol
+wincrypt.h	CRYPT_CONTENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_CREDENTIALS		library				symbol
+wincrypt.h	CRYPT_CSP_PROVIDER		library				symbol
+wincrypt.h	CRYPT_DECODE_PARA		library				symbol
+wincrypt.h	CRYPT_DECRYPT_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_DEFAULT_CONTEXT_MULTI_OID_PARA		library				symbol
+wincrypt.h	CRYPT_DES_KEY_STATE	DES	secret key		56	related_material=secret-key	symbol
+wincrypt.h	CRYPT_ECC_CMS_SHARED_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_ECC_PRIVATE_KEY_INFO	EC	private key			curve=runtime-value;related_material=private-key;material_format=sec1	symbol
+wincrypt.h	CRYPT_ENCODE_PARA		library				symbol
+wincrypt.h	CRYPT_ENCRYPTED_PRIVATE_KEY_INFO		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CRYPT_ENCRYPT_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_ENROLLMENT_NAME_VALUE_PAIR		library				symbol
+wincrypt.h	CRYPT_GET_TIME_VALID_OBJECT_EXTRA_INFO		library				symbol
+wincrypt.h	CRYPT_HASH_INFO		digest			algorithm=runtime-value;related_material=digest	symbol
+wincrypt.h	CRYPT_HASH_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_KEY_PROV_INFO		key storage				symbol
+wincrypt.h	CRYPT_KEY_PROV_PARAM		key storage	configure			symbol
+wincrypt.h	CRYPT_KEY_SIGN_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_KEY_VERIFY_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_MASK_GEN_ALGORITHM	MGF1	KDF			primitive=kdf;hash=runtime-value	symbol
+wincrypt.h	CRYPT_OAEP		library				symbol
+wincrypt.h	CRYPT_OBJECT_LOCATOR_PROVIDER_TABLE		library				symbol
+wincrypt.h	CRYPT_OBJID_TABLE		library				symbol
+wincrypt.h	CRYPT_OID_FUNC_ENTRY		library				symbol
+wincrypt.h	CRYPT_OID_INFO		library				symbol
+wincrypt.h	CRYPT_OID_INFO_MAKE_PARAMETER_SET_ALGORITHM		library				symbol
+wincrypt.h	CRYPT_PASSWORD_CREDENTIALS		password			related_material=password	symbol
+wincrypt.h	CRYPT_PASSWORD_CREDENTIALSA		password			related_material=password	symbol
+wincrypt.h	CRYPT_PASSWORD_CREDENTIALSW		password			related_material=password	symbol
+wincrypt.h	CRYPT_PKCS12_PBE_PARAMS	PKCS12-KDF	password hash			primitive=password-hash	symbol
+wincrypt.h	CRYPT_PKCS8_EXPORT_PARAMS		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CRYPT_PKCS8_IMPORT_PARAMS		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CRYPT_PRIVATE_KEY_BLOB_AND_PARAMS		private key			algorithm=runtime-value;related_material=private-key	symbol
+wincrypt.h	CRYPT_PRIVATE_KEY_INFO		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CRYPT_PSOURCE_ALGORITHM	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep	symbol
+wincrypt.h	CRYPT_RC2_CBC_PARAMETERS	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=runtime-value	symbol
+wincrypt.h	CRYPT_RC4_KEY_STATE	RC4	secret key			related_material=secret-key	symbol
+wincrypt.h	CRYPT_RETRIEVE_AUX_INFO		library				symbol
+wincrypt.h	CRYPT_RSAES_OAEP_PARAMETERS	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep;hash=runtime-value	symbol
+wincrypt.h	CRYPT_RSA_SSA_PSS_PARAMETERS	RSASSA-PSS	signature			primitive=signature;padding=pss;hash=runtime-value	symbol
+wincrypt.h	CRYPT_SEQUENCE_OF_ANY		library				symbol
+wincrypt.h	CRYPT_SIGN_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_SMART_CARD_ROOT_INFO		library				symbol
+wincrypt.h	CRYPT_SMIME_CAPABILITIES		library				symbol
+wincrypt.h	CRYPT_SMIME_CAPABILITY		library				symbol
+wincrypt.h	CRYPT_TIMESTAMP_ACCURACY	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIMESTAMP_CONTEXT	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIMESTAMP_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIMESTAMP_PARA	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIMESTAMP_REQUEST	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIMESTAMP_RESPONSE	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_TIME_STAMP_REQUEST_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CRYPT_URL_ARRAY		library				symbol
+wincrypt.h	CRYPT_URL_INFO		library				symbol
+wincrypt.h	CRYPT_VERIFY_CERT_SIGN_STRONG_PROPERTIES_INFO		certificate			algorithm=runtime-value	symbol
+wincrypt.h	CRYPT_VERIFY_CERT_SIGN_WEAK_HASH_INFO		certificate			algorithm=runtime-value	symbol
+wincrypt.h	CRYPT_VERIFY_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CRYPT_X942_OTHER_INFO	X9.42-KDF	KDF			primitive=kdf	symbol
+wincrypt.h	CTL_ANY_SUBJECT_INFO		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_CONTEXT		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_ENTRY		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_FIND_SUBJECT_PARA		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_FIND_USAGE_PARA		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_INFO		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_USAGE		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_USAGE_MATCH		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_VERIFY_USAGE_PARA		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CTL_VERIFY_USAGE_STATUS		certificate			algorithm=runtime-value	prefix:CTL_
+wincrypt.h	CT_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertAddCRLContextToStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertAddCRLLinkToStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertAddCTLContextToStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertAddCTLLinkToStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertAddCertificateContextToStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertAddCertificateLinkToStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertAddEncodedCRLToStore		CRL	parse		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertAddEncodedCTLToStore		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertAddEncodedCertificateToStore		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertAddEncodedCertificateToSystemStore		certificate	parse		algorithm=runtime-value	prefix:CertAddEncodedCertificateToSystem
+wincrypt.h	CertAddEncodedCertificateToSystemStoreA		certificate	parse		algorithm=runtime-value	prefix:CertAddEncodedCertificateToSystem
+wincrypt.h	CertAddEncodedCertificateToSystemStoreW		certificate	parse		algorithm=runtime-value	prefix:CertAddEncodedCertificateToSystem
+wincrypt.h	CertAddEnhancedKeyUsageIdentifier		library				symbol
+wincrypt.h	CertAddRefServerOcspResponse		library				symbol
+wincrypt.h	CertAddRefServerOcspResponseContext		library				symbol
+wincrypt.h	CertAddSerializedElementToStore		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertAddStoreToCollection		certificate			algorithm=runtime-value	default
+wincrypt.h	CertAlgIdToOID		library				symbol
+wincrypt.h	CertCloseServerOcspResponse		library				symbol
+wincrypt.h	CertCloseStore		library				symbol
+wincrypt.h	CertCompareCertificate		certificate	compare		algorithm=runtime-value	symbol
+wincrypt.h	CertCompareCertificateName		library				symbol
+wincrypt.h	CertCompareIntegerBlob		library				symbol
+wincrypt.h	CertComparePublicKeyInfo		public key	compare		algorithm=runtime-value;related_material=public-key	symbol
+wincrypt.h	CertControlStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertCreateCRLContext		CRL	parse		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertCreateCTLContext		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertCreateCTLEntryFromCertificateContextProperties		certificate			algorithm=runtime-value	default
+wincrypt.h	CertCreateCertificateChainEngine		certificate			algorithm=runtime-value	default
+wincrypt.h	CertCreateCertificateContext		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertCreateContext		certificate	parse		algorithm=runtime-value	symbol
+wincrypt.h	CertCreateSelfSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CertDeleteCRLFromStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertDeleteCTLFromStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertDeleteCertificateFromStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertDuplicateCRLContext		library				prefix:CertDuplicate
+wincrypt.h	CertDuplicateCTLContext		library				prefix:CertDuplicate
+wincrypt.h	CertDuplicateCertificateChain		library				prefix:CertDuplicate
+wincrypt.h	CertDuplicateCertificateContext		library				prefix:CertDuplicate
+wincrypt.h	CertDuplicateStore		library				prefix:CertDuplicate
+wincrypt.h	CertEnumCRLContextProperties		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertEnumCRLsInStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertEnumCTLContextProperties		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumCTLsInStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumCertificateContextProperties		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumCertificatesInStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumPhysicalStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumSubjectInSortedCTL		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumSystemStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertEnumSystemStoreLocation		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFindAttribute		library				symbol
+wincrypt.h	CertFindCRLInStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertFindCTLInStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFindCertificateInCRL		CRL	validate		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertFindCertificateInStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFindChainInStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFindExtension		library				symbol
+wincrypt.h	CertFindRDNAttr		library				symbol
+wincrypt.h	CertFindSubjectInCTL		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFindSubjectInSortedCTL		certificate			algorithm=runtime-value	default
+wincrypt.h	CertFreeCRLContext		library				prefix:CertFree
+wincrypt.h	CertFreeCTLContext		library				prefix:CertFree
+wincrypt.h	CertFreeCertificateChain		library				prefix:CertFree
+wincrypt.h	CertFreeCertificateChainEngine		library				prefix:CertFree
+wincrypt.h	CertFreeCertificateChainList		library				prefix:CertFree
+wincrypt.h	CertFreeCertificateContext		library				prefix:CertFree
+wincrypt.h	CertFreeServerOcspResponseContext		library				prefix:CertFree
+wincrypt.h	CertGetCRLContextProperty		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertGetCRLFromStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertGetCTLContextProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertGetCertificateChain		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertGetCertificateContextProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertGetEnhancedKeyUsage		library				symbol
+wincrypt.h	CertGetIntendedKeyUsage		library				symbol
+wincrypt.h	CertGetIssuerCertificateFromStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertGetNameString		library				prefix:CertGetName
+wincrypt.h	CertGetNameStringA		library				prefix:CertGetName
+wincrypt.h	CertGetNameStringW		library				prefix:CertGetName
+wincrypt.h	CertGetPublicKeyLength		public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+wincrypt.h	CertGetServerOcspResponseContext	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	CertGetStoreProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertGetSubjectCertificateFromStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertGetValidUsages		library				symbol
+wincrypt.h	CertIsRDNAttrsInCertificateName		library				symbol
+wincrypt.h	CertIsStrongHashToSign		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CertIsValidCRLForCertificate		CRL	validate		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertIsWeakHash		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CertKeyType		key storage				symbol
+wincrypt.h	CertNameToStr		library				prefix:CertNameTo
+wincrypt.h	CertNameToStrA		library				prefix:CertNameTo
+wincrypt.h	CertNameToStrW		library				prefix:CertNameTo
+wincrypt.h	CertOIDToAlgId		library				symbol
+wincrypt.h	CertOpenServerOcspResponse	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	CertOpenStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertOpenSystemStore		certificate			algorithm=runtime-value	prefix:CertOpenSystem
+wincrypt.h	CertOpenSystemStoreA		certificate			algorithm=runtime-value	prefix:CertOpenSystem
+wincrypt.h	CertOpenSystemStoreW		certificate			algorithm=runtime-value	prefix:CertOpenSystem
+wincrypt.h	CertRDNValueToStr		library				prefix:CertRDNValueTo
+wincrypt.h	CertRDNValueToStrA		library				prefix:CertRDNValueTo
+wincrypt.h	CertRDNValueToStrW		library				prefix:CertRDNValueTo
+wincrypt.h	CertRegisterPhysicalStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertRegisterSystemStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertRemoveEnhancedKeyUsageIdentifier		library				symbol
+wincrypt.h	CertRemoveStoreFromCollection		certificate			algorithm=runtime-value	default
+wincrypt.h	CertResyncCertificateChainEngine		certificate			algorithm=runtime-value	default
+wincrypt.h	CertRetrieveLogoOrBiometricInfo		library				symbol
+wincrypt.h	CertSaveStore		certificate	serialize		algorithm=runtime-value	symbol
+wincrypt.h	CertSelectCertificateChains		certificate			algorithm=runtime-value	default
+wincrypt.h	CertSerializeCRLStoreElement		CRL	serialize		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertSerializeCTLStoreElement		certificate	serialize		algorithm=runtime-value	symbol
+wincrypt.h	CertSerializeCertificateStoreElement		certificate	serialize		algorithm=runtime-value	symbol
+wincrypt.h	CertSetCRLContextProperty		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertSetCTLContextProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertSetCertificateContextPropertiesFromCTLEntry		certificate			algorithm=runtime-value	default
+wincrypt.h	CertSetCertificateContextProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertSetEnhancedKeyUsage		library				symbol
+wincrypt.h	CertSetStoreProperty		certificate			algorithm=runtime-value	default
+wincrypt.h	CertStrToName		library				prefix:CertStrTo
+wincrypt.h	CertStrToNameA		library				prefix:CertStrTo
+wincrypt.h	CertStrToNameW		library				prefix:CertStrTo
+wincrypt.h	CertUnregisterPhysicalStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertUnregisterSystemStore		certificate			algorithm=runtime-value	default
+wincrypt.h	CertVerifyCRLRevocation		CRL	validate		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertVerifyCRLTimeValidity		CRL	validate		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	CertVerifyCTLUsage		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertVerifyCertificateChainPolicy		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertVerifyRevocation		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertVerifySubjectCertificateContext		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertVerifyTimeValidity		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CertVerifyValidityNesting		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	CryptAcquireCertificatePrivateKey		private key			algorithm=runtime-value;related_material=private-key	symbol
+wincrypt.h	CryptAcquireContext		key storage				symbol
+wincrypt.h	CryptAcquireContextA		key storage				symbol
+wincrypt.h	CryptAcquireContextW		key storage				symbol
+wincrypt.h	CryptBinaryToString		library				symbol
+wincrypt.h	CryptBinaryToStringA		library				symbol
+wincrypt.h	CryptBinaryToStringW		library				symbol
+wincrypt.h	CryptCancelAsyncRetrieval		library				symbol
+wincrypt.h	CryptCloseAsyncHandle		library				symbol
+wincrypt.h	CryptContextAddRef		library				symbol
+wincrypt.h	CryptCreateAsyncHandle		library				symbol
+wincrypt.h	CryptCreateHash			hash		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;hash=selected-by-argument:2	symbol
+wincrypt.h	CryptCreateKeyIdentifierFromCSP	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	CryptDecodeMessage	CMS	protocol	parse		protocol=cms	symbol
+wincrypt.h	CryptDecodeObject		library				symbol
+wincrypt.h	CryptDecodeObjectEx		library				symbol
+wincrypt.h	CryptDecrypt			decrypt		primitive=block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:4	symbol
+wincrypt.h	CryptDecryptAndVerifyMessageSignature	CMS	protocol	decrypt or verify		protocol=cms	symbol
+wincrypt.h	CryptDecryptMessage	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptDeriveKey	CAPI-KDF	KDF	derive-key		primitive=kdf;hash=set-elsewhere	symbol
+wincrypt.h	CryptDeriveKey			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
+wincrypt.h	CryptDestroyHash		library				symbol
+wincrypt.h	CryptDestroyKey		library				symbol
+wincrypt.h	CryptDuplicateHash		library				symbol
+wincrypt.h	CryptDuplicateKey		library				symbol
+wincrypt.h	CryptEncodeObject		library				symbol
+wincrypt.h	CryptEncodeObjectEx		library				symbol
+wincrypt.h	CryptEncrypt			encrypt		primitive=block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:4	symbol
+wincrypt.h	CryptEncryptMessage	CMS	protocol	encrypt		protocol=cms	symbol
+wincrypt.h	CryptEnumKeyIdentifierProperties		library				symbol
+wincrypt.h	CryptEnumOIDFunction		library				symbol
+wincrypt.h	CryptEnumOIDInfo		library				symbol
+wincrypt.h	CryptEnumProviderTypes		library				symbol
+wincrypt.h	CryptEnumProviderTypesA		library				symbol
+wincrypt.h	CryptEnumProviderTypesW		library				symbol
+wincrypt.h	CryptEnumProviders		library				symbol
+wincrypt.h	CryptEnumProvidersA		library				symbol
+wincrypt.h	CryptEnumProvidersW		library				symbol
+wincrypt.h	CryptExportKey		key	serialize		algorithm=set-elsewhere;related_material=key	symbol
+wincrypt.h	CryptExportPKCS8		private key	serialize		algorithm=set-elsewhere;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CryptExportPKCS8Ex		private key	serialize		algorithm=set-elsewhere;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CryptExportPublicKeyInfo		public key	serialize		algorithm=set-elsewhere;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptExportPublicKeyInfoEx		public key	serialize		algorithm=set-elsewhere;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptExportPublicKeyInfoFromBCryptKeyHandle		public key	serialize		algorithm=set-elsewhere;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptFindCertificateKeyProvInfo		key storage				symbol
+wincrypt.h	CryptFindLocalizedName		library				symbol
+wincrypt.h	CryptFindOIDInfo		library				symbol
+wincrypt.h	CryptFlushTimeValidObject		library				symbol
+wincrypt.h	CryptFormatObject		library				symbol
+wincrypt.h	CryptFreeOIDFunctionAddress		library				symbol
+wincrypt.h	CryptGenKey			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
+wincrypt.h	CryptGenRandom		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+wincrypt.h	CryptGetAsyncParam		library				symbol
+wincrypt.h	CryptGetDefaultOIDDllList		library				symbol
+wincrypt.h	CryptGetDefaultOIDFunctionAddress		library				symbol
+wincrypt.h	CryptGetDefaultProvider		library				symbol
+wincrypt.h	CryptGetDefaultProviderA		library				symbol
+wincrypt.h	CryptGetDefaultProviderW		library				symbol
+wincrypt.h	CryptGetHashParam			hash		primitive=hash,mac;algorithm=set-elsewhere	symbol
+wincrypt.h	CryptGetKeyIdentifierProperty		library				symbol
+wincrypt.h	CryptGetKeyParam		key	inspect		algorithm=set-elsewhere;related_material=key	symbol
+wincrypt.h	CryptGetMessageCertificates		certificate			algorithm=runtime-value	symbol
+wincrypt.h	CryptGetMessageSignerCount	CMS	protocol	inspect		protocol=cms	symbol
+wincrypt.h	CryptGetOIDFunctionAddress		library				symbol
+wincrypt.h	CryptGetOIDFunctionValue		library				symbol
+wincrypt.h	CryptGetObjectUrl		library				symbol
+wincrypt.h	CryptGetProvParam		key storage	inspect			symbol
+wincrypt.h	CryptGetTimeValidObject		library				symbol
+wincrypt.h	CryptGetUserKey		key pair			algorithm=set-elsewhere;related_material=key-pair	symbol
+wincrypt.h	CryptHashCertificate		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CryptHashCertificate2		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+wincrypt.h	CryptHashData			hash		primitive=hash,mac;algorithm=set-elsewhere	symbol
+wincrypt.h	CryptHashMessage	CMS	protocol	hash		protocol=cms	symbol
+wincrypt.h	CryptHashPublicKeyInfo		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CryptHashSessionKey			hash		primitive=hash,mac;algorithm=set-elsewhere	symbol
+wincrypt.h	CryptHashToBeSigned		hash	hash		primitive=hash;algorithm=runtime-value	symbol
+wincrypt.h	CryptImportKey		key	parse		algorithm=runtime-value;related_material=key	symbol
+wincrypt.h	CryptImportPKCS8		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	CryptImportPublicKeyInfo		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptImportPublicKeyInfoEx		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptImportPublicKeyInfoEx2		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+wincrypt.h	CryptInitOIDFunctionSet		library				symbol
+wincrypt.h	CryptInstallCancelRetrieval		library				symbol
+wincrypt.h	CryptInstallDefaultContext		library				symbol
+wincrypt.h	CryptInstallOIDFunctionAddress		library				symbol
+wincrypt.h	CryptMemAlloc		library				symbol
+wincrypt.h	CryptMemFree		library				symbol
+wincrypt.h	CryptMemRealloc		library				symbol
+wincrypt.h	CryptMsgCalculateEncodedLength	CMS	protocol	inspect		protocol=cms	symbol
+wincrypt.h	CryptMsgClose		library				symbol
+wincrypt.h	CryptMsgControl	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CryptMsgCountersign	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptMsgCountersignEncoded	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptMsgDuplicate		library				symbol
+wincrypt.h	CryptMsgEncodeAndSignCTL	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptMsgGetAndVerifySigner	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptMsgGetParam	CMS	protocol	inspect		protocol=cms	symbol
+wincrypt.h	CryptMsgOpenToDecode	CMS	protocol	parse		protocol=cms	symbol
+wincrypt.h	CryptMsgOpenToEncode	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CryptMsgSignCTL	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptMsgUpdate	CMS	protocol			protocol=cms	symbol
+wincrypt.h	CryptMsgVerifyCountersignatureEncoded	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptMsgVerifyCountersignatureEncodedEx	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptQueryObject		library				symbol
+wincrypt.h	CryptRegisterDefaultOIDFunction		library				symbol
+wincrypt.h	CryptRegisterOIDFunction		library				symbol
+wincrypt.h	CryptRegisterOIDInfo		library				symbol
+wincrypt.h	CryptReleaseContext		library				symbol
+wincrypt.h	CryptRetrieveObjectByUrl		library				symbol
+wincrypt.h	CryptRetrieveObjectByUrlA		library				symbol
+wincrypt.h	CryptRetrieveObjectByUrlW		library				symbol
+wincrypt.h	CryptRetrieveTimeStamp	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptSetAsyncParam		library				symbol
+wincrypt.h	CryptSetHashParam			configure		primitive=hash,mac;algorithm=set-elsewhere	symbol
+wincrypt.h	CryptSetKeyIdentifierProperty		library				symbol
+wincrypt.h	CryptSetKeyParam		key	configure		algorithm=set-elsewhere;related_material=key	symbol
+wincrypt.h	CryptSetOIDFunctionValue		library				symbol
+wincrypt.h	CryptSetProvParam		key storage	configure			symbol
+wincrypt.h	CryptSetProvider		library				symbol
+wincrypt.h	CryptSetProviderA		library				symbol
+wincrypt.h	CryptSetProviderEx		library				symbol
+wincrypt.h	CryptSetProviderExA		library				symbol
+wincrypt.h	CryptSetProviderExW		library				symbol
+wincrypt.h	CryptSetProviderW		library				symbol
+wincrypt.h	CryptSignAndEncodeCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignAndEncryptMessage	CMS	protocol	encrypt or sign		protocol=cms	symbol
+wincrypt.h	CryptSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignHash		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptSignHashA		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptSignHashW		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptSignMessage	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptSignMessageWithKey	CMS	protocol	sign		protocol=cms	symbol
+wincrypt.h	CryptStringToBinary		library				symbol
+wincrypt.h	CryptStringToBinaryA		library				symbol
+wincrypt.h	CryptStringToBinaryW		library				symbol
+wincrypt.h	CryptUninstallCancelRetrieval		library				symbol
+wincrypt.h	CryptUninstallDefaultContext		library				symbol
+wincrypt.h	CryptUnregisterDefaultOIDFunction		library				symbol
+wincrypt.h	CryptUnregisterOIDFunction		library				symbol
+wincrypt.h	CryptUnregisterOIDInfo		library				symbol
+wincrypt.h	CryptVerifyCertificateSignature		certificate	verify		algorithm=runtime-value	symbol
+wincrypt.h	CryptVerifyCertificateSignatureEx		certificate	verify		algorithm=runtime-value	symbol
+wincrypt.h	CryptVerifyDetachedMessageHash	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptVerifyDetachedMessageSignature	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptVerifyMessageHash	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptVerifyMessageSignature	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptVerifyMessageSignatureWithKey	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptVerifySignature		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptVerifySignatureA		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptVerifySignatureW		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
+wincrypt.h	CryptVerifyTimeStampSignature	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	DHPRIVKEY_VER3	FFDH	private key			group=runtime-value;related_material=private-key	symbol
+wincrypt.h	DHPUBKEY	FFDH	public key			group=runtime-value;related_material=public-key	symbol
+wincrypt.h	DHPUBKEY_VER3	FFDH	public key			group=runtime-value;related_material=public-key	symbol
+wincrypt.h	DSSPRIVKEY_VER3	DSA	private key			key_bits=runtime-value;related_material=private-key	symbol
+wincrypt.h	DSSPUBKEY	DSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+wincrypt.h	DSSPUBKEY_VER3	DSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+wincrypt.h	DSSSEED	DSA	seed			related_material=seed	symbol
+wincrypt.h	EV_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	EV_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	FindCertsByIssuer		certificate			algorithm=runtime-value	default
+wincrypt.h	GET_ALG_CLASS		library				prefix:GET_
+wincrypt.h	GET_ALG_SID		library				prefix:GET_
+wincrypt.h	GET_ALG_TYPE		library				prefix:GET_
+wincrypt.h	GET_CERT_ALT_NAME_ENTRY_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CERT_ALT_NAME_VALUE_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CERT_ENCODING_TYPE		library				prefix:GET_
+wincrypt.h	GET_CERT_UNICODE_ATTR_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CERT_UNICODE_RDN_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CERT_UNICODE_VALUE_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CMSG_ENCODING_TYPE		library				prefix:GET_
+wincrypt.h	GET_CRL_DIST_POINT_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GET_CROSS_CERT_DIST_POINT_ERR_INDEX		library				prefix:GET_
+wincrypt.h	GetEncSChannel		library				symbol
+wincrypt.h	HCERTCHAINENGINE		certificate			algorithm=runtime-value	default
+wincrypt.h	HCERTSTORE		certificate			algorithm=runtime-value	default
+wincrypt.h	HCERTSTOREPROV		library				symbol
+wincrypt.h	HCERT_SERVER_OCSP_RESPONSE	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	HCRYPTASYNC		library				symbol
+wincrypt.h	HCRYPTDEFAULTCONTEXT		library				symbol
+wincrypt.h	HCRYPTHASH					primitive=hash,mac;algorithm=set-elsewhere	symbol
+wincrypt.h	HCRYPTKEY		key			algorithm=set-elsewhere;related_material=key	symbol
+wincrypt.h	HCRYPTMSG	CMS	protocol			protocol=cms	symbol
+wincrypt.h	HCRYPTOIDFUNCADDR		library				symbol
+wincrypt.h	HCRYPTOIDFUNCSET		library				symbol
+wincrypt.h	HCRYPTPROV		key storage				symbol
+wincrypt.h	HCRYPTPROV_LEGACY		key storage				symbol
+wincrypt.h	HCRYPTPROV_OR_NCRYPT_KEY_HANDLE		key storage				symbol
+wincrypt.h	HMAC_INFO	HMAC	MAC			primitive=mac;hash=runtime-value	symbol
+wincrypt.h	HTTPSPolicyCallbackData		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	HTTPSPolicyCallbackData	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	IS_CERT_EXCLUDED_SUBTREE		library				prefix:IS_
+wincrypt.h	IS_CERT_HASH_PROP_ID		library				prefix:IS_
+wincrypt.h	IS_CERT_RDN_CHAR_STRING		library				prefix:IS_
+wincrypt.h	IS_CHAIN_HASH_PROP_ID		library				prefix:IS_
+wincrypt.h	IS_CRL_DIST_POINT_ERR_CRL_ISSUER		library				prefix:IS_
+wincrypt.h	IS_PUBKEY_HASH_PROP_ID		library				prefix:IS_
+wincrypt.h	IS_SPECIAL_OID_INFO_ALGID		library				prefix:IS_
+wincrypt.h	IS_STRONG_SIGN_PROP_ID		library				prefix:IS_
+wincrypt.h	KEAPUBKEY	KEA	public key		80	related_material=public-key	symbol
+wincrypt.h	KEY_TYPE_SUBTYPE		library				symbol
+wincrypt.h	MS_DEF_DH_SCHANNEL_PROV		library				symbol
+wincrypt.h	MS_DEF_DH_SCHANNEL_PROV_A		library				symbol
+wincrypt.h	MS_DEF_DH_SCHANNEL_PROV_W		library				symbol
+wincrypt.h	MS_DEF_DSS_DH_PROV		library				symbol
+wincrypt.h	MS_DEF_DSS_DH_PROV_A		library				symbol
+wincrypt.h	MS_DEF_DSS_DH_PROV_W		library				symbol
+wincrypt.h	MS_DEF_DSS_PROV		library				symbol
+wincrypt.h	MS_DEF_DSS_PROV_A		library				symbol
+wincrypt.h	MS_DEF_DSS_PROV_W		library				symbol
+wincrypt.h	MS_DEF_PROV		library				symbol
+wincrypt.h	MS_DEF_PROV_A		library				symbol
+wincrypt.h	MS_DEF_PROV_W		library				symbol
+wincrypt.h	MS_DEF_RSA_SCHANNEL_PROV		library				symbol
+wincrypt.h	MS_DEF_RSA_SCHANNEL_PROV_A		library				symbol
+wincrypt.h	MS_DEF_RSA_SCHANNEL_PROV_W		library				symbol
+wincrypt.h	MS_DEF_RSA_SIG_PROV		library				symbol
+wincrypt.h	MS_DEF_RSA_SIG_PROV_A		library				symbol
+wincrypt.h	MS_DEF_RSA_SIG_PROV_W		library				symbol
+wincrypt.h	MS_ENHANCED_PROV		library				prefix:MS_ENHANCED_
+wincrypt.h	MS_ENHANCED_PROV_A		library				prefix:MS_ENHANCED_
+wincrypt.h	MS_ENHANCED_PROV_W		library				prefix:MS_ENHANCED_
+wincrypt.h	MS_ENH_DSS_DH_PROV		library				symbol
+wincrypt.h	MS_ENH_DSS_DH_PROV_A		library				symbol
+wincrypt.h	MS_ENH_DSS_DH_PROV_W		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV_A		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV_W		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV_XP		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV_XP_A		library				symbol
+wincrypt.h	MS_ENH_RSA_AES_PROV_XP_W		library				symbol
+wincrypt.h	MS_SCARD_PROV		library				prefix:MS_SCARD_
+wincrypt.h	MS_SCARD_PROV_A		library				prefix:MS_SCARD_
+wincrypt.h	MS_SCARD_PROV_W		library				prefix:MS_SCARD_
+wincrypt.h	MS_STRONG_PROV		library				prefix:MS_STRONG_
+wincrypt.h	MS_STRONG_PROV_A		library				prefix:MS_STRONG_
+wincrypt.h	MS_STRONG_PROV_W		library				prefix:MS_STRONG_
+wincrypt.h	OCSP_BASIC_RESPONSE_ENTRY	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_BASIC_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_BASIC_REVOKED_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_BASIC_SIGNED_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_CERT_ID	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_REQUEST_ENTRY	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_REQUEST_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_SIGNATURE_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	OCSP_SIGNED_REQUEST_INFO	OCSP	protocol			protocol=ocsp	prefix:OCSP_
+wincrypt.h	PAUTHENTICODE_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	prefix:PAUTHENTICODE_
+wincrypt.h	PAUTHENTICODE_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	prefix:PAUTHENTICODE_
+wincrypt.h	PAUTHENTICODE_TS_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	prefix:PAUTHENTICODE_
+wincrypt.h	PCCERT_CHAIN_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_CHAIN_ELEMENT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_CRL_CONTEXT_PAIR		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_ENHKEY_USAGE		library				symbol
+wincrypt.h	PCCERT_EXTENSION		library				symbol
+wincrypt.h	PCCERT_SELECT_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_SELECT_CRITERIA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_SERVER_OCSP_RESPONSE_CONTEXT	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	PCCERT_SIMPLE_CHAIN		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_STORE_PROV_FIND_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCERT_STRONG_SIGN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCRL_CONTEXT		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCCRYPT_OID_INFO		library				symbol
+wincrypt.h	PCCTL_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCCTL_USAGE		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_ACCESS_DESCRIPTION		library				symbol
+wincrypt.h	PCERT_ALT_NAME_ENTRY		library				symbol
+wincrypt.h	PCERT_ALT_NAME_INFO		library				symbol
+wincrypt.h	PCERT_AUTHORITY_INFO_ACCESS		library				prefix:PCERT_AUTHORITY_
+wincrypt.h	PCERT_AUTHORITY_KEY_ID2_INFO		library				prefix:PCERT_AUTHORITY_
+wincrypt.h	PCERT_AUTHORITY_KEY_ID_INFO		library				prefix:PCERT_AUTHORITY_
+wincrypt.h	PCERT_BASIC_CONSTRAINTS2_INFO		library				symbol
+wincrypt.h	PCERT_BASIC_CONSTRAINTS_INFO		library				symbol
+wincrypt.h	PCERT_BIOMETRIC_DATA		library				symbol
+wincrypt.h	PCERT_BIOMETRIC_EXT_INFO		library				symbol
+wincrypt.h	PCERT_CHAIN		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_ELEMENT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_ENGINE_CONFIG		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_FIND_BY_ISSUER_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_FIND_ISSUER_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PCERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PCERT_CONTEXT		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CREATE_CONTEXT_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_CRL_CONTEXT_PAIR		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_DH_PARAMETERS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	PCERT_DSS_PARAMETERS	DSA	domain parameters			key_bits=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	PCERT_ECC_SIGNATURE	ECDSA	signature value			related_material=signature	symbol
+wincrypt.h	PCERT_ENHKEY_USAGE		library				symbol
+wincrypt.h	PCERT_EXTENSION		library				symbol
+wincrypt.h	PCERT_EXTENSIONS		library				symbol
+wincrypt.h	PCERT_GENERAL_SUBTREE		library				symbol
+wincrypt.h	PCERT_HASHED_URL		library				symbol
+wincrypt.h	PCERT_ID		library				symbol
+wincrypt.h	PCERT_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_ISSUER_SERIAL_NUMBER		library				symbol
+wincrypt.h	PCERT_KEYGEN_REQUEST_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
+wincrypt.h	PCERT_KEY_ATTRIBUTES_INFO		library				symbol
+wincrypt.h	PCERT_KEY_CONTEXT		key storage				symbol
+wincrypt.h	PCERT_KEY_USAGE_RESTRICTION_INFO		library				symbol
+wincrypt.h	PCERT_LDAP_STORE_OPENED_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_LOGOTYPE_AUDIO		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_AUDIO_INFO		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_DATA		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_DETAILS		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_EXT_INFO		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_IMAGE		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_IMAGE_INFO		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_INFO		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_LOGOTYPE_REFERENCE		library				prefix:PCERT_LOGOTYPE_
+wincrypt.h	PCERT_NAME_CONSTRAINTS_INFO		library				prefix:PCERT_NAME_
+wincrypt.h	PCERT_NAME_INFO		library				prefix:PCERT_NAME_
+wincrypt.h	PCERT_NAME_VALUE		library				prefix:PCERT_NAME_
+wincrypt.h	PCERT_OR_CRL_BLOB		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_OR_CRL_BUNDLE		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_OTHER_LOGOTYPE_INFO		library				symbol
+wincrypt.h	PCERT_OTHER_NAME		library				symbol
+wincrypt.h	PCERT_PAIR		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_PHYSICAL_STORE_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_POLICIES_INFO		library				symbol
+wincrypt.h	PCERT_POLICY95_QUALIFIER1		library				symbol
+wincrypt.h	PCERT_POLICY_CONSTRAINTS_INFO		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_ID		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_INFO		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_MAPPING		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_MAPPINGS_INFO		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_QUALIFIER_INFO		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_QUALIFIER_NOTICE_REFERENCE		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_POLICY_QUALIFIER_USER_NOTICE		library				prefix:PCERT_POLICY_
+wincrypt.h	PCERT_PRIVATE_KEY_VALIDITY		library				symbol
+wincrypt.h	PCERT_PUBLIC_KEY_INFO		public key			algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+wincrypt.h	PCERT_QC_STATEMENT		library				symbol
+wincrypt.h	PCERT_QC_STATEMENTS_EXT_INFO		library				symbol
+wincrypt.h	PCERT_RDN		library				symbol
+wincrypt.h	PCERT_RDN_ATTR		library				symbol
+wincrypt.h	PCERT_REGISTRY_STORE_CLIENT_GPT_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_REGISTRY_STORE_ROAMING_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_REQUEST_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
+wincrypt.h	PCERT_REVOCATION_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_REVOCATION_CRL_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCERT_REVOCATION_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_REVOCATION_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_REVOCATION_STATUS		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SELECT_CHAIN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SELECT_CRITERIA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SERVER_OCSP_RESPONSE_CONTEXT	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	PCERT_SERVER_OCSP_RESPONSE_OPEN_PARA	OCSP	protocol			protocol=ocsp	symbol
+wincrypt.h	PCERT_SIGNED_CONTENT_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SIMPLE_CHAIN		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_STORE_PROV_FIND_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_STORE_PROV_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_STRONG_SIGN_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_STRONG_SIGN_SERIALIZED_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SUBJECT_INFO_ACCESS		library				symbol
+wincrypt.h	PCERT_SUPPORTED_ALGORITHM_INFO		library				symbol
+wincrypt.h	PCERT_SYSTEM_STORE_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_SYSTEM_STORE_RELOCATE_PARA		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_TEMPLATE_EXT		library				symbol
+wincrypt.h	PCERT_TPM_SPECIFICATION_INFO		library				symbol
+wincrypt.h	PCERT_TRUST_LIST_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_TRUST_STATUS		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_USAGE_MATCH		certificate			algorithm=runtime-value	default
+wincrypt.h	PCERT_X942_DH_PARAMETERS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	PCERT_X942_DH_VALIDATION_PARAMS	FFDH	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
+wincrypt.h	PCMC_ADD_ATTRIBUTES_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_ADD_EXTENSIONS_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_DATA_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_PEND_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_RESPONSE_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_STATUS_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_TAGGED_ATTRIBUTE		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_TAGGED_CERT_REQUEST		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_TAGGED_CONTENT_INFO		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_TAGGED_OTHER_MSG		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMC_TAGGED_REQUEST		CSR			algorithm=runtime-value;related_material=certificate-signing-request	prefix:PCMC_
+wincrypt.h	PCMSG_ATTR	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_AUTH_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_CMS_RECIPIENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_CMS_SIGNER_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_CNG_CONTENT_DECRYPT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_CONTENT_ENCRYPT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_CTRL_ADD_SIGNER_UNAUTH_ATTR_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_DECRYPT_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_DEL_SIGNER_UNAUTH_ATTR_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_KEM_DECRYPT_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_KEY_AGREE_DECRYPT_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_KEY_TRANS_DECRYPT_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_MAIL_LIST_DECRYPT_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_CTRL_VERIFY_SIGNATURE_EX_PARA	CMS	protocol			protocol=cms	prefix:PCMSG_CTRL_
+wincrypt.h	PCMSG_ENCRYPTED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_HASHED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_KEM_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_KEM_RECIPIENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_KEY_AGREE_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_AGREE_
+wincrypt.h	PCMSG_KEY_AGREE_KEY_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_AGREE_
+wincrypt.h	PCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_AGREE_
+wincrypt.h	PCMSG_KEY_AGREE_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_AGREE_
+wincrypt.h	PCMSG_KEY_TRANS_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_TRANS_
+wincrypt.h	PCMSG_KEY_TRANS_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_TRANS_
+wincrypt.h	PCMSG_KEY_TRANS_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_KEY_TRANS_
+wincrypt.h	PCMSG_MAIL_LIST_ENCRYPT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_MAIL_LIST_
+wincrypt.h	PCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_MAIL_LIST_
+wincrypt.h	PCMSG_MAIL_LIST_RECIPIENT_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_MAIL_LIST_
+wincrypt.h	PCMSG_RC2_AUX_INFO	RC2	block cipher	configure		primitive=block-cipher;key_bits=runtime-value	symbol
+wincrypt.h	PCMSG_RC4_AUX_INFO	RC4	stream cipher	configure		primitive=stream-cipher;key_bits=runtime-value	symbol
+wincrypt.h	PCMSG_RECIPIENT_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_RECIPIENT_
+wincrypt.h	PCMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_RECIPIENT_
+wincrypt.h	PCMSG_RECIPIENT_ENCRYPTED_KEY_INFO	CMS	protocol			protocol=cms	prefix:PCMSG_RECIPIENT_
+wincrypt.h	PCMSG_SIGNED_AND_ENVELOPED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_SIGNED_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_SIGNER_ENCODE_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_SIGNER_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_SP3_COMPATIBLE_AUX_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMSG_STREAM_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCMS_DH_KEY_INFO	FFDH	key agreement			primitive=key-agreement	symbol
+wincrypt.h	PCMS_KEY_INFO		secret key			algorithm=runtime-value;related_material=secret-key	symbol
+wincrypt.h	PCPS_URLS		library				symbol
+wincrypt.h	PCRL_CONTEXT		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCRL_DIST_POINT		library				prefix:PCRL_DIST_
+wincrypt.h	PCRL_DIST_POINTS_INFO		library				prefix:PCRL_DIST_
+wincrypt.h	PCRL_DIST_POINT_NAME		library				prefix:PCRL_DIST_
+wincrypt.h	PCRL_ENTRY		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCRL_FIND_ISSUED_FOR_PARA		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCRL_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCRL_ISSUING_DIST_POINT		library				symbol
+wincrypt.h	PCRL_REVOCATION_INFO		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+wincrypt.h	PCROSS_CERT_DIST_POINTS_INFO		library				symbol
+wincrypt.h	PCRYPTNET_URL_CACHE_FLUSH_INFO		library				prefix:PCRYPTNET_URL_CACHE_
+wincrypt.h	PCRYPTNET_URL_CACHE_PRE_FETCH_INFO		library				prefix:PCRYPTNET_URL_CACHE_
+wincrypt.h	PCRYPTNET_URL_CACHE_RESPONSE_INFO		library				prefix:PCRYPTNET_URL_CACHE_
+wincrypt.h	PCRYPT_3DES_KEY_STATE	3DES	secret key			related_material=secret-key	symbol
+wincrypt.h	PCRYPT_AES_128_KEY_STATE	AES-128	secret key		128	related_material=secret-key	symbol
+wincrypt.h	PCRYPT_AES_256_KEY_STATE	AES-256	secret key		256	related_material=secret-key	symbol
+wincrypt.h	PCRYPT_ALGORITHM_IDENTIFIER					primitive=runtime-value;algorithm=runtime-value	symbol
+wincrypt.h	PCRYPT_ASYNC_RETRIEVAL_COMPLETION		library				symbol
+wincrypt.h	PCRYPT_ATTRIBUTE		library				symbol
+wincrypt.h	PCRYPT_ATTRIBUTES		library				symbol
+wincrypt.h	PCRYPT_ATTRIBUTE_TYPE_VALUE		library				symbol
+wincrypt.h	PCRYPT_BIT_BLOB		library				symbol
+wincrypt.h	PCRYPT_BLOB_ARRAY		library				symbol
+wincrypt.h	PCRYPT_CONTENT_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCRYPT_CONTENT_INFO_SEQUENCE_OF_ANY	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCRYPT_CREDENTIALS		library				symbol
+wincrypt.h	PCRYPT_CSP_PROVIDER		library				symbol
+wincrypt.h	PCRYPT_DECODE_PARA		library				symbol
+wincrypt.h	PCRYPT_DECRYPT_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_DECRYPT_PRIVATE_KEY_FUNC		library				symbol
+wincrypt.h	PCRYPT_DEFAULT_CONTEXT_MULTI_OID_PARA		library				symbol
+wincrypt.h	PCRYPT_DES_KEY_STATE	DES	secret key		56	related_material=secret-key	symbol
+wincrypt.h	PCRYPT_ECC_CMS_SHARED_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCRYPT_ECC_PRIVATE_KEY_INFO	EC	private key			curve=runtime-value;related_material=private-key;material_format=sec1	symbol
+wincrypt.h	PCRYPT_ENCODE_PARA		library				symbol
+wincrypt.h	PCRYPT_ENCRYPTED_PRIVATE_KEY_INFO		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	PCRYPT_ENCRYPT_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC		library				symbol
+wincrypt.h	PCRYPT_ENROLLMENT_NAME_VALUE_PAIR		library				symbol
+wincrypt.h	PCRYPT_GET_TIME_VALID_OBJECT_EXTRA_INFO		library				symbol
+wincrypt.h	PCRYPT_HASH_INFO		digest			algorithm=runtime-value;related_material=digest	symbol
+wincrypt.h	PCRYPT_HASH_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_KEY_PROV_INFO		key storage				symbol
+wincrypt.h	PCRYPT_KEY_PROV_PARAM		key storage	configure			symbol
+wincrypt.h	PCRYPT_KEY_SIGN_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_KEY_VERIFY_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_MASK_GEN_ALGORITHM	MGF1	KDF			primitive=kdf;hash=runtime-value	symbol
+wincrypt.h	PCRYPT_OBJECT_LOCATOR_PROVIDER_TABLE		library				symbol
+wincrypt.h	PCRYPT_OBJID_TABLE		library				symbol
+wincrypt.h	PCRYPT_OID_FUNC_ENTRY		library				symbol
+wincrypt.h	PCRYPT_OID_INFO		library				symbol
+wincrypt.h	PCRYPT_PASSWORD_CREDENTIALS		password			related_material=password	prefix:PCRYPT_PASSWORD_
+wincrypt.h	PCRYPT_PASSWORD_CREDENTIALSA		password			related_material=password	prefix:PCRYPT_PASSWORD_
+wincrypt.h	PCRYPT_PASSWORD_CREDENTIALSW		password			related_material=password	prefix:PCRYPT_PASSWORD_
+wincrypt.h	PCRYPT_PKCS8_EXPORT_PARAMS		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	PCRYPT_PKCS8_IMPORT_PARAMS		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	PCRYPT_PRIVATE_KEY_BLOB_AND_PARAMS		private key			algorithm=runtime-value;related_material=private-key	symbol
+wincrypt.h	PCRYPT_PRIVATE_KEY_INFO		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
+wincrypt.h	PCRYPT_PSOURCE_ALGORITHM	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep	symbol
+wincrypt.h	PCRYPT_RC2_CBC_PARAMETERS	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=runtime-value	symbol
+wincrypt.h	PCRYPT_RC4_KEY_STATE	RC4	secret key			related_material=secret-key	symbol
+wincrypt.h	PCRYPT_RESOLVE_HCRYPTPROV_FUNC		library				symbol
+wincrypt.h	PCRYPT_RETRIEVE_AUX_INFO		library				symbol
+wincrypt.h	PCRYPT_RSAES_OAEP_PARAMETERS	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep;hash=runtime-value	symbol
+wincrypt.h	PCRYPT_RSA_SSA_PSS_PARAMETERS	RSASSA-PSS	signature			primitive=signature;padding=pss;hash=runtime-value	symbol
+wincrypt.h	PCRYPT_SEQUENCE_OF_ANY		library				symbol
+wincrypt.h	PCRYPT_SIGN_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_SMART_CARD_ROOT_INFO		library				symbol
+wincrypt.h	PCRYPT_SMIME_CAPABILITIES		library				symbol
+wincrypt.h	PCRYPT_SMIME_CAPABILITY		library				symbol
+wincrypt.h	PCRYPT_TIMESTAMP_ACCURACY	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIMESTAMP_CONTEXT	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIMESTAMP_INFO	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIMESTAMP_PARA	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIMESTAMP_REQUEST	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIMESTAMP_RESPONSE	CMS	protocol			protocol=cms	prefix:PCRYPT_TIMESTAMP_
+wincrypt.h	PCRYPT_TIME_STAMP_REQUEST_INFO	CMS	protocol			protocol=cms	symbol
+wincrypt.h	PCRYPT_URL_ARRAY		library				symbol
+wincrypt.h	PCRYPT_URL_INFO		library				symbol
+wincrypt.h	PCRYPT_VERIFY_CERT_SIGN_STRONG_PROPERTIES_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCRYPT_VERIFY_CERT_SIGN_WEAK_HASH_INFO		certificate			algorithm=runtime-value	default
+wincrypt.h	PCRYPT_VERIFY_MESSAGE_PARA	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	PCRYPT_X942_OTHER_INFO	X9.42-KDF	KDF			primitive=kdf	symbol
+wincrypt.h	PCTL_ANY_SUBJECT_INFO		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_CONTEXT		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_ENTRY		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_FIND_SUBJECT_PARA		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_FIND_USAGE_PARA		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_INFO		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_USAGE		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_USAGE_MATCH		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_VERIFY_USAGE_PARA		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCTL_VERIFY_USAGE_STATUS		certificate			algorithm=runtime-value	prefix:PCTL_
+wincrypt.h	PCT_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PEV_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PEV_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PFN_CANCEL_ASYNC_RETRIEVAL_FUNC		library				symbol
+wincrypt.h	PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_CREATE_CONTEXT_SORT_FUNC		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_DLL_OPEN_STORE_PROV_FUNC		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_ENUM_PHYSICAL_STORE		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_ENUM_SYSTEM_STORE		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_ENUM_SYSTEM_STORE_LOCATION		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_IS_WEAK_HASH		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_CLOSE		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_CONTROL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_DELETE_CERT		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_DELETE_CRL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_DELETE_CTL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FIND_CERT		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FIND_CRL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FIND_CTL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FREE_FIND_CERT		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FREE_FIND_CRL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_FREE_FIND_CTL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_GET_CERT_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_GET_CRL_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_GET_CTL_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_READ_CERT		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_READ_CRL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_READ_CTL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_SET_CERT_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_SET_CRL_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_SET_CTL_PROPERTY		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_WRITE_CERT		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_WRITE_CRL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CERT_STORE_PROV_WRITE_CTL		library				prefix:PFN_CERT_
+wincrypt.h	PFN_CMSG_ALLOC		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_CNG_IMPORT_KEY_AGREE		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_CNG_IMPORT_KEY_TRANS		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_EXPORT_ENCRYPT_KEY		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_EXPORT_KEY_AGREE		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_EXPORT_KEY_TRANS		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_EXPORT_MAIL_LIST		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_FREE		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_GEN_ENCRYPT_KEY		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_IMPORT_ENCRYPT_KEY		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_IMPORT_KEY_AGREE		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_IMPORT_KEY_TRANS		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_IMPORT_MAIL_LIST		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CMSG_STREAM_OUTPUT		library				prefix:PFN_CMSG_
+wincrypt.h	PFN_CRYPT_ALLOC		library				symbol
+wincrypt.h	PFN_CRYPT_ASYNC_PARAM_FREE_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_CANCEL_RETRIEVAL		library				symbol
+wincrypt.h	PFN_CRYPT_ENUM_KEYID_PROP		library				symbol
+wincrypt.h	PFN_CRYPT_ENUM_OID_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_ENUM_OID_INFO		library				symbol
+wincrypt.h	PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_FREE		library				symbol
+wincrypt.h	PFN_CRYPT_GET_SIGNER_CERTIFICATE		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE		library				symbol
+wincrypt.h	PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE		library				symbol
+wincrypt.h	PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC		library				symbol
+wincrypt.h	PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC		library				symbol
+wincrypt.h	PFN_EXPORT_PRIV_KEY_FUNC		library				symbol
+wincrypt.h	PFN_FREE_ENCODED_OBJECT_FUNC		library				symbol
+wincrypt.h	PFN_IMPORT_PRIV_KEY_FUNC		library				symbol
+wincrypt.h	PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC		library				symbol
+wincrypt.h	PFXExportCertStore		certificate	serialize		algorithm=runtime-value;material_format=pkcs12	symbol
+wincrypt.h	PFXExportCertStoreEx		certificate	serialize		algorithm=runtime-value;material_format=pkcs12	symbol
+wincrypt.h	PFXImportCertStore		certificate	parse		algorithm=runtime-value;material_format=pkcs12	symbol
+wincrypt.h	PFXIsPFXBlob		certificate	inspect		algorithm=runtime-value;material_format=pkcs12	symbol
+wincrypt.h	PFXVerifyPassword		certificate	inspect		algorithm=runtime-value;material_format=pkcs12	symbol
+wincrypt.h	PHCRYPTASYNC		library				symbol
+wincrypt.h	PHMAC_INFO	HMAC	MAC			primitive=mac;hash=runtime-value	symbol
+wincrypt.h	PHTTPSPolicyCallbackData		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PHTTPSPolicyCallbackData	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PKCS12_PBES2_EXPORT_PARAMS	PBES2	block cipher			primitive=block-cipher	symbol
+wincrypt.h	PKEY_TYPE_SUBTYPE		library				symbol
+wincrypt.h	POCSP_BASIC_RESPONSE_ENTRY	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_BASIC_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_BASIC_REVOKED_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_BASIC_SIGNED_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_CERT_ID	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_REQUEST_ENTRY	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_REQUEST_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_RESPONSE_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_SIGNATURE_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	POCSP_SIGNED_REQUEST_INFO	OCSP	protocol			protocol=ocsp	prefix:POCSP_
+wincrypt.h	PPKCS12_PBES2_EXPORT_PARAMS	PBES2	block cipher			primitive=block-cipher	symbol
+wincrypt.h	PROOT_INFO_LUID		library				symbol
+wincrypt.h	PROV_DH_SCHANNEL		library				symbol
+wincrypt.h	PROV_DSS		library				symbol
+wincrypt.h	PROV_DSS_DH		library				symbol
+wincrypt.h	PROV_EC_ECDSA_FULL		library				symbol
+wincrypt.h	PROV_EC_ECDSA_SIG		library				symbol
+wincrypt.h	PROV_EC_ECNRA_FULL		library				symbol
+wincrypt.h	PROV_EC_ECNRA_SIG		library				symbol
+wincrypt.h	PROV_ENUMALGS		library				symbol
+wincrypt.h	PROV_ENUMALGS_EX		library				symbol
+wincrypt.h	PROV_FORTEZZA		library				symbol
+wincrypt.h	PROV_INTEL_SEC		library				symbol
+wincrypt.h	PROV_MS_EXCHANGE		library				symbol
+wincrypt.h	PROV_REPLACE_OWF		library				symbol
+wincrypt.h	PROV_RNG		library				symbol
+wincrypt.h	PROV_RSA_AES		library				symbol
+wincrypt.h	PROV_RSA_FULL		library				symbol
+wincrypt.h	PROV_RSA_SCHANNEL		library				symbol
+wincrypt.h	PROV_RSA_SIG		library				symbol
+wincrypt.h	PROV_SPYRUS_LYNKS		library				symbol
+wincrypt.h	PROV_SSL		library				symbol
+wincrypt.h	PSCHANNEL_ALG			configure		primitive=runtime-value;algorithm=runtime-value;key_bits=runtime-value	symbol
+wincrypt.h	PSSL_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PSSL_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PSSL_F12_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PSSL_F12_EXTRA_CERT_CHAIN_POLICY_STATUS	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PSSL_HPKP_HEADER_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PSSL_HPKP_HEADER_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	PSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	PUBLICKEYSTRUC		key			algorithm=runtime-value;related_material=key	symbol
+wincrypt.h	RCRYPT_FAILED		library				symbol
+wincrypt.h	RCRYPT_SUCCEEDED		library				symbol
+wincrypt.h	ROOT_INFO_LUID		library				symbol
+wincrypt.h	RSA1024BIT_KEY		library				symbol
+wincrypt.h	RSAPUBKEY	RSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+wincrypt.h	SCHANNEL_ALG			configure		primitive=runtime-value;algorithm=runtime-value;key_bits=runtime-value	symbol
+wincrypt.h	SSL_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	SSL_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	SSL_F12_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	SSL_F12_EXTRA_CERT_CHAIN_POLICY_STATUS	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	SSL_HPKP_HEADER_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	SSL_HPKP_HEADER_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS		certificate	validate		algorithm=runtime-value	symbol
+wincrypt.h	SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+wincrypt.h	TEKPUBKEY	Skipjack	secret key		80	related_material=secret-key	symbol
+wincrypt.h	_CRYPT32WTEXT		library				prefix:_
+wincrypt.h	__CRYPT32WTEXT		library				prefix:_
+wincrypt.h	_szPROP_ID		library				prefix:_
+wincrypt.h	szOID_CERT_PROP_ID		library				symbol
+wincrypt.h	wszOID_CERT_PROP_ID		library				symbol
+schannel.h	SslGenerateKeyPair #4 integer → key_bits		key pair	generate-key		algorithm=library-default;key_bits=selected-by-argument:4;related_material=key-pair	symbol
+wincrypt.h	CertIsStrongHashToSign #2 table cng-hashes		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CertIsWeakHash #2 table cng-hashes		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CryptCreateHash #2 table capi-hash-objects			hash		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;hash=selected-by-argument:2	symbol
+wincrypt.h	CryptDeriveKey #2 table capi-algorithms			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
+wincrypt.h	CryptDeriveKey #4 table capi-key-lengths			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
+wincrypt.h	CryptGenKey #2 table capi-algorithms			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
+wincrypt.h	CryptGenKey #3 table capi-key-lengths			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
+wincrypt.h	CryptHashCertificate #2 table capi-hashes-sha1-default		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CryptHashCertificate2 #1 table cng-hashes		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+wincrypt.h	CryptHashPublicKeyInfo #2 table capi-hashes-md5-default		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_ATTR_CERT	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_CERT	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_CMS_SIGNER_INFO	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_CRL	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_SIGNER	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ADD_SIGNER_UNAUTH_ATTR	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DECRYPT	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DEL_ATTR_CERT	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DEL_CERT	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DEL_CRL	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DEL_SIGNER	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_DEL_SIGNER_UNAUTH_ATTR	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_ENABLE_STRONG_SIGNATURE	CMS	protocol	configure		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_KEM_DECRYPT	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_KEY_AGREE_DECRYPT	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_KEY_TRANS_DECRYPT	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_MAIL_LIST_DECRYPT	CMS	protocol	decrypt		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_HASH	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_SIGNATURE	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_SIGNATURE_EX	CMS	protocol	verify		protocol=cms	symbol
+wincrypt.h	table capi-algorithms: AT_KEYEXCHANGE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: AT_SIGNATURE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_3DES	3DES-3KEY	block cipher	derive-key	112	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_3DES_112	3DES-2KEY	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_AES	AES	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_128	AES-128	block cipher	derive-key	128	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_192	AES-192	block cipher	derive-key	192	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_256	AES-256	block cipher	derive-key	256	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_CYLINK_MEK	DES	block cipher	derive-key	56	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key	56	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_DESX	DESX	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_DH_EPHEM	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_DH_SF	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_DSS_SIGN	DSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDH	ECDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDH_EPHEM	ECDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDSA	ECDSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_ECMQV	ECMQV	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_KEA_KEYX	KEA	key agreement	derive-key	80	primitive=key-agreement;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_RC2	RC2	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_RC4	RC4	stream cipher	derive-key		primitive=stream-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_RC5	RC5	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_RSA_KEYX	RSA	public-key encryption	derive-key		primitive=public-key-encryption;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_RSA_SIGN	RSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_SKIPJACK	Skipjack	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: CALG_TEK	Skipjack	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-hash-objects: CALG_HMAC	HMAC	MAC	hash		primitive=mac;hash=set-elsewhere	symbol
+wincrypt.h	table capi-hash-objects: CALG_HUGHES_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_MAC	CBC-MAC	MAC	hash		primitive=mac	symbol
+wincrypt.h	table capi-hash-objects: CALG_MD2	MD2	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_MD4	MD4	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SHA	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SHA1	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SHA_256	SHA-256	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SHA_384	SHA-384	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SHA_512	SHA-512	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_SSL3_SHAMD5	MD5-SHA1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hash-objects: CALG_TLS1PRF	TLS-PRF-MD5-SHA1	KDF	hash		primitive=kdf;hash=MD5-SHA1	symbol
+wincrypt.h	table capi-hashes-md5-default: 0	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_HUGHES_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_MD2	MD2	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_MD4	MD4	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SHA	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SHA1	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SHA_256	SHA-256	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SHA_384	SHA-384	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SHA_512	SHA-512	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-md5-default: CALG_SSL3_SHAMD5	MD5-SHA1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: 0	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_HUGHES_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_MD2	MD2	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_MD4	MD4	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_MD5	MD5	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SHA	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SHA1	SHA-1	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SHA_256	SHA-256	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SHA_384	SHA-384	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SHA_512	SHA-512	hash	hash		primitive=hash	symbol
+wincrypt.h	table capi-hashes-sha1-default: CALG_SSL3_SHAMD5	MD5-SHA1	hash	hash		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'MD2'	MD2	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'MD4'	MD4	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'MD5'	MD5	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA1'	SHA-1	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA256'	SHA-256	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA3-256'	SHA3-256	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA3-384'	SHA3-384	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA3-512'	SHA3-512	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA384'	SHA-384	hash	inspect		primitive=hash	symbol
+wincrypt.h	table cng-hashes: 'SHA512'	SHA-512	hash	inspect		primitive=hash	symbol

@@ -20,6 +20,8 @@ from cryptogrep.validate import validate
 COMPLETE = {
     ("cpp", "libsodium"),
     ("cpp", "openssl"),
+    ("cpp", "windows-cng"),
+    ("cpp", "windows-cryptoapi"),
     ("go", "crypto"),
     ("go", "tink"),
     ("go", "x-crypto"),

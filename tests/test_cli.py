@@ -25,13 +25,15 @@ from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
-# The fixtures without go/policies.go, cpp/policies.c and cpp/sodium.c,
+# The fixtures without go/policies.go, cpp/policies.c, cpp/sodium.c and
+# cpp/windows_*.c,
 # whose many policy results test_acceptance_policies.py pins, and go/methods.go,
 # cpp/constants.c, the arguments fixtures, the Python library and flow
 # fixtures and the Java, Kotlin, JavaScript, Swift and Objective-C fixtures,
 # whose TLS versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
     *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
+    *("--exclude", "windows_*.c"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
     *("--exclude", "python/stdlib.py", "--exclude", "python/flow.py"),
     *("--exclude", "python/cryptography.py", "--exclude", "java/"),
@@ -466,7 +468,8 @@ def test_algorithm_report_filters_algorithms() -> None:
     )
     assert result.exit_code == 0, result.output
     assert "MD5 (Matches by location)" in result.stdout
-    assert "SHA" not in result.stdout
+    # MD5-SHA1 (Windows' SSL 3.0 hash) matches too; SHA-1 and SHA-256 do not.
+    assert "\n  SHA" not in result.stdout
 
 
 def test_operation_report_filters_operations() -> None:

@@ -325,6 +325,70 @@ def test_libsodium_fail_on_counts() -> None:
     )
 
 
+CRYPTOAPI_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "windows_cryptoapi.c"
+CNG_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "windows_cng.c"
+# The findings of the Windows fixtures that violate a policy; every other
+# finding is ok or unknown (an algorithm set elsewhere is never a violation).
+CRYPTOAPI_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
+    (10, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (10, "CALG_KEA_KEYX", ("LOW-STRENGTH", OK, QV)),
+    (12, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (12, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # A computed key size stays unknown: RSA without a length.
+    (13, "CryptGenKey", (OK, OK, QV)),
+    (13, "CALG_RSA_KEYX", (OK, OK, QV)),
+    (15, "CryptGenKey", ("BROKEN-CIPHER", OK, OK)),
+    (15, "CALG_RC4", ("BROKEN-CIPHER", OK, OK)),
+    (22, "CryptCreateHash", ("BROKEN-HASH", OK, OK)),
+    (22, "CALG_HUGHES_MD5", ("BROKEN-HASH", OK, OK)),
+    (25, "CryptCreateHash", ("BROKEN-HASH", OK, OK)),
+    (25, "CALG_MD5", ("BROKEN-HASH", OK, OK)),
+    (30, "CALG_TEK", ("LOW-STRENGTH, SKIPJACK", OK, OK)),
+    (32, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # Algorithm 0 is MD5, as Microsoft documents.
+    (42, "CryptHashPublicKeyInfo", ("BROKEN-HASH", OK, OK)),
+    (54, "SP_PROT_TLS1_0_CLIENT", ("OLD-TLS", OK, OK)),
+    (55, "SP_PROT_TLS1_1PLUS", ("OLD-TLS", OK, OK)),
+    (62, "CALG_SSL3_MASTER", ("OLD-TLS", OK, OK)),
+    (63, "CALG_SSL2_MASTER", ("OLD-TLS", OK, OK)),
+]
+CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
+    (21, "NCRYPT_ECDSA_ALGORITHM_GROUP", (OK, OK, QV)),
+    (29, "BCryptOpenAlgorithmProvider", (OK, "ECC-128", QV)),
+    (29, "BCRYPT_ECDSA_P256_ALGORITHM", (OK, "ECC-128", QV)),
+    (30, "BCryptOpenAlgorithmProvider", ("LOW-STRENGTH, TDEA", OK, OK)),
+    (31, "BCryptOpenAlgorithmProvider", (OK, OK, QV)),
+    (33, "BCRYPT_ECC_CURVE_SECP160K1", ("LOW-STRENGTH", "ECC-128", QV)),
+    (38, "NCryptCreatePersistedKey", (OK, OK, QV)),
+    (38, "BCRYPT_ECDH_P384_ALGORITHM", (OK, OK, QV)),
+    (39, "BCRYPT_RSAKEY_BLOB", (OK, OK, QV)),
+    (40, "BCRYPT_PKCS1_PADDING_INFO", (OK, OK, QV)),
+    (48, "BCryptOpenAlgorithmProvider", ("BROKEN-CIPHER", OK, OK)),
+]
+
+
+@pytest.mark.parametrize(
+    ("fixture", "violations"),
+    [(CRYPTOAPI_FIXTURE, CRYPTOAPI_VIOLATIONS), (CNG_FIXTURE, CNG_VIOLATIONS)],
+)
+def test_windows_violations_under_each_policy(
+    fixture: Path, violations: list[tuple[int, str, tuple[str, str, str]]]
+) -> None:
+    code, findings, _ = scan(fixture=fixture)
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [
+        s for s in statuses if any(v not in (OK, UNKNOWN) for v in s[2])
+    ] == violations
+
+
+def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:
+    # A SHA-1 hash alone is no signature: the legacy policy does not flag it.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [s[2] for s in statuses if s[0] in (47, 49)] == [(OK, OK, OK)] * 3
+
+
 JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
 # The JDK's algorithm names, read from getInstance arguments, and two
 # Bouncy Castle generators.

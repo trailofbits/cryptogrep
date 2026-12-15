@@ -339,3 +339,32 @@ You classify the symbols of the library below for cryptogrep. Write
   memory first) are `utility` `zeroize`, `sodium_memcmp` and
   `crypto_verify_32` `utility` `compare`. `sodium_init`, `sodium_malloc`,
   `sodium_bin2hex`, `sodium_pad` and the CPU checks are `{}` with a note.
+
+## C libraries: Windows CryptoAPI and CNG
+
+- Calls on a handle (`HCRYPTKEY`, `BCRYPT_KEY_HANDLE`, `NCRYPT_KEY_HANDLE`)
+  take the algorithm `set-elsewhere`; the algorithm shows where the handle
+  is opened (`CryptGenKey`, `BCryptOpenAlgorithmProvider`). Hash handles
+  and hash calls are `hash` and `mac` (the same object computes HMAC).
+- CryptoAPI's `ALG_ID`s are read through `constants` tables: `CALG_MD5` is
+  MD5, `CALG_AES_256` AES-256 (no mode), `CALG_RSA_KEYX` RSA encryption
+  without a padding; `CryptCreateHash` keeps the operation `hash`, also
+  for HMAC. `CryptGenKey`'s key size comes only from named constants
+  (`RSA1024BIT_KEY`). `CryptAcquireContext` and `NCryptOpenStorageProvider`
+  are `key-storage` with no algorithm; provider names and types are `{}`
+  naming the provider.
+- `CryptProtectData` is `aead` `encrypt` with the algorithm
+  `library-default`. `CryptGenRandom` and `BCryptGenRandom` are `rng`
+  `generate-random` with the algorithm `set-elsewhere`.
+- CNG's algorithm names are read through one `strings` table, exact case,
+  which also reads the `BCRYPT_*_ALGORITHM` constants by their values:
+  `"ECDSA_P256"` is ECDSA on P-256, `"3DES_112"` 3DES-2KEY, `"RSA"` both
+  RSA primitives. Chaining modes, key derivations and paddings have tables
+  of their own; mode constants carry their mode, padding constants are `{}`.
+- Certificates, stores and contexts are certificate material with the
+  algorithm `runtime-value`; `CryptMsg*` is the protocol `cms`;
+  `WinVerifyTrust` verifies a signature (Authenticode).
+- Schannel credentials and their fields are `tls` `configure`; `SP_PROT_*`
+  name their versions, one use per version (`SP_PROT_TLS1_1PLUS`: 1.1, 1.2,
+  1.3); the flags that turn certificate checks off are `tls` `validate`
+  with a note.

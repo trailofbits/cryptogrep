@@ -834,3 +834,47 @@ def test_edit_prefix_paths_adds_a_renamed_path(tmp_path: Path) -> None:
     ]
     assert modules["org.bouncycastle.crypto.engines"]["values"] == {"AESEngine": "AES"}
     assert "paths" not in modules["org.bouncycastlex"]
+
+
+def flatten(tmp_path: Path, *options: str) -> subprocess.CompletedProcess[str]:
+    """Runs flatten_headers.py on a tree whose 'lib/config.h' stops with #error."""
+    include = tmp_path / "include"
+    (include / "lib").mkdir(parents=True, exist_ok=True)
+    (include / "lib" / "a.h").write_text("int a(void);\n")
+    (include / "lib" / "b.h").write_text("#include <lib/a.h>\nint b(void);\n")
+    (include / "lib" / "config.h").write_text('#error "include lib/b.h"\n')
+    (tmp_path / "stubs").mkdir(exist_ok=True)
+    script = COMMON.parent / "flatten_headers.py"
+    arguments = [str(include), "lib", str(tmp_path / "stubs"), str(tmp_path / "out")]
+    return subprocess.run(
+        [sys.executable, str(script), *arguments, *options, "--", "-std=c11"],
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_flatten_headers_keeps_each_headers_own_declarations(tmp_path: Path) -> None:
+    result = flatten(tmp_path, "--skip", "conf*.h")
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in (tmp_path / "out" / "lib").iterdir()) == [
+        "a.h",
+        "b.h",
+    ]
+    text = (tmp_path / "out" / "lib" / "b.h").read_text()
+    assert "int b(void);" in text and "#include <lib/a.h>" in text
+    assert "int a(void);" not in text
+
+
+def test_flatten_headers_stops_at_a_header_that_fails(tmp_path: Path) -> None:
+    result = flatten(tmp_path)
+    assert result.returncode != 0
+    assert "config.h" in result.stderr
+
+
+def test_flatten_headers_only_the_named_headers(tmp_path: Path) -> None:
+    result = flatten(tmp_path, "--only", "b.h", "--only", "a.h")
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in (tmp_path / "out" / "lib").iterdir()) == [
+        "a.h",
+        "b.h",
+    ]

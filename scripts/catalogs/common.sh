@@ -51,6 +51,20 @@ checkout() {
     fi
 }
 
+# checkout_submodules URL TAG DIR: checkout, with the submodules (and
+# theirs) at the commits the release records, cloned shallowly unless SRC
+# names a directory that already holds them.
+checkout_submodules() {
+    checkout "$@"
+    if [ -z "${SRC:-}" ]; then
+        git -C "$src/$3" submodule -q update --init --depth 1 --recursive
+    fi
+    if git -C "$src/$3" submodule status --recursive | grep -q '^[^ ]'; then
+        echo "'$src/$3' has submodules that are not at the commits of $2" >&2
+        exit 1
+    fi
+}
+
 # checkout_commit URL COMMIT DIR: a shallow fetch of COMMIT from URL in
 # $src/DIR, for repositories without release tags (typeshed), unless SRC
 # names a directory that already holds DIR at that commit.

@@ -952,3 +952,40 @@ def test_flatten_headers_only_the_named_headers(tmp_path: Path) -> None:
         "a.h",
         "b.h",
     ]
+
+
+def test_checkout_submodules_checks_the_submodules(tmp_path: Path) -> None:
+    # SRC holds 'lib', a release with the submodule 'sub' at the commit that
+    # the release records; moving the submodule is refused.
+    sub = tmp_path / "upstream-sub"
+    sub.mkdir()
+    git(sub, "init", "-q")
+    commit(sub)
+    src = tmp_path / "src"
+    src.mkdir()
+    lib = repository(src)
+    identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    # Git refuses submodules from local paths unless told to allow them.
+    allow = ["-c", "protocol.file.allow=always"]
+    git(lib, *allow, "submodule", "-q", "add", str(sub), "sub")
+    git(lib, *identity, "commit", "-q", "-m", "release")
+    git(lib, "tag", "v1")
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\ncheckout_submodules unused v1 lib\n'
+    )
+
+    def run() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["sh", "-c", script],
+            env={**os.environ, "SRC": str(src)},
+            capture_output=True,
+            text=True,
+        )
+
+    result = run()
+    assert result.returncode == 0, result.stderr
+    commit(lib / "sub")
+    result = run()
+    assert result.returncode != 0
+    assert "not at the commits" in result.stderr

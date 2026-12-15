@@ -173,20 +173,28 @@ def document(
     # The algorithm components of findings, by the facts a link names.
     found: dict[tuple[object, ...], dict[str, _Component]] = {}
 
-    def add(classification: Classification, link: _Component | None) -> _Component:
+    def add(
+        classification: Classification, linked: Classification | None
+    ) -> _Component:
+        """
+        The component of `classification`, whose key has the facts of its
+        linked algorithm and not the component the link goes to, which
+        depends on the other findings.
+        """
         data = asset(classification, registry)
-        key = json.dumps([data, None if link is None else link.key], sort_keys=True)
-        return components.setdefault(key, _Component(key, data, link))
+        facts = None if linked is None else _linked_facts(linked, registry)
+        key = json.dumps([data, facts], sort_keys=True)
+        if key not in components:
+            target = None if linked is None else link(linked)
+            components[key] = _Component(key, data, target)
+        return components[key]
 
-    def link(classification: Classification) -> _Component | None:
+    def link(linked: Classification) -> _Component:
         """
         The component of the algorithm of related material or a certificate:
         the one findings gave that algorithm with its facts if there is
         exactly one, else one of its own.
         """
-        linked = linked_algorithm(classification, registry)
-        if linked is None:
-            return None
         matches = found.get(_linked_facts(linked, registry), {})
         if len(matches) == 1:
             return next(iter(matches.values()))
@@ -206,7 +214,7 @@ def document(
                 component
             )
         else:
-            component = add(one, link(one))
+            component = add(one, linked_algorithm(one, registry))
         component.functions |= functions(one)
         component.occur(finding)
         provides.setdefault(finding.library, set()).add(component.key)
@@ -252,7 +260,7 @@ def document(
 class _Component:
     """
     An asset component while the document is built. `key` identifies it:
-    its name and properties, and the key of the component it refers to.
+    its name and properties, and the facts of the algorithm it refers to.
     """
 
     key: str

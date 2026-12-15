@@ -829,6 +829,28 @@ def test_bom_refs_are_unique_and_the_same_in_every_scan() -> None:
     assert {c["bom-ref"] for c in again["components"]} <= set(refs)
 
 
+def test_a_key_has_the_same_bom_ref_whatever_its_link_goes_to() -> None:
+    key = {
+        "asset_type": "related-crypto-material",
+        "algorithm": "RSA",
+        "key_bits": 2048,
+        "related_material": "private-key",
+    }
+    sign = {
+        "primitive": "signature",
+        "algorithm": "RSA",
+        "key_bits": 2048,
+        "operation": "sign",
+    }
+    alone = assets(document([finding(key)]))["RSA-2048 private key"]
+    linked = assets(document([finding(key), finding(sign, line=2)]))
+    assert links(linked["RSA-2048 private key"]) == [
+        {"type": "algorithm", "ref": linked["RSA-2048"]["bom-ref"]}
+    ]
+    assert links(alone) != links(linked["RSA-2048 private key"])
+    assert alone["bom-ref"] == linked["RSA-2048 private key"]["bom-ref"]
+
+
 def test_a_remote_file_has_a_permalink() -> None:
     root = Path("/tmp/checkout")
     origin = GitOrigin("https://github.com/o/r", "a" * 40, root, Host.GITHUB)

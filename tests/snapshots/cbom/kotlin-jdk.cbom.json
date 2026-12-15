@@ -233,7 +233,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/AES secret key@728ff553",
+            "bom-ref": "related-crypto-material/AES secret key@16773974",
             "name": "AES secret key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -317,7 +317,7 @@
                 "algorithm/RSA-1024@1ac75ac1",
                 "algorithm/RSA@cbf304ee",
                 "algorithm/SHA-256@63d2187c",
-                "related-crypto-material/AES secret key@728ff553",
+                "related-crypto-material/AES secret key@16773974",
                 "related-crypto-material/key pair@6cbe8793",
                 "related-crypto-material/nonce@a3a627df"
             ]

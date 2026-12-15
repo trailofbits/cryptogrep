@@ -1704,6 +1704,11 @@
                     "parameters": [],
                     "source": "RFC 7693 (BLAKE2); BLAKE2 paper, Section 2.10"
                 },
+                "BLAKE2Xb": {
+                    "primitive": "xof",
+                    "parameters": [],
+                    "source": "Aumasson, Neves, Wilcox-O'Hearn and Winnerlein, BLAKE2X (2016)"
+                },
                 "BLAKE2Xs": {
                     "primitive": "xof",
                     "parameters": [],

@@ -1478,6 +1478,14 @@ def test_blake2b_and_blake2s_are_hashes_and_macs(id: str) -> None:
     assert default_registry().algorithm(id).primitives == {"hash", "mac"}
 
 
+@pytest.mark.parametrize("id", ["BLAKE2Xb", "BLAKE2Xs"])
+def test_blake2x_is_an_xof(id: str) -> None:
+    # BLAKE2X builds an XOF on BLAKE2b or BLAKE2s.
+    algorithm = default_registry().algorithm(id)
+    assert algorithm.family == "BLAKE2"
+    assert algorithm.primitives == {"xof"}
+
+
 def test_no_single_algorithm_is_both_a_hash_and_an_xof() -> None:
     # A fixed-length hash and an XOF are different algorithms, so only a
     # family whose variants differ (SHA-3, the bare Keccak sponge) has both.

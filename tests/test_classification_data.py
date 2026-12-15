@@ -186,6 +186,22 @@ def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
     assert both == []
 
 
+@pytest.mark.parametrize(
+    ("module", "xof"), [("blake2b", "BLAKE2Xb"), ("blake2s", "BLAKE2Xs")]
+)
+def test_go_blake2_xofs_are_blake2x(module: str, xof: str) -> None:
+    # blake2b.NewXOF and its XOF type are BLAKE2Xb, not BLAKE2b.
+    path = BUILTIN_CATALOGS / "go" / "x-crypto.classification.json"
+    symbols = json.loads(path.read_text())["modules"][f"golang.org/x/crypto/{module}"]
+    wrong = [
+        name
+        for name, use in symbols["symbols"].items()
+        if (name.startswith("XOF") or name in ("NewXOF", "OutputLengthUnknown"))
+        and (use.get("algorithm"), use.get("primitive")) != (xof, "xof")
+    ]
+    assert wrong == []
+
+
 def test_uses_with_a_mode_name_the_variant_with_that_mode() -> None:
     # AES with mode gcm is AES-GCM, as OpenSSL's EVP_aes_256_gcm names it.
     registry = default_registry()

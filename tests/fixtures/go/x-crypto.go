@@ -6,6 +6,8 @@ import (
 
 	"golang.org/x/crypto/argon2"
 	"golang.org/x/crypto/bcrypt"
+	"golang.org/x/crypto/blake2b"
+	"golang.org/x/crypto/blake2s"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/hkdf"
 	"golang.org/x/crypto/ocsp"
@@ -27,6 +29,13 @@ func Passwords(password, salt []byte) {
 func Shake(data []byte) {
 	h := sha3.NewShake256()  // expect: SHAKE256 | XOF | hash |
 	h.Write(data)  // expect: SHAKE256 | XOF | hash |
+}
+
+func Blake2X(key, data []byte) {
+	b, _ := blake2b.NewXOF(blake2b.OutputLengthUnknown, key)  // expect: BLAKE2Xb | XOF | hash |, BLAKE2Xb | XOF | inspect |
+	b.Write(data)  // expect: BLAKE2Xb | XOF | hash |
+	s, _ := blake2s.NewXOF(32, nil)  // expect: BLAKE2Xs | XOF | hash |
+	s.Read(data)  // expect: BLAKE2Xs | XOF | hash |
 }
 
 func Client(signer ssh.Signer) *ssh.ClientConfig {  // expect: | signature | |, SSH 2 | protocol | configure |

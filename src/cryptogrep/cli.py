@@ -620,8 +620,8 @@ def policy(options: ScanOptions) -> None:
     "constants",
     multiple=True,
     metavar="PATTERN",
-    help="Report uses of constants (C/C++ object-like macros) matching this "
-    "pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
+    help="Report uses of constants (C/C++ object-like macros and enum values) "
+    "matching this pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
 )
 @click.option(
     "--grammar",

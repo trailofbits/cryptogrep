@@ -428,17 +428,43 @@ def _including(includes: dict[str, list[str]]) -> dict[str, list[str]]:
     return result
 
 
+def _constants(definitions: list[Definition]) -> set[str]:
+    """
+    The names of the constants among `definitions`: literals, aliases of
+    constants, and expressions whose names are all constants, resolved
+    until nothing changes. Names that only name each other are none.
+    """
+    constants = {d.name for d in definitions if d.is_constant and not d.constant_of}
+    pending = [d for d in definitions if d.alias_of is not None or d.constant_of]
+    changed = True
+    while changed:
+        changed = False
+        for d in pending:
+            if d.name in constants:
+                continue
+            names = d.constant_of or (d.alias_of,)
+            if all(name in constants for name in names):
+                constants.add(d.name)
+                changed = True
+    return constants
+
+
 def _keep_aliases(
     definitions: list[Definition], selected: Callable[[Definition], bool]
 ) -> list[Definition]:
     """
-    Drops the constants that are not `selected`, and the aliases whose name
-    does not stand for one of the library's other symbols, directly or
-    through other aliases, unless they stand for a constant and are
-    `selected` themselves.
+    Drops the constants that are not `selected` or that name a name that is
+    no constant of the library (`#define C4 (C3 | X)`), and the aliases
+    whose name does not stand for one of the library's other symbols,
+    directly or through other aliases, unless they stand for a constant and
+    are `selected` themselves.
     """
-    constants = {d.name for d in definitions if d.is_constant}
-    kept = [d for d in definitions if not d.is_constant or selected(d)]
+    constants = _constants(definitions)
+    kept = [
+        d
+        for d in definitions
+        if not d.is_constant or (d.name in constants and selected(d))
+    ]
     names = {d.name for d in kept if not d.is_field and d.alias_of is None}
     aliases = [d for d in definitions if d.alias_of is not None]
     changed = True
@@ -452,8 +478,6 @@ def _keep_aliases(
             named = alias.alias_of in constants and selected(alias)
             if alias.alias_of in names or named:
                 names.add(alias.name)
-                if alias.alias_of in constants:
-                    constants.add(alias.name)
                 changed = True
     return [d for d in kept if d.alias_of is None or d.name in names]
 

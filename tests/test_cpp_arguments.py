@@ -120,6 +120,11 @@ def in_function(body: str) -> str:
         ("02000", 1024),
         ("0b10000000000", 1024),
         ("-1", -1),
+        ('L"AES"', "AES"),
+        ('u"AES"', "AES"),
+        ('U"AES"', "AES"),
+        ('L"A" L"ES"', "AES"),
+        ('L"\\x263a"', "\u263a"),
     ],
 )
 def test_literals_are_captured(tmp_path: Path, literal: str, value: object) -> None:
@@ -129,7 +134,7 @@ def test_literals_are_captured(tmp_path: Path, literal: str, value: object) -> N
 
 @pytest.mark.parametrize(
     "expression",
-    ['L"x"', "'a'", '"a" PRIx64', "1.5", "name", "2048 * 2", '"' + "x" * 300 + '"'],
+    ["'a'", '"a" PRIx64', "1.5", "name", "2048 * 2", '"' + "x" * 300 + '"'],
 )
 def test_other_expressions_are_not_captured(tmp_path: Path, expression: str) -> None:
     text = in_function(f"EVP_get_cipherbyname({expression});")

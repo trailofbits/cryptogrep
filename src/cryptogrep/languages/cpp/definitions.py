@@ -8,6 +8,7 @@ import tree_sitter
 
 from ...model import Definition, TypeRef
 from ...treesitter import node_text
+from .literals import c_int, c_string
 from .names import (
     SMART_POINTERS,
     declared_name,
@@ -19,11 +20,20 @@ from .names import (
 )
 
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
-# The value of an object-like macro that is a constant: an integer literal,
-# possibly negative and in parentheses, or a string literal.
-CONSTANT = re.compile(
-    r'\(?\s*-?\s*(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uUlL]*\s*\)?|"(?:[^"\\]|\\.)*"'
+# The tokens of a macro body that can be a constant.
+TOKEN = re.compile(
+    r"""\s+
+    |(?P<string>(?:L|u8|u|U)?"(?:[^"\\\n]|\\.)*")
+    |(?P<number>(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uUlLzZ]*)
+    |(?P<name>[A-Za-z_]\w*)
+    |(?P<operator><<|>>|[|&^+\-~*])
+    |(?P<open>\()
+    |(?P<close>\))""",
+    re.VERBOSE,
 )
+# Tokens that can start an operand, after a cast or after an operator: the
+# kinds above, and `~` for operators.
+OPERAND_STARTS = frozenset({"number", "name", "open", "~"})
 TYPE_SPECIFIERS = frozenset(
     {"class_specifier", "struct_specifier", "union_specifier", "enum_specifier"}
 )
@@ -87,6 +97,8 @@ class Definitions:
         is_field: bool = False,
         alias_of: str | None = None,
         is_constant: bool = False,
+        value: str | int | None = None,
+        constant_of: tuple[str, ...] = (),
     ) -> None:
         self.found.append(
             Definition(
@@ -99,6 +111,8 @@ class Definitions:
                 is_field=is_field,
                 alias_of=alias_of,
                 is_constant=is_constant,
+                value=value,
+                constant_of=constant_of,
             )
         )
 
@@ -323,5 +337,88 @@ class Definitions:
         target = self.text(value).strip()
         if IDENTIFIER.fullmatch(target):
             self.add(self.text(name), alias_of=target)
-        elif CONSTANT.fullmatch(target):
-            self.add(self.text(name), is_constant=True)
+        elif (constant := _constant(target)) is not None:
+            literal, names = constant
+            self.add(
+                self.text(name), is_constant=True, value=literal, constant_of=names
+            )
+
+
+def _constant(body: str) -> tuple[str | int | None, tuple[str, ...]] | None:
+    """
+    The value and the names of a macro body that is a constant, None if it
+    is not one: string literals, which have their text as value; or an
+    integer expression of literals, other names (which must be constants
+    for the body to be one), operators, parentheses and casts. The value of
+    an expression is not computed: only a literal, possibly negative, has a
+    value. Names in casts are types, not names the body depends on.
+    """
+    tokens: list[tuple[str, str]] = []
+    position = 0
+    while position < len(body):
+        match = TOKEN.match(body, position)
+        if match is None:
+            return None
+        position = match.end()
+        if (kind := match.lastgroup) is not None:
+            # `~` only starts an operand; other operators join two.
+            tokens.append(("~" if match.group() == "~" else kind, match.group()))
+    strings = [text for kind, text in tokens if kind == "string"]
+    if strings:
+        if any(kind not in ("string", "open", "close") for kind, _ in tokens):
+            return None
+        literal = c_string(strings)
+        return None if literal is None else (literal, ())
+    tokens = _without_casts(tokens)
+    depth = 0
+    previous = "operator"
+    for kind, _ in tokens:
+        if kind in OPERAND_STARTS and previous in ("number", "name", "close"):
+            return None  # two operands in a row, or a call
+        if kind == "open":
+            depth += 1
+        elif kind == "close":
+            depth -= 1
+            if depth < 0 or previous in ("open", "operator", "~"):
+                return None
+        previous = kind
+    if depth != 0 or previous in ("operator", "~", "open") or not tokens:
+        return None
+    names = tuple(dict.fromkeys(text for kind, text in tokens if kind == "name"))
+    plain = [(kind, text) for kind, text in tokens if kind not in ("open", "close")]
+    literal = None
+    if [kind for kind, _ in plain] == ["number"]:
+        literal = c_int(plain[0][1])
+    elif plain[0][1] == "-" and [kind for kind, _ in plain[1:]] == ["number"]:
+        literal = c_int("-" + plain[1][1])
+    return literal, names
+
+
+def _without_casts(tokens: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """
+    `tokens` without their casts to a type name, `(psa_algorithm_t)` or
+    `(unsigned long *)`: parentheses around names and `*` that an operand
+    follows.
+    """
+    result: list[tuple[str, str]] = []
+    index = 0
+    while index < len(tokens):
+        kind = tokens[index][0]
+        if kind == "open":
+            end = index + 1
+            while end < len(tokens) and tokens[end][0] == "name":
+                end += 1
+            while end < len(tokens) and tokens[end][1] == "*" and end > index + 1:
+                end += 1
+            follows = tokens[end + 1][0] if end + 1 < len(tokens) else None
+            if (
+                end > index + 1
+                and end < len(tokens)
+                and tokens[end][0] == "close"
+                and follows in OPERAND_STARTS
+            ):
+                index = end + 1
+                continue
+        result.append(tokens[index])
+        index += 1
+    return result

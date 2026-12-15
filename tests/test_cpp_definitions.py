@@ -81,7 +81,8 @@ def test_object_like_macros_naming_a_name_are_aliases(tmp_path: Path) -> None:
     )
     assert found == [
         Definition(MODULE, "old_name", alias_of="new_name"),
-        Definition(MODULE, "LIMIT", is_constant=True),
+        Definition(MODULE, "LIMIT", is_constant=True, value=64),
+        Definition(MODULE, "X", is_constant=True),
     ]
 
 
@@ -248,11 +249,55 @@ def test_object_like_macros_with_constant_values_are_constants(
         "#define EMPTY\n",
     )
     assert found == [
-        Definition(MODULE, "NID_sha256", is_constant=True),
-        Definition(MODULE, "TLS1_VERSION", is_constant=True),
-        Definition(MODULE, "SN_sha256", is_constant=True),
-        Definition(MODULE, "NEGATIVE", is_constant=True),
-        Definition(MODULE, "LONG", is_constant=True),
+        Definition(MODULE, "NID_sha256", is_constant=True, value=672),
+        Definition(MODULE, "TLS1_VERSION", is_constant=True, value=0x0301),
+        Definition(MODULE, "SN_sha256", is_constant=True, value="SHA256"),
+        Definition(MODULE, "NEGATIVE", is_constant=True, value=-1),
+        Definition(MODULE, "LONG", is_constant=True, value=1),
+        # An expression of constants has no value: it is not computed.
+        Definition(MODULE, "EXPRESSION", is_constant=True),
+    ]
+
+
+def test_constants_written_as_casts_and_wide_strings(tmp_path: Path) -> None:
+    found = definitions(
+        tmp_path,
+        "#define ALG ((psa_algorithm_t) 0x02000009)\n"
+        "#define TYPE ((psa_key_type_t)0x2400)\n"
+        "#define WORDS ((unsigned long) 7)\n"
+        '#define WIDE L"AES"\n'
+        '#define JOINED u"A" u"ES"\n',
+    )
+    assert found == [
+        Definition(MODULE, "ALG", is_constant=True, value=0x02000009),
+        Definition(MODULE, "TYPE", is_constant=True, value=0x2400),
+        Definition(MODULE, "WORDS", is_constant=True, value=7),
+        Definition(MODULE, "WIDE", is_constant=True, value="AES"),
+        Definition(MODULE, "JOINED", is_constant=True, value="AES"),
+    ]
+
+
+def test_expressions_of_names_are_constants_of_those_names(tmp_path: Path) -> None:
+    found = definitions(
+        tmp_path,
+        "#define C3 (C1|C2)\n"
+        "#define ALG (ALG_CLASS_HASH | ALG_TYPE_ANY | ALG_SID_MD5)\n"
+        "#define CAST ((key_t)(C1 << 16) | ~C2)\n"
+        "#define PAREN (C1)\n"
+        "#define CALL f(C1)\n"
+        "#define ADJACENT C1 C2\n"
+        '#define MIXED "a" C1\n',
+    )
+    assert found == [
+        Definition(MODULE, "C3", is_constant=True, constant_of=("C1", "C2")),
+        Definition(
+            MODULE,
+            "ALG",
+            is_constant=True,
+            constant_of=("ALG_CLASS_HASH", "ALG_TYPE_ANY", "ALG_SID_MD5"),
+        ),
+        Definition(MODULE, "CAST", is_constant=True, constant_of=("C1", "C2")),
+        Definition(MODULE, "PAREN", is_constant=True, constant_of=("C1",)),
     ]
 
 

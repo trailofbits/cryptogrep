@@ -32,6 +32,7 @@ from ...scopes import (
     find_member,
 )
 from ...treesitter import Captures, Grammar, node_text
+from .literals import c_int, c_string
 from .names import (
     POINTER_FACTORIES,
     SMART_POINTERS,
@@ -125,20 +126,6 @@ Expression = Generator[tree_sitter.Node, Type | None, Type | None]
 NodeKey = tuple[int, int, str]
 # The names assigned in a function and the calls that may change each.
 Changes = tuple[frozenset[str] | None, dict[str, list[Call]]]
-# C's simple escape sequences.
-ESCAPES = {
-    "a": 7,
-    "b": 8,
-    "f": 12,
-    "n": 10,
-    "r": 13,
-    "t": 9,
-    "v": 11,
-    "\\": 92,
-    "'": 39,
-    '"': 34,
-    "?": 63,
-}
 # A feature test in a macro body, with line continuations.
 FEATURE_TEST = re.compile(
     rb"\bdefined(?:\s|\\\n)*(?:\((?:\s|\\\n)*\w+(?:\s|\\\n)*\)|\w+)"
@@ -1615,7 +1602,7 @@ class Walker:
             else:
                 break
         if kind == "number_literal":
-            number = _c_int(self.text(node))
+            number = c_int(self.text(node))
             return None if number is None else Literal(number)
         if kind in ("string_literal", "concatenated_string"):
             text = _c_string(node, self.data)
@@ -1757,53 +1744,13 @@ def _key(node: tree_sitter.Node) -> NodeKey:
     return (node.start_byte, node.end_byte, node.type)
 
 
-def _c_int(text: str) -> int | None:
-    """
-    The value of a C or C++ integer literal, with its sign: decimal, `0x`,
-    `0b` or `0` octal, with `u`/`l`/`z` suffixes and `'` separators.
-    """
-    digits = text.replace("'", "")
-    sign = -1 if digits.startswith("-") else 1
-    digits = digits.lstrip("+-").rstrip("uUlLzZ")
-    try:
-        if len(digits) > 1 and digits[0] == "0" and digits[1].isdigit():
-            return sign * int(digits, 8)
-        if digits[:2] in ("0x", "0X") or digits[:2] in ("0b", "0B"):
-            return sign * int(digits, 0)
-        return sign * int(digits, 10)
-    except ValueError:
-        return None
-
-
 def _c_string(node: tree_sitter.Node, data: bytes) -> str | None:
     """
-    The value of a plain or `u8` string literal, or of adjacent ones; None
-    for wide literals, parts that are not literals, escapes other than
-    simple, octal and hexadecimal ones, and bytes that are not UTF-8 text.
+    The value of a string literal, wide ones included, or of adjacent ones;
+    None for parts that are not literals and for escapes and bytes that
+    `c_string` does not read.
     """
     parts = node.named_children if node.type == "concatenated_string" else [node]
-    value = bytearray()
-    for part in parts:
-        if part.type != "string_literal":
-            return None
-        children = part.children
-        if not children or node_text(data, children[0]) not in ('"', 'u8"'):
-            return None
-        for child in children[1:-1]:
-            text = node_text(data, child)
-            if child.type == "string_content":
-                value += text.encode("utf-8")
-            elif child.type != "escape_sequence":
-                return None
-            elif text[1] in ESCAPES:
-                value.append(ESCAPES[text[1]])
-            elif text[1] == "x":
-                value.append(int(text[2:], 16) & 0xFF)
-            elif text[1].isdigit():
-                value.append(int(text[1:], 8) & 0xFF)
-            else:
-                return None
-    try:
-        return value.decode("utf-8")
-    except UnicodeDecodeError:
+    if any(part.type != "string_literal" for part in parts):
         return None
+    return c_string([node_text(data, part) for part in parts])

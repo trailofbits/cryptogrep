@@ -787,6 +787,23 @@ def test_build_lists_enumerators_matching_constant(tmp_path: Path) -> None:
     ]
 
 
+def test_build_lists_expressions_of_constants(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "#define C1 0x10\n#define C2 ((t) 0x02)\n#define C3 (C1|C2)\n"
+        "#define C4 (C3|X)\n#define C5 (C6)\n#define C6 (C5)\n"
+        '#define C7 (CB << 1)\n#define CB C1\n#define CS L"AES"\n',
+    )
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", constants=["lib/a.h.C*"]
+    )
+    module = json.loads(result.catalog)["modules"]["lib/a.h"]
+    # X is no constant of the library, and C5 and C6 only name each other.
+    assert module["symbols"] == ["C1", "C2", "C3", "C7", "CB", "CS"]
+    # Expressions are not computed: they have no value.
+    assert module["values"] == {"C1": 16, "C2": 2, "CS": "AES"}
+
+
 def test_build_lists_no_constants_by_default(tmp_path: Path) -> None:
     write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
     result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")

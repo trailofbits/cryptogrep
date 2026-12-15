@@ -79,8 +79,9 @@ FUNCTIONS = {
     "parse": OTHER,
     "configure": OTHER,
     "serialize": OTHER,
-    "wrap-key": OTHER,
-    "unwrap-key": OTHER,
+    # CycloneDX has no function for key wrapping; the primitive is key-wrap.
+    "wrap-key": "encrypt",
+    "unwrap-key": "decrypt",
     "validate": OTHER,
     "compare": OTHER,
     "zeroize": OTHER,

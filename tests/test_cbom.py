@@ -108,6 +108,14 @@ def test_same_values_keep_their_name() -> None:
     assert (cbom.FUNCTIONS["hash"], cbom.FUNCTIONS["zeroize"]) == ("digest", "other")
 
 
+def test_key_wrapping_encrypts_and_decrypts() -> None:
+    # The primitive, `key-wrap`, says that the key is wrapped.
+    assert (cbom.FUNCTIONS["wrap-key"], cbom.FUNCTIONS["unwrap-key"]) == (
+        "encrypt",
+        "decrypt",
+    )
+
+
 def test_no_padding_is_left_out() -> None:
     c = Classification(
         asset_type="algorithm", primitive="aead", algorithm="AES-GCM", padding="none"

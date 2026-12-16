@@ -389,6 +389,84 @@ def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:
     assert [s[2] for s in statuses if s[0] in (47, 49)] == [(OK, OK, OK)] * 3
 
 
+MBEDTLS_FIXTURES = ROOT / "tests" / "fixtures" / "cpp"
+# The findings of the Mbed TLS fixtures (one per review group) that violate a
+# policy; every other finding is ok or unknown.
+MBEDTLS_VIOLATIONS: dict[str, list[tuple[int, str, tuple[str, str, str]]]] = {
+    "C": [
+        (14, "mbedtls_arc4_context", ("BROKEN-CIPHER", OK, OK)),
+        (19, "mbedtls_cipher_info_from_type", ("TDEA", OK, OK)),
+        (19, "MBEDTLS_CIPHER_DES_EDE3_CBC", ("TDEA", OK, OK)),
+        (20, "mbedtls_md_info_from_type", ("BROKEN-HASH", OK, OK)),
+        (20, "MBEDTLS_MD_MD5", ("BROKEN-HASH", OK, OK)),
+        (22, "mbedtls_arc4_setup", ("BROKEN-CIPHER", OK, OK)),
+        (26, "mbedtls_des3_context", ("TDEA", OK, OK)),
+        (29, "mbedtls_md5", ("BROKEN-HASH", OK, OK)),
+        (33, "mbedtls_des3_set2key_enc", ("LOW-STRENGTH, TDEA", OK, OK)),
+        (34, "mbedtls_des3_crypt_cbc", ("TDEA", OK, OK)),
+    ],
+    "D": [
+        (15, "mbedtls_rsa_context", (OK, OK, QV)),
+        (15, "mbedtls_ecp_group", (OK, OK, QV)),
+        (15, "mbedtls_ecdsa_context", (OK, OK, QV)),
+        (17, "mbedtls_rsa_gen_key", ("LOW-STRENGTH", OK, QV)),
+        (18, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (18, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (19, "mbedtls_rsa_rsassa_pss_sign", (OK, OK, QV)),
+        (20, "mbedtls_rsa_pkcs1_encrypt", (OK, OK, QV)),
+        (21, "mbedtls_ecp_group_load", ("LOW-STRENGTH", "ECC-128", QV)),
+        (21, "MBEDTLS_ECP_DP_SECP192R1", ("LOW-STRENGTH", "ECC-128", QV)),
+        (22, "mbedtls_ecdsa_genkey", (OK, "ECC-128", QV)),
+        (22, "MBEDTLS_ECP_DP_SECP256R1", (OK, "ECC-128", QV)),
+        (23, "mbedtls_ecdsa_write_signature", (OK, OK, QV)),
+        (24, "mbedtls_pk_setup", (OK, OK, QV)),
+        (24, "mbedtls_pk_info_from_type", (OK, OK, QV)),
+        (24, "MBEDTLS_PK_ECKEY", (OK, OK, QV)),
+        (30, "mbedtls_ecdh_context", (OK, OK, QV)),
+        (31, "mbedtls_ecdh_setup", (OK, "ECC-128", QV)),
+        (31, "MBEDTLS_ECP_DP_CURVE25519", (OK, "ECC-128", QV)),
+        (32, "mbedtls_ecdh_calc_secret", (OK, OK, QV)),
+        (45, "mbedtls_rsa_context", (OK, OK, QV)),
+        (46, "mbedtls_rsa_init", (OK, OK, QV)),
+        (47, "mbedtls_rsa_init", (OK, OK, QV)),
+        (47, "mbedtls_rsa_init", (OK, OK, QV)),
+        (48, "mbedtls_rsa_init", (OK, OK, QV)),
+    ],
+    "E": [
+        (20, "psa_sign_hash", (OK, OK, QV)),
+        (20, "PSA_ALG_ECDSA", (OK, OK, QV)),
+        (21, "psa_verify_hash", ("BROKEN-HASH", OK, QV)),
+        (21, "PSA_ALG_RSA_PKCS1V15_SIGN", ("BROKEN-HASH", OK, QV)),
+        (21, "PSA_ALG_MD5", ("BROKEN-HASH", OK, OK)),
+        (22, "psa_asymmetric_encrypt", (OK, OK, QV)),
+        (22, "PSA_ALG_RSA_OAEP", (OK, OK, QV)),
+        (23, "psa_raw_key_agreement", (OK, OK, QV)),
+        (23, "PSA_ALG_ECDH", (OK, OK, QV)),
+        (30, "psa_set_key_type", (OK, OK, QV)),
+        (30, "PSA_KEY_TYPE_ECC_KEY_PAIR", (OK, OK, QV)),
+        (31, "psa_set_key_type", (OK, OK, QV)),
+        (31, "PSA_KEY_TYPE_ECC_KEY_PAIR", (OK, OK, QV)),
+        (32, "psa_set_key_type", (OK, OK, QV)),
+        (32, "PSA_KEY_TYPE_RSA_KEY_PAIR", (OK, OK, QV)),
+    ],
+    "F": [
+        (15, "mbedtls_ssl_conf_min_version", ("OLD-TLS", OK, OK)),
+        (15, "MBEDTLS_SSL_MINOR_VERSION_1", ("OLD-TLS", OK, OK)),
+        (22, "mbedtls_ssl_conf_arc4_support", ("BROKEN-CIPHER", OK, OK)),
+    ],
+}
+
+
+@pytest.mark.parametrize("group", sorted(MBEDTLS_VIOLATIONS))
+def test_mbedtls_violations_under_each_policy(group: str) -> None:
+    code, findings, _ = scan(fixture=MBEDTLS_FIXTURES / f"mbedtls_{group}.c")
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [
+        s for s in statuses if any(v not in (OK, UNKNOWN) for v in s[2])
+    ] == MBEDTLS_VIOLATIONS[group]
+
+
 JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
 # The JDK's algorithm names, read from getInstance arguments, and two
 # Bouncy Castle generators.

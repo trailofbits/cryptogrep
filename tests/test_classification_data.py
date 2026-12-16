@@ -19,6 +19,7 @@ from cryptogrep.validate import validate
 # The libraries whose classification covers every symbol of their catalog.
 COMPLETE = {
     ("cpp", "libsodium"),
+    ("cpp", "mbedtls"),
     ("cpp", "openssl"),
     ("cpp", "windows-cng"),
     ("cpp", "windows-cryptoapi"),

@@ -145,7 +145,10 @@ class Walker:
     catalog declares under the file's included headers is a site, called or
     not (`sk_X509_pop_free(chain, X509_free)` reports both). Function
     declarations do not shadow catalog names: in C, a function with a
-    library function's name is that function.
+    library function's name is that function. A function that the file
+    defines does, in the `#if` branch that holds the definition or else in
+    the whole file: it is the file's own (a replacement for one a newer
+    release of the library removed).
 
     The walker tracks the types of values, so that method calls, fields and
     constructions on values of catalog types are sites: from declarations,
@@ -170,6 +173,9 @@ class Walker:
         self.catalog = catalog
         self.modules = modules
         self.sites: list[UsageSite] = []
+        # The functions the file defines, with the byte spans where each
+        # hides the library's name (see `hoist`).
+        self.own_functions: dict[str, list[tuple[int, int]]] = {}
         # The file's contents, and where `data` starts in them: a walker
         # over a part of the file that was parsed again (`reparse`) records
         # sites at their places in the file.
@@ -209,7 +215,45 @@ class Walker:
         """Walks the file; `captures` are the matches of the plugin's query."""
         self.file_scope = Scope()
         self.find_changes(captures)
+        self.hoist(root)
         self.walk(root, self.file_scope)
+
+    def hoist(self, root: tree_sitter.Node) -> None:
+        """
+        Records the functions that the file defines at the top level, also
+        in `extern "C"` blocks and `#if` branches, with the part of the file
+        where each hides the library's name: the `#if` branch that holds
+        the definition, or the whole file. Code in that branch is always
+        compiled with the definition, also before it; elsewhere the
+        function may be the library's (a replacement for builds with an
+        older release).
+        """
+        pending = [(root, (root.start_byte, root.end_byte))]
+        while pending:
+            node, span = pending.pop()
+            if node.type in ("translation_unit", "declaration_list"):
+                pending.extend((child, span) for child in node.named_children)
+            elif node.type == "linkage_specification":
+                body = node.child_by_field_name("body")
+                if body is not None:
+                    pending.append((body, span))
+            elif node.type in PREPROCESSOR_TESTS or node.type == "preproc_else":
+                alternative = node.child_by_field_name("alternative")
+                end = node.end_byte if alternative is None else alternative.start_byte
+                children = (
+                    node.named_children
+                    if node.type == "preproc_else"
+                    else branches(node)
+                )
+                for child in children:
+                    if child == alternative:
+                        pending.append((child, span))
+                    else:
+                        pending.append((child, (node.start_byte, end)))
+            elif node.type == "function_definition":
+                name = function_name(node.child_by_field_name("declarator"))
+                if name is not None and name.type == "identifier":
+                    self.own_functions.setdefault(self.text(name), []).append(span)
 
     def find_changes(self, captures: list[Captures]) -> None:
         """
@@ -381,6 +425,7 @@ class Walker:
         walker.namespaces = self.namespaces
         walker.directives = self.directives
         walker.classes = self.classes
+        walker.own_functions = self.own_functions
         walker.file_data = self.file_data
         walker.redefined = self.redefined
         walker.unstable = self.unstable
@@ -676,10 +721,10 @@ class Walker:
             owner = self.method_owner(name, scope)
         body_scope = Scope(scope if owner is None else self.member_scope(owner, scope))
         self.parameters(declarator, body_scope)
+        body = node.child_by_field_name("body")
         if name is not None and name.type == "identifier" and owner is None:
             results = self.results(result, declarator, scope)
             self.declare_function(self.text(name), scope, results)
-        body = node.child_by_field_name("body")
         outer = self.enter(body) if body is not None else None
         for child in node.named_children:
             if child.type == "declaration":
@@ -1487,6 +1532,10 @@ class Walker:
             parts = qualified_name(self.data, node).split("::")
             absolute = node.child_by_field_name("scope") is None
             return self.resolve_name(parts, scope, absolute)
+        spans = self.own_functions.get(self.text(node), ())
+        offset = node.start_byte + self.offset[0]
+        if any(start <= offset < end for start, end in spans):
+            return None
         return self.resolve_name([self.text(node)], scope, False)
 
     def resolve_name(

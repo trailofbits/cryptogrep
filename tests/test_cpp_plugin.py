@@ -355,8 +355,13 @@ def corpus_files(directory: Path) -> list[Path]:
 
 
 def test_every_call_the_query_finds_is_still_a_site(tmp_path: Path) -> None:
-    # Names bound locally in the corpus, which are not catalog names.
-    local_names = {"l"}
+    # Names bound locally in the corpus, which are not catalog names, and
+    # the functions that own_definitions.c defines.
+    local_names = {
+        "l",
+        "mbedtls_ecp_curve_info_from_name",
+        "mbedtls_ecp_curve_info_from_grp_id",
+    }
     for path in corpus_files(tmp_path):
         expected = {(line, n) for line, n in old_calls(path) if n not in local_names}
         modules = re.findall(r'#include [<"]([^>"]+)[>"]', path.read_text())

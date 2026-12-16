@@ -268,13 +268,20 @@ class _Resolver:
                 if outcome is None:
                     outcome = self.constant_value(table, value)
             effect = None
-            if outcome is None:
+            # A listed call gives the facts the rule lists for it, and its
+            # own facts the rest (PSA_KEY_TYPE_ECC_KEY_PAIR(family): the
+            # primitives from the rule, the algorithm from the family).
+            rest = selected
+            if isinstance(outcome, Facts):
+                listed = {name for name, _ in outcome.facts}
+                rest = [name for name in selected if name not in listed]
+            if outcome is None or isinstance(outcome, Facts):
                 effect = self.transfer(
-                    selected, value.site, "selected-by-argument", position
+                    rest, value.site, "selected-by-argument", position
                 )
                 # An argument that gives the key length or curve is the key:
                 # its algorithm narrows a set of algorithms.
-                if {"key_bits", "curve"} & set(selected):
+                if outcome is None and {"key_bits", "curve"} & set(selected):
                     narrowing = self.key_narrowing(value.site)
                     if narrowing is not None:
                         found.keys.append(narrowing)

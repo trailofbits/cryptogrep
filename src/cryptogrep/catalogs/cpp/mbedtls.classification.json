@@ -14845,6 +14845,28 @@
                     ],
                     "note": "identifies the key type: DES for 8-byte keys, 3DES for 16 and 24 bytes"
                 },
+                "PSA_KEY_TYPE_DH_KEY_PAIR": {
+                    "primitive": "key-agreement",
+                    "note": "a DH key type: its group comes from the family argument of the macro"
+                },
+                "PSA_KEY_TYPE_DH_PUBLIC_KEY": {
+                    "primitive": "key-agreement",
+                    "note": "a DH key type: its group comes from the family argument of the macro"
+                },
+                "PSA_KEY_TYPE_ECC_KEY_PAIR": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
+                    "note": "an ECC key type: its algorithm and curve come from the family argument of the macro"
+                },
+                "PSA_KEY_TYPE_ECC_PUBLIC_KEY": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
+                    "note": "an ECC key type: its algorithm and curve come from the family argument of the macro"
+                },
                 "PSA_KEY_TYPE_HMAC": {
                     "primitive": "mac",
                     "algorithm": "HMAC",

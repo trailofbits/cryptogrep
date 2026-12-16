@@ -2694,6 +2694,10 @@ psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_ARIA	ARIA		configure		prim
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_CAMELLIA	CAMELLIA		configure		primitive=aead,block-cipher	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_CHACHA20	ChaCha20		configure	256	primitive=aead,stream-cipher	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_DES	3DES or DES	block cipher	configure		primitive=block-cipher	symbol
+psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_DH_KEY_PAIR		key agreement	configure		primitive=key-agreement;algorithm=selected-by-argument:2	symbol
+psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_DH_PUBLIC_KEY		key agreement	configure		primitive=key-agreement;algorithm=selected-by-argument:2	symbol
+psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_ECC_KEY_PAIR			configure		primitive=key-agreement,signature;algorithm=selected-by-argument:2	symbol
+psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_ECC_PUBLIC_KEY			configure		primitive=key-agreement,signature;algorithm=selected-by-argument:2	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_HMAC	HMAC	MAC	configure		primitive=mac	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_RSA_KEY_PAIR	RSA		configure		primitive=public-key-encryption,signature	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_RSA_PUBLIC_KEY	RSA		configure		primitive=public-key-encryption,signature	symbol

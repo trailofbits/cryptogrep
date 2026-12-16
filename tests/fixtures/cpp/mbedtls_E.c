@@ -40,7 +40,7 @@ void keys(psa_key_attributes_t *attr, psa_key_derivation_operation_t *kdf, uint8
 void key_types(psa_key_attributes_t *attr) {  // expect:  | key storage |  |
   psa_set_key_type(attr, PSA_KEY_TYPE_ECC_PUBLIC_KEY(PSA_ECC_FAMILY_SECP_R1));  // expect:  | domain parameters |  | , EC | public key |  | , EC |  | configure |
   psa_set_key_type(attr, PSA_KEY_TYPE_RSA_PUBLIC_KEY);  // expect: RSA | public key |  | , RSA |  | configure |
-  psa_set_key_type(attr, PSA_KEY_TYPE_DH_KEY_PAIR(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | key pair |  | , FFDH |  | configure |
-  psa_set_key_type(attr, PSA_KEY_TYPE_DH_PUBLIC_KEY(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | public key |  | , FFDH |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_DH_KEY_PAIR(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | key pair |  | , FFDH | key agreement | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_DH_PUBLIC_KEY(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | public key |  | , FFDH | key agreement | configure |
   psa_set_key_type(attr, PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR(PSA_KEY_TYPE_RSA_KEY_PAIR));  // expect: RSA | public key |  | , RSA | key pair |  | , RSA |  | configure |
 }

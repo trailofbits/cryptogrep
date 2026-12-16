@@ -4182,23 +4182,12 @@
             "basis": "elliptic-curve",
             "cyclonedx": "x962/prime239v3"
         },
-        "wtls7": {
-            "security_bits": 80,
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
-            "field_bits": 160,
-            "basis": "elliptic-curve"
-        },
         "wtls9": {
             "security_bits": 80,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
             "field_bits": 160,
-            "basis": "elliptic-curve"
-        },
-        "wtls12": {
-            "security_bits": 112,
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
-            "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "wtls/wap-wsg-idm-ecid-wtls9"
         },
         "numsP256t1": {
             "security_bits": 128,

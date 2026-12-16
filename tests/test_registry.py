@@ -1172,9 +1172,7 @@ CURVE_STRENGTHS |= {
     "prime239v1": 112,
     "prime239v2": 112,
     "prime239v3": 112,
-    "wtls7": 80,
     "wtls9": 80,
-    "wtls12": 112,
     "numsP256t1": 128,
     "numsP384t1": 192,
     "numsP512t1": 256,
@@ -1554,12 +1552,16 @@ def test_a_family_without_a_cyclonedx_name_is_an_addition() -> None:
 
 
 def _cyclonedx_curves(curve: Curve) -> set[str]:
-    """The CycloneDX curves whose name, without its group, is one of `curve`'s."""
+    """
+    The CycloneDX curves whose name, without its group, is one of `curve`'s,
+    also behind a prefix: WTLS curve 9 is wtls/wap-wsg-idm-ecid-wtls9.
+    """
     names = {normalise(name) for name in (curve.id, *curve.aliases)}
     return {
         value
         for value in enum("ellipticCurvesEnum")
-        if normalise(value.split("/", 1)[1]) in names
+        for name in names
+        if normalise(value.split("/", 1)[1]).endswith(name)
     }
 
 
@@ -1589,6 +1591,8 @@ def test_cyclonedx_curve_names_are_curves_of_the_same_name() -> None:
         ("CryptoPro-A", "gost/id-GostR3410-2001-CryptoPro-A-ParamSet"),
         # RFC 8032 calls the curve edwards448.
         ("Edwards448", "other/Ed448"),
+        # CycloneDX spells the WTLS curves with OpenSSL's prefix.
+        ("wtls9", "wtls/wap-wsg-idm-ecid-wtls9"),
         ("ristretto255", None),
         ("decaf448", None),
         ("BN256-NNS", None),

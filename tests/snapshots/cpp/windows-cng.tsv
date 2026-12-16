@@ -106,8 +106,8 @@ bcrypt.h	BCRYPT_ECC_CURVE_SECP256K1	secp256k1	domain parameters		128	curve=secp2
 bcrypt.h	BCRYPT_ECC_CURVE_SECP256R1	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 bcrypt.h	BCRYPT_ECC_CURVE_SECP384R1	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
 bcrypt.h	BCRYPT_ECC_CURVE_SECP521R1	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-bcrypt.h	BCRYPT_ECC_CURVE_WTLS12	wtls12	domain parameters		112	curve=wtls12;related_material=domain-parameters	symbol
-bcrypt.h	BCRYPT_ECC_CURVE_WTLS7	wtls7	domain parameters		80	curve=wtls7;related_material=domain-parameters	symbol
+bcrypt.h	BCRYPT_ECC_CURVE_WTLS12	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+bcrypt.h	BCRYPT_ECC_CURVE_WTLS7	secp160r2	domain parameters		80	curve=secp160r2;related_material=domain-parameters	symbol
 bcrypt.h	BCRYPT_ECC_CURVE_WTLS9	wtls9	domain parameters		80	curve=wtls9;related_material=domain-parameters	symbol
 bcrypt.h	BCRYPT_ECC_CURVE_X962P192V1	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
 bcrypt.h	BCRYPT_ECC_CURVE_X962P192V2	prime192v2	domain parameters		80	curve=prime192v2;related_material=domain-parameters	symbol

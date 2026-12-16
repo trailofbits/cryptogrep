@@ -939,12 +939,14 @@
                 "BCRYPT_ECC_CURVE_WTLS12": {
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
-                    "curve": "wtls12"
+                    "curve": "P-224",
+                    "note": "WTLS curve 12 has P-224's parameters (prime, coefficients, generator, order)"
                 },
                 "BCRYPT_ECC_CURVE_WTLS7": {
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
-                    "curve": "wtls7"
+                    "curve": "secp160r2",
+                    "note": "WTLS curve 7 has secp160r2's parameters (prime, coefficients, generator, order)"
                 },
                 "BCRYPT_ECC_CURVE_WTLS9": {
                     "asset_type": "related-crypto-material",

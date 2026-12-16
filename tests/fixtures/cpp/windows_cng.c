@@ -58,3 +58,9 @@ void kdf_names(void *secret, PUCHAR out, ULONG len) {
   BCryptDeriveKey(secret, BCRYPT_KDF_HMAC, NULL, out, 32, &len, 0);  // expect:  | KDF |  |,  | KDF | derive-key |
   BCryptOpenAlgorithmProvider(&secret, BCRYPT_TLS1_1_KDF_ALGORITHM, NULL, 0);  // expect: TLS-PRF-MD5-SHA1 | KDF |  |, TLS-PRF-MD5-SHA1 | KDF |  |
 }
+
+void wtls_curves(void) {
+  LPCWSTR w7 = BCRYPT_ECC_CURVE_WTLS7;  // expect: secp160r2 | domain parameters |  | 80
+  LPCWSTR w9 = BCRYPT_ECC_CURVE_WTLS9;  // expect: wtls9 | domain parameters |  | 80
+  LPCWSTR w12 = BCRYPT_ECC_CURVE_WTLS12;  // expect: P-224 | domain parameters |  | 112
+}

@@ -367,6 +367,10 @@ CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (39, "BCRYPT_RSAKEY_BLOB", (OK, OK, QV)),
     (40, "BCRYPT_PKCS1_PADDING_INFO", (OK, OK, QV)),
     (48, "BCryptOpenAlgorithmProvider", ("BROKEN-CIPHER", OK, OK)),
+    # WTLS curves 7 and 12 are secp160r2 and P-224.
+    (63, "BCRYPT_ECC_CURVE_WTLS7", ("LOW-STRENGTH", "ECC-128", QV)),
+    (64, "BCRYPT_ECC_CURVE_WTLS9", ("LOW-STRENGTH", "ECC-128", QV)),
+    (65, "BCRYPT_ECC_CURVE_WTLS12", (OK, "ECC-128", QV)),
 ]
 
 

@@ -149,7 +149,8 @@ class Walker:
     library function's name is that function. A function that the file
     defines does, in the `#if` branch that holds the definition or else in
     the whole file: it is the file's own (a replacement for one a newer
-    release of the library removed).
+    release of the library removed). In C++, which overloads names, only a
+    definition with C linkage does.
 
     The walker tracks the types of values, so that method calls, fields and
     constructions on values of catalog types are sites: from declarations,
@@ -236,17 +237,21 @@ class Walker:
         the definition, or the whole file. Code in that branch is always
         compiled with the definition, also before it; elsewhere the
         function may be the library's (a replacement for builds with an
-        older release).
+        older release). C++ overloads names, so there only a function with
+        C linkage (`extern "C"`) hides the library's.
         """
-        pending = [(root, (root.start_byte, root.end_byte))]
+        c_linkage = self.grammar != "cpp"
+        pending = [(root, (root.start_byte, root.end_byte), c_linkage)]
         while pending:
-            node, span = pending.pop()
+            node, span, linked = pending.pop()
             if node.type in ("translation_unit", "declaration_list"):
-                pending.extend((child, span) for child in node.named_children)
+                pending.extend((child, span, linked) for child in node.named_children)
             elif node.type == "linkage_specification":
+                value = node.child_by_field_name("value")
                 body = node.child_by_field_name("body")
                 if body is not None:
-                    pending.append((body, span))
+                    c = value is not None and self.text(value) == '"C"'
+                    pending.append((body, span, linked or c))
             elif node.type in PREPROCESSOR_TESTS or node.type == "preproc_else":
                 alternative = node.child_by_field_name("alternative")
                 end = node.end_byte if alternative is None else alternative.start_byte
@@ -257,10 +262,10 @@ class Walker:
                 )
                 for child in children:
                     if child == alternative:
-                        pending.append((child, span))
+                        pending.append((child, span, linked))
                     else:
-                        pending.append((child, (node.start_byte, end)))
-            elif node.type == "function_definition":
+                        pending.append((child, (node.start_byte, end), linked))
+            elif node.type == "function_definition" and linked:
                 name = function_name(node.child_by_field_name("declarator"))
                 if name is not None and name.type == "identifier":
                     self.own_functions.setdefault(self.text(name), []).append(span)

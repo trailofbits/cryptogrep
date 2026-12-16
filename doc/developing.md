@@ -139,6 +139,10 @@ file's imports or includes, is listed in a catalog.
   `#define` bodies.
 - Uses of a macro are not expanded.
 - Every branch of `#if` is scanned.
+- A function that the file defines is the file's own, not the library's:
+  in the whole file, or only in the `#if` branch that holds the
+  definition. A prototype alone does not change this. In C++, only
+  functions with C linkage (`extern "C"`) count.
 - In C++, names are resolved through namespaces, namespace aliases, `using`
   declarations and directives, and type aliases.
 - In C++, the plugin tracks the types of values. So it reports method calls

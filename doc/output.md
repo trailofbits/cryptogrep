@@ -2,7 +2,8 @@
 
 This page explains what cryptogrep prints: the report columns, unknown
 values, how policies treat them, the JSON that `cryptogrep scan` prints,
-and the CycloneDX CBOM it prints with `--format cbom`.
+the CycloneDX CBOM it prints with `--format cbom`, and the SARIF it prints
+with `--format sarif`.
 
 ## Report columns
 
@@ -433,3 +434,75 @@ Example: `cipher.NewGCM(block)`, where `block` comes from
     }
 }
 ```
+
+## SARIF
+
+`cryptogrep scan --format sarif` prints a SARIF 2.1.0 log, the format
+that GitHub code scanning, VS Code's SARIF viewers and many other tools
+read.
+
+What becomes a result:
+
+- With `--policy`: each violation and each unknown status. A finding
+  that is ok under a policy gives no result for it.
+  - A violation is one result per rule that holds, under the rule ID
+    `<policy>/<rule>`, such as `legacy/TDEA`, at level `error`.
+  - An unknown status is one result per policy, under `<policy>/unknown`,
+    at level `note`. It is `warning` when an undecided rule has
+    `flag_unknown`. The message names the facts that are not known.
+  - `--only` works as for JSON: `--only violations` leaves out the
+    unknown results.
+- Without `--policy`: every finding, under the rule `crypto-use`, at
+  level `note`.
+
+Example: `des.NewTripleDESCipher(key)` with `--policy
+policies/legacy.json`:
+
+```json
+{
+    "ruleId": "legacy/TDEA",
+    "ruleIndex": 1,
+    "level": "error",
+    "message": {
+        "text": "3DES: Triple DES (TDEA) is disallowed for encryption and allowed only to decrypt legacy data."
+    },
+    "locations": [
+        {
+            "physicalLocation": {
+                "artifactLocation": {"uri": "file:///src/main.go"},
+                "region": {"startLine": 28, "startColumn": 2, "endLine": 28, "endColumn": 24}
+            }
+        }
+    ]
+}
+```
+
+Locations:
+
+- A local file is its absolute `file://` URI. GitHub turns it into a path
+  in the repository.
+- A file of a remote repository is its path in the repository, relative
+  to a base (`REPO1`) that is the permalink of the scanned commit. Viewers
+  combine the two into the file's permalink.
+- Columns count characters, like an editor.
+- Where an argument or receiver came from another call, that call is a
+  related location, such as `argument 1`.
+
+Uploading to GitHub code scanning in a workflow:
+
+```yaml
+- run: cryptogrep scan --format sarif --policy policies/legacy.json . > cryptogrep.sarif
+- uses: github/codeql-action/upload-sarif@v4
+  if: always()
+  with:
+    sarif_file: cryptogrep.sarif
+    category: cryptogrep
+```
+
+- `if: always()` uploads also when `--fail-on` made the scan exit with
+  status 3.
+- The upload action adds the fingerprints that GitHub uses to recognize
+  an alert in later scans. Uploads through the REST API without them may
+  show duplicate alerts.
+- GitHub accepts at most 25,000 results per file. A large project without
+  `--policy` can exceed that; scan with a policy.

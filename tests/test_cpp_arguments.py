@@ -250,13 +250,32 @@ def test_a_set_of_library_flags_is_an_array(
 
 
 @pytest.mark.parametrize(
-    "expression", ["1 | 2", "other | 2", "FLAG_A + FLAG_B", "FLAG_A & FLAG_B"]
+    "expression",
+    [
+        "1 | 2",
+        "other | 2",
+        "FLAG_A + FLAG_B",
+        "FLAG_A & FLAG_B",
+        "FLAG_A | (other & 1)",
+        "FLAG_A | FLAG_B << 1",
+    ],
 )
 def test_other_operations_on_flags_are_not_known(
     tmp_path: Path, expression: str
 ) -> None:
     text = f"void f(int other) {{ gen({expression}); }}\n"
     assert arguments_of(tmp_path, text, "gen", FLAGS_CATALOG) == ()
+
+
+def test_long_sets_of_flags_are_read_without_recursion(tmp_path: Path) -> None:
+    # Generated code ORs thousands of operands, deeper than recursion allows.
+    operands = [str(n) for n in range(2000)]
+    operands[1000] = "FLAG_B"
+    text = f"void f(void) {{ gen({' | '.join(operands)}); }}\n"
+    found = show(scan(tmp_path, text, FLAGS_CATALOG))
+    assert [t for t, _, _ in found] == ["gen", "FLAG_B"]
+    # More operands than an array holds: the value is not known.
+    assert found[0][1] == ()
 
 
 def test_cpp_receivers_and_constructions(tmp_path: Path) -> None:

@@ -1673,22 +1673,50 @@ class Walker:
         """
         The set of flags `a | b | …` that `node` is, if one of them is a
         library constant: the known value of each, None where not known.
-        Other operations, and sets of numbers alone (`1 | 2`), are not known.
+        Other operations, also on one of the flags (`a | b << 1`), and sets of
+        numbers alone (`1 | 2`), are not known.
         """
-        operator = node.child_by_field_name("operator")
-        if operator is None or operator.type != "|":
-            return None
         items: list[Argument | None] = []
-        for field in ("left", "right"):
-            operand = node.child_by_field_name(field)
-            known = None if operand is None else self.known(operand, scope)
+        # Sets are thousands long in generated code: read them with a stack.
+        pending = [node]
+        while pending:
+            current = pending.pop()
+            inner = _flag_operand(current)
+            if inner.type == "binary_expression":
+                operator = inner.child_by_field_name("operator")
+                left = inner.child_by_field_name("left")
+                right = inner.child_by_field_name("right")
+                if operator is None or operator.type != "|" or not (left and right):
+                    return None
+                pending += (right, left)
+                continue
+            known = self.known(current, scope)
             if isinstance(known, ArrayValue):
                 items.extend(known.items)
             else:
                 items.append(known)
-        if len(items) > MAX_ITEMS or not any(isinstance(i, SiteValue) for i in items):
+            if len(items) > MAX_ITEMS:
+                return None
+        if not any(isinstance(i, SiteValue) for i in items):
             return None
         return ArrayValue(tuple(items))
+
+
+def _flag_operand(node: tree_sitter.Node) -> tree_sitter.Node:
+    """`node` without the parentheses and casts around it."""
+    while True:
+        if node.type == "parenthesized_expression":
+            children = [c for c in node.named_children if c.type != "comment"]
+            if len(children) != 1:
+                return node
+            node = children[0]
+        elif node.type == "cast_expression":
+            value = node.child_by_field_name("value")
+            if value is None:
+                return node
+            node = value
+        else:
+            return node
 
 
 # Statements that hold other statements and expressions in one scope.

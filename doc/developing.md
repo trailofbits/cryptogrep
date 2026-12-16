@@ -483,9 +483,11 @@ C++ name lookup and re-parsing macro bodies.
 - C handles do not carry their algorithm (`BCRYPT_KEY_HANDLE`,
   `mbedtls_cipher_context_t`). Calls on them show the algorithm as set
   elsewhere.
-- When `#if` branches split a statement, tree-sitter cannot parse the
-  surrounding function; its calls are still reported, but the types of its
-  local variables are unknown.
+- When `#if` branches split a statement, each branch is parsed on its own,
+  so constants and calls in every branch are found. A call whose argument
+  differs between such branches is reported once per branch. A variable
+  assigned in separate `#if` branches (`x = A;` in `#ifdef`, `x = B;` in
+  `#else`) is unknown.
 - C/C++ overloads share one name, and template arguments, operator
   overloading and argument-dependent lookup are not resolved. Element types
   of containers are not tracked (`for (auto &c : certs)`).

@@ -76,3 +76,23 @@ int commented(void) {
     ;
   return v;
 }
+
+// A value split by #if gives one finding per branch; a variable assigned in
+// separate branches is unknown.
+void by_variable(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
+  mbedtls_ssl_protocol_version v =  // expect: TLS | protocol |  |
+#ifdef A
+    MBEDTLS_SSL_VERSION_TLS1_2  // expect: TLS 1.2 | protocol |  |
+#else
+    MBEDTLS_SSL_VERSION_TLS1_3  // expect: TLS 1.3 | protocol |  |
+#endif
+    ;
+  mbedtls_ssl_conf_max_tls_version(conf, v);  // expect: TLS 1.2 | protocol | configure |, TLS 1.3 | protocol | configure |
+  mbedtls_ssl_protocol_version w;  // expect: TLS | protocol |  |
+#ifdef A
+  w = MBEDTLS_SSL_VERSION_TLS1_2;  // expect: TLS 1.2 | protocol |  |
+#else
+  w = MBEDTLS_SSL_VERSION_TLS1_3;  // expect: TLS 1.3 | protocol |  |
+#endif
+  mbedtls_ssl_conf_min_tls_version(conf, w);  // expect: TLS | protocol | configure |
+}

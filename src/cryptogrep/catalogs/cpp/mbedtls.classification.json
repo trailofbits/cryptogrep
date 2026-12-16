@@ -6198,8 +6198,7 @@
                     },
                     "operation": "configure",
                     "padding": {
-                        "unknown": "selected-by-argument",
-                        "argument": 2
+                        "unknown": "library-default"
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -6208,41 +6207,50 @@
                     "arguments": {
                         "2": {
                             "constants": {
-                                "MBEDTLS_RSA_PKCS_V15": {
-                                    "padding": "pkcs1v15"
-                                },
-                                "MBEDTLS_RSA_PKCS_V21": [
+                                "MBEDTLS_RSA_PKCS_V15": [
                                     {
                                         "primitive": "public-key-encryption",
-                                        "algorithm": "RSA",
+                                        "algorithm": "RSAES-PKCS1",
                                         "key_bits": {
                                             "unknown": "set-elsewhere"
                                         },
                                         "operation": "configure",
-                                        "padding": "oaep",
-                                        "hash": {
-                                            "unknown": "selected-by-argument",
-                                            "argument": 3
-                                        }
+                                        "padding": "pkcs1v15"
                                     },
                                     {
                                         "primitive": "signature",
-                                        "algorithm": "RSA",
+                                        "algorithm": "RSASSA-PKCS1",
                                         "key_bits": {
                                             "unknown": "set-elsewhere"
                                         },
                                         "operation": "configure",
-                                        "padding": "pss",
-                                        "hash": {
-                                            "unknown": "selected-by-argument",
-                                            "argument": 3
-                                        }
+                                        "padding": "pkcs1v15"
+                                    }
+                                ],
+                                "MBEDTLS_RSA_PKCS_V21": [
+                                    {
+                                        "primitive": "public-key-encryption",
+                                        "algorithm": "RSAES-OAEP",
+                                        "key_bits": {
+                                            "unknown": "set-elsewhere"
+                                        },
+                                        "operation": "configure",
+                                        "padding": "oaep"
+                                    },
+                                    {
+                                        "primitive": "signature",
+                                        "algorithm": "RSASSA-PSS",
+                                        "key_bits": {
+                                            "unknown": "set-elsewhere"
+                                        },
+                                        "operation": "configure",
+                                        "padding": "pss"
                                     }
                                 ]
                             }
                         }
                     },
-                    "note": "2.28 takes the padding (MBEDTLS_RSA_PKCS_*) and hash here; 3.x takes only the context and defaults to PKCS #1 v1.5"
+                    "note": "3.x takes only the context and defaults to PKCS #1 v1.5; 2.28 takes the padding (MBEDTLS_RSA_PKCS_V15 or _V21: OAEP and PSS) as argument 2 and the OAEP or PSS hash as argument 3"
                 },
                 "mbedtls_rsa_set_padding": {
                     "primitive": {

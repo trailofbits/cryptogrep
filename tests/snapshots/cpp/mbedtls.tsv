@@ -1025,7 +1025,7 @@ mbedtls/rsa.h	mbedtls_rsa_get_md_alg	RSA		inspect		primitive=public-key-encrypti
 mbedtls/rsa.h	mbedtls_rsa_get_padding_mode	RSA		inspect		primitive=public-key-encryption,signature;padding=set-elsewhere;key_bits=set-elsewhere	symbol
 mbedtls/rsa.h	mbedtls_rsa_import	RSA	key	configure		key_bits=set-elsewhere;related_material=key	symbol
 mbedtls/rsa.h	mbedtls_rsa_import_raw	RSA	key	parse		key_bits=set-elsewhere;related_material=key;material_format=raw	symbol
-mbedtls/rsa.h	mbedtls_rsa_init	RSA		configure		primitive=public-key-encryption,signature;padding=selected-by-argument:2;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	mbedtls_rsa_init	RSA		configure		primitive=public-key-encryption,signature;padding=library-default;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/rsa.h	mbedtls_rsa_pkcs1_decrypt	RSA	public-key encryption	decrypt		primitive=public-key-encryption;padding=set-elsewhere;key_bits=set-elsewhere	symbol
 mbedtls/rsa.h	mbedtls_rsa_pkcs1_encrypt	RSA	public-key encryption	encrypt		primitive=public-key-encryption;padding=set-elsewhere;key_bits=set-elsewhere	symbol
 mbedtls/rsa.h	mbedtls_rsa_pkcs1_sign	RSA	signature	sign		primitive=signature;padding=set-elsewhere;key_bits=set-elsewhere;hash=selected-by-argument:4,5	symbol
@@ -2246,9 +2246,10 @@ mbedtls/pkcs5.h	mbedtls_pkcs5_pbes2 #2 MBEDTLS_PKCS5_ENCRYPT	PBES2-CBC	block cip
 mbedtls/pkcs5.h	mbedtls_pkcs5_pbes2_ext #2 MBEDTLS_PKCS5_DECRYPT	PBES2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=runtime-value;hash=runtime-value	symbol
 mbedtls/pkcs5.h	mbedtls_pkcs5_pbes2_ext #2 MBEDTLS_PKCS5_ENCRYPT	PBES2-CBC	block cipher	encrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=runtime-value;hash=runtime-value	symbol
 mbedtls/rsa.h	mbedtls_rsa_gen_key #4 integer → key_bits	RSA		generate-key		primitive=public-key-encryption,signature;key_bits=selected-by-argument:4	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSA		configure		primitive=public-key-encryption,signature;padding=pkcs1v15;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSA	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSA	signature	configure		primitive=signature;padding=pss;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSAES-PKCS1	public-key encryption	configure		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSASSA-PKCS1	signature	configure		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSASSA-PSS	signature	configure		primitive=signature;padding=pss;key_bits=set-elsewhere	symbol
 mbedtls/rsa.h	mbedtls_rsa_set_padding #2 table mbedtls-rsa-paddings			configure		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/sha256.h	mbedtls_sha256 #4 0	SHA-256	hash	hash		primitive=hash	symbol
 mbedtls/sha256.h	mbedtls_sha256 #4 1	SHA-224	hash	hash		primitive=hash	symbol

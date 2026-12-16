@@ -481,6 +481,8 @@ MBEDTLS_VIOLATIONS: dict[str, list[tuple[int, str, tuple[str, str, str]]]] = {
         (46, "mbedtls_rsa_init", (OK, OK, QV)),
         (47, "mbedtls_rsa_init", (OK, OK, QV)),
         (47, "mbedtls_rsa_init", (OK, OK, QV)),
+        # 2.28's PKCS #1 v1.5 setup, as mbedtls_rsa_set_padding's.
+        (48, "mbedtls_rsa_init", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
         (48, "mbedtls_rsa_init", (OK, OK, QV)),
         (54, "mbedtls_rsa_context", (OK, OK, QV)),
         # The hash is argument 2; argument 5 is the MGF1 hash (SHA-1 here).

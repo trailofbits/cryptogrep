@@ -44,8 +44,8 @@ void random_and_kdf(mbedtls_ctr_drbg_context *drbg, mbedtls_entropy_context *ent
 
 void round2(mbedtls_rsa_context *rsa, mbedtls_havege_state *hs, unsigned char *out, size_t *len) {  // expect: HAVEGE | RNG |  |, RSA | key |  |
   mbedtls_rsa_init(rsa);  // expect: RSA |  | configure |
-  mbedtls_rsa_init(rsa, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSA-SHA-256 | public-key encryption | configure |, RSA-SHA-256 | signature | configure |, SHA-256 | hash |  |
-  mbedtls_rsa_init(rsa, MBEDTLS_RSA_PKCS_V15, MBEDTLS_MD_NONE);  // expect:  | library |  |,  | library |  |, RSA |  | configure |
+  mbedtls_rsa_init(rsa, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSAES-OAEP-SHA-256 | public-key encryption | configure |, RSASSA-PSS-SHA-256 | signature | configure |, SHA-256 | hash |  |
+  mbedtls_rsa_init(rsa, MBEDTLS_RSA_PKCS_V15, MBEDTLS_MD_NONE);  // expect:  | library |  |,  | library |  |, RSAES-PKCS1 | public-key encryption | configure |, RSASSA-PKCS1 | signature | configure |
   mbedtls_havege_random(hs, out, 32);  // expect: HAVEGE | RNG | generate-random |
   mbedtls_havege_poll(hs, out, 32, len);  // expect: HAVEGE | RNG | generate-random |
   mbedtls_rsa_free(rsa);  // expect:  | utility | zeroize |

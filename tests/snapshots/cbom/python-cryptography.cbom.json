@@ -1,0 +1,789 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/cryptography",
+            "name": "cryptography"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-128-CBC-HMAC-SHA-256@db24b0bf",
+            "name": "AES-128-CBC-HMAC-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "128",
+                    "mode": "cbc",
+                    "cryptoFunctions": [
+                        "encrypt",
+                        "keygen"
+                    ],
+                    "classicalSecurityLevel": 128
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L33",
+                        "line": 33,
+                        "symbol": "cryptography.fernet.Fernet",
+                        "additionalContext": "Fernet"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L33",
+                        "line": 33,
+                        "symbol": "cryptography.fernet.Fernet.encrypt",
+                        "additionalContext": "Fernet(Fernet.generate_key()).encrypt"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L33",
+                        "line": 33,
+                        "symbol": "cryptography.fernet.Fernet.generate_key",
+                        "additionalContext": "Fernet.generate_key"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-128-GCM@09a192eb",
+            "name": "AES-128-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "128",
+                    "mode": "gcm",
+                    "classicalSecurityLevel": 128
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L59",
+                        "line": 59,
+                        "symbol": "cryptography.hazmat.primitives.hpke.AEAD.AES_128_GCM",
+                        "additionalContext": "hpke.AEAD.AES_128_GCM"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-ECB@2a912704",
+            "name": "AES-ECB",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "AES",
+                    "mode": "ecb",
+                    "padding": "unknown",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L18",
+                        "line": 18,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.Cipher.encryptor",
+                        "additionalContext": "Cipher(algorithms.AES(key), modes.ECB()).encryptor"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L19",
+                        "line": 19,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.CipherContext.update",
+                        "additionalContext": "enc.update"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-ECB@9e582791",
+            "name": "AES-ECB",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "AES",
+                    "mode": "ecb"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L18",
+                        "line": 18,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.Cipher",
+                        "additionalContext": "Cipher"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-GCM@54233db7",
+            "name": "AES-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "mode": "gcm",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L20",
+                        "line": 20,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+                        "additionalContext": "AESGCM"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L20",
+                        "line": 20,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.encrypt",
+                        "additionalContext": "AESGCM(key).encrypt"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES@8ba4abf7",
+            "name": "AES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "AES"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L18",
+                        "line": 18,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.algorithms.AES",
+                        "additionalContext": "algorithms.AES"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/DHKEM-X25519@36b8b529",
+            "name": "DHKEM-X25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kem",
+                    "ellipticCurve": "other/Curve25519",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L59",
+                        "line": 59,
+                        "symbol": "cryptography.hazmat.primitives.hpke.KEM.X25519",
+                        "additionalContext": "hpke.KEM.X25519"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/EC@07c8728b",
+            "name": "EC",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA-SHA-256@44a6fd9b",
+            "name": "ECDSA-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "ECDSA",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L29",
+                        "line": 29,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+                        "additionalContext": "ec.ECDSA"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L31",
+                        "line": 31,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.sign",
+                        "additionalContext": "k.sign"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L31",
+                        "line": 31,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+                        "additionalContext": "ec.ECDSA"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HKDF-SHA-256@f32c26a1",
+            "name": "HKDF-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kdf",
+                    "algorithmFamily": "HKDF"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L59",
+                        "line": 59,
+                        "symbol": "cryptography.hazmat.primitives.hpke.KDF.HKDF_SHA256",
+                        "additionalContext": "hpke.KDF.HKDF_SHA256"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HPKE-Curve25519@019b6f7a",
+            "name": "HPKE-Curve25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "HPKE",
+                    "ellipticCurve": "other/Curve25519",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L59",
+                        "line": 59,
+                        "symbol": "cryptography.hazmat.primitives.hpke.Suite",
+                        "additionalContext": "hpke.Suite"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L60",
+                        "line": 60,
+                        "symbol": "cryptography.hazmat.primitives.hpke.Suite.encrypt",
+                        "additionalContext": "suite.encrypt"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/PBKDF2-SHA-1@87ea854f",
+            "name": "PBKDF2-SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kdf",
+                    "algorithmFamily": "PBKDF2",
+                    "cryptoFunctions": [
+                        "keyderive"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L32",
+                        "line": 32,
+                        "symbol": "cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC",
+                        "additionalContext": "PBKDF2HMAC"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA@e979c5f1",
+            "name": "RSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSAES-PKCS1@48ec8f81",
+            "name": "RSAES-PKCS1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "RSAES-PKCS1",
+                    "padding": "pkcs1v15",
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L24",
+                        "line": 24,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                        "additionalContext": "padding.PKCS1v15"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSASSA-PKCS1-SHA-1@e7078016",
+            "name": "RSASSA-PKCS1-SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "RSASSA-PKCS1",
+                    "padding": "pkcs1v15",
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L51",
+                        "line": 51,
+                        "symbol": "cryptography.x509.SignatureAlgorithmOID.RSA_WITH_SHA1",
+                        "additionalContext": "SignatureAlgorithmOID.RSA_WITH_SHA1"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSASSA-PKCS1-SHA-256@353a54a3",
+            "name": "RSASSA-PKCS1-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "RSASSA-PKCS1",
+                    "padding": "pkcs1v15",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L24",
+                        "line": 24,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey.sign",
+                        "additionalContext": "key.sign"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSASSA-PKCS1@22e7811c",
+            "name": "RSASSA-PKCS1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "RSASSA-PKCS1",
+                    "padding": "pkcs1v15",
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L24",
+                        "line": 24,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15",
+                        "additionalContext": "padding.PKCS1v15"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-1@a8ffd28b",
+            "name": "SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-1"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L32",
+                        "line": 32,
+                        "symbol": "cryptography.hazmat.primitives.hashes.SHA1",
+                        "additionalContext": "hashes.SHA1"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L55",
+                        "line": 55,
+                        "symbol": "cryptography.hazmat.primitives.hashes.SHA1",
+                        "additionalContext": "hashes.SHA1"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-256@63d2187c",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L24",
+                        "line": 24,
+                        "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+                        "additionalContext": "hashes.SHA256"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L29",
+                        "line": 29,
+                        "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+                        "additionalContext": "hashes.SHA256"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L31",
+                        "line": 31,
+                        "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+                        "additionalContext": "hashes.SHA256"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/TOTP-SHA-1@de970d36",
+            "name": "TOTP-SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "mac",
+                    "cryptoFunctions": [
+                        "tag"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L55",
+                        "line": 55,
+                        "symbol": "cryptography.hazmat.primitives.twofactor.totp.TOTP",
+                        "additionalContext": "TOTP"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L55",
+                        "line": 55,
+                        "symbol": "cryptography.hazmat.primitives.twofactor.totp.TOTP.generate",
+                        "additionalContext": "TOTP(key, 6, hashes.SHA1(), 30).generate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/block cipher@06b5d8a8",
+            "name": "block cipher",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "mode": "ecb"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L18",
+                        "line": 18,
+                        "symbol": "cryptography.hazmat.primitives.ciphers.modes.ECB",
+                        "additionalContext": "modes.ECB"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "certificate/certificate@01a33b10",
+            "name": "certificate",
+            "cryptoProperties": {
+                "assetType": "certificate",
+                "certificateProperties": {
+                    "certificateFormat": "pem"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L37",
+                        "line": 37,
+                        "symbol": "cryptography.x509.load_pem_x509_certificate",
+                        "additionalContext": "x509.load_pem_x509_certificate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "certificate/certificate@40d15b6a",
+            "name": "certificate",
+            "cryptoProperties": {
+                "assetType": "certificate",
+                "certificateProperties": {}
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L36",
+                        "line": 36,
+                        "symbol": "cryptography.x509.Certificate",
+                        "additionalContext": "x509.Certificate"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L50",
+                        "line": 50,
+                        "symbol": "cryptography.x509.Certificate",
+                        "additionalContext": "x509.Certificate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/EC private key@5094b740",
+            "name": "EC private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/EC@07c8728b"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L30",
+                        "line": 30,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+                        "additionalContext": "ec.EllipticCurvePrivateKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L42",
+                        "line": 42,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey",
+                        "additionalContext": "ec.EllipticCurvePrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/EC private key@6277a15f",
+            "name": "EC private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "format": "pkcs8",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/EC@07c8728b"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L43",
+                        "line": 43,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey.private_bytes",
+                        "additionalContext": "key.private_bytes"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/RSA private key@51623347",
+            "name": "RSA private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/RSA@e979c5f1"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L23",
+                        "line": 23,
+                        "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey",
+                        "additionalContext": "rsa.RSAPrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/private key@5999f6a5",
+            "name": "private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "format": "pem"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L28",
+                        "line": 28,
+                        "symbol": "cryptography.hazmat.primitives.serialization.load_pem_private_key",
+                        "additionalContext": "load_pem_private_key"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/public key@335e822a",
+            "name": "public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/python/cryptography.py#L38",
+                        "line": 38,
+                        "symbol": "cryptography.x509.Certificate.public_key",
+                        "additionalContext": "cert.public_key"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/cryptography",
+            "provides": [
+                "algorithm/AES-128-CBC-HMAC-SHA-256@db24b0bf",
+                "algorithm/AES-128-GCM@09a192eb",
+                "algorithm/AES-ECB@2a912704",
+                "algorithm/AES-ECB@9e582791",
+                "algorithm/AES-GCM@54233db7",
+                "algorithm/AES@8ba4abf7",
+                "algorithm/DHKEM-X25519@36b8b529",
+                "algorithm/ECDSA-SHA-256@44a6fd9b",
+                "algorithm/HKDF-SHA-256@f32c26a1",
+                "algorithm/HPKE-Curve25519@019b6f7a",
+                "algorithm/PBKDF2-SHA-1@87ea854f",
+                "algorithm/RSAES-PKCS1@48ec8f81",
+                "algorithm/RSASSA-PKCS1-SHA-1@e7078016",
+                "algorithm/RSASSA-PKCS1-SHA-256@353a54a3",
+                "algorithm/RSASSA-PKCS1@22e7811c",
+                "algorithm/SHA-1@a8ffd28b",
+                "algorithm/SHA-256@63d2187c",
+                "algorithm/TOTP-SHA-1@de970d36",
+                "algorithm/block cipher@06b5d8a8",
+                "certificate/certificate@01a33b10",
+                "certificate/certificate@40d15b6a",
+                "related-crypto-material/EC private key@5094b740",
+                "related-crypto-material/EC private key@6277a15f",
+                "related-crypto-material/RSA private key@51623347",
+                "related-crypto-material/private key@5999f6a5",
+                "related-crypto-material/public key@335e822a"
+            ]
+        }
+    ]
+}

@@ -2883,151 +2883,115 @@
                 "PBEWithHmacSHA1AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-1",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA1AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-1",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA224AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-224",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA224AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-224",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA256AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA256AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512/224AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-224",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512/224AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-224",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                 },
                 "PBEWithHmacSHA512/256AndAES_128": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-256",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                 },
                 "PBEWithHmacSHA512/256AndAES_256": {
                     "algorithm": "PBES2",
                     "hash": "SHA-512-256",
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                 },
                 "PBKDF2WithHmacSHA1": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA224": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-224",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA256": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-256",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512/224": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512-224",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "PBKDF2WithHmacSHA512/256": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512-256",
-                    "primitive": "kdf"
+                    "primitive": "password-hash"
                 },
                 "1.2.840.113549.1.5.12": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "note": "the PBKDF2 OID; the SunJCE registers it for PBKDF2WithHmacSHA1"
                 },
                 "OID.1.2.840.113549.1.5.12": {
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "note": "the PBKDF2 OID; the SunJCE registers it for PBKDF2WithHmacSHA1"
                 },
                 "HmacSHA1": {
@@ -3760,7 +3724,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBEWithMD5AndDES/CBC/PKCS5Padding": [
@@ -3770,7 +3734,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBE": [
@@ -3780,7 +3744,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "PBE/CBC/PKCS5Padding": [
@@ -3790,7 +3754,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "1.2.840.113549.1.5.3": [
@@ -3800,7 +3764,7 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "OID.1.2.840.113549.1.5.3": [
@@ -3810,23 +3774,22 @@
                         "primitive": "block-cipher",
                         "note": "PBES1 (PKCS #5): PBKDF1 with MD5 and DES-CBC",
                         "mode": "cbc",
-                        "padding": "pkcs5"
+                        "padding": "pkcs7"
                     }
                 ],
                 "AES": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "DES": {
                     "algorithm": "DES",
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3836,7 +3799,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3846,7 +3809,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3856,7 +3819,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3866,27 +3829,25 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "2.16.840.1.101.3.4.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
                 "OID.2.16.840.1.101.3.4.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "ecb",
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "primitive": "block-cipher",
                     "note": "the provider's default: ECB mode with PKCS #5 padding (verified on JDK 25)"
                 },
@@ -3925,357 +3886,269 @@
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 128,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.1": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 128,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.2": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.2": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 128,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.3": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 128,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.3": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 128,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.4": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 128,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.4": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 128,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.5": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.5": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.6": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 128,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.6": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 128,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.8": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.8": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.21": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 192,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.21": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 192,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.22": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.22": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 192,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.23": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 192,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.23": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 192,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.24": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 192,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.24": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 192,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.25": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.25": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.26": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 192,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.26": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 192,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.28": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.28": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.41": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 256,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.41": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-ECB",
                     "key_bits": 256,
-                    "mode": "ecb",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.42": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.42": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CBC",
                     "key_bits": 256,
-                    "mode": "cbc",
                     "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.43": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 256,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.43": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-OFB",
                     "key_bits": 256,
-                    "mode": "ofb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.44": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 256,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "OID.2.16.840.1.101.3.4.1.44": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-CFB",
                     "key_bits": 256,
-                    "mode": "cfb",
-                    "padding": "none",
                     "primitive": "block-cipher"
                 },
                 "2.16.840.1.101.3.4.1.45": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.45": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "2.16.840.1.101.3.4.1.46": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "OID.2.16.840.1.101.3.4.1.46": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "mode": "gcm",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.48": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "OID.2.16.840.1.101.3.4.1.48": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_128": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 128,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_192": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 192,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrap_256": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KW",
                     "key_bits": 256,
-                    "mode": "kw",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_128": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 128,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_192": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 192,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "AESWrapPad_256": {
-                    "algorithm": "AES",
+                    "algorithm": "AES-KWP",
                     "key_bits": 256,
-                    "mode": "kwp",
-                    "padding": "none",
                     "primitive": "key-wrap"
                 },
                 "RSA": {
@@ -4764,7 +4637,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                     }
                 ],
@@ -4774,7 +4647,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-128-CBC"
                     }
                 ],
@@ -4784,7 +4657,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                     }
                 ],
@@ -4794,7 +4667,7 @@
                         "hash": "SHA-1",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-1 and AES-256-CBC"
                     }
                 ],
@@ -4804,7 +4677,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                     }
                 ],
@@ -4814,7 +4687,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-128-CBC"
                     }
                 ],
@@ -4824,7 +4697,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                     }
                 ],
@@ -4834,7 +4707,7 @@
                         "hash": "SHA-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-224 and AES-256-CBC"
                     }
                 ],
@@ -4844,7 +4717,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                     }
                 ],
@@ -4854,7 +4727,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-128-CBC"
                     }
                 ],
@@ -4864,7 +4737,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                     }
                 ],
@@ -4874,7 +4747,7 @@
                         "hash": "SHA-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-256 and AES-256-CBC"
                     }
                 ],
@@ -4884,7 +4757,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                     }
                 ],
@@ -4894,7 +4767,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-128-CBC"
                     }
                 ],
@@ -4904,7 +4777,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                     }
                 ],
@@ -4914,7 +4787,7 @@
                         "hash": "SHA-512",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512 and AES-256-CBC"
                     }
                 ],
@@ -4924,7 +4797,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                     }
                 ],
@@ -4934,7 +4807,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-128-CBC"
                     }
                 ],
@@ -4944,7 +4817,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                     }
                 ],
@@ -4954,7 +4827,7 @@
                         "hash": "SHA-512-224",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-224 and AES-256-CBC"
                     }
                 ],
@@ -4964,7 +4837,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                     }
                 ],
@@ -4974,7 +4847,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-128-CBC"
                     }
                 ],
@@ -4984,7 +4857,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                     }
                 ],
@@ -4994,7 +4867,7 @@
                         "hash": "SHA-512-256",
                         "primitive": "block-cipher",
                         "mode": "cbc",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                         "note": "PBES2: PBKDF2 with HMAC-SHA-512-256 and AES-256-CBC"
                     }
                 ],
@@ -5006,28 +4879,28 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "UNSURE: the SunJCE's own scheme (not PKCS #5): a key from the password with MD5, then Triple DES in CBC mode",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndDESede": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.3": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.3": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndRC2_40": {
                     "algorithm": "RC2",
@@ -5035,7 +4908,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.6": {
                     "algorithm": "RC2",
@@ -5043,7 +4916,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.6": {
                     "algorithm": "RC2",
@@ -5051,7 +4924,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "PBEWithSHA1AndRC2_128": {
                     "algorithm": "RC2",
@@ -5059,7 +4932,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "1.2.840.113549.1.12.1.5": {
                     "algorithm": "RC2",
@@ -5067,7 +4940,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "OID.1.2.840.113549.1.12.1.5": {
                     "algorithm": "RC2",
@@ -5075,7 +4948,7 @@
                     "mode": "cbc",
                     "primitive": "block-cipher",
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 }
             },
             "strings": {
@@ -5209,7 +5082,7 @@
                     },
                     "mode": "cbc",
                     "padding": "none",
-                    "primitive": "block-cipher",
+                    "primitive": "key-wrap",
                     "note": "the Triple DES key wrap of RFC 3217 (CBC twice)"
                 },
                 "PBEWithMD5AndTripleDES": {
@@ -5671,7 +5544,7 @@
                     "padding": "none"
                 },
                 "PKCS5Padding": {
-                    "padding": "pkcs5"
+                    "padding": "pkcs7"
                 },
                 "ISO10126Padding": {
                     "padding": "iso10126"
@@ -13188,7 +13061,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13205,7 +13078,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13229,7 +13102,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13250,7 +13123,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13267,7 +13140,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13284,7 +13157,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13304,7 +13177,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13321,7 +13194,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13342,7 +13215,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"
@@ -13359,7 +13232,7 @@
                     "primitive": [
                         "aead",
                         "block-cipher",
-                        "kdf",
+                        "password-hash",
                         "key-wrap",
                         "mac",
                         "stream-cipher"

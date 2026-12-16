@@ -1,0 +1,126 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/OpenSSL",
+            "name": "OpenSSL"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-256-GCM@5712a1ae",
+            "name": "AES-256-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "256",
+                    "mode": "gcm",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L7",
+                        "line": 7,
+                        "symbol": "openssl/evp.h.EVP_EncryptInit_ex",
+                        "additionalContext": "EVP_EncryptInit_ex"
+                    },
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L7",
+                        "line": 7,
+                        "symbol": "openssl/evp.h.EVP_aes_256_gcm",
+                        "additionalContext": "EVP_aes_256_gcm"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RNG@3d86caaa",
+            "name": "RNG",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "drbg",
+                    "cryptoFunctions": [
+                        "generate"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L8",
+                        "line": 8,
+                        "symbol": "openssl/rand.h.RAND_bytes",
+                        "additionalContext": "RAND_bytes"
+                    },
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L9",
+                        "line": 9,
+                        "symbol": "openssl/rand.h.RAND_bytes",
+                        "additionalContext": "RAND_bytes"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/unknown@032926a4",
+            "name": "unknown",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "unknown"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L6",
+                        "line": 6,
+                        "symbol": "openssl/types.h.EVP_CIPHER_CTX",
+                        "additionalContext": "EVP_CIPHER_CTX"
+                    },
+                    {
+                        "location": "file:///FIXTURES/cpp/openssl.c#L6",
+                        "line": 6,
+                        "symbol": "openssl/evp.h.EVP_CIPHER_CTX_new",
+                        "additionalContext": "EVP_CIPHER_CTX_new"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/OpenSSL",
+            "provides": [
+                "algorithm/AES-256-GCM@5712a1ae",
+                "algorithm/RNG@3d86caaa",
+                "algorithm/unknown@032926a4"
+            ]
+        }
+    ]
+}

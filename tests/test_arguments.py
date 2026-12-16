@@ -22,6 +22,7 @@ from cryptogrep.model import (
     Symbol,
     UsageSite,
 )
+from cryptogrep.registry import default_registry
 
 SYMBOLS = [
     "Get",
@@ -436,6 +437,25 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "mode": RECEIVER,
     },
     "Write": {"primitive": RECEIVER, "algorithm": RECEIVER, "operation": RECEIVER},
+    "KeyFor": {
+        "asset_type": "related-crypto-material",
+        "related_material": "key",
+        "operation": "generate-key",
+        "algorithm": unknown(1),
+        "arguments": {
+            "1": {
+                "strings": {
+                    "aes-gcm": {"algorithm": "AES-GCM"},
+                    "hmac": {"algorithm": "HMAC"},
+                    "ecdsa": {"algorithm": "ECDSA"},
+                    "hkdf": {"algorithm": "HKDF"},
+                    "shamir": {"algorithm": "Shamir-SSS"},
+                    "aes-or-hmac": {"algorithm": ["AES", "HMAC"]},
+                    "aes-or-rsa": {"algorithm": ["AES", "RSA"]},
+                }
+            }
+        },
+    },
     "P224": {
         "asset_type": "related-crypto-material",
         "related_material": "domain-parameters",
@@ -500,7 +520,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
                         "primitive": "block-cipher",
                         "algorithm": "AES",
                         "mode": "ecb",
-                        "padding": "pkcs5",
+                        "padding": "pkcs7",
                     },
                     "RSA/ECB/OAEPWithSHA-256AndMGF1Padding": {
                         "primitive": "public-key-encryption",
@@ -541,6 +561,33 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "primitive": "aead",
         "algorithm": unknown(1),
         "key_bits": unknown(1),
+    },
+    # A padding that replaces the use: the hash of argument 3 reaches only
+    # the uses that read it (PKCS #1 v1.5 encryption takes none).
+    "SetPadding": {
+        "primitive": ["public-key-encryption", "signature"],
+        "algorithm": unknown(2),
+        "operation": "configure",
+        "hash": unknown(3),
+        "arguments": {
+            "2": {
+                "constants": {
+                    "PAD_PKCS1": [
+                        {
+                            "primitive": "public-key-encryption",
+                            "algorithm": "RSAES-PKCS1",
+                            "operation": "configure",
+                        },
+                        {
+                            "primitive": "signature",
+                            "algorithm": "RSASSA-PKCS1",
+                            "operation": "configure",
+                            "hash": unknown(3),
+                        },
+                    ]
+                }
+            }
+        },
     },
     "ChaCha": {"primitive": "aead", "algorithm": "ChaCha20-Poly1305"},
     "AeadEncrypt": {
@@ -737,12 +784,27 @@ def test_a_hash_function_argument_fills_the_hash() -> None:
     ]
 
 
+def test_a_later_argument_fills_only_what_a_replacing_value_reads() -> None:
+    sites = [
+        call("PAD_PKCS1"),
+        call("Sha256"),
+        call("SetPadding", None, SiteValue(0), SiteValue(1)),
+    ]
+    assert last(*sites) == [
+        ("RSAES-PKCS1", "configure", ""),
+        ("RSASSA-PKCS1-SHA-256", "configure", ""),
+    ]
+
+
 def test_transfer_from_a_site() -> None:
     assert last(call("NewCipher"), call("NewGCM", SiteValue(0))) == [
         ("AES-GCM", "", "")
     ]
     [_, [found]] = resolved(call("NewCipher"), call("NewGCM", SiteValue(0)))
     assert found.classification is not None
+    # The mode names the variant of the cipher the source gives.
+    assert found.classification.algorithm == "AES-GCM"
+    assert found.classification.mode is None
     # An unknown that the source gives is more precise.
     assert found.classification.key_bits == Unknown("runtime-value")
     assert found.evidence == (
@@ -813,27 +875,30 @@ def test_split_merge_combines_the_parts() -> None:
 
 
 def jca(name: str) -> dict[str, object]:
+    """The facts of a JCA name, with those its algorithm fixes (AES-GCM's mode)."""
     [[found]] = resolved(call("Jca", Literal(name)))
-    assert found.classification is not None
+    c = found.classification
+    assert c is not None
     facts = ("primitive", "algorithm", "mode", "padding", "hash")
-    return {fact: getattr(found.classification, fact) for fact in facts}
+    return {fact: c.given_or_fixed(fact, default_registry()) for fact in facts}
 
 
 def test_whole_entry_wins_over_split() -> None:
     # AES takes no hash.
     assert jca("AES") == {
         "primitive": "block-cipher",
-        "algorithm": "AES",
+        "algorithm": "AES-ECB",
         "mode": "ecb",
-        "padding": "pkcs5",
+        "padding": "pkcs7",
         "hash": None,
     }
-    # The part "AES" of a longer name is looked up alone, without ECB.
+    # The part "AES" of a longer name is looked up alone, without ECB; the
+    # mode names the variant, which has one primitive and takes no padding.
     assert jca("AES/GCM/NoPadding") == {
-        "primitive": frozenset({"aead", "block-cipher", "key-wrap"}),
-        "algorithm": "AES",
+        "primitive": "aead",
+        "algorithm": "AES-GCM",
         "mode": "gcm",
-        "padding": "none",
+        "padding": None,
         "hash": None,
     }
 
@@ -963,6 +1028,31 @@ def test_a_rule_with_facts_still_needs_a_selected_fact() -> None:
     )
 
 
+def test_an_argument_may_only_narrow_a_set_of_algorithms() -> None:
+    entry = {
+        "primitive": "password-hash",
+        "algorithm": ["Argon2d", "Argon2i", "Argon2id"],
+        "arguments": {"1": {"integers": {"2": {"algorithm": "Argon2id"}}}},
+    }
+    catalog = catalog_with({"Get": entry})
+    [found] = resolve(catalog, [call("Get", Literal(2))])
+    assert cells(found) == [("Argon2id", "", "")]
+    [found] = resolve(catalog, [call("Get", Literal(3))])
+    assert cells(found) == [("Argon2d or Argon2i or Argon2id", "", "")]
+
+
+def test_an_argument_whose_values_narrow_nothing_still_selects_no_fact() -> None:
+    entry = {
+        "primitive": "password-hash",
+        "algorithm": ["Argon2d", "Argon2i", "Argon2id"],
+        "arguments": {"1": {"integers": {"5": {}}}},
+    }
+    assert error({"Get": entry}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1: "
+        "argument 1 selects no fact of this classification"
+    )
+
+
 def test_a_fact_the_algorithm_cannot_have_does_not_apply() -> None:
     # ChaCha20 has no mode: the value need not say so.
     [[found]] = resolved(call("Get", Literal("chacha20")))
@@ -985,6 +1075,38 @@ def test_a_fact_the_algorithm_could_have_stays_unknown() -> None:
     [_, [seal]] = resolved(call("NewCipher"), call("Seal", receiver=SiteValue(0)))
     assert seal.classification is not None
     assert seal.classification.mode == Unknown("selected-by-receiver")
+
+
+@pytest.mark.parametrize(
+    ("name", "material"),
+    [
+        ("aes-gcm", "secret-key"),
+        ("hmac", "secret-key"),
+        ("aes-or-hmac", "secret-key"),
+        # A key pair, a key of a known asymmetric algorithm among others,
+        # HKDF's input keying material (any secret) and a shared secret
+        # stay a key, and so does a key whose algorithm is not resolved.
+        ("ecdsa", "key"),
+        ("aes-or-rsa", "key"),
+        ("hkdf", "key"),
+        ("shamir", "key"),
+        ("nope", "key"),
+    ],
+)
+def test_a_key_of_a_symmetric_algorithm_is_a_secret_key(
+    name: str, material: str
+) -> None:
+    [[found]] = resolved(call("KeyFor", Literal(name)))
+    assert found.classification is not None
+    assert found.classification.related_material == material
+
+
+def test_a_key_whose_algorithm_comes_from_another_site_is_a_secret_key() -> None:
+    # Tink's keyset.NewHandle(aead.AES256GCMKeyTemplate()).
+    [_, [found]] = resolved(call("Template"), call("NewHandle", SiteValue(0)))
+    assert found.classification is not None
+    assert found.classification.algorithm == "AES-GCM"
+    assert found.classification.related_material == "secret-key"
 
 
 # Object and array values ---------------------------------------------------
@@ -1495,10 +1617,8 @@ def test_flags_merge() -> None:
     both = ArrayValue((SiteValue(0), SiteValue(1)))
     [found] = generic_resolved(call("ECB"), call("PKCS7"), call("Crypt", both))[2]
     assert found.classification is not None
-    assert (found.classification.mode, found.classification.padding) == (
-        "ecb",
-        "pkcs7",
-    )
+    assert found.classification.algorithm == "AES-ECB"
+    assert found.classification.padding == "pkcs7"
     assert len(found.evidence) == 2
 
 
@@ -1509,7 +1629,7 @@ def test_flags_of_a_single_value() -> None:
     assert found.classification.mode == Unknown("selected-by-argument", 1)
     [found] = generic_resolved(call("Crypt", Literal(2)))[0]
     assert found.classification is not None
-    assert found.classification.mode == "ecb"
+    assert found.classification.algorithm == "AES-ECB"
 
 
 def test_flags_that_match_nothing_are_ignored() -> None:
@@ -1653,6 +1773,32 @@ def test_a_fact_selected_by_several_arguments() -> None:
         "unknown": "selected-by-argument",
         "argument": [1, 3],
     }
+
+
+def test_a_key_length_the_algorithm_lists_besides_its_own_applies() -> None:
+    # DES's own key is 56 bits; a value may name a 40-bit DES key.
+    rule = {
+        "primitive": "block-cipher",
+        "algorithm": unknown(1),
+        "key_bits": {"unknown": "selected-by-argument", "argument": [1, 2]},
+        "arguments": {
+            "1": {
+                "strings": {
+                    "mek": {"algorithm": "DES", "key_bits": 40},
+                    "des": {"algorithm": "DES"},
+                }
+            }
+        },
+    }
+    catalog = catalog_with({"Generate": rule})
+    mek, des = (
+        resolve(catalog, [call("Generate", Literal(name))])[0]
+        for name in ("mek", "des")
+    )
+    assert cells(mek) == [("DES", "", "40")]
+    # A DES key otherwise has DES's own length, without waiting for argument 2.
+    assert cells(des) == [("DES", "", "56")]
+    assert [r.classification and r.classification.key_bits for r in des] == [None]
 
 
 def test_argument_lists_are_checked() -> None:

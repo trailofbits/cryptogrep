@@ -214,7 +214,6 @@
                 "kdf",
                 "password-hash",
                 "key-wrap",
-                "combiner",
                 "non-cryptographic-hash",
                 "secret-sharing",
                 "oprf",
@@ -271,7 +270,6 @@
         },
         "padding": {
             "enum": [
-                "pkcs5",
                 "pkcs7",
                 "pkcs1v15",
                 "oaep",
@@ -443,7 +441,7 @@
                             "$ref": "#/$defs/unknown"
                         }
                     ],
-                    "x-error": "must be one of: pkcs5, pkcs7, pkcs1v15, oaep, raw, pss, none, iso10126, ansi-x923, iso7816-4, zero, or an unknown"
+                    "x-error": "must be one of: pkcs7, pkcs1v15, oaep, raw, pss, none, iso10126, ansi-x923, iso7816-4, zero, or an unknown"
                 },
                 "key_bits": {
                     "anyOf": [

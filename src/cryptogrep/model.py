@@ -337,8 +337,12 @@ class Definition:
     # lists that name.
     alias_of: str | None = None
     # An object-like macro defined as a literal, e.g. `#define NID_sha256
-    # 672`: listed only if selected.
+    # 672`, or an enum value: listed only if selected.
     is_constant: bool = False
+    # A constant that is an expression of other names, e.g. `#define C3
+    # (C1 | C2)`: a constant only if each of them is a constant of the
+    # library.
+    constant_of: tuple[str, ...] = ()
     # A name that makes another definition available under this module and
     # name, e.g. Python's `from .base import Cipher as Cipher`: the library
     # lists the definition once, under the module with the shortest path

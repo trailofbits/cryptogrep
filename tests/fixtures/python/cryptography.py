@@ -29,7 +29,7 @@ def load(pem: bytes, data: bytes) -> bytes:
     k.sign(data, ec.ECDSA(hashes.SHA256()))  # expect: ECDSA-SHA-256 | signature | |, SHA-256 | hash | |
     if isinstance(k, ec.EllipticCurvePrivateKey):  # expect: EC | private key | |
         k.sign(data, ec.ECDSA(hashes.SHA256()))  # expect: ECDSA-SHA-256 | signature | sign |, ECDSA-SHA-256 | signature | |, SHA-256 | hash | |
-    PBKDF2HMAC(hashes.SHA1(), 32, b"salt", 1000)  # expect: PBKDF2-SHA-1 | KDF | derive-key |, SHA-1 | hash | |
+    PBKDF2HMAC(hashes.SHA1(), 32, b"salt", 1000)  # expect: PBKDF2-SHA-1 | password hash | derive-key |, SHA-1 | hash | |
     return Fernet(Fernet.generate_key()).encrypt(data)  # expect: AES-128-CBC-HMAC-SHA-256 | AEAD | | 128, AES-128-CBC-HMAC-SHA-256 | AEAD | encrypt | 128, AES-128-CBC-HMAC-SHA-256 | AEAD | generate-key | 128
 
 
@@ -56,5 +56,5 @@ def one_time_password(key: bytes, now: int) -> bytes:
 
 
 def seal(public_key: object, data: bytes) -> bytes:
-    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE | public-key encryption | |, DHKEM-X25519 | KEM | | 128, HKDF-SHA-256 | KDF | |, AES-128-GCM | AEAD | | 128
-    return suite.encrypt(data, public_key)  # expect: HPKE | public-key encryption | encrypt |
+    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE-Curve25519 | public-key encryption | | 128, DHKEM-X25519 | KEM | | 128, HKDF-SHA-256 | KDF | |, AES-128-GCM | AEAD | | 128
+    return suite.encrypt(data, public_key)  # expect: HPKE-Curve25519 | public-key encryption | encrypt | 128

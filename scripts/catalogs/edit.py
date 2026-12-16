@@ -2,13 +2,19 @@
 Prints a catalog with names dropped or module paths set.
 
     uv run scripts/catalogs/edit.py drop CATALOG PATTERN...
+    uv run scripts/catalogs/edit.py keep CATALOG MODULE...
+    uv run scripts/catalogs/edit.py once CATALOG
     uv run scripts/catalogs/edit.py paths CATALOG MODULE FILE
     uv run scripts/catalogs/edit.py prefix-paths CATALOG FROM TO
 
 `drop` leaves out every name whose `<module>.<name>` matches one of the
-patterns (fnmatch), with the members of dropped types; references to a
-dropped type become unknown. `paths` sets the paths of MODULE to the
-lines of FILE (`-` reads standard input), sorted. `prefix-paths` gives
+patterns (fnmatch), with the members of dropped types, and a module whose
+names are all dropped; references to a dropped type become unknown.
+`keep` leaves out every module but the named ones, in the same way.
+`once` drops a name from a module when a module it includes lists the
+name too (a name that moved between headers across releases), since one
+use would give a finding per module. `paths` sets the paths of MODULE to
+the lines of FILE (`-` reads standard input), sorted. `prefix-paths` gives
 every module whose name is FROM or starts with `FROM.` the path with FROM
 replaced by TO, besides its own paths.
 
@@ -85,7 +91,10 @@ def _entry(data: dict[str, Any]) -> ModuleEntry:
 
 
 def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
-    """The modules of `data` without the names that `patterns` match."""
+    """
+    The modules of `data` without the names that `patterns` match, and
+    without the modules that have no names left.
+    """
     modules = {m: _entry(e) for m, e in data["modules"].items()}
     dropped: set[tuple[str, str]] = set()
     for module, entry in modules.items():
@@ -147,7 +156,34 @@ def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
             entry["varargs"] = {
                 n: v for n, v in entry["varargs"].items() if n not in gone
             }
-    return modules
+    # A module whose names are all dropped is left out.
+    return {m: e for m, e in modules.items() if e["symbols"]}
+
+
+def keep(data: dict[str, Any], kept: list[str]) -> dict[str, ModuleEntry]:
+    """The modules of `data` named in `kept`, without the others."""
+    others = [f"{m}.*" for m in data["modules"] if m not in kept]
+    modules = drop(data, others)
+    return {m: e for m, e in modules.items() if m in kept}
+
+
+def once(data: dict[str, Any]) -> dict[str, ModuleEntry]:
+    """
+    The modules of `data`, a name left out of every module that includes
+    another module listing it: the modules whose names a module's `paths`
+    hold include it.
+    """
+    entries = data["modules"]
+    patterns = [
+        f"{including}.{name}"
+        for module, entry in entries.items()
+        for including in entry.get("paths", ())
+        if including != module and including in entries
+        for name in sorted(set(entry["symbols"]) & set(entries[including]["symbols"]))
+    ]
+    return (
+        drop(data, patterns) if patterns else {m: _entry(e) for m, e in entries.items()}
+    )
 
 
 def prefix_paths(data: dict[str, Any], old: str, new: str) -> dict[str, ModuleEntry]:
@@ -166,6 +202,11 @@ def main() -> None:
     dropping = commands.add_parser("drop")
     dropping.add_argument("catalog", type=Path)
     dropping.add_argument("patterns", nargs="+")
+    keeping = commands.add_parser("keep")
+    keeping.add_argument("catalog", type=Path)
+    keeping.add_argument("modules", nargs="+")
+    onlyonce = commands.add_parser("once")
+    onlyonce.add_argument("catalog", type=Path)
     setting = commands.add_parser("paths")
     setting.add_argument("catalog", type=Path)
     setting.add_argument("module")
@@ -178,6 +219,10 @@ def main() -> None:
     data = json.loads(arguments.catalog.read_text("utf-8"))
     if arguments.command == "drop":
         modules = drop(data, arguments.patterns)
+    elif arguments.command == "keep":
+        modules = keep(data, arguments.modules)
+    elif arguments.command == "once":
+        modules = once(data)
     elif arguments.command == "prefix-paths":
         modules = prefix_paths(data, arguments.old, arguments.new)
     else:

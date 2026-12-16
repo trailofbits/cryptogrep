@@ -7,7 +7,12 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.build import AmbiguousCaseError, _merge_parameters, build_catalog
+from cryptogrep.build import (
+    AmbiguousCaseError,
+    _alias_values,
+    _merge_parameters,
+    build_catalog,
+)
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
 from cryptogrep.model import Definition, TypeRef
@@ -770,6 +775,75 @@ def test_build_lists_selected_constants(tmp_path: Path) -> None:
         "lib_hash",
         "lib_hash_alias",
     ]
+
+
+def test_build_lists_enumerators_matching_constant(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "typedef enum { MD_NONE = 0, MD_SHA256 = 9, MD_SHA512 } md_type_t;\n",
+    )
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", constants=["lib/a.h.MD_SHA*"]
+    )
+    assert json.loads(result.catalog)["modules"]["lib/a.h"]["symbols"] == [
+        "MD_SHA256",
+        "MD_SHA512",
+        "md_type_t",
+    ]
+
+
+def test_build_lists_expressions_of_constants(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "#define C1 0x10\n#define C2 ((t) 0x02)\n#define C3 (C1|C2)\n"
+        "#define C4 (C3|X)\n#define C5 (C6)\n#define C6 (C5)\n"
+        '#define C7 (CB << 1)\n#define CB C1\n#define CS L"AES"\n',
+    )
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", constants=["lib/a.h.C*"]
+    )
+    module = json.loads(result.catalog)["modules"]["lib/a.h"]
+    # X is no constant of the library, and C5 and C6 only name each other.
+    assert module["symbols"] == ["C1", "C2", "C3", "C7", "CB", "CS"]
+    # Expressions are not computed: they have no value.
+    assert module["values"] == {"C1": 16, "C2": 2, "CB": 16, "CS": "AES"}
+
+
+def test_build_gives_an_alias_of_a_listed_constant_its_value(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        '#define BC_SHA1 L"SHA1"\n#define OTHER 5\n',
+    )
+    write(
+        tmp_path / "include" / "lib" / "b.h",
+        '#include "a.h"\n#define NC_SHA1 BC_SHA1\n#define NC_SHA1_TOO NC_SHA1\n'
+        "#define NC_OTHER OTHER\n#if A\n#define NC_MAX 0\n#else\n"
+        "#define NC_MAX NC_EXPR\n#endif\n#define NC_EXPR (NC_ONE | 2)\n"
+        "#define NC_ONE 1\n",
+    )
+    result = build_catalog(
+        load_plugin("cpp"),
+        tmp_path,
+        "lib",
+        "1.0",
+        constants=["lib/a.h.BC_*", "lib/b.h.NC_*"],
+    )
+    module = json.loads(result.catalog)["modules"]["lib/b.h"]
+    assert module["symbols"] == [
+        "NC_EXPR",
+        "NC_MAX",
+        "NC_ONE",
+        "NC_OTHER",
+        "NC_SHA1",
+        "NC_SHA1_TOO",
+    ]
+    # OTHER is not listed, so NC_OTHER has no value, and NC_MAX is 0 in one
+    # branch only.
+    assert module["values"] == {
+        "NC_ONE": 1,
+        "NC_SHA1": "SHA1",
+        "NC_SHA1_TOO": "SHA1",
+    }
 
 
 def test_build_lists_no_constants_by_default(tmp_path: Path) -> None:
@@ -1653,3 +1727,14 @@ def test_build_writes_varargs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
         "symbols": ["join", "other", "pick"],
         "varargs": {"join": 2},
     }
+
+
+def test_an_alias_of_a_name_whose_definitions_disagree_has_no_value() -> None:
+    # `#if A / #define K 0 / #else / #define K K1 / #endif / #define K1 1`:
+    # K has no value, also not on the definition that names K1.
+    definitions = [
+        Definition("m.h", "K", is_constant=True, value=0),
+        Definition("m.h", "K", alias_of="K1"),
+        Definition("m.h", "K1", is_constant=True, value=1),
+    ]
+    assert [d.value for d in _alias_values(definitions)] == [0, None, 1]

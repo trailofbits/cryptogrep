@@ -72,10 +72,12 @@
                     "algorithm": "HPKE",
                     "curve": "Curve25519"
                 },
-                "HPKE.KEM.XWingMLKEM768X25519": {
-                    "primitive": "kem",
-                    "algorithm": "X-Wing"
-                }
+                "HPKE.KEM.XWingMLKEM768X25519": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "X-Wing"
+                    }
+                ]
             }
         },
         "hpke-kdf-suite": {
@@ -981,29 +983,25 @@
                 },
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
                     "primitive": "kem",
-                    "algorithm": "DHKEM",
-                    "curve": "Curve25519",
+                    "algorithm": "DHKEM-X25519",
                     "hash": "SHA-256",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P256_HKDF_SHA256": {
                     "primitive": "kem",
-                    "algorithm": "DHKEM",
-                    "curve": "P-256",
+                    "algorithm": "DHKEM-P-256",
                     "hash": "SHA-256",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P384_HKDF_SHA384": {
                     "primitive": "kem",
-                    "algorithm": "DHKEM",
-                    "curve": "P-384",
+                    "algorithm": "DHKEM-P-384",
                     "hash": "SHA-384",
                     "note": "HPKE KEM"
                 },
                 "HPKE.KEM.P521_HKDF_SHA512": {
                     "primitive": "kem",
-                    "algorithm": "DHKEM",
-                    "curve": "P-521",
+                    "algorithm": "DHKEM-P-521",
                     "hash": "SHA-512",
                     "note": "HPKE KEM"
                 },

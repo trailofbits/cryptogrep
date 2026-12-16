@@ -7152,7 +7152,7 @@
                     }
                 },
                 "EVP_BytesToKey": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF1",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8708,7 +8708,7 @@
                     "note": "envelope decryption of the data"
                 },
                 "EVP_PBE_CipherInit": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -8718,7 +8718,7 @@
                     "note": "password-based key derivation and cipher set-up for the PBE OID in argument 1"
                 },
                 "EVP_PBE_CipherInit_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -8728,7 +8728,7 @@
                     "note": "password-based key derivation and cipher set-up for the PBE OID in argument 1"
                 },
                 "EVP_PBE_KEYGEN": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -8737,7 +8737,7 @@
                     "note": "UNSURE: type of a PBE key and IV generation function, e.g. PKCS5_v2_PBE_keyivgen; the implementation picks the KDF"
                 },
                 "EVP_PBE_KEYGEN_EX": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -8746,12 +8746,12 @@
                     "note": "UNSURE: type of a PBE key and IV generation function, e.g. PKCS5_v2_PBE_keyivgen; the implementation picks the KDF"
                 },
                 "EVP_PBE_scrypt": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },
                 "EVP_PBE_scrypt_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },
@@ -9074,7 +9074,7 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SCRYPT": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "identifies the key type"
                 },
@@ -9333,7 +9333,8 @@
                 "EVP_PKEY_derive": {
                     "primitive": [
                         "key-agreement",
-                        "kdf"
+                        "kdf",
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -9343,7 +9344,8 @@
                 "EVP_PKEY_derive_SKEY": {
                     "primitive": [
                         "key-agreement",
-                        "kdf"
+                        "kdf",
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -9353,7 +9355,8 @@
                 "EVP_PKEY_derive_init": {
                     "primitive": [
                         "key-agreement",
-                        "kdf"
+                        "kdf",
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -9363,7 +9366,8 @@
                 "EVP_PKEY_derive_init_ex": {
                     "primitive": [
                         "key-agreement",
-                        "kdf"
+                        "kdf",
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -11264,7 +11268,7 @@
                         "wrap-key"
                     ],
                     "note": "the CMS Triple-DES key wrap (RFC 3217)",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "EVP_des_ede_cbc": {
                     "algorithm": "3DES-2KEY",
@@ -11696,8 +11700,8 @@
                     "note": "adds the PKCS #5 PBE algorithms to the PBE table"
                 },
                 "PKCS5_PBE_keyivgen": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES1",
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF1",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 6
@@ -11706,8 +11710,8 @@
                     "note": "derives the key and IV and initialises the cipher (argument 5)"
                 },
                 "PKCS5_PBE_keyivgen_ex": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES1",
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF1",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 6
@@ -11716,7 +11720,7 @@
                     "note": "derives the key and IV and initialises the cipher (argument 5)"
                 },
                 "PKCS5_PBKDF2_HMAC": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -11725,32 +11729,38 @@
                     "operation": "derive-key"
                 },
                 "PKCS5_PBKDF2_HMAC_SHA1": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-1",
                     "operation": "derive-key"
                 },
                 "PKCS5_v2_PBE_keyivgen": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES2",
+                    "primitive": "password-hash",
+                    "algorithm": [
+                        "PBKDF2",
+                        "scrypt"
+                    ],
                     "operation": "derive-key",
                     "note": "derives the key with the KDF named in the parameters and initialises the cipher"
                 },
                 "PKCS5_v2_PBE_keyivgen_ex": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES2",
+                    "primitive": "password-hash",
+                    "algorithm": [
+                        "PBKDF2",
+                        "scrypt"
+                    ],
                     "operation": "derive-key",
                     "note": "derives the key with the KDF named in the parameters and initialises the cipher"
                 },
                 "PKCS5_v2_scrypt_keyivgen": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES2",
+                    "primitive": "password-hash",
+                    "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "PBES2 with scrypt as the KDF"
                 },
                 "PKCS5_v2_scrypt_keyivgen_ex": {
-                    "primitive": "kdf",
-                    "algorithm": "PBES2",
+                    "primitive": "password-hash",
+                    "algorithm": "scrypt",
                     "operation": "derive-key",
                     "note": "PBES2 with scrypt as the KDF"
                 },
@@ -12339,7 +12349,10 @@
             "version": "3.6.5",
             "prefixes": {
                 "EVP_KDF_": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12348,14 +12361,20 @@
                     "operation": "inspect"
                 },
                 "EVP_KDF_CTX_": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
                     "basis": "symmetric"
                 },
                 "EVP_KDF_CTX_get": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
@@ -12365,7 +12384,10 @@
             },
             "symbols": {
                 "EVP_KDF_CTX_new": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12373,7 +12395,10 @@
                     "basis": "symmetric"
                 },
                 "EVP_KDF_derive": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
@@ -12381,7 +12406,10 @@
                     "operation": "derive-key"
                 },
                 "EVP_KDF_derive_SKEY": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
@@ -12389,7 +12417,10 @@
                     "operation": "derive-key"
                 },
                 "EVP_KDF_do_all_provided": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -12398,7 +12429,10 @@
                     "note": "enumerates the available KDFs"
                 },
                 "EVP_KDF_fetch": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -12411,7 +12445,10 @@
                     }
                 },
                 "EVP_KDF_free": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12419,7 +12456,10 @@
                     "basis": "symmetric"
                 },
                 "EVP_KDF_up_ref": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12453,13 +12493,13 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set1_pbe_pass": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "sets the password; scrypt is the only EVP_PKEY KDF that takes one"
                 },
                 "EVP_PKEY_CTX_set1_scrypt_salt": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure"
                 },
@@ -12483,22 +12523,22 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_scrypt_N": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_scrypt_maxmem_bytes": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_scrypt_p": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_scrypt_r": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure"
                 },
@@ -14918,7 +14958,7 @@
                     "note": "identifies the cipher"
                 },
                 "NID_id_pbkdf2": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -14926,7 +14966,7 @@
                     "note": "identifies the KDF"
                 },
                 "NID_id_scrypt": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "identifies the KDF"
                 },
@@ -15072,7 +15112,7 @@
                 },
                 "NID_pbeWithMD2AndDES_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "MD2",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15086,7 +15126,7 @@
                 ],
                 "NID_pbeWithMD2AndRC2_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "MD2",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15100,7 +15140,7 @@
                 ],
                 "NID_pbeWithMD5AndCast5_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "MD5",
                         "note": "UNSURE: Entrust's PBE OID, PKCS #5 v1 style; identifies the password-based encryption scheme"
@@ -15114,7 +15154,7 @@
                 ],
                 "NID_pbeWithMD5AndDES_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "MD5",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15128,7 +15168,7 @@
                 ],
                 "NID_pbeWithMD5AndRC2_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "MD5",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15142,7 +15182,7 @@
                 ],
                 "NID_pbeWithSHA1AndDES_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15156,7 +15196,7 @@
                 ],
                 "NID_pbeWithSHA1AndRC2_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PBKDF1",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PBES1)"
@@ -15170,7 +15210,7 @@
                 ],
                 "NID_pbe_WithSHA1And128BitRC2_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15185,7 +15225,7 @@
                 ],
                 "NID_pbe_WithSHA1And128BitRC4": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15199,7 +15239,7 @@
                 ],
                 "NID_pbe_WithSHA1And2_Key_TripleDES_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15213,7 +15253,7 @@
                 ],
                 "NID_pbe_WithSHA1And3_Key_TripleDES_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15227,7 +15267,7 @@
                 ],
                 "NID_pbe_WithSHA1And40BitRC2_CBC": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15242,7 +15282,7 @@
                 ],
                 "NID_pbe_WithSHA1And40BitRC4": [
                     {
-                        "primitive": "kdf",
+                        "primitive": "password-hash",
                         "algorithm": "PKCS12-KDF",
                         "hash": "SHA-1",
                         "note": "identifies the password-based encryption scheme (PKCS #12)"
@@ -15255,10 +15295,7 @@
                     }
                 ],
                 "NID_pbes2": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "identifies the password-based encryption scheme; the KDF and cipher are set elsewhere"
                 },
@@ -17799,7 +17836,7 @@
                     "note": "adds the PKCS #12 PBE algorithms to the PBE table"
                 },
                 "PKCS12_PBE_keyivgen": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -17808,7 +17845,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_PBE_keyivgen_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18132,7 +18169,7 @@
                     "operation": "encrypt"
                 },
                 "PKCS12_key_gen": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18142,7 +18179,7 @@
                     "note": "alias of PKCS12_key_gen_utf8"
                 },
                 "PKCS12_key_gen_asc": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18151,7 +18188,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_asc_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18160,7 +18197,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_uni": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18169,7 +18206,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_uni_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18178,7 +18215,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_utf8": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -18187,7 +18224,7 @@
                     "operation": "derive-key"
                 },
                 "PKCS12_key_gen_utf8_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -26047,14 +26084,20 @@
                     "note": "Base64 encoding context"
                 },
                 "EVP_KDF": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
                     "basis": "symmetric"
                 },
                 "EVP_KDF_CTX": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
@@ -26516,15 +26559,12 @@
                     "note": "a Netscape signed public key and challenge (SPKAC)"
                 },
                 "PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
                 "PBEPARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -26532,7 +26572,7 @@
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBKDF2PARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -26570,7 +26610,7 @@
                     "operation": "configure"
                 },
                 "SCRYPT_PARAMS": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters"
                 },
@@ -27092,18 +27132,12 @@
                     "note": "frees a list of certificates"
                 },
                 "PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
                 "PBE2PARAM_free": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -27111,15 +27145,12 @@
                     "note": "ASN.1 item table"
                 },
                 "PBE2PARAM_new": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
                 "PBEPARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -27127,7 +27158,7 @@
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBEPARAM_free": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -27138,7 +27169,7 @@
                     "note": "ASN.1 item table"
                 },
                 "PBEPARAM_new": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -27146,7 +27177,7 @@
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBKDF2PARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -27154,7 +27185,7 @@
                     "note": "PBKDF2 parameters"
                 },
                 "PBKDF2PARAM_free": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -27165,7 +27196,7 @@
                     "note": "ASN.1 item table"
                 },
                 "PBKDF2PARAM_new": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -27196,43 +27227,31 @@
                     "operation": "inspect"
                 },
                 "PKCS5_pbe2_set": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher"
                 },
                 "PKCS5_pbe2_set_iv": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_iv_ex": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_scrypt": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "PBES2 with scrypt; argument 1 selects the cipher"
                 },
                 "PKCS5_pbe_set": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -27241,7 +27260,7 @@
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set0_algor": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -27250,7 +27269,7 @@
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set0_algor_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -27259,7 +27278,7 @@
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -27268,7 +27287,7 @@
                     "operation": "configure"
                 },
                 "PKCS5_pbkdf2_set": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -27277,7 +27296,7 @@
                     "operation": "configure"
                 },
                 "PKCS5_pbkdf2_set_ex": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -27332,12 +27351,12 @@
                     "operation": "configure"
                 },
                 "SCRYPT_PARAMS": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters"
                 },
                 "SCRYPT_PARAMS_free": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters"
                 },
@@ -27345,7 +27364,7 @@
                     "note": "ASN.1 item table"
                 },
                 "SCRYPT_PARAMS_new": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters"
                 },
@@ -28527,17 +28546,14 @@
                     "material_format": "der"
                 },
                 "d2i_PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "parse",
                     "material_format": "der"
                 },
                 "d2i_PBEPARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -28547,7 +28563,7 @@
                     "material_format": "der"
                 },
                 "d2i_PBKDF2PARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -28752,7 +28768,7 @@
                     "operation": "parse"
                 },
                 "d2i_SCRYPT_PARAMS": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters",
                     "operation": "parse",
@@ -29035,17 +29051,14 @@
                     "material_format": "der"
                 },
                 "i2d_PBE2PARAM": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "serialize",
                     "material_format": "der"
                 },
                 "i2d_PBEPARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
@@ -29055,7 +29068,7 @@
                     "material_format": "der"
                 },
                 "i2d_PBKDF2PARAM": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "runtime-value"
@@ -29229,7 +29242,7 @@
                     "operation": "serialize"
                 },
                 "i2d_SCRYPT_PARAMS": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "note": "scrypt parameters",
                     "operation": "serialize",
@@ -32510,7 +32523,7 @@
                 },
                 "DES3-WRAP": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "DESX": {
                     "algorithm": "DESX",
@@ -32584,7 +32597,7 @@
                 },
                 "id-smime-alg-CMS3DESwrap": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "IDEA": {
                     "algorithm": "IDEA",
@@ -33874,90 +33887,119 @@
             "case": "insensitive",
             "strings": {
                 "1.2.840.113549.1.5.12": {
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2"
                 },
                 "1.2.840.113549.1.9.16.3.28": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "1.2.840.113549.1.9.16.3.29": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "1.2.840.113549.1.9.16.3.30": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "1.3.6.1.4.1.11591.4.11": {
+                    "primitive": "password-hash",
                     "algorithm": "scrypt"
                 },
                 "ARGON2D": {
+                    "primitive": "password-hash",
                     "algorithm": "Argon2d"
                 },
                 "ARGON2I": {
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i"
                 },
                 "ARGON2ID": {
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id"
                 },
                 "HKDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "HKDF-SHA256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "HKDF-SHA384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "HKDF-SHA512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "id-alg-hkdf-with-sha256": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "id-alg-hkdf-with-sha384": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "id-alg-hkdf-with-sha512": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "id-scrypt": {
+                    "primitive": "password-hash",
                     "algorithm": "scrypt"
                 },
                 "KBKDF": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-108"
                 },
                 "PBKDF1": {
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF1"
                 },
                 "PBKDF2": {
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2"
                 },
                 "PKCS12KDF": {
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF"
                 },
                 "SCRYPT": {
+                    "primitive": "password-hash",
                     "algorithm": "scrypt"
                 },
                 "SSHKDF": {
+                    "primitive": "kdf",
                     "algorithm": "SSH-KDF"
                 },
                 "SSKDF": {
+                    "primitive": "kdf",
                     "algorithm": "SP800-56C"
                 },
                 "TLS1-PRF": {
+                    "primitive": "kdf",
                     "algorithm": "TLS-PRF"
                 },
                 "TLS13-KDF": {
+                    "primitive": "kdf",
                     "algorithm": "HKDF"
                 },
                 "X942KDF": {
+                    "primitive": "kdf",
                     "algorithm": "X9.42-KDF"
                 },
                 "X942KDF-ASN1": {
+                    "primitive": "kdf",
                     "algorithm": "X9.42-KDF"
                 },
                 "X942KDF-CONCAT": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF"
                 },
                 "X963KDF": {
+                    "primitive": "kdf",
                     "algorithm": "ANSI-KDF"
                 }
             }

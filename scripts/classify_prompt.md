@@ -291,3 +291,112 @@ You classify the symbols of the library below for cryptogrep. Write
   the steps are related material `token`.
 - Integer and string type aliases, helper types and sizes are `{}` with a
   note.
+
+## C libraries: libsodium
+
+- A function is classified by what calling it does; the generic APIs take
+  the algorithm their `*_PRIMITIVE` names (`crypto_box_*` is
+  `curve25519xsalsa20poly1305`, `crypto_auth` HMAC-SHA-512-256,
+  `crypto_kem_*` X-Wing, `crypto_hash` SHA-512, `crypto_stream` XSalsa20).
+- `crypto_box_*` is `NaCl-box` (`encrypt`, `decrypt`, `generate-key`);
+  `crypto_box_beforenm` is `derive-key` (the X25519 shared key), and the
+  `*_afternm` functions are `XSalsa20-Poly1305` AEAD with a note, as Go's
+  `box.SealAfterPrecomputation`. `crypto_box_curve25519xchacha20poly1305_*`
+  is the variant `curve25519xchacha20poly1305`.
+- `crypto_secretbox_*` is `XSalsa20-Poly1305`; `crypto_aead_*` and
+  `crypto_secretstream_*` are their AEAD (`crypto_aead_aes256gcm_*` is
+  `AES-GCM` with `key_bits` 256); the original
+  `crypto_aead_chacha20poly1305_*` (64-bit nonce) is `ChaCha20-Poly1305`
+  with a note.
+- `crypto_sign_*` is `Ed25519`; `crypto_sign_init`/`update`/`final_*` and
+  `crypto_sign_ed25519ph_*` are Ed25519 with a note (Ed25519ph).
+- `crypto_scalarmult` is X25519 `derive-key` and `crypto_scalarmult_base`
+  an X25519 `public-key`. The edwards25519 and ristretto255 group
+  functions (`crypto_core_ed25519_add`, `crypto_scalarmult_ed25519`) are
+  related material with their `curve`.
+- `crypto_kx_*_session_keys` are two uses: X25519 `derive-key` and BLAKE2b
+  hashing the shared secret into the session keys.
+- `crypto_generichash*` is BLAKE2b with the primitives `hash` and `mac`,
+  as Go's `blake2b.New`; `crypto_kdf_*` is BLAKE2b `mac` with `derive-key`;
+  `crypto_kdf_hkdf_sha256_*` is HKDF with the hash SHA-256.
+- `crypto_pwhash` is a `kdf` with the algorithm by argument 8 through the
+  table `pwhash-algorithms` (`crypto_pwhash_ALG_ARGON2I13` is Argon2i,
+  `crypto_pwhash_ALG_DEFAULT` Argon2id; the values 1 and 2 too).
+  `crypto_pwhash_str` is a
+  `password-hash` `hash` (Argon2id), `crypto_pwhash_str_verify` `verify`;
+  `crypto_pwhash_scryptsalsa208sha256*` is scrypt.
+- HSalsa20 and HChaCha20 (`crypto_core_hsalsa20`) are XSalsa20 and
+  XChaCha20 with `derive-key`, as Go's `salsa.HSalsa20`.
+- Size helpers name their algorithm with `inspect`:
+  `crypto_secretbox_noncebytes()` is XSalsa20-Poly1305, `*_primitive()`
+  too. Key generation (`*_keygen`, `*_keypair`, `*_seed_keypair`) is
+  `generate-key`; state types (`crypto_generichash_state`) name the
+  algorithm with no operation.
+- `randombytes_buf` is `rng` `generate-random` with the algorithm
+  `set-elsewhere` (`randombytes_set_implementation`);
+  `randombytes_sysrandom_implementation` is `OS-RNG`.
+- `sodium_memzero`, `sodium_free` and `sodium_munlock` (which zero the
+  memory first) are `utility` `zeroize`, `sodium_memcmp` and
+  `crypto_verify_32` `utility` `compare`. `sodium_init`, `sodium_malloc`,
+  `sodium_bin2hex`, `sodium_pad` and the CPU checks are `{}` with a note.
+
+## C libraries: Windows CryptoAPI and CNG
+
+- Calls on a handle (`HCRYPTKEY`, `BCRYPT_KEY_HANDLE`, `NCRYPT_KEY_HANDLE`)
+  take the algorithm `set-elsewhere`; the algorithm shows where the handle
+  is opened (`CryptGenKey`, `BCryptOpenAlgorithmProvider`). Hash handles
+  and hash calls are `hash` and `mac` (the same object computes HMAC).
+- CryptoAPI's `ALG_ID`s are read through `constants` tables: `CALG_MD5` is
+  MD5, `CALG_AES_256` AES-256 (no mode), `CALG_RSA_KEYX` RSA encryption
+  without a padding; `CryptCreateHash` keeps the operation `hash`, also
+  for HMAC. `CryptGenKey`'s key size comes only from named constants
+  (`RSA1024BIT_KEY`). `CryptAcquireContext` and `NCryptOpenStorageProvider`
+  are `key-storage` with no algorithm; provider names and types are `{}`
+  naming the provider.
+- `CryptProtectData` is `aead` `encrypt` with the algorithm
+  `library-default`. `CryptGenRandom` and `BCryptGenRandom` are `rng`
+  `generate-random` with the algorithm `set-elsewhere`.
+- CNG's algorithm names are read through one `strings` table, exact case,
+  which also reads the `BCRYPT_*_ALGORITHM` constants by their values:
+  `"ECDSA_P256"` is ECDSA on P-256, `"3DES_112"` 3DES-2KEY, `"RSA"` both
+  RSA primitives. Chaining modes, key derivations and paddings have tables
+  of their own; mode constants carry their mode, padding constants are `{}`.
+- Certificates, stores and contexts are certificate material with the
+  algorithm `runtime-value`; `CryptMsg*` is the protocol `cms`;
+  `WinVerifyTrust` verifies a signature (Authenticode).
+- Schannel credentials and their fields are `tls` `configure`; `SP_PROT_*`
+  name their versions, one use per version (`SP_PROT_TLS1_1PLUS`: 1.1, 1.2,
+  1.3); the flags that turn certificate checks off are `tls` `validate`
+  with a note.
+
+## C libraries: Mbed TLS
+
+- Contexts name their algorithm with no operation (`mbedtls_aes_context`
+  is AES); generic contexts (`mbedtls_cipher_context_t`,
+  `mbedtls_md_context_t`, `mbedtls_pk_context`) and the calls on them take
+  the algorithm `set-elsewhere`, which shows where it is chosen
+  (`mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_GCM)`, through
+  the `mbedtls-ciphers` table: one row per enum value, as the registry's
+  variant with mode and key bits).
+- Direct functions name their algorithm and read what their arguments
+  select: key bits (`mbedtls_aes_setkey_enc(ctx, key, 128)`), the block
+  cipher of GCM and CCM (`MBEDTLS_CIPHER_ID_AES`), the direction
+  (`MBEDTLS_AES_ENCRYPT`, 1 or 0), the curve (`MBEDTLS_ECP_DP_*`), the
+  hash (`MBEDTLS_MD_*`), RSA's padding (`MBEDTLS_RSA_PKCS_V21`); the
+  selector constants themselves are `{}`.
+- Setup and init calls are `{}`; free calls that clear memory with
+  `mbedtls_platform_zeroize` (directly or through another call) are
+  `utility` `zeroize`, the others `{}`.
+- PSA calls take the algorithm from the constant or function-like macro
+  they are given (`PSA_ALG_HMAC(PSA_ALG_SHA_256)`); a mode constant alone
+  (`PSA_ALG_GCM`) names no block cipher; key types name their algorithm
+  and every use of it; key attributes, lifetimes and usage flags are
+  `key-storage`.
+- TLS: version setters read `MBEDTLS_SSL_VERSION_*` and the minor
+  version (Decision 7: minor 1 is TLS 1.0, minor 0 SSL 3.0);
+  `mbedtls_ssl_conf_authmode` reads `MBEDTLS_SSL_VERIFY_*`
+  (`VERIFY_NONE` is `validate` with a note that checks are off); TLS I/O
+  and the handshake have no operation; certificates are certificate
+  material with the algorithm `runtime-value`.
+- Random generators the library or build picks (entropy pool,
+  `psa_generate_random`) are `rng` with the algorithm `library-default`.

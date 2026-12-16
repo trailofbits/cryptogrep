@@ -6,7 +6,7 @@
             "version": "iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)",
             "symbols": {
                 "CCCalibratePBKDF": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -346,7 +346,7 @@
                     "operation": "authenticate"
                 },
                 "CCKeyDerivationPBKDF": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -940,7 +940,7 @@
                     "note": "a CCCryptorStatus result code"
                 },
                 "kCCPBKDF2": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2"
                 },
                 "kCCPRFHmacAlgSHA1": {

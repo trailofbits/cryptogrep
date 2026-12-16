@@ -4461,7 +4461,7 @@ openssl/evp.h	EVP_ASYM_CIPHER_is_a		public-key encryption	inspect		primitive=pub
 openssl/evp.h	EVP_ASYM_CIPHER_names_do_all		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-argument:1	prefix:EVP_ASYM_CIPHER_
 openssl/evp.h	EVP_ASYM_CIPHER_settable_ctx_params		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-argument:1	prefix:EVP_ASYM_CIPHER_
 openssl/evp.h	EVP_ASYM_CIPHER_up_ref		public-key encryption			primitive=public-key-encryption;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_BytesToKey	PBKDF1	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
+openssl/evp.h	EVP_BytesToKey	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:2	symbol
 openssl/evp.h	EVP_CIPHER_CTX_block_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_CIPHER_CTX_buf_noconst					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
 openssl/evp.h	EVP_CIPHER_CTX_cipher					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
@@ -4794,18 +4794,18 @@ openssl/evp.h	EVP_MD_xof		hash	inspect		primitive=hash;algorithm=selected-by-arg
 openssl/evp.h	EVP_OpenFinal			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_OpenInit			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	EVP_OpenUpdate			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PBE_CipherInit		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/evp.h	EVP_PBE_CipherInit_ex		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/evp.h	EVP_PBE_KEYGEN		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-openssl/evp.h	EVP_PBE_KEYGEN_EX		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+openssl/evp.h	EVP_PBE_CipherInit		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/evp.h	EVP_PBE_CipherInit_ex		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/evp.h	EVP_PBE_KEYGEN		password hash	derive-key		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+openssl/evp.h	EVP_PBE_KEYGEN_EX		password hash	derive-key		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 openssl/evp.h	EVP_PBE_alg_add		library				prefix:EVP_PBE_
 openssl/evp.h	EVP_PBE_alg_add_type		library				prefix:EVP_PBE_
 openssl/evp.h	EVP_PBE_cleanup		library				prefix:EVP_PBE_
 openssl/evp.h	EVP_PBE_find		library				prefix:EVP_PBE_
 openssl/evp.h	EVP_PBE_find_ex		library				prefix:EVP_PBE_
 openssl/evp.h	EVP_PBE_get		library				prefix:EVP_PBE_
-openssl/evp.h	EVP_PBE_scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
-openssl/evp.h	EVP_PBE_scrypt_ex	scrypt	KDF	derive-key		primitive=kdf	symbol
+openssl/evp.h	EVP_PBE_scrypt	scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	EVP_PBE_scrypt_ex	scrypt	password hash	derive-key		primitive=password-hash	symbol
 openssl/evp.h	EVP_PKEY_CMAC	CMAC	MAC			primitive=mac	symbol
 openssl/evp.h	EVP_PKEY_CTX_ctrl		key	configure		algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_CTX_
 openssl/evp.h	EVP_PKEY_CTX_ctrl_str		key	configure		algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_CTX_
@@ -4871,7 +4871,7 @@ openssl/evp.h	EVP_PKEY_Q_keygen		key pair	generate-key		algorithm=selected-by-ar
 openssl/evp.h	EVP_PKEY_RSA	RSA				primitive=kem,public-key-encryption,signature;key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_RSA2	RSA				primitive=kem,public-key-encryption,signature;key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_RSA_PSS	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_SCRYPT	scrypt	KDF			primitive=kdf	symbol
+openssl/evp.h	EVP_PKEY_SCRYPT	scrypt	password hash			primitive=password-hash	symbol
 openssl/evp.h	EVP_PKEY_SIPHASH	SipHash	MAC			primitive=mac	symbol
 openssl/evp.h	EVP_PKEY_SLH_DSA_SHA2_128F	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
 openssl/evp.h	EVP_PKEY_SLH_DSA_SHA2_128S	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
@@ -4936,10 +4936,10 @@ openssl/evp.h	EVP_PKEY_decrypt		public-key encryption	decrypt		primitive=public-
 openssl/evp.h	EVP_PKEY_decrypt_init		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_decrypt_init_ex		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_decrypt_old	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_SKEY			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_init			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_init_ex			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive			derive-key		primitive=kdf,key-agreement,password-hash;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_SKEY			derive-key		primitive=kdf,key-agreement,password-hash;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_init			derive-key		primitive=kdf,key-agreement,password-hash;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_init_ex			derive-key		primitive=kdf,key-agreement,password-hash;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_derive_set_peer		key agreement	derive-key		primitive=key-agreement;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_derive_set_peer_ex		key agreement	derive-key		primitive=key-agreement;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_digestsign_supports_digest		key	inspect		algorithm=set-elsewhere;related_material=key	symbol
@@ -5336,7 +5336,7 @@ openssl/evp.h	EVP_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	primitive=block
 openssl/evp.h	EVP_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	primitive=block-cipher;mode=ecb	symbol
 openssl/evp.h	EVP_des_ede3_ofb	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
-openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	block cipher	unwrap-key or wrap-key	112	primitive=block-cipher	symbol
+openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	key wrap	unwrap-key or wrap-key	112	primitive=key-wrap	symbol
 openssl/evp.h	EVP_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	EVP_des_ede_cfb	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
@@ -5417,14 +5417,14 @@ openssl/evp.h	OpenSSL_add_all_algorithms		library				symbol
 openssl/evp.h	OpenSSL_add_all_ciphers		library				symbol
 openssl/evp.h	OpenSSL_add_all_digests		library				symbol
 openssl/evp.h	PKCS5_PBE_add		library				symbol
-openssl/evp.h	PKCS5_PBE_keyivgen	PBES1	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
-openssl/evp.h	PKCS5_PBE_keyivgen_ex	PBES1	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
-openssl/evp.h	PKCS5_PBKDF2_HMAC	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
-openssl/evp.h	PKCS5_PBKDF2_HMAC_SHA1	PBKDF2-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
-openssl/evp.h	PKCS5_v2_PBE_keyivgen	PBES2	KDF	derive-key		primitive=kdf	symbol
-openssl/evp.h	PKCS5_v2_PBE_keyivgen_ex	PBES2	KDF	derive-key		primitive=kdf	symbol
-openssl/evp.h	PKCS5_v2_scrypt_keyivgen	PBES2	KDF	derive-key		primitive=kdf	symbol
-openssl/evp.h	PKCS5_v2_scrypt_keyivgen_ex	PBES2	KDF	derive-key		primitive=kdf	symbol
+openssl/evp.h	PKCS5_PBE_keyivgen	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/evp.h	PKCS5_PBE_keyivgen_ex	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/evp.h	PKCS5_PBKDF2_HMAC	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/evp.h	PKCS5_PBKDF2_HMAC_SHA1	PBKDF2-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
+openssl/evp.h	PKCS5_v2_PBE_keyivgen	PBKDF2 or scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_PBE_keyivgen_ex	PBKDF2 or scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_scrypt_keyivgen	scrypt	password hash	derive-key		primitive=password-hash	symbol
+openssl/evp.h	PKCS5_v2_scrypt_keyivgen_ex	scrypt	password hash	derive-key		primitive=password-hash	symbol
 openssl/evp.h	d2i_AutoPrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=der	symbol
 openssl/evp.h	d2i_AutoPrivateKey_ex		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=der	symbol
 openssl/evp.h	d2i_KeyParams		domain parameters	parse		algorithm=selected-by-argument:1;related_material=domain-parameters;material_format=der	symbol
@@ -5519,46 +5519,46 @@ openssl/idea.h	idea_set_encrypt_key	IDEA	block cipher		128	primitive=block-ciphe
 openssl/indicator.h	OSSL_INDICATOR_CALLBACK		library				symbol
 openssl/indicator.h	OSSL_INDICATOR_get_callback		library				default
 openssl/indicator.h	OSSL_INDICATOR_set_callback		library				default
-openssl/kdf.h	EVP_KDF_CTX_dup		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_free		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_get_kdf_size		KDF	inspect		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
-openssl/kdf.h	EVP_KDF_CTX_get_params		KDF	inspect		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
-openssl/kdf.h	EVP_KDF_CTX_gettable_params		KDF	inspect		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
-openssl/kdf.h	EVP_KDF_CTX_kdf		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_new		KDF			primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_CTX_reset		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_set_SKEY		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_set_params		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_CTX_settable_params		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
-openssl/kdf.h	EVP_KDF_derive		KDF	derive-key		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_derive_SKEY		KDF	derive-key		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_do_all_provided		KDF	inspect		primitive=kdf;algorithm=runtime-value;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_fetch		KDF			primitive=kdf;algorithm=selected-by-argument:2;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_free		KDF			primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/kdf.h	EVP_KDF_get0_description		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_get0_name		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_get0_provider		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_get_params		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_gettable_ctx_params		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_gettable_params		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_is_a		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_names_do_all		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_settable_ctx_params		KDF	inspect		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
-openssl/kdf.h	EVP_KDF_up_ref		KDF			primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_CTX_dup					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_free					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_get_kdf_size			inspect		primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
+openssl/kdf.h	EVP_KDF_CTX_get_params			inspect		primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
+openssl/kdf.h	EVP_KDF_CTX_gettable_params			inspect		primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_get
+openssl/kdf.h	EVP_KDF_CTX_kdf					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_new					primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_CTX_reset					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_set_SKEY					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_set_params					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_CTX_settable_params					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	prefix:EVP_KDF_CTX_
+openssl/kdf.h	EVP_KDF_derive			derive-key		primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_derive_SKEY			derive-key		primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_do_all_provided			inspect		primitive=kdf,password-hash;algorithm=runtime-value;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_fetch					primitive=kdf,password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_free					primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_get0_description			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_get0_name			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_get0_provider			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_get_params			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_gettable_ctx_params			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_gettable_params			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_is_a			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_names_do_all			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_settable_ctx_params			inspect		primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	prefix:EVP_KDF_
+openssl/kdf.h	EVP_KDF_up_ref					primitive=kdf,password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 openssl/kdf.h	EVP_PKEY_CTX_add1_hkdf_info	HKDF	KDF	configure		primitive=kdf	symbol
 openssl/kdf.h	EVP_PKEY_CTX_add1_tls1_prf_seed	TLS-PRF	KDF	configure		primitive=kdf	symbol
 openssl/kdf.h	EVP_PKEY_CTX_hkdf_mode	HKDF	KDF	configure		primitive=kdf	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set1_hkdf_key	HKDF	KDF	configure		primitive=kdf	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set1_hkdf_salt	HKDF	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set1_pbe_pass	scrypt	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set1_scrypt_salt	scrypt	KDF	configure		primitive=kdf	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set1_pbe_pass	scrypt	password hash	configure		primitive=password-hash	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set1_scrypt_salt	scrypt	password hash	configure		primitive=password-hash	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set1_tls1_prf_secret	TLS-PRF	KDF	configure		primitive=kdf	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set_hkdf_md	HKDF	KDF	configure		primitive=kdf;hash=selected-by-argument:2	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set_hkdf_mode	HKDF	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_N	scrypt	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_maxmem_bytes	scrypt	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_p	scrypt	KDF	configure		primitive=kdf	symbol
-openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_r	scrypt	KDF	configure		primitive=kdf	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_N	scrypt	password hash	configure		primitive=password-hash	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_maxmem_bytes	scrypt	password hash	configure		primitive=password-hash	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_p	scrypt	password hash	configure		primitive=password-hash	symbol
+openssl/kdf.h	EVP_PKEY_CTX_set_scrypt_r	scrypt	password hash	configure		primitive=password-hash	symbol
 openssl/kdf.h	EVP_PKEY_CTX_set_tls1_prf_md	TLS-PRF	KDF	configure		primitive=kdf;hash=selected-by-argument:2	symbol
 openssl/lhash.h	DECLARE_LHASH_COMP_FN		library				prefix:DECLARE_
 openssl/lhash.h	DECLARE_LHASH_DOALL_ARG_FN		library				prefix:DECLARE_
@@ -6025,8 +6025,8 @@ openssl/obj_mac.h	NID_id_aes192_wrap	AES-192-KW	key wrap		192	primitive=key-wrap
 openssl/obj_mac.h	NID_id_aes192_wrap_pad	AES-192-KWP	key wrap		192	primitive=key-wrap;key_bits=192	symbol
 openssl/obj_mac.h	NID_id_aes256_wrap	AES-256-KW	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/obj_mac.h	NID_id_aes256_wrap_pad	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
-openssl/obj_mac.h	NID_id_pbkdf2	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-openssl/obj_mac.h	NID_id_scrypt	scrypt	KDF			primitive=kdf	symbol
+openssl/obj_mac.h	NID_id_pbkdf2	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+openssl/obj_mac.h	NID_id_scrypt	scrypt	password hash			primitive=password-hash	symbol
 openssl/obj_mac.h	NID_idea_cbc	IDEA-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 openssl/obj_mac.h	NID_idea_cfb64	IDEA-CFB	block cipher		128	primitive=block-cipher;mode=cfb	symbol
 openssl/obj_mac.h	NID_idea_ecb	IDEA-ECB	block cipher		128	primitive=block-cipher;mode=ecb	symbol
@@ -6049,33 +6049,33 @@ openssl/obj_mac.h	NID_modp_3072	modp3072	domain parameters		128	group=modp3072;r
 openssl/obj_mac.h	NID_modp_4096	modp4096	domain parameters		128	group=modp4096;related_material=domain-parameters	symbol
 openssl/obj_mac.h	NID_modp_6144	modp6144	domain parameters		128	group=modp6144;related_material=domain-parameters	symbol
 openssl/obj_mac.h	NID_modp_8192	modp8192	domain parameters		192	group=modp8192;related_material=domain-parameters	symbol
-openssl/obj_mac.h	NID_pbeWithMD2AndDES_CBC	PBKDF1-MD2	KDF			primitive=kdf;hash=MD2	symbol
+openssl/obj_mac.h	NID_pbeWithMD2AndDES_CBC	PBKDF1-MD2	password hash			primitive=password-hash;hash=MD2	symbol
 openssl/obj_mac.h	NID_pbeWithMD2AndDES_CBC	DES-CBC	block cipher		56	primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithMD2AndRC2_CBC	PBKDF1-MD2	KDF			primitive=kdf;hash=MD2	symbol
+openssl/obj_mac.h	NID_pbeWithMD2AndRC2_CBC	PBKDF1-MD2	password hash			primitive=password-hash;hash=MD2	symbol
 openssl/obj_mac.h	NID_pbeWithMD2AndRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithMD5AndCast5_CBC	PBKDF1-MD5	KDF			primitive=kdf;hash=MD5	symbol
+openssl/obj_mac.h	NID_pbeWithMD5AndCast5_CBC	PBKDF1-MD5	password hash			primitive=password-hash;hash=MD5	symbol
 openssl/obj_mac.h	NID_pbeWithMD5AndCast5_CBC	CAST5-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithMD5AndDES_CBC	PBKDF1-MD5	KDF			primitive=kdf;hash=MD5	symbol
+openssl/obj_mac.h	NID_pbeWithMD5AndDES_CBC	PBKDF1-MD5	password hash			primitive=password-hash;hash=MD5	symbol
 openssl/obj_mac.h	NID_pbeWithMD5AndDES_CBC	DES-CBC	block cipher		56	primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithMD5AndRC2_CBC	PBKDF1-MD5	KDF			primitive=kdf;hash=MD5	symbol
+openssl/obj_mac.h	NID_pbeWithMD5AndRC2_CBC	PBKDF1-MD5	password hash			primitive=password-hash;hash=MD5	symbol
 openssl/obj_mac.h	NID_pbeWithMD5AndRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithSHA1AndDES_CBC	PBKDF1-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbeWithSHA1AndDES_CBC	PBKDF1-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbeWithSHA1AndDES_CBC	DES-CBC	block cipher		56	primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbeWithSHA1AndRC2_CBC	PBKDF1-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbeWithSHA1AndRC2_CBC	PBKDF1-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbeWithSHA1AndRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC2_CBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC2_CBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC4	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC4	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC4	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
-openssl/obj_mac.h	NID_pbes2	PBES2				primitive=block-cipher,kdf	symbol
+openssl/obj_mac.h	NID_pbes2	PBES2	block cipher			primitive=block-cipher	symbol
 openssl/obj_mac.h	NID_pbmac1	PBMAC1	MAC			primitive=mac	symbol
 openssl/obj_mac.h	NID_poly1305	Poly1305	MAC			primitive=mac	symbol
 openssl/obj_mac.h	NID_rc2_40_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
@@ -6881,8 +6881,8 @@ openssl/pkcs12.h	PKCS12_MAC_DATA_new		MAC			primitive=mac;algorithm=runtime-valu
 openssl/pkcs12.h	PKCS12_MAKE_KEYBAG		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/pkcs12.h	PKCS12_MAKE_SHKEYBAG		private key	encrypt		related_material=private-key;material_format=pkcs8	symbol
 openssl/pkcs12.h	PKCS12_PBE_add		library				symbol
-openssl/pkcs12.h	PKCS12_PBE_keyivgen	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
-openssl/pkcs12.h	PKCS12_PBE_keyivgen_ex	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
+openssl/pkcs12.h	PKCS12_PBE_keyivgen	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
+openssl/pkcs12.h	PKCS12_PBE_keyivgen_ex	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:6	symbol
 openssl/pkcs12.h	PKCS12_SAFEBAG		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_SAFEBAGS_it		library				symbol
 openssl/pkcs12.h	PKCS12_SAFEBAG_create0_p8inf		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
@@ -6950,13 +6950,13 @@ openssl/pkcs12.h	PKCS12_item_decrypt_d2i_ex		private key	decrypt		related_materi
 openssl/pkcs12.h	PKCS12_item_i2d_encrypt		private key	encrypt		related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_item_i2d_encrypt_ex		private key	encrypt		related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_item_pack_safebag		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	default
-openssl/pkcs12.h	PKCS12_key_gen	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_asc	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_asc_ex	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_uni	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_uni_ex	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_utf8	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
-openssl/pkcs12.h	PKCS12_key_gen_utf8_ex	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_asc	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_asc_ex	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_uni	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_uni_ex	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_utf8	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
+openssl/pkcs12.h	PKCS12_key_gen_utf8_ex	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:9	symbol
 openssl/pkcs12.h	PKCS12_mac_present		MAC	inspect		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
 openssl/pkcs12.h	PKCS12_new		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_newpass		private key	encrypt		related_material=private-key;material_format=pkcs12	symbol
@@ -9237,8 +9237,8 @@ openssl/types.h	EVP_ASYM_CIPHER		public-key encryption			primitive=public-key-en
 openssl/types.h	EVP_CIPHER					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_CIPHER_CTX					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_ENCODE_CTX		library				symbol
-openssl/types.h	EVP_KDF		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
-openssl/types.h	EVP_KDF_CTX		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
+openssl/types.h	EVP_KDF					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	symbol
+openssl/types.h	EVP_KDF_CTX					primitive=kdf,password-hash;algorithm=set-elsewhere;basis=symmetric	symbol
 openssl/types.h	EVP_KEM		KEM			primitive=kem;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_KEYEXCH		key agreement			primitive=key-agreement;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_KEYMGMT		key			algorithm=set-elsewhere;related_material=key	symbol
@@ -9457,33 +9457,33 @@ openssl/x509.h	NETSCAPE_SPKI_set_pubkey		public key	configure		algorithm=runtime
 openssl/x509.h	NETSCAPE_SPKI_sign		CSR	sign		algorithm=runtime-value;hash=selected-by-argument:3;related_material=certificate-signing-request	symbol
 openssl/x509.h	NETSCAPE_SPKI_verify		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	OSSL_STACK_OF_X509_free		certificate			algorithm=runtime-value	symbol
-openssl/x509.h	PBE2PARAM	PBES2				primitive=block-cipher,kdf	symbol
-openssl/x509.h	PBE2PARAM_free	PBES2				primitive=block-cipher,kdf	symbol
+openssl/x509.h	PBE2PARAM	PBES2	block cipher			primitive=block-cipher	symbol
+openssl/x509.h	PBE2PARAM_free	PBES2	block cipher			primitive=block-cipher	symbol
 openssl/x509.h	PBE2PARAM_it		library				symbol
-openssl/x509.h	PBE2PARAM_new	PBES2				primitive=block-cipher,kdf	symbol
-openssl/x509.h	PBEPARAM		KDF			primitive=kdf;algorithm=runtime-value;basis=symmetric	symbol
-openssl/x509.h	PBEPARAM_free		KDF			primitive=kdf;algorithm=runtime-value;basis=symmetric	symbol
+openssl/x509.h	PBE2PARAM_new	PBES2	block cipher			primitive=block-cipher	symbol
+openssl/x509.h	PBEPARAM		password hash			primitive=password-hash;algorithm=runtime-value;basis=symmetric	symbol
+openssl/x509.h	PBEPARAM_free		password hash			primitive=password-hash;algorithm=runtime-value;basis=symmetric	symbol
 openssl/x509.h	PBEPARAM_it		library				symbol
-openssl/x509.h	PBEPARAM_new		KDF			primitive=kdf;algorithm=runtime-value;basis=symmetric	symbol
-openssl/x509.h	PBKDF2PARAM	PBKDF2	KDF			primitive=kdf;hash=runtime-value	symbol
-openssl/x509.h	PBKDF2PARAM_free	PBKDF2	KDF			primitive=kdf;hash=runtime-value	symbol
+openssl/x509.h	PBEPARAM_new		password hash			primitive=password-hash;algorithm=runtime-value;basis=symmetric	symbol
+openssl/x509.h	PBKDF2PARAM	PBKDF2	password hash			primitive=password-hash;hash=runtime-value	symbol
+openssl/x509.h	PBKDF2PARAM_free	PBKDF2	password hash			primitive=password-hash;hash=runtime-value	symbol
 openssl/x509.h	PBKDF2PARAM_it		library				symbol
-openssl/x509.h	PBKDF2PARAM_new	PBKDF2	KDF			primitive=kdf;hash=runtime-value	symbol
+openssl/x509.h	PBKDF2PARAM_new	PBKDF2	password hash			primitive=password-hash;hash=runtime-value	symbol
 openssl/x509.h	PBMAC1PARAM	PBMAC1	MAC			primitive=mac	symbol
 openssl/x509.h	PBMAC1PARAM_free	PBMAC1	MAC			primitive=mac	symbol
 openssl/x509.h	PBMAC1PARAM_it		library				symbol
 openssl/x509.h	PBMAC1PARAM_new	PBMAC1	MAC			primitive=mac	symbol
 openssl/x509.h	PBMAC1_get1_pbkdf2_param	PBMAC1	MAC	inspect		primitive=mac	symbol
-openssl/x509.h	PKCS5_pbe2_set	PBES2		configure		primitive=block-cipher,kdf	symbol
-openssl/x509.h	PKCS5_pbe2_set_iv	PBES2		configure		primitive=block-cipher,kdf	symbol
-openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2		configure		primitive=block-cipher,kdf	symbol
-openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2		configure		primitive=block-cipher,kdf	symbol
-openssl/x509.h	PKCS5_pbe_set		KDF	configure		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/x509.h	PKCS5_pbe_set0_algor		KDF	configure		primitive=kdf;algorithm=selected-by-argument:2;basis=symmetric	symbol
-openssl/x509.h	PKCS5_pbe_set0_algor_ex		KDF	configure		primitive=kdf;algorithm=selected-by-argument:2;basis=symmetric	symbol
-openssl/x509.h	PKCS5_pbe_set_ex		KDF	configure		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
-openssl/x509.h	PKCS5_pbkdf2_set	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:4	symbol
-openssl/x509.h	PKCS5_pbkdf2_set_ex	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:4	symbol
+openssl/x509.h	PKCS5_pbe2_set	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_iv	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2	block cipher	configure		primitive=block-cipher	symbol
+openssl/x509.h	PKCS5_pbe_set		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/x509.h	PKCS5_pbe_set0_algor		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+openssl/x509.h	PKCS5_pbe_set0_algor_ex		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+openssl/x509.h	PKCS5_pbe_set_ex		password hash	configure		primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+openssl/x509.h	PKCS5_pbkdf2_set	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:4	symbol
+openssl/x509.h	PKCS5_pbkdf2_set_ex	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:4	symbol
 openssl/x509.h	PKCS8_PRIV_KEY_INFO_free		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/x509.h	PKCS8_PRIV_KEY_INFO_it		library				symbol
 openssl/x509.h	PKCS8_PRIV_KEY_INFO_new		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
@@ -9493,10 +9493,10 @@ openssl/x509.h	PKCS8_pkey_add1_attr_by_OBJ		private key	configure		algorithm=run
 openssl/x509.h	PKCS8_pkey_get0		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/x509.h	PKCS8_pkey_get0_attrs		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/x509.h	PKCS8_pkey_set0		private key	configure		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-openssl/x509.h	SCRYPT_PARAMS	scrypt	KDF			primitive=kdf	symbol
-openssl/x509.h	SCRYPT_PARAMS_free	scrypt	KDF			primitive=kdf	symbol
+openssl/x509.h	SCRYPT_PARAMS	scrypt	password hash			primitive=password-hash	symbol
+openssl/x509.h	SCRYPT_PARAMS_free	scrypt	password hash			primitive=password-hash	symbol
 openssl/x509.h	SCRYPT_PARAMS_it		library				symbol
-openssl/x509.h	SCRYPT_PARAMS_new	scrypt	KDF			primitive=kdf	symbol
+openssl/x509.h	SCRYPT_PARAMS_new	scrypt	password hash			primitive=password-hash	symbol
 openssl/x509.h	X509_ALGORS		library				symbol
 openssl/x509.h	X509_ALGORS_it		library				symbol
 openssl/x509.h	X509_ALGOR_cmp		library				prefix:X509_ALGOR
@@ -9879,9 +9879,9 @@ openssl/x509.h	d2i_EC_PUBKEY_fp	EC	public key	parse		related_material=public-key
 openssl/x509.h	d2i_NETSCAPE_CERT_SEQUENCE		certificate	parse		algorithm=runtime-value	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKAC		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKI		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	d2i_PBE2PARAM	PBES2		parse		primitive=block-cipher,kdf;material_format=der	symbol
-openssl/x509.h	d2i_PBEPARAM		KDF	parse		primitive=kdf;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
-openssl/x509.h	d2i_PBKDF2PARAM	PBKDF2	KDF	parse		primitive=kdf;hash=runtime-value;material_format=der	symbol
+openssl/x509.h	d2i_PBE2PARAM	PBES2	block cipher	parse		primitive=block-cipher;material_format=der	symbol
+openssl/x509.h	d2i_PBEPARAM		password hash	parse		primitive=password-hash;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
+openssl/x509.h	d2i_PBKDF2PARAM	PBKDF2	password hash	parse		primitive=password-hash;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	d2i_PBMAC1PARAM	PBMAC1	MAC	parse		primitive=mac;material_format=der	symbol
 openssl/x509.h	d2i_PKCS8_PRIV_KEY_INFO		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/x509.h	d2i_PKCS8_PRIV_KEY_INFO_bio		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
@@ -9905,7 +9905,7 @@ openssl/x509.h	d2i_RSAPublicKey_fp	RSA	public key	parse		related_material=public
 openssl/x509.h	d2i_RSA_PUBKEY	RSA	public key	parse		related_material=public-key;material_format=spki	symbol
 openssl/x509.h	d2i_RSA_PUBKEY_bio	RSA	public key	parse		related_material=public-key;material_format=spki	symbol
 openssl/x509.h	d2i_RSA_PUBKEY_fp	RSA	public key	parse		related_material=public-key;material_format=spki	symbol
-openssl/x509.h	d2i_SCRYPT_PARAMS	scrypt	KDF	parse		primitive=kdf;material_format=der	symbol
+openssl/x509.h	d2i_SCRYPT_PARAMS	scrypt	password hash	parse		primitive=password-hash;material_format=der	symbol
 openssl/x509.h	d2i_X509		certificate	parse		algorithm=runtime-value	symbol
 openssl/x509.h	d2i_X509_ALGOR		library				symbol
 openssl/x509.h	d2i_X509_ALGORS		library				symbol
@@ -9946,9 +9946,9 @@ openssl/x509.h	i2d_EC_PUBKEY_fp	EC	public key	serialize		related_material=public
 openssl/x509.h	i2d_NETSCAPE_CERT_SEQUENCE		certificate	serialize		algorithm=runtime-value	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKAC		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKI		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	i2d_PBE2PARAM	PBES2		serialize		primitive=block-cipher,kdf;material_format=der	symbol
-openssl/x509.h	i2d_PBEPARAM		KDF	serialize		primitive=kdf;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
-openssl/x509.h	i2d_PBKDF2PARAM	PBKDF2	KDF	serialize		primitive=kdf;hash=runtime-value;material_format=der	symbol
+openssl/x509.h	i2d_PBE2PARAM	PBES2	block cipher	serialize		primitive=block-cipher;material_format=der	symbol
+openssl/x509.h	i2d_PBEPARAM		password hash	serialize		primitive=password-hash;algorithm=runtime-value;basis=symmetric;material_format=der	symbol
+openssl/x509.h	i2d_PBKDF2PARAM	PBKDF2	password hash	serialize		primitive=password-hash;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	i2d_PBMAC1PARAM	PBMAC1	MAC	serialize		primitive=mac;material_format=der	symbol
 openssl/x509.h	i2d_PKCS8PrivateKeyInfo_bio		private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 openssl/x509.h	i2d_PKCS8PrivateKeyInfo_fp		private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
@@ -9969,7 +9969,7 @@ openssl/x509.h	i2d_RSAPublicKey_fp	RSA	public key	serialize		related_material=pu
 openssl/x509.h	i2d_RSA_PUBKEY	RSA	public key	serialize		related_material=public-key;material_format=spki	symbol
 openssl/x509.h	i2d_RSA_PUBKEY_bio	RSA	public key	serialize		related_material=public-key;material_format=spki	symbol
 openssl/x509.h	i2d_RSA_PUBKEY_fp	RSA	public key	serialize		related_material=public-key;material_format=spki	symbol
-openssl/x509.h	i2d_SCRYPT_PARAMS	scrypt	KDF	serialize		primitive=kdf;material_format=der	symbol
+openssl/x509.h	i2d_SCRYPT_PARAMS	scrypt	password hash	serialize		primitive=password-hash;material_format=der	symbol
 openssl/x509.h	i2d_X509		certificate	serialize		algorithm=runtime-value	symbol
 openssl/x509.h	i2d_X509_ALGOR		library				symbol
 openssl/x509.h	i2d_X509_ALGORS		library				symbol
@@ -12665,7 +12665,7 @@ openssl/idea.h	idea_cfb64_encrypt #7 0	IDEA-CFB	block cipher	decrypt	128	primiti
 openssl/idea.h	idea_cfb64_encrypt #7 1	IDEA-CFB	block cipher	encrypt	128	primitive=block-cipher;mode=cfb	symbol
 openssl/idea.h	idea_cfb64_encrypt #7 IDEA_DECRYPT	IDEA-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb	symbol
 openssl/idea.h	idea_cfb64_encrypt #7 IDEA_ENCRYPT	IDEA-CFB	block cipher	encrypt	128	primitive=block-cipher;mode=cfb	symbol
-openssl/kdf.h	EVP_KDF_fetch #2 table evp-kdfs		KDF			primitive=kdf;algorithm=selected-by-argument:2;basis=symmetric	symbol
+openssl/kdf.h	EVP_KDF_fetch #2 table evp-kdfs					primitive=kdf,password-hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 openssl/modes.h	CRYPTO_cfb128_1_encrypt #7 0		block cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:8;mode=cfb	symbol
 openssl/modes.h	CRYPTO_cfb128_1_encrypt #7 1		block cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:8;mode=cfb	symbol
 openssl/modes.h	CRYPTO_cfb128_8_encrypt #7 0		block cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:8;mode=cfb	symbol
@@ -12999,7 +12999,7 @@ openssl/evp.h	table evp-ciphers: 'des-ede3-ecb'	3DES-3KEY-ECB	block cipher		112	
 openssl/evp.h	table evp-ciphers: 'des-ede3-ofb'	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'des-ofb'	DES-OFB	block cipher		56	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'des3'	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-openssl/evp.h	table evp-ciphers: 'des3-wrap'	3DES-3KEY	block cipher		112	primitive=block-cipher;mode=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'des3-wrap'	3DES-3KEY	key wrap		112	primitive=key-wrap;mode=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'desx'	DESX-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'desx-cbc'	DESX-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes128-ccm'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
@@ -13014,7 +13014,7 @@ openssl/evp.h	table evp-ciphers: 'id-aes256-ccm'	AES-256-CCM	AEAD		256	primitive
 openssl/evp.h	table evp-ciphers: 'id-aes256-gcm'	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes256-wrap'	AES-256-KW	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes256-wrap-pad'	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
-openssl/evp.h	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	block cipher		112	primitive=block-cipher;mode=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'id-smime-alg-cms3deswrap'	3DES-3KEY	key wrap		112	primitive=key-wrap;mode=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'idea'	IDEA-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'idea-cbc'	IDEA-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'idea-cfb'	IDEA-CFB	block cipher		128	primitive=block-cipher;mode=cfb	symbol
@@ -13368,14 +13368,14 @@ openssl/dsa.h	table evp-hashes: 'sm3withrsaencryption'	DSA-SM3	signature	configu
 openssl/dsa.h	table evp-hashes: 'ssl3-md5'	DSA-MD5	signature	configure		primitive=signature;hash=MD5	symbol
 openssl/dsa.h	table evp-hashes: 'ssl3-sha1'	DSA-SHA-1	signature	configure		primitive=signature;hash=SHA-1	symbol
 openssl/dsa.h	table evp-hashes: 'whirlpool'	DSA-Whirlpool	signature	configure		primitive=signature;hash=Whirlpool	symbol
-openssl/kdf.h	table evp-kdfs: '1.2.840.113549.1.5.12'	PBKDF2	KDF			primitive=kdf;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: '1.2.840.113549.1.5.12'	PBKDF2	password hash			primitive=password-hash;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: '1.2.840.113549.1.9.16.3.28'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: '1.2.840.113549.1.9.16.3.29'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: '1.2.840.113549.1.9.16.3.30'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: '1.3.6.1.4.1.11591.4.11'	scrypt	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'argon2d'	Argon2d	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'argon2i'	Argon2i	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'argon2id'	Argon2id	KDF			primitive=kdf;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: '1.3.6.1.4.1.11591.4.11'	scrypt	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'argon2d'	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'argon2i'	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'argon2id'	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'hkdf'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'hkdf-sha256'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'hkdf-sha384'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
@@ -13383,12 +13383,12 @@ openssl/kdf.h	table evp-kdfs: 'hkdf-sha512'	HKDF	KDF			primitive=kdf;basis=symme
 openssl/kdf.h	table evp-kdfs: 'id-alg-hkdf-with-sha256'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'id-alg-hkdf-with-sha384'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'id-alg-hkdf-with-sha512'	HKDF	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'id-scrypt'	scrypt	KDF			primitive=kdf;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'id-scrypt'	scrypt	password hash			primitive=password-hash;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'kbkdf'	SP800-108	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'pbkdf1'	PBKDF1	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'pbkdf2'	PBKDF2	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'pkcs12kdf'	PKCS12-KDF	KDF			primitive=kdf;basis=symmetric	symbol
-openssl/kdf.h	table evp-kdfs: 'scrypt'	scrypt	KDF			primitive=kdf;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'pbkdf1'	PBKDF1	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'pbkdf2'	PBKDF2	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'pkcs12kdf'	PKCS12-KDF	password hash			primitive=password-hash;basis=symmetric	symbol
+openssl/kdf.h	table evp-kdfs: 'scrypt'	scrypt	password hash			primitive=password-hash;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'sshkdf'	SSH-KDF	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'sskdf'	SP800-56C	KDF			primitive=kdf;basis=symmetric	symbol
 openssl/kdf.h	table evp-kdfs: 'tls1-prf'	TLS-PRF	KDF			primitive=kdf;basis=symmetric	symbol

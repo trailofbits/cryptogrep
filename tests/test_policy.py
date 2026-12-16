@@ -2,7 +2,7 @@ import dataclasses
 import functools
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +35,7 @@ from cryptogrep.policy import (
     load_policies,
     load_policy,
 )
-from cryptogrep.registry import default_registry
+from cryptogrep.registry import ALGORITHMS, Registry, default_registry
 from cryptogrep.scanner import BUILTIN_CATALOGS
 
 POLICIES = Path(__file__).parents[1] / "policies"
@@ -103,7 +103,7 @@ def test_readme_example_policy_loads(tmp_path: Path) -> None:
         "AES-256",
         "SHA-384",
     ]
-    # flag_unknown would reach no parameter, so the example leaves it out.
+    # The example flags only on evidence.
     assert not any(rule.flag_unknown for rule in policy.rules)
     aead_aes_128: dict[str, Fact] = {
         "basis": "symmetric",
@@ -339,6 +339,8 @@ def custom(when: dict[str, Any], tmp_path: Path, **changes: object) -> Policy:
 
 
 T, U, F = Truth.TRUE, Truth.UNKNOWN, Truth.FALSE
+NOT_STATED = Unknown("not-stated")
+RUNTIME = Unknown("runtime-value")
 
 
 def test_kleene_and_or(tmp_path: Path) -> None:
@@ -389,6 +391,40 @@ def test_a_parameter_matches_only_when_known(name: str, tmp_path: Path) -> None:
     conditions = custom({name: value[name]}, tmp_path).rules[0].when
     assert _conditions_truth(conditions, {name: value[name]})[0] is T
     assert _conditions_truth(conditions, {name: frozenset({value[name]})})[0] is T
+
+
+@pytest.mark.parametrize("name", PARAMETER_NAMES)
+def test_flag_unknown_leaves_an_undecided_parameter_unknown(
+    name: str, tmp_path: Path
+) -> None:
+    value: dict[str, Any] = {
+        "key_bits": 1024,
+        "security_bits": 80,
+        "curve": "P-192",
+        "group": "dh2048_256",
+        "mode": "ecb",
+        "padding": "pkcs1v15",
+        "hash": "SHA-1",
+    }
+    other: Fact = {"key_bits": 2048, "security_bits": 128}.get(name, "other")
+    for when in ({name: value[name]}, {name: {"not": value[name]}}):
+        conditions = custom(when, tmp_path).rules[0].when
+        for fact in (NOT_STATED, RUNTIME, frozenset({value[name], other})):
+            truth = _conditions_truth(conditions, {name: fact}, flag_unknown=True)
+            assert truth == (U, {name: fact})
+
+
+def test_flag_unknown_leaves_an_undecided_branch_of_any_unknown(
+    tmp_path: Path,
+) -> None:
+    when = {"any": [{"hash": "SHA-1"}, {"family": "DES"}]}
+    found = {"hash": NOT_STATED, "family": "RSA"}
+    conditions = custom(when, tmp_path).rules[0].when
+    assert _conditions_truth(conditions, found, flag_unknown=True) == (
+        U,
+        {"hash": NOT_STATED},
+    )
+    assert _conditions_truth(conditions, found) == (F, {})
 
 
 def test_a_parameter_with_only_some_values_matching_is_false(
@@ -468,6 +504,9 @@ def test_registry_fixes_parameters() -> None:
     assert fact({"algorithm": "3DES-3KEY"}, "key_bits") == 168
     # The classification's own value wins.
     assert fact({"algorithm": "3DES-3KEY", "key_bits": 112}, "key_bits") == 112
+    # A use that does not state a setting its algorithm takes leaves it
+    # unknown; an algorithm only named uses no mode.
+    assert fact({"algorithm": "AES", "operation": "encrypt"}, "mode") == NOT_STATED
     assert fact({"algorithm": "AES"}, "mode") is None
 
 
@@ -476,8 +515,9 @@ def test_fixed_parameter_of_a_set_of_algorithms(tmp_path: Path) -> None:
         return facts(make_finding({"algorithm": algorithms}), REGISTRY)["curve"]
 
     assert curve(["X25519", "X448"]) == frozenset({"Curve25519", "Curve448"})
+    # ECDH takes a curve that the finding does not state.
     mixed = curve(["X25519", "ECDH"])
-    assert mixed == frozenset({"Curve25519", None})
+    assert mixed == NOT_STATED
     policy = custom({"curve": "Curve25519"}, tmp_path)
     assert _conditions_truth(policy.rules[0].when, {"curve": mixed})[0] is F
 
@@ -487,7 +527,7 @@ def test_related_material_with_an_algorithm() -> None:
     assert found["family"] == "RSA"
     assert found["basis"] == "integer-factorization"
     assert found["quantum_safe"] is False
-    assert found["security_bits"] == Unknown("runtime-value")
+    assert found["security_bits"] == NOT_STATED
 
 
 def test_gost_quantum_safety_is_the_variants() -> None:
@@ -502,8 +542,307 @@ def test_gost_quantum_safety_is_the_variants() -> None:
     assert (sign["quantum_safe"], sign["basis"]) == (False, "finite-field")
 
 
+def setting(data: dict[str, Any], name: str) -> Fact:
+    return facts(make_finding(data), REGISTRY)[name]
+
+
+@pytest.mark.parametrize(
+    ("data", "name"),
+    [
+        # The algorithm takes the setting, the operation uses it, and the
+        # finding does not say what it is.
+        ({"algorithm": "RSA", "operation": "sign"}, "hash"),
+        ({"algorithm": "RSA", "operation": "sign"}, "padding"),
+        ({"algorithm": "RSA", "operation": "sign"}, "key_bits"),
+        ({"algorithm": "ECDSA", "operation": "verify"}, "curve"),
+        ({"algorithm": "AES", "operation": "encrypt"}, "padding"),
+        ({"algorithm": "AES", "operation": "decrypt", "mode": "cbc"}, "padding"),
+        ({"algorithm": "HMAC", "operation": "authenticate"}, "hash"),
+        ({"algorithm": "FFDH", "operation": "derive-key"}, "group"),
+        # A key belongs to every use: its length or curve applies.
+        ({"algorithm": "RSA", "related_material": "public-key"}, "key_bits"),
+        ({"algorithm": "EC", "related_material": "private-key"}, "curve"),
+        # The operation may be one that uses it.
+        ({"algorithm": "RSA", "operation": RUNTIME.to_dict()}, "hash"),
+        ({"algorithm": "RSA", "operation": ["sign", "generate-key"]}, "hash"),
+        # One algorithm of a set takes it.
+        ({"algorithm": ["Ed25519", "ECDSA"], "operation": "sign"}, "hash"),
+        # The variants with the stated hash fix the curve (Ed25519), so
+        # the family still takes one.
+        (
+            {"algorithm": "EdDSA", "operation": "sign", "hash": "SHA-512"},
+            "curve",
+        ),
+    ],
+)
+def test_a_setting_a_finding_does_not_state_is_unknown(
+    data: dict[str, Any], name: str
+) -> None:
+    assert setting(data, name) == NOT_STATED
+
+
+@pytest.mark.parametrize(
+    ("data", "name"),
+    [
+        # The operation does not use it: a key is made, read or written.
+        ({"algorithm": "RSA", "operation": "generate-key"}, "hash"),
+        ({"algorithm": "RSA", "operation": "generate-key"}, "padding"),
+        ({"algorithm": "ECDSA", "operation": "generate-key"}, "hash"),
+        ({"algorithm": "AES", "operation": "generate-key"}, "mode"),
+        (
+            {
+                "algorithm": "RSA",
+                "related_material": "public-key",
+                "operation": "parse",
+            },
+            "hash",
+        ),
+        # No operation: a key, or an algorithm only named.
+        ({"algorithm": "RSA", "related_material": "public-key"}, "hash"),
+        ({"algorithm": "EC"}, "hash"),
+        # The algorithm does not take it.
+        ({"algorithm": "AES", "operation": "encrypt"}, "hash"),
+        ({"algorithm": "ECDH", "operation": "derive-key"}, "hash"),
+        ({"algorithm": "RSA", "operation": "sign"}, "curve"),
+        # A stated mode without padding (AES-GCM takes none).
+        ({"algorithm": "AES", "operation": "encrypt", "mode": "gcm"}, "padding"),
+        (
+            {
+                "algorithm": "AES",
+                "operation": "encrypt",
+                "mode": "gcm",
+                "key_bits": 128,
+            },
+            "padding",
+        ),
+        ({"algorithm": "AES", "operation": "encrypt", "mode": "ctr"}, "padding"),
+        # A known curve or group fixes the key length and excludes the other.
+        (
+            {"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"},
+            "key_bits",
+        ),
+        ({"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"}, "group"),
+        (
+            {"algorithm": "J-PAKE", "operation": "derive-key", "group": "ffdhe2048"},
+            "curve",
+        ),
+        (
+            {"algorithm": "FFDH", "operation": "derive-key", "group": "ffdhe2048"},
+            "key_bits",
+        ),
+        # The registry cannot say what an unknown algorithm takes.
+        (
+            {
+                "primitive": "block-cipher",
+                "algorithm": RUNTIME.to_dict(),
+                "operation": "encrypt",
+            },
+            "mode",
+        ),
+    ],
+)
+def test_a_setting_that_does_not_apply_is_absent(
+    data: dict[str, Any], name: str
+) -> None:
+    assert setting(data, name) is None
+
+
+def test_not_holds_only_for_a_setting_that_does_not_apply(tmp_path: Path) -> None:
+    policy = custom({"family": "RSA", "padding": {"not": "oaep"}}, tmp_path)
+    sign = facts(make_finding({"algorithm": "RSA", "operation": "sign"}), REGISTRY)
+    keygen = {"algorithm": "RSA", "operation": "generate-key"}
+    assert evaluate(policy, sign).status is Status.OK
+    found = facts(make_finding(keygen), REGISTRY)
+    assert evaluate(policy, found).status is Status.VIOLATION
+
+
+def test_a_rules_flag_unknown_decides_for_settings(tmp_path: Path) -> None:
+    found = facts(make_finding({"algorithm": "RSA", "operation": "sign"}), REGISTRY)
+    data = policy_data({"hash": "SHA-1"}, flag_unknown=True)
+    data["rules"].append(
+        {"id": "OFF", "message": "M.", "when": {"hash": "MD5"}, "flag_unknown": False}
+    )
+    result = evaluate(load_policy(write(tmp_path / "p.json", data), REGISTRY), found)
+    assert result.status is Status.UNKNOWN
+    assert [(r.rule.id, dict(r.unknown)) for r in result.rules] == [
+        ("R0", {"hash": NOT_STATED})
+    ]
+    off = custom({"hash": "SHA-1"}, tmp_path)
+    assert evaluate(off, found).status is Status.OK
+
+
+def status(policy: Policy, data: dict[str, Any]) -> Status:
+    (result,) = Checker([policy], REGISTRY).results(make_finding(data))
+    return result.status
+
+
+UNKNOWN_CIPHER = {
+    "primitive": "block-cipher",
+    "algorithm": {"unknown": "selected-by-argument", "argument": 1},
+    "operation": "encrypt",
+}
+UNKNOWN_AGREEMENT = {
+    "primitive": "key-agreement",
+    "algorithm": RUNTIME.to_dict(),
+    "operation": "derive-key",
+}
+CHECKSUM = {"primitive": "non-cryptographic-hash", "algorithm": RUNTIME.to_dict()}
+UNKNOWN_KEM = {
+    "primitive": "kem",
+    "algorithm": RUNTIME.to_dict(),
+    "operation": "encapsulate",
+}
+
+
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # No block cipher is on an elliptic curve, but DES is weak.
+        ({"basis": "elliptic-curve"}, UNKNOWN_CIPHER, Status.OK),
+        ({"family": "DSA"}, UNKNOWN_CIPHER, Status.OK),
+        ({"security_bits": {"lt": 112}}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"family": "DES"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        # Any of several primitives.
+        (
+            {"family": "DSA"},
+            UNKNOWN_CIPHER | {"primitive": ["block-cipher", "signature"]},
+            Status.UNKNOWN,
+        ),
+        # A known primitive is needed to rule algorithms out.
+        (
+            {"family": "DSA"},
+            UNKNOWN_CIPHER | {"primitive": RUNTIME.to_dict()},
+            (Status.UNKNOWN),
+        ),
+        # A stated basis rules out the others: Dual_EC_DRBG is no
+        # symmetric RNG.
+        (
+            {"basis": "elliptic-curve"},
+            {"primitive": "rng", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
+        ),
+        (
+            {"basis": "elliptic-curve"},
+            {"primitive": "rng", "algorithm": RUNTIME.to_dict(), "basis": "symmetric"},
+            Status.OK,
+        ),
+        # A family is a candidate besides its variants, which do not cover
+        # all of it: AES in any mode, ECDH on P-192, HMAC with any hash.
+        ({"algorithm": "AES"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"algorithm": "ECDH"}, UNKNOWN_AGREEMENT, Status.UNKNOWN),
+        (
+            {"family": "ECDH", "security_bits": {"lt": 112}},
+            UNKNOWN_AGREEMENT,
+            Status.UNKNOWN,
+        ),
+        (
+            {"algorithm": "HMAC"},
+            {"primitive": "mac", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
+        ),
+        # A hybrid's variants combine its bases like the hybrid itself, so
+        # they do not cover it either: ECDH-MLKEM on P-384 in HPKE.
+        ({"algorithm": "ECDH-MLKEM"}, UNKNOWN_KEM, Status.UNKNOWN),
+        ({"family": "ECDH-MLKEM", "curve": "P-521"}, UNKNOWN_KEM, Status.UNKNOWN),
+        (
+            {"family": "ECDH-MLKEM", "curve": "brainpoolP256r1"},
+            UNKNOWN_KEM,
+            Status.UNKNOWN,
+        ),
+        # A checksum (Go's hash.Hash32) is symmetric and quantum-safe.
+        ({"family": "DSA"}, CHECKSUM, Status.OK),
+        ({"quantum_safe": False}, CHECKSUM, Status.OK),
+        ({"basis": "symmetric"}, CHECKSUM, Status.VIOLATION),
+    ],
+)
+def test_flag_unknown_rules_out_algorithms_without_the_primitive(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
+
+
+def test_flag_unknown_rules_out_nothing_if_no_algorithm_has_the_primitive(
+    tmp_path: Path,
+) -> None:
+    data = json.loads(ALGORITHMS.read_text(encoding="utf-8"))
+    families = {
+        id: family
+        for id, family in data["families"].items()
+        if "non-cryptographic-hash" not in family["primitives"]
+    }
+    registry = Registry.from_data(data | {"families": families})
+    policy = custom({"family": "DSA"}, tmp_path, flag_unknown=True)
+    (result,) = Checker([policy], registry).results(make_finding(CHECKSUM))
+    assert result.status is Status.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # Unknown if it holds for some candidates: EC is a key agreement,
+        # and AES has a mode.
+        ({"curve": "P-192"}, UNKNOWN_AGREEMENT, Status.UNKNOWN),
+        ({"family": "AES", "mode": "ecb"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"family": "AES", "mode": {"not": "gcm"}}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        # True if it holds for all of them: every block cipher is symmetric.
+        ({"basis": "symmetric"}, UNKNOWN_CIPHER, Status.VIOLATION),
+        # False if it holds for none of them.
+        ({"basis": "lattice"}, UNKNOWN_CIPHER, Status.OK),
+        # A stated setting is the same for every candidate.
+        ({"curve": "P-256"}, UNKNOWN_AGREEMENT | {"curve": "P-256"}, Status.VIOLATION),
+        ({"curve": "P-256"}, UNKNOWN_AGREEMENT | {"curve": "P-384"}, Status.OK),
+        (
+            {"family": "AES", "mode": "ecb"},
+            UNKNOWN_CIPHER | {"mode": "ecb"},
+            Status.UNKNOWN,
+        ),
+        ({"mode": "ecb"}, UNKNOWN_CIPHER | {"mode": "ecb"}, Status.VIOLATION),
+        (
+            {"key_bits": {"lt": 128}},
+            UNKNOWN_CIPHER | {"key_bits": 64},
+            Status.VIOLATION,
+        ),
+    ],
+)
+def test_flag_unknown_combines_a_rule_over_the_candidates(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
+
+
+def test_flag_unknown_names_the_unknown_algorithm_for_a_combined_rule(
+    tmp_path: Path,
+) -> None:
+    policy = custom({"family": "AES", "mode": "ecb"}, tmp_path, flag_unknown=True)
+    (result,) = Checker([policy], REGISTRY).results(make_finding(UNKNOWN_CIPHER))
+    assert [dict(r.unknown) for r in result.rules] == [
+        {"algorithm": Unknown("selected-by-argument", 1)}
+    ]
+
+
+@pytest.mark.parametrize(
+    ("when", "expected"),
+    [
+        # Without flag_unknown, an unknown algorithm's settings do not apply.
+        ({"family": "AES", "mode": "ecb"}, Status.OK),
+        ({"mode": {"not": "gcm"}}, Status.VIOLATION),
+    ],
+)
+def test_without_flag_unknown_an_unknown_algorithm_takes_no_setting(
+    when: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path), UNKNOWN_CIPHER) is expected
+
+
+def test_without_flag_unknown_an_unknown_algorithm_leaves_a_rule_unknown(
+    tmp_path: Path,
+) -> None:
+    assert status(custom({"family": "DSA"}, tmp_path), UNKNOWN_CIPHER) is (
+        Status.UNKNOWN
+    )
+
+
 SET_ELSEWHERE = Unknown("set-elsewhere")
-RUNTIME = Unknown("runtime-value")
 OK = ("ok", {})
 VIOLATION = "violation"
 QV = (VIOLATION, ["QUANTUM-VULNERABLE"])
@@ -1110,10 +1449,13 @@ def test_checker_caches_by_symbol_and_classification(
     original = policy_module.evaluate
 
     def counting(
-        policy: Policy, fact: Mapping[str, Fact], type_reference: bool = False
+        policy: Policy,
+        fact: Mapping[str, Fact],
+        type_reference: bool = False,
+        candidates: Sequence[Mapping[str, Fact]] | None = None,
     ) -> PolicyResult:
         calls.append(policy.name)
-        return original(policy, fact, type_reference)
+        return original(policy, fact, type_reference, candidates)
 
     monkeypatch.setattr(policy_module, "evaluate", counting)
     checker = Checker([shipped()["legacy"]], REGISTRY)
@@ -1123,6 +1465,28 @@ def test_checker_caches_by_symbol_and_classification(
     assert calls == ["legacy"]
     checker.results(make_finding({"algorithm": "MD4"}, line=1))
     assert calls == ["legacy", "legacy"]
+
+
+def test_checker_finds_candidates_only_for_flag_unknown(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    calls: list[Finding] = []
+    original = policy_module.candidates
+
+    def counting(
+        finding: Finding, registry: Registry
+    ) -> tuple[dict[str, Fact], ...] | None:
+        calls.append(finding)
+        return original(finding, registry)
+
+    monkeypatch.setattr(policy_module, "candidates", counting)
+    finding = make_finding(UNKNOWN_CIPHER)
+    Checker(list(shipped().values()), REGISTRY).results(finding)
+    assert calls == []
+    Checker([custom({"family": "DES"}, tmp_path, flag_unknown=True)], REGISTRY).results(
+        finding
+    )
+    assert calls == [finding]
 
 
 def test_checker_keeps() -> None:
@@ -1199,6 +1563,33 @@ def test_a_type_reference_is_never_undecided(tmp_path: Path) -> None:
     # A type whose classification has an operation is a use.
     encrypt = {"family": Unknown("runtime-value"), "operation": "encrypt"}
     assert evaluate(policy, encrypt, type_reference=True).status is Status.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # Every public-key encryption algorithm is quantum-vulnerable, so
+        # crypto.Decrypter is known to be.
+        (
+            {"quantum_safe": False},
+            {"primitive": "public-key-encryption", "algorithm": RUNTIME.to_dict()},
+            Status.VIOLATION,
+        ),
+        # Some block ciphers are AES and some are not.
+        (
+            {"family": "AES"},
+            {"primitive": "block-cipher", "algorithm": RUNTIME.to_dict()},
+            Status.OK,
+        ),
+    ],
+)
+def test_a_type_reference_follows_a_rule_combined_over_the_candidates(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    policy = custom(when, tmp_path, flag_unknown=True)
+    named = dataclasses.replace(make_finding(data), type_reference=True)
+    (result,) = Checker([policy], REGISTRY).results(named)
+    assert result.status is expected
 
 
 def test_the_checker_reads_type_references() -> None:

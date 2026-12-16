@@ -1,0 +1,1082 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/CryptoKit",
+            "name": "CryptoKit"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-128-GCM@09a192eb",
+            "name": "AES-128-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "128",
+                    "mode": "gcm",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 128
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L13",
+                        "line": 13,
+                        "symbol": "CryptoKit.AES.GCM.seal",
+                        "additionalContext": "AES.GCM.seal"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-GCM@54233db7",
+            "name": "AES-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "mode": "gcm"
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-KW@8619841e",
+            "name": "AES-KW",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "key-wrap",
+                    "algorithmFamily": "AES",
+                    "mode": "other",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L15",
+                        "line": 15,
+                        "symbol": "CryptoKit.AES.KeyWrap.wrap",
+                        "additionalContext": "AES.KeyWrap.wrap"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ChaCha20-Poly1305@9dccb21a",
+            "name": "ChaCha20-Poly1305",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "ChaCha20",
+                    "parameterSetIdentifier": "256",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L14",
+                        "line": 14,
+                        "symbol": "CryptoKit.ChaChaPoly.seal",
+                        "additionalContext": "ChaChaPoly.seal"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDH-P-384@e42fd4a4",
+            "name": "ECDH-P-384",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "key-agree",
+                    "algorithmFamily": "ECDH",
+                    "ellipticCurve": "nist/P-384",
+                    "cryptoFunctions": [
+                        "keyderive"
+                    ],
+                    "classicalSecurityLevel": 192,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L29",
+                        "line": 29,
+                        "symbol": "CryptoKit.P384.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement",
+                        "additionalContext": "try P384.KeyAgreement.PrivateKey().sharedSecretFromKeyAgreement"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA-P-256-SHA-256@96269259",
+            "name": "ECDSA-P-256-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "ECDSA",
+                    "ellipticCurve": "nist/P-256",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L24",
+                        "line": 24,
+                        "symbol": "CryptoKit.P256.Signing.PrivateKey.signature",
+                        "additionalContext": "pk.signature"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA-P-256@3c354d0a",
+            "name": "ECDSA-P-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "ECDSA",
+                    "ellipticCurve": "nist/P-256",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L50",
+                        "line": 50,
+                        "symbol": "CryptoKit.P256.Signing.PrivateKey.signature",
+                        "additionalContext": "signer.signature"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/Ed25519@8ab801bc",
+            "name": "Ed25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "EdDSA",
+                    "ellipticCurve": "other/Ed25519",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HKDF-SHA-384@5d4d2599",
+            "name": "HKDF-SHA-384",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kdf",
+                    "algorithmFamily": "HKDF",
+                    "parameterSetIdentifier": "256",
+                    "cryptoFunctions": [
+                        "keyderive"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L30",
+                        "line": 30,
+                        "symbol": "CryptoKit.SharedSecret.hkdfDerivedSymmetricKey",
+                        "additionalContext": "secret.hkdfDerivedSymmetricKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HMAC-SHA-1@c9b8bf85",
+            "name": "HMAC-SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "mac",
+                    "algorithmFamily": "HMAC",
+                    "cryptoFunctions": [
+                        "verify"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L20",
+                        "line": 20,
+                        "symbol": "CryptoKit.HMAC.isValidAuthenticationCode",
+                        "additionalContext": "HMAC<Insecure.SHA1>.isValidAuthenticationCode"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HMAC-SHA-256@36642f9b",
+            "name": "HMAC-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "mac",
+                    "algorithmFamily": "HMAC",
+                    "cryptoFunctions": [
+                        "tag"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L19",
+                        "line": 19,
+                        "symbol": "CryptoKit.HMAC.authenticationCode",
+                        "additionalContext": "HMAC<SHA256>.authenticationCode"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L49",
+                        "line": 49,
+                        "symbol": "CryptoKit.HMAC.authenticationCode",
+                        "additionalContext": "HMAC<SHA256>.authenticationCode"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HMAC-SHA-384@4053afc1",
+            "name": "HMAC-SHA-384",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "mac",
+                    "algorithmFamily": "HMAC",
+                    "cryptoFunctions": [
+                        "tag"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L39",
+                        "line": 39,
+                        "symbol": "CryptoKit.HMAC",
+                        "additionalContext": "HMAC<SHA384>"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L40",
+                        "line": 40,
+                        "symbol": "CryptoKit.HMAC.update",
+                        "additionalContext": "h.update"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L41",
+                        "line": 41,
+                        "symbol": "CryptoKit.HMAC.finalize",
+                        "additionalContext": "h.finalize"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+            "name": "HPKE-Curve25519-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "HPKE",
+                    "ellipticCurve": "other/Curve25519",
+                    "cryptoFunctions": [
+                        "encapsulate",
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L33",
+                        "line": 33,
+                        "symbol": "CryptoKit.HPKE.Sender",
+                        "additionalContext": "HPKE.Sender"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L33",
+                        "line": 33,
+                        "symbol": "CryptoKit.HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly",
+                        "additionalContext": ".Curve25519_SHA256_ChachaPoly"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L36",
+                        "line": 36,
+                        "symbol": "CryptoKit.HPKE.Sender.seal",
+                        "additionalContext": "sender.seal"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/MD5@ddb08b5a",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "MD5",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L5",
+                        "line": 5,
+                        "symbol": "CryptoKit.Insecure.MD5.hash",
+                        "additionalContext": "Insecure.MD5.hash"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ML-KEM-768@28fe476c",
+            "name": "ML-KEM-768",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kem",
+                    "algorithmFamily": "ML-KEM",
+                    "cryptoFunctions": [
+                        "encapsulate"
+                    ],
+                    "classicalSecurityLevel": 192,
+                    "nistQuantumSecurityLevel": 3
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L34",
+                        "line": 34,
+                        "symbol": "CryptoKit.MLKEM768.PublicKey.encapsulate",
+                        "additionalContext": "try MLKEM768.PrivateKey.generate().publicKey.encapsulate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-1@a8ffd28b",
+            "name": "SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-1"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L20",
+                        "line": 20,
+                        "symbol": "CryptoKit.Insecure.SHA1",
+                        "additionalContext": "Insecure.SHA1"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-256@63d2187c",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L19",
+                        "line": 19,
+                        "symbol": "CryptoKit.SHA256",
+                        "additionalContext": "SHA256"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L24",
+                        "line": 24,
+                        "symbol": "CryptoKit.SHA256.hash",
+                        "additionalContext": "SHA256.hash"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L48",
+                        "line": 48,
+                        "symbol": "CryptoKit.SHA256.hash",
+                        "additionalContext": "SHA256.hash"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L49",
+                        "line": 49,
+                        "symbol": "CryptoKit.SHA256",
+                        "additionalContext": "SHA256"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L50",
+                        "line": 50,
+                        "symbol": "CryptoKit.SHA256.hash",
+                        "additionalContext": "SHA256.hash"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-384@e82774e2",
+            "name": "SHA-384",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L6",
+                        "line": 6,
+                        "symbol": "CryptoKit.SHA384",
+                        "additionalContext": "SHA384"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L7",
+                        "line": 7,
+                        "symbol": "CryptoKit.SHA384.update",
+                        "additionalContext": "hasher.update"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L8",
+                        "line": 8,
+                        "symbol": "CryptoKit.SHA384.finalize",
+                        "additionalContext": "hasher.finalize"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L30",
+                        "line": 30,
+                        "symbol": "CryptoKit.SHA384",
+                        "additionalContext": "SHA384"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L39",
+                        "line": 39,
+                        "symbol": "CryptoKit.SHA384",
+                        "additionalContext": "SHA384"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L41",
+                        "line": 41,
+                        "symbol": "CryptoKit.SHA384",
+                        "additionalContext": "SHA384"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/X25519@ece83b06",
+            "name": "X25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "key-agree",
+                    "algorithmFamily": "ECDH",
+                    "ellipticCurve": "other/Curve25519",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/AES-GCM ciphertext@63798867",
+            "name": "AES-GCM ciphertext",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "ciphertext",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/AES-GCM@54233db7"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L16",
+                        "line": 16,
+                        "symbol": "CryptoKit.AES.GCM.SealedBox.combined",
+                        "additionalContext": "box.combined"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ECDH-P-384 private key@1416cb0f",
+            "name": "ECDH-P-384 private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ECDH-P-384@e42fd4a4"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L29",
+                        "line": 29,
+                        "symbol": "CryptoKit.P384.KeyAgreement.PrivateKey",
+                        "additionalContext": "P384.KeyAgreement.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ECDH-P-384 public key@539a1542",
+            "name": "ECDH-P-384 public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ECDH-P-384@e42fd4a4"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L28",
+                        "line": 28,
+                        "symbol": "CryptoKit.P384.KeyAgreement.PublicKey",
+                        "additionalContext": "P384.KeyAgreement.PublicKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ECDSA-P-256 private key@cc79922c",
+            "name": "ECDSA-P-256 private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ECDSA-P-256@3c354d0a"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L23",
+                        "line": 23,
+                        "symbol": "CryptoKit.P256.Signing.PrivateKey",
+                        "additionalContext": "P256.Signing.PrivateKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L35",
+                        "line": 35,
+                        "symbol": "CryptoKit.SecureEnclave.P256.Signing.PrivateKey",
+                        "additionalContext": "SecureEnclave.P256.Signing.PrivateKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L47",
+                        "line": 47,
+                        "symbol": "CryptoKit.P256.Signing.PrivateKey",
+                        "additionalContext": "P256.Signing.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ECDSA-P-256 signature value@24cb37a0",
+            "name": "ECDSA-P-256 signature value",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "signature",
+                    "format": "der",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ECDSA-P-256@3c354d0a"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L26",
+                        "line": 26,
+                        "symbol": "CryptoKit.P256.Signing.ECDSASignature.derRepresentation",
+                        "additionalContext": "signature.derRepresentation"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/Ed25519 private key@4adfba97",
+            "name": "Ed25519 private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/Ed25519@8ab801bc"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L25",
+                        "line": 25,
+                        "symbol": "CryptoKit.Curve25519.Signing.PrivateKey",
+                        "additionalContext": "Curve25519.Signing.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/Ed25519 public key@43bd30e3",
+            "name": "Ed25519 public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/Ed25519@8ab801bc"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L25",
+                        "line": 25,
+                        "symbol": "CryptoKit.Curve25519.Signing.PrivateKey.publicKey",
+                        "additionalContext": "Curve25519.Signing.PrivateKey().publicKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/Ed25519 public key@c071203f",
+            "name": "Ed25519 public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "format": "raw",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/Ed25519@8ab801bc"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L25",
+                        "line": 25,
+                        "symbol": "CryptoKit.Curve25519.Signing.PublicKey.rawRepresentation",
+                        "additionalContext": "Curve25519.Signing.PrivateKey().publicKey.rawRepresentation"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/HMAC-SHA-384 tag@eb7f3ba1",
+            "name": "HMAC-SHA-384 tag",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "tag",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/HMAC-SHA-384@4053afc1"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L41",
+                        "line": 41,
+                        "symbol": "CryptoKit.HMAC.MAC",
+                        "additionalContext": "HMAC<SHA384>.MAC"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L42",
+                        "line": 42,
+                        "symbol": "CryptoKit.HMAC.MAC.byteCount",
+                        "additionalContext": "tag.byteCount"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/MD5 digest@b3c1339a",
+            "name": "MD5 digest",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "digest",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/MD5@ddb08b5a"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L9",
+                        "line": 9,
+                        "symbol": "CryptoKit.Insecure.MD5Digest.description",
+                        "additionalContext": "d.description"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ML-KEM-768 private key@dfc82599",
+            "name": "ML-KEM-768 private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ML-KEM-768@28fe476c"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L34",
+                        "line": 34,
+                        "symbol": "CryptoKit.MLKEM768.PrivateKey.generate",
+                        "additionalContext": "MLKEM768.PrivateKey.generate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ML-KEM-768 public key@17dcd4a7",
+            "name": "ML-KEM-768 public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ML-KEM-768@28fe476c"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L34",
+                        "line": 34,
+                        "symbol": "CryptoKit.MLKEM768.PrivateKey.publicKey",
+                        "additionalContext": "try MLKEM768.PrivateKey.generate().publicKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/X25519 public key@abda1524",
+            "name": "X25519 public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/X25519@ece83b06"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L32",
+                        "line": 32,
+                        "symbol": "CryptoKit.Curve25519.KeyAgreement.PublicKey",
+                        "additionalContext": "Curve25519.KeyAgreement.PublicKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/secret key@a27ce47b",
+            "name": "secret key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "secret-key",
+                    "size": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L14",
+                        "line": 14,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/secret key@d68c4428",
+            "name": "secret key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "secret-key",
+                    "size": 128
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L12",
+                        "line": 12,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/secret key@d998ce9e",
+            "name": "secret key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "secret-key"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L15",
+                        "line": 15,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L18",
+                        "line": 18,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L28",
+                        "line": 28,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L38",
+                        "line": 38,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L47",
+                        "line": 47,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L48",
+                        "line": 48,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    },
+                    {
+                        "location": "file:///FIXTURES/swift/cryptokit.swift#L49",
+                        "line": 49,
+                        "symbol": "CryptoKit.SymmetricKey",
+                        "additionalContext": "SymmetricKey"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/CryptoKit",
+            "provides": [
+                "algorithm/AES-128-GCM@09a192eb",
+                "algorithm/AES-KW@8619841e",
+                "algorithm/ChaCha20-Poly1305@9dccb21a",
+                "algorithm/ECDH-P-384@e42fd4a4",
+                "algorithm/ECDSA-P-256-SHA-256@96269259",
+                "algorithm/ECDSA-P-256@3c354d0a",
+                "algorithm/HKDF-SHA-384@5d4d2599",
+                "algorithm/HMAC-SHA-1@c9b8bf85",
+                "algorithm/HMAC-SHA-256@36642f9b",
+                "algorithm/HMAC-SHA-384@4053afc1",
+                "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+                "algorithm/MD5@ddb08b5a",
+                "algorithm/ML-KEM-768@28fe476c",
+                "algorithm/SHA-1@a8ffd28b",
+                "algorithm/SHA-256@63d2187c",
+                "algorithm/SHA-384@e82774e2",
+                "related-crypto-material/AES-GCM ciphertext@63798867",
+                "related-crypto-material/ECDH-P-384 private key@1416cb0f",
+                "related-crypto-material/ECDH-P-384 public key@539a1542",
+                "related-crypto-material/ECDSA-P-256 private key@cc79922c",
+                "related-crypto-material/ECDSA-P-256 signature value@24cb37a0",
+                "related-crypto-material/Ed25519 private key@4adfba97",
+                "related-crypto-material/Ed25519 public key@43bd30e3",
+                "related-crypto-material/Ed25519 public key@c071203f",
+                "related-crypto-material/HMAC-SHA-384 tag@eb7f3ba1",
+                "related-crypto-material/MD5 digest@b3c1339a",
+                "related-crypto-material/ML-KEM-768 private key@dfc82599",
+                "related-crypto-material/ML-KEM-768 public key@17dcd4a7",
+                "related-crypto-material/X25519 public key@abda1524",
+                "related-crypto-material/secret key@a27ce47b",
+                "related-crypto-material/secret key@d68c4428",
+                "related-crypto-material/secret key@d998ce9e"
+            ]
+        }
+    ]
+}

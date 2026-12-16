@@ -8,6 +8,7 @@ import tree_sitter
 
 from ...model import Definition, TypeRef
 from ...treesitter import node_text
+from .literals import c_int, c_string
 from .names import (
     SMART_POINTERS,
     declared_name,
@@ -19,11 +20,20 @@ from .names import (
 )
 
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
-# The value of an object-like macro that is a constant: an integer literal,
-# possibly negative and in parentheses, or a string literal.
-CONSTANT = re.compile(
-    r'\(?\s*-?\s*(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uUlL]*\s*\)?|"(?:[^"\\]|\\.)*"'
+# The tokens of a macro body that can be a constant.
+TOKEN = re.compile(
+    r"""\s+
+    |(?P<string>(?:L|u8|u|U)?"(?:[^"\\\n]|\\.)*")
+    |(?P<number>(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uUlLzZ]*)
+    |(?P<name>[A-Za-z_]\w*)
+    |(?P<operator><<|>>|[|&^+\-~*])
+    |(?P<open>\()
+    |(?P<close>\))""",
+    re.VERBOSE,
 )
+# Tokens that can start an operand, after a cast or after an operator: the
+# kinds above, and `~` for operators.
+OPERAND_STARTS = frozenset({"number", "name", "open", "~"})
 TYPE_SPECIFIERS = frozenset(
     {"class_specifier", "struct_specifier", "union_specifier", "enum_specifier"}
 )
@@ -49,14 +59,16 @@ class Definitions:
     defined) with their result types, variables, typedefs, the fields of
     typedef'd structs (`KEY::rounds`), function-like macros, and
     object-like macros defined as another name (aliases, e.g.
-    `#define EVP_MD_size EVP_MD_get_size`). Other object-like macros are
-    constants, which are not listed. Declarations in every branch of `#if`
-    and in `extern "C"` blocks count.
+    `#define EVP_MD_size EVP_MD_get_size`). Object-like macros defined as a
+    literal and enum values are constants, which `build` lists only when
+    asked to. Declarations in every branch of `#if` and in `extern "C"`
+    blocks count.
 
     With `cpp`, also C++ declarations: names are qualified by their
     namespaces and classes (`Botan::HashFunction::create`; inline
     namespaces add nothing, anonymous ones are skipped), classes, structs,
-    enums and `using` aliases are types, classes list their public bases,
+    enums and `using` aliases are types (the values of an `enum class` are
+    qualified by its name, `E::A`), classes list their public bases,
     methods and data members, and a method that returns a
     `std::unique_ptr<T>` or `std::shared_ptr<T>` is recorded as returning
     `T`. Constructors, destructors and operators are not listed.
@@ -85,6 +97,8 @@ class Definitions:
         is_field: bool = False,
         alias_of: str | None = None,
         is_constant: bool = False,
+        value: str | int | None = None,
+        constant_of: tuple[str, ...] = (),
     ) -> None:
         self.found.append(
             Definition(
@@ -97,6 +111,8 @@ class Definitions:
                 is_field=is_field,
                 alias_of=alias_of,
                 is_constant=is_constant,
+                value=value,
+                constant_of=constant_of,
             )
         )
 
@@ -194,6 +210,8 @@ class Definitions:
 
     def type_definition(self, node: tree_sitter.Node, prefix: str) -> None:
         specifier = node.child_by_field_name("type")
+        if specifier is not None and specifier.type == "enum_specifier":
+            self.type_specifier(specifier, prefix)
         for declarator in node.children_by_field_name("declarator"):
             name = declared_name(declarator)
             if name is None:
@@ -215,15 +233,18 @@ class Definitions:
         self.add(prefix + self.text(name), is_type=True, bases=(base,) if base else ())
 
     def type_specifier(self, node: tree_sitter.Node, prefix: str) -> None:
-        """A C++ class, struct, union or enum with a name and a body."""
+        """
+        An enum with a body, or a C++ class, struct or union with a name and
+        a body.
+        """
         name = node.child_by_field_name("name")
         body = node.child_by_field_name("body")
+        if node.type == "enum_specifier" and body is not None:
+            self.enum(name, body, prefix, node)
+            return
         if not self.cpp or name is None or body is None:
             return
         full = prefix + qualified_name(self.data, name)
-        if node.type == "enum_specifier":
-            self.add(full, is_type=True)
-            return
         public = node.type != "class_specifier"
         bases: list[TypeRef] = []
         for clause in node.named_children:
@@ -237,6 +258,33 @@ class Definitions:
                     bases.append(ref)
         self.add(full, is_type=True, bases=tuple(bases))
         self.members(full, body, public)
+
+    def enum(
+        self,
+        name: tree_sitter.Node | None,
+        body: tree_sitter.Node,
+        prefix: str,
+        node: tree_sitter.Node,
+    ) -> None:
+        """
+        An enum's values, which are constants: in the enclosing scope, or in
+        the enum's own for a C++ `enum class`. A named C++ enum is a type.
+        """
+        if self.cpp and name is not None:
+            full = prefix + qualified_name(self.data, name)
+            self.add(full, is_type=True)
+            if any(child.type in ("class", "struct") for child in node.children):
+                prefix = f"{full}::"
+        self.enumerators(body, prefix)
+
+    def enumerators(self, body: tree_sitter.Node, prefix: str) -> None:
+        for child in body.named_children:
+            if child.type == "enumerator":
+                name = child.child_by_field_name("name")
+                if name is not None:
+                    self.add(prefix + self.text(name), is_constant=True)
+            elif child.type in CONTAINERS:
+                self.enumerators(child, prefix)
 
     def members(self, owner: str, body: tree_sitter.Node, public: bool) -> None:
         """The public members of a struct or class body."""
@@ -289,5 +337,88 @@ class Definitions:
         target = self.text(value).strip()
         if IDENTIFIER.fullmatch(target):
             self.add(self.text(name), alias_of=target)
-        elif CONSTANT.fullmatch(target):
-            self.add(self.text(name), is_constant=True)
+        elif (constant := _constant(target)) is not None:
+            literal, names = constant
+            self.add(
+                self.text(name), is_constant=True, value=literal, constant_of=names
+            )
+
+
+def _constant(body: str) -> tuple[str | int | None, tuple[str, ...]] | None:
+    """
+    The value and the names of a macro body that is a constant, None if it
+    is not one: string literals, which have their text as value; or an
+    integer expression of literals, other names (which must be constants
+    for the body to be one), operators, parentheses and casts. The value of
+    an expression is not computed: only a literal, possibly negative, has a
+    value. Names in casts are types, not names the body depends on.
+    """
+    tokens: list[tuple[str, str]] = []
+    position = 0
+    while position < len(body):
+        match = TOKEN.match(body, position)
+        if match is None:
+            return None
+        position = match.end()
+        if (kind := match.lastgroup) is not None:
+            # `~` only starts an operand; other operators join two.
+            tokens.append(("~" if match.group() == "~" else kind, match.group()))
+    strings = [text for kind, text in tokens if kind == "string"]
+    if strings:
+        if any(kind not in ("string", "open", "close") for kind, _ in tokens):
+            return None
+        literal = c_string(strings)
+        return None if literal is None else (literal, ())
+    tokens = _without_casts(tokens)
+    depth = 0
+    previous = "operator"
+    for kind, _ in tokens:
+        if kind in OPERAND_STARTS and previous in ("number", "name", "close"):
+            return None  # two operands in a row, or a call
+        if kind == "open":
+            depth += 1
+        elif kind == "close":
+            depth -= 1
+            if depth < 0 or previous in ("open", "operator", "~"):
+                return None
+        previous = kind
+    if depth != 0 or previous in ("operator", "~", "open") or not tokens:
+        return None
+    names = tuple(dict.fromkeys(text for kind, text in tokens if kind == "name"))
+    plain = [(kind, text) for kind, text in tokens if kind not in ("open", "close")]
+    literal = None
+    if [kind for kind, _ in plain] == ["number"]:
+        literal = c_int(plain[0][1])
+    elif plain[0][1] == "-" and [kind for kind, _ in plain[1:]] == ["number"]:
+        literal = c_int("-" + plain[1][1])
+    return literal, names
+
+
+def _without_casts(tokens: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """
+    `tokens` without their casts to a type name, `(psa_algorithm_t)` or
+    `(unsigned long *)`: parentheses around names and `*` that an operand
+    follows.
+    """
+    result: list[tuple[str, str]] = []
+    index = 0
+    while index < len(tokens):
+        kind = tokens[index][0]
+        if kind == "open":
+            end = index + 1
+            while end < len(tokens) and tokens[end][0] == "name":
+                end += 1
+            while end < len(tokens) and tokens[end][1] == "*" and end > index + 1:
+                end += 1
+            follows = tokens[end + 1][0] if end + 1 < len(tokens) else None
+            if (
+                end > index + 1
+                and end < len(tokens)
+                and tokens[end][0] == "close"
+                and follows in OPERAND_STARTS
+            ):
+                index = end + 1
+                continue
+        result.append(tokens[index])
+        index += 1
+    return result

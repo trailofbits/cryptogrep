@@ -437,7 +437,6 @@ def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> N
         ("key-agreement", "key agreement"),
         ("password-hash", "password hash"),
         ("key-wrap", "key wrap"),
-        ("combiner", "combiner"),
         ("non-cryptographic-hash", "non-cryptographic hash"),
         ("secret-sharing", "secret sharing"),
         ("oprf", "OPRF"),
@@ -483,9 +482,12 @@ def test_json_shows_the_facts_an_algorithm_fixes() -> None:
     assert gcm.to_dict(registry)["mode"] == "gcm"
     rsa = found({"primitive": "signature", "algorithm": ["RSASSA-PKCS1", "RSASSA-PSS"]})
     assert rsa.to_dict(registry)["padding"] == ["pkcs1v15", "pss"]
-    # One algorithm fixes it, the other does not: one of them.
-    either = found({"primitive": "signature", "algorithm": ["Ed25519", "ECDSA"]})
-    assert either.to_dict(registry)["curve"] == [None, "Edwards25519"]
+    # One algorithm fixes it, the other has none: one of them.
+    either = found({"primitive": "key-agreement", "algorithm": ["X25519", "FFDH"]})
+    assert either.to_dict(registry)["curve"] == [None, "Curve25519"]
+    # The other takes one that the finding does not state: unknown.
+    signer = found({"primitive": "signature", "algorithm": ["Ed25519", "ECDSA"]})
+    assert signer.to_dict(registry)["curve"] == {"unknown": "not-stated"}
     # The classification's own value wins.
     assert "curve" not in found({"primitive": "aead", "algorithm": "AES"}).to_dict(
         registry
@@ -525,7 +527,10 @@ def test_to_dict() -> None:
         "asset_type": "algorithm",
         "algorithm": ["ECDSA", "RSA"],
         "family": ["ECDSA", "RSA"],
-        "security_bits": {"unknown": "runtime-value"},
+        # A setting the use takes but does not state is unknown.
+        "key_bits": {"unknown": "not-stated"},
+        "curve": {"unknown": "not-stated"},
+        "security_bits": {"unknown": "not-stated"},
         "basis": ["elliptic-curve", "integer-factorization"],
         "quantum_safe": False,
     }
@@ -539,11 +544,19 @@ def test_to_dict() -> None:
         "asset_type": "related-crypto-material",
         "algorithm": "RSA",
         "family": "RSA",
-        "security_bits": {"unknown": "runtime-value"},
+        "key_bits": {"unknown": "not-stated"},
+        "security_bits": {"unknown": "not-stated"},
         "basis": "integer-factorization",
         "quantum_safe": False,
         "related_material": "private-key",
         "material_format": "pkcs1",
+    }
+    sign = found({"algorithm": "RSA", "operation": "sign"}).to_dict(registry)
+    assert {k: v for k, v in sign.items() if v == {"unknown": "not-stated"}} == {
+        "padding": {"unknown": "not-stated"},
+        "key_bits": {"unknown": "not-stated"},
+        "hash": {"unknown": "not-stated"},
+        "security_bits": {"unknown": "not-stated"},
     }
     # Numbers are sorted as numbers.
     assert found({"algorithm": ["DES", "Ed448"]}).to_dict(registry)[
@@ -722,7 +735,7 @@ def test_to_dict_round_trips_the_facts() -> None:
     facts = {
         k: v
         for k, v in Classification.from_data(data).to_dict(registry).items()
-        if k not in derived
+        if k not in derived and v != {"unknown": "not-stated"}
     }
     assert Classification.from_data(facts) == Classification.from_data(data)
 
@@ -975,6 +988,14 @@ def test_check_primitives_of_several_algorithms(
             },
             "hash: 'Ed25519' takes no hash",
         ),
+        (
+            {
+                "primitive": "block-cipher",
+                "algorithm": "DES",
+                "key_bits": unknown("selected-by-argument", 1),
+            },
+            "key_bits: 'DES' takes no key_bits",
+        ),
     ],
 )
 def test_check_parameter_the_algorithm_does_not_take(
@@ -1000,10 +1021,83 @@ def test_check_parameter_the_algorithm_does_not_take(
             "algorithm": "J-PAKE",
             "curve": unknown("selected-by-argument", 1),
         },
+        # A key length the algorithm lists besides its own.
+        {"primitive": "block-cipher", "algorithm": "DES", "key_bits": 40},
     ],
 )
 def test_check_accepts_parameters_the_algorithm_takes(facts: dict[str, Any]) -> None:
     check_rules({"default": facts}, DECLARED, default_registry(), "'f.json'", "m")
+
+
+# An encryption padding argument; the classification's hash, read from
+# argument 2 or stated, reaches the use that each value names.
+PADDING = {"PKCS1": {"algorithm": "RSAES-PKCS1"}, "OAEP": {"algorithm": "RSAES-OAEP"}}
+PKCS1 = {"primitive": "public-key-encryption", "algorithm": "RSAES-PKCS1"}
+
+
+@pytest.mark.parametrize("hash", [unknown("selected-by-argument", 2), "SHA-256"])
+@pytest.mark.parametrize("in_table", [False, True])
+def test_check_hash_from_the_classification_on_a_value(
+    hash: object, in_table: bool
+) -> None:
+    # PKCS #1 v1.5 encryption takes no hash, wherever the hash comes from.
+    rule = {"table": "paddings"} if in_table else {"strings": PADDING}
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "hash": hash,
+            "arguments": {"1": rule},
+        }
+    }
+    with pytest.raises(CatalogError) as error:
+        check_rules(
+            entry,
+            DECLARED,
+            default_registry(),
+            "'f.json'",
+            "m",
+            tables={"paddings": {"strings": PADDING}},
+        )
+    where = "tables.paddings" if in_table else "modules.m.default.arguments.1"
+    assert str(error.value) == (
+        f"'f.json': {where}.strings.PKCS1.hash: 'RSAES-PKCS1' takes no hash"
+    )
+
+
+def test_check_hash_on_a_replacing_value() -> None:
+    value = [{**PKCS1, "hash": unknown("selected-by-argument", 2)}]
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "arguments": {"1": {"strings": {"PKCS1": value}}},
+        }
+    }
+    assert check(entry) == (
+        "'f.json': modules.m.default.arguments.1.strings.PKCS1.0.hash: "
+        "'RSAES-PKCS1' takes no hash"
+    )
+
+
+def test_check_accepts_a_hash_that_a_replacing_value_leaves_out() -> None:
+    # A value that replaces the classification has only its own facts.
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "hash": unknown("selected-by-argument", 2),
+            "arguments": {
+                "1": {
+                    "strings": {
+                        "PKCS1": [PKCS1],
+                        "OAEP": PADDING["OAEP"],
+                    }
+                }
+            },
+        }
+    }
+    check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
 
 
 def test_check_protocol_version() -> None:

@@ -4,10 +4,12 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.arguments import resolve
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     Argument,
+    ArrayValue,
     Literal,
     LocalOrigin,
     SiteValue,
@@ -119,6 +121,11 @@ def in_function(body: str) -> str:
         ("02000", 1024),
         ("0b10000000000", 1024),
         ("-1", -1),
+        ('L"AES"', "AES"),
+        ('u"AES"', "AES"),
+        ('U"AES"', "AES"),
+        ('L"A" L"ES"', "AES"),
+        ('L"\\x263a"', "\u263a"),
     ],
 )
 def test_literals_are_captured(tmp_path: Path, literal: str, value: object) -> None:
@@ -128,7 +135,7 @@ def test_literals_are_captured(tmp_path: Path, literal: str, value: object) -> N
 
 @pytest.mark.parametrize(
     "expression",
-    ['L"x"', "'a'", '"a" PRIx64', "1.5", "name", "2048 * 2", '"' + "x" * 300 + '"'],
+    ["'a'", '"a" PRIx64', "1.5", "name", "2048 * 2", '"' + "x" * 300 + '"'],
 )
 def test_other_expressions_are_not_captured(tmp_path: Path, expression: str) -> None:
     text = in_function(f"EVP_get_cipherbyname({expression});")
@@ -209,6 +216,66 @@ def test_reassigned_locals_are_not_known(tmp_path: Path, change: str) -> None:
 def test_casts_keep_the_value(tmp_path: Path) -> None:
     text = in_function("EVP_DigestInit_ex(ctx, (const EVP_MD *)EVP_sha256(), NULL);")
     assert arguments_of(tmp_path, text, "EVP_DigestInit_ex") == (None, "@EVP_sha256")
+
+
+FLAGS_CATALOG = catalog_of(["gen", "FLAG_A", "FLAG_B", "FLAG_C"])
+
+
+@pytest.mark.parametrize(
+    ("expression", "items"),
+    [
+        ("FLAG_A | FLAG_B", ("@FLAG_A", "@FLAG_B")),
+        ("FLAG_A | other", ("@FLAG_A", None)),
+        ("(FLAG_A | FLAG_B) | (FLAG_C)", ("@FLAG_A", "@FLAG_B", "@FLAG_C")),
+        ("(int)(FLAG_A | 4)", ("@FLAG_A", 4)),
+    ],
+)
+def test_a_set_of_library_flags_is_an_array(
+    tmp_path: Path, expression: str, items: tuple[object, ...]
+) -> None:
+    sites = scan(
+        tmp_path, f"void f(int other) {{ gen({expression}); }}\n", FLAGS_CATALOG
+    )
+    [value] = next(s for s in sites if s.text == "gen").arguments
+    assert isinstance(value, ArrayValue)
+    assert (
+        tuple(
+            f"@{sites[i.site].text}"
+            if isinstance(i, SiteValue)
+            else (i.value if isinstance(i, Literal) else i)
+            for i in value.items
+        )
+        == items
+    )
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "1 | 2",
+        "other | 2",
+        "FLAG_A + FLAG_B",
+        "FLAG_A & FLAG_B",
+        "FLAG_A | (other & 1)",
+        "FLAG_A | FLAG_B << 1",
+    ],
+)
+def test_other_operations_on_flags_are_not_known(
+    tmp_path: Path, expression: str
+) -> None:
+    text = f"void f(int other) {{ gen({expression}); }}\n"
+    assert arguments_of(tmp_path, text, "gen", FLAGS_CATALOG) == ()
+
+
+def test_long_sets_of_flags_are_read_without_recursion(tmp_path: Path) -> None:
+    # Generated code ORs thousands of operands, deeper than recursion allows.
+    operands = [str(n) for n in range(2000)]
+    operands[1000] = "FLAG_B"
+    text = f"void f(void) {{ gen({' | '.join(operands)}); }}\n"
+    found = show(scan(tmp_path, text, FLAGS_CATALOG))
+    assert [t for t, _, _ in found] == ["gen", "FLAG_B"]
+    # More operands than an array holds: the value is not known.
+    assert found[0][1] == ()
 
 
 def test_cpp_receivers_and_constructions(tmp_path: Path) -> None:
@@ -313,6 +380,120 @@ def test_casts_drop_integer_literals_of_locals(tmp_path: Path) -> None:
         "int bits = (unsigned char)1024;\nRSA_generate_key_ex(r, bits, e, NULL);"
     )
     assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == ()
+
+
+def test_a_macro_call_passed_as_an_argument_gives_its_facts(tmp_path: Path) -> None:
+    # PSA names its algorithms with function-like macros: the MAC call takes
+    # HMAC and, through the macro's own argument, SHA-256 from the macro
+    # call, as EVP_DigestInit_ex(ctx, EVP_md5(), NULL) takes MD5 from a
+    # function call. The call reads only the facts it selects by argument.
+    catalog = catalog_of(["psa_mac_compute", "PSA_ALG_HMAC", "PSA_ALG_SHA_256"])
+    selected = {"unknown": "selected-by-argument", "argument": 1}
+    catalog.add_classification(
+        {
+            "library": "test",
+            "version": 3,
+            "modules": {
+                MODULE: {
+                    "version": "1",
+                    "symbols": {
+                        "psa_mac_compute": {
+                            "primitive": "mac",
+                            "operation": "authenticate",
+                            "algorithm": {**selected, "argument": 2},
+                            "hash": {**selected, "argument": 2},
+                        },
+                        "PSA_ALG_HMAC": {
+                            "primitive": "mac",
+                            "algorithm": "HMAC",
+                            "hash": selected,
+                        },
+                        "PSA_ALG_SHA_256": {
+                            "primitive": "hash",
+                            "algorithm": "SHA-256",
+                        },
+                    },
+                }
+            },
+        },
+        "test",
+    )
+    text = "void f(int k) { psa_mac_compute(k, PSA_ALG_HMAC(PSA_ALG_SHA_256), 0); }"
+    sites = scan(tmp_path, text, catalog)
+    [mac] = [i for i, site in enumerate(sites) if site.text == "psa_mac_compute"]
+    [found] = resolve(catalog, sites)[mac]
+    assert (found.columns.algorithm, found.columns.operation) == (
+        "HMAC-SHA-256",
+        "authenticate",
+    )
+
+
+def test_library_constant_values_read_by_string_tables(tmp_path: Path) -> None:
+    # One table reads both BCRYPT_ECDSA_P256_ALGORITHM and L"ECDSA_P256":
+    # the catalog records the constant's value. A constants table that names
+    # the constant wins.
+    catalog = catalog_of(
+        ["open", "BCRYPT_ECDSA_P256_ALGORITHM", "BCRYPT_AES_ALGORITHM"],
+        values={
+            "BCRYPT_ECDSA_P256_ALGORITHM": "ECDSA_P256",
+            "BCRYPT_AES_ALGORITHM": "AES",
+        },
+    )
+    names = {"note": "a name of an algorithm"}
+    selected = {"unknown": "selected-by-argument", "argument": 2}
+    catalog.add_classification(
+        {
+            "library": "test",
+            "version": 3,
+            "modules": {
+                MODULE: {
+                    "version": "1",
+                    "symbols": {
+                        "open": {
+                            "primitive": ["signature", "block-cipher"],
+                            "algorithm": selected,
+                            "curve": selected,
+                            "arguments": {"2": {"table": "algorithms"}},
+                        },
+                        "BCRYPT_ECDSA_P256_ALGORITHM": names,
+                        "BCRYPT_AES_ALGORITHM": names,
+                    },
+                }
+            },
+            "tables": {
+                "algorithms": {
+                    "strings": {
+                        "ECDSA_P256": {
+                            "primitive": "signature",
+                            "algorithm": "ECDSA",
+                            "curve": "P-256",
+                        },
+                        "AES": {"primitive": "block-cipher", "algorithm": "DES"},
+                    },
+                    "constants": {
+                        "BCRYPT_AES_ALGORITHM": {
+                            "primitive": "block-cipher",
+                            "algorithm": "AES",
+                        }
+                    },
+                }
+            },
+        },
+        "test",
+    )
+    text = (
+        "void f(void *h) {\n"
+        'open(&h, BCRYPT_ECDSA_P256_ALGORITHM);\nopen(&h, L"ECDSA_P256");\n'
+        "open(&h, BCRYPT_AES_ALGORITHM);\n}\n"
+    )
+    sites = scan(tmp_path, text, catalog)
+    found = [
+        found.columns.algorithm
+        for site, results in zip(sites, resolve(catalog, sites), strict=True)
+        if site.text == "open"
+        for found in results
+    ]
+    assert found == ["ECDSA-P-256", "ECDSA-P-256", "AES"]
 
 
 CPP_C_CATALOG = catalog_of(

@@ -14,7 +14,8 @@
             "strength": "modulus",
             "padding": "pkcs1v15",
             "source": "RFC 8017",
-            "basis": "integer-factorization"
+            "basis": "integer-factorization",
+            "cyclonedx": "RSASSA-PKCS1"
         },
         "RSASSA-PSS": {
             "primitives": [
@@ -28,7 +29,8 @@
             "strength": "modulus",
             "source": "RFC 8017",
             "basis": "integer-factorization",
-            "padding": "pss"
+            "padding": "pss",
+            "cyclonedx": "RSASSA-PSS"
         },
         "RSA-X931": {
             "primitives": [
@@ -55,7 +57,8 @@
             "strength": "modulus",
             "padding": "pkcs1v15",
             "source": "RFC 8017",
-            "basis": "integer-factorization"
+            "basis": "integer-factorization",
+            "cyclonedx": "RSAES-PKCS1"
         },
         "RSAES-OAEP": {
             "primitives": [
@@ -69,7 +72,8 @@
             "strength": "modulus",
             "padding": "oaep",
             "source": "RFC 8017",
-            "basis": "integer-factorization"
+            "basis": "integer-factorization",
+            "cyclonedx": "RSAES-OAEP"
         },
         "EdDSA": {
             "primitives": [
@@ -82,6 +86,7 @@
             "quantum_safe": false,
             "strength": "curve",
             "source": "FIPS 186-5",
+            "cyclonedx": "EdDSA",
             "variants": {
                 "Ed25519": {
                     "curve": "Edwards25519",
@@ -106,6 +111,7 @@
             "strength": "curve",
             "source": "FIPS 186-5",
             "basis": "elliptic-curve",
+            "cyclonedx": "ECDSA",
             "variants": {
                 "ECDSA-deterministic": {
                     "aliases": [
@@ -120,14 +126,14 @@
                 "public-key-encryption"
             ],
             "parameters": [
-                "padding",
                 "curve",
                 "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
-            "source": "ISO/IEC 18033-2"
+            "source": "ISO/IEC 18033-2",
+            "cyclonedx": "ECIES"
         },
         "HPKE": {
             "primitives": [
@@ -140,7 +146,8 @@
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
-            "source": "RFC 9180"
+            "source": "RFC 9180",
+            "cyclonedx": "HPKE"
         },
         "MQV": {
             "primitives": [
@@ -152,6 +159,7 @@
                 "hash"
             ],
             "quantum_safe": false,
+            "cyclonedx": "MQV",
             "variants": {
                 "FFMQV": {
                     "strength": "modulus",
@@ -187,7 +195,8 @@
             "quantum_safe": false,
             "strength": "modulus",
             "basis": "finite-field",
-            "source": "ElGamal, IEEE Trans. Inf. Theory 31(4), 1985"
+            "source": "ElGamal, IEEE Trans. Inf. Theory 31(4), 1985",
+            "cyclonedx": "ElGamal"
         },
         "DSA": {
             "primitives": [
@@ -201,19 +210,20 @@
             "quantum_safe": false,
             "strength": "modulus",
             "source": "FIPS 186-5 (verification of existing signatures only)",
-            "basis": "finite-field"
+            "basis": "finite-field",
+            "cyclonedx": "DSA"
         },
         "ECDH": {
             "primitives": [
                 "key-agreement"
             ],
             "parameters": [
-                "curve",
-                "hash"
+                "curve"
             ],
             "quantum_safe": false,
             "strength": "curve",
             "source": "SP 800-56A Rev. 3",
+            "cyclonedx": "ECDH",
             "variants": {
                 "X25519": {
                     "curve": "Curve25519",
@@ -232,8 +242,7 @@
             ],
             "parameters": [
                 "key_bits",
-                "group",
-                "hash"
+                "group"
             ],
             "quantum_safe": false,
             "strength": "modulus",
@@ -242,7 +251,8 @@
                 "Diffie-Hellman"
             ],
             "source": "SP 800-56A Rev. 3",
-            "basis": "finite-field"
+            "basis": "finite-field",
+            "cyclonedx": "FFDH"
         },
         "SRP": {
             "primitives": [
@@ -256,7 +266,8 @@
             "quantum_safe": false,
             "strength": "modulus",
             "source": "RFC 5054",
-            "basis": "finite-field"
+            "basis": "finite-field",
+            "cyclonedx": "SRP"
         },
         "J-PAKE": {
             "primitives": [
@@ -273,7 +284,8 @@
                 "elliptic-curve",
                 "finite-field"
             ],
-            "source": "RFC 8236"
+            "source": "RFC 8236",
+            "cyclonedx": "J-PAKE"
         },
         "SHA-1": {
             "primitives": [
@@ -286,6 +298,7 @@
             ],
             "source": "FIPS 180-4",
             "basis": "symmetric",
+            "cyclonedx": "SHA-1",
             "variants": {
                 "MD5-SHA1": {
                     "components": [
@@ -302,6 +315,7 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 180-4",
+            "cyclonedx": "SHA-2",
             "variants": {
                 "SHA-224": {},
                 "SHA-256": {},
@@ -332,76 +346,74 @@
                 "mac",
                 "xof"
             ],
-            "parameters": [
-                "key_bits"
-            ],
             "quantum_safe": true,
             "source": "FIPS 202",
+            "cyclonedx": "SHA-3",
             "variants": {
                 "SHA3-224": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-256": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-384": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-512": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHAKE128": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "SHAKE256": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "cSHAKE128": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "cSHAKE256": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "KMAC128": {
-                    "primitive": "mac"
+                    "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ]
                 },
                 "KMAC256": {
-                    "primitive": "mac"
+                    "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ]
                 },
                 "KMACXOF128": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-185"
                 },
                 "KMACXOF256": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-185"
                 },
                 "TupleHash128": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "TupleHash256": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash128": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash256": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 }
             },
@@ -427,6 +439,7 @@
                 256
             ],
             "source": "FIPS 197",
+            "cyclonedx": "AES",
             "variants": {
                 "AES-128": {
                     "parameters": [
@@ -459,14 +472,23 @@
                 },
                 "AES-CFB": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cfb"
                 },
                 "AES-OFB": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ofb"
                 },
                 "AES-CTR": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ctr"
                 },
                 "AES-GCM": {
@@ -525,6 +547,9 @@
                 },
                 "AES-XTS": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "xts",
                     "strength": "double-length",
                     "key_sizes": [
@@ -535,6 +560,9 @@
                 },
                 "AES-CBC-CTS": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cbc-cts",
                     "source": "SP 800-38A Addendum"
                 },
@@ -660,7 +688,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 5869",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "HKDF"
         },
         "HMAC": {
             "primitives": [
@@ -672,6 +701,7 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 198-1",
+            "cyclonedx": "HMAC",
             "variants": {
                 "HMAC-SHA-1": {
                     "hash": "SHA-1"
@@ -697,7 +727,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-38B",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "CMAC"
         },
         "CRMF-PBM": {
             "primitives": [
@@ -712,7 +743,8 @@
             "aliases": [
                 "PasswordBasedMac"
             ],
-            "source": "RFC 4211, Section 4.4"
+            "source": "RFC 4211, Section 4.4",
+            "addition": "the password-based MAC of CRMF, which CycloneDX does not name"
         },
         "UMAC": {
             "primitives": [
@@ -723,7 +755,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 4418",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "UMAC"
         },
         "ChaCha": {
             "primitives": [
@@ -735,7 +768,8 @@
             "quantum_safe": true,
             "strength": "symmetric",
             "basis": "symmetric",
-            "source": "Bernstein, ChaCha, a variant of Salsa20 (2008)"
+            "source": "Bernstein, ChaCha, a variant of Salsa20 (2008)",
+            "cyclonedx": "ChaCha"
         },
         "Poly1305": {
             "primitives": [
@@ -746,7 +780,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 8439",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "Poly1305"
         },
         "ChaCha20": {
             "primitives": [
@@ -758,6 +793,7 @@
             "strength": "symmetric",
             "key_bits": 256,
             "source": "RFC 8439",
+            "cyclonedx": "ChaCha20",
             "variants": {
                 "XChaCha20": {
                     "primitive": "stream-cipher"
@@ -809,6 +845,11 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "key_sizes": [
+                128,
+                256
+            ],
+            "cyclonedx": "Salsa20",
             "variants": {
                 "XSalsa20": {
                     "primitive": "stream-cipher",
@@ -824,6 +865,20 @@
                         "secretbox"
                     ],
                     "key_bits": 256
+                },
+                "Salsa20-12": {
+                    "primitive": "stream-cipher",
+                    "aliases": [
+                        "Salsa20/12"
+                    ],
+                    "source": "Bernstein, Salsa20/8 and Salsa20/12 (eSTREAM, 2006)"
+                },
+                "Salsa20-8": {
+                    "primitive": "stream-cipher",
+                    "aliases": [
+                        "Salsa20/8"
+                    ],
+                    "source": "Bernstein, Salsa20/8 and Salsa20/12 (eSTREAM, 2006)"
                 }
             },
             "basis": "symmetric",
@@ -842,7 +897,8 @@
                 "ARCFOUR"
             ],
             "basis": "symmetric",
-            "source": "RFC 6229 (test vectors); RFC 7465"
+            "source": "RFC 6229 (test vectors); RFC 7465",
+            "cyclonedx": "RC4"
         },
         "3DES": {
             "primitives": [
@@ -862,6 +918,7 @@
                 "DESede"
             ],
             "source": "SP 800-67 Rev. 2 (withdrawn 2024-01-01); SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "3DES",
             "variants": {
                 "3DES-2KEY": {
                     "key_bits": 112,
@@ -895,8 +952,13 @@
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 56,
+            "key_sizes": [
+                40,
+                56
+            ],
             "source": "FIPS 46-3 (withdrawn 2005)",
             "basis": "symmetric",
+            "cyclonedx": "DES",
             "variants": {
                 "DESX": {
                     "key_bits": 184,
@@ -920,7 +982,8 @@
             "strength": "symmetric",
             "key_bits": 128,
             "basis": "symmetric",
-            "source": "Lai and Massey (1991); RFC 3058"
+            "source": "Lai and Massey (1991); RFC 3058",
+            "cyclonedx": "IDEA"
         },
         "RC2": {
             "primitives": [
@@ -934,7 +997,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 2268",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "RC2"
         },
         "ML-DSA": {
             "primitives": [
@@ -945,6 +1009,7 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 204",
+            "cyclonedx": "ML-DSA",
             "variants": {
                 "ML-DSA-44": {
                     "security_bits": 128,
@@ -991,6 +1056,7 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 205",
+            "cyclonedx": "SLH-DSA",
             "variants": {
                 "SLH-DSA-SHA2-128s": {
                     "security_bits": 128,
@@ -1090,6 +1156,7 @@
             "quantum_safe": true,
             "source": "SP 800-208",
             "basis": "hash-based",
+            "cyclonedx": "XMSS",
             "variants": {
                 "XMSS-MT": {
                     "source": "RFC 8391; SP 800-208"
@@ -1106,7 +1173,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-208",
-            "basis": "hash-based"
+            "basis": "hash-based",
+            "cyclonedx": "LMS"
         },
         "ML-KEM": {
             "primitives": [
@@ -1115,6 +1183,7 @@
             "parameters": [],
             "quantum_safe": true,
             "source": "FIPS 203",
+            "cyclonedx": "ML-KEM",
             "variants": {
                 "ML-KEM-512": {
                     "security_bits": 128,
@@ -1183,7 +1252,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "RFC 7296, Section 2.13"
+            "source": "RFC 7296, Section 2.13",
+            "cyclonedx": "IKE-PRF"
         },
         "ANSI-KDF": {
             "primitives": [
@@ -1253,6 +1323,7 @@
                 "hash"
             ],
             "quantum_safe": false,
+            "cyclonedx": "GOST",
             "variants": {
                 "GOST28147": {
                     "primitive": "block-cipher",
@@ -1419,7 +1490,8 @@
             "strength": "curve",
             "curve": "SM2-P256",
             "source": "GB/T 32918",
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "SM2"
         },
         "SM3": {
             "primitives": [
@@ -1427,7 +1499,8 @@
             ],
             "quantum_safe": true,
             "source": "GB/T 32905-2016",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "SM3"
         },
         "SM4": {
             "primitives": [
@@ -1442,7 +1515,8 @@
             "strength": "symmetric",
             "key_bits": 128,
             "source": "GB/T 32907-2016",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "SM4"
         },
         "SM9": {
             "primitives": [
@@ -1458,7 +1532,8 @@
             "basis": "pairing",
             "strength": "curve",
             "curve": "SM9-BN256",
-            "source": "GM/T 0044-2016"
+            "source": "GM/T 0044-2016",
+            "cyclonedx": "SM9"
         },
         "SEED": {
             "primitives": [
@@ -1474,12 +1549,14 @@
             "strength": "symmetric",
             "key_bits": 128,
             "source": "RFC 4269",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "SEED"
         },
         "ARIA": {
             "primitives": [
                 "aead",
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "parameters": [
                 "mode",
@@ -1494,7 +1571,8 @@
                 256
             ],
             "source": "RFC 5794",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "ARIA"
         },
         "CAMELLIA": {
             "primitives": [
@@ -1515,7 +1593,8 @@
                 256
             ],
             "source": "RFC 3713",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "CAMELLIA"
         },
         "Twofish": {
             "primitives": [
@@ -1535,7 +1614,8 @@
                 256
             ],
             "basis": "symmetric",
-            "source": "Schneier et al., Twofish (1998)"
+            "source": "Schneier et al., Twofish (1998)",
+            "cyclonedx": "Twofish"
         },
         "Blowfish": {
             "primitives": [
@@ -1550,7 +1630,8 @@
             "strength": "symmetric",
             "max_key_bits": 448,
             "basis": "symmetric",
-            "source": "Schneier, Blowfish (FSE 1993; keys up to 448 bits)"
+            "source": "Schneier, Blowfish (FSE 1993; keys up to 448 bits)",
+            "cyclonedx": "Blowfish"
         },
         "Skipjack": {
             "primitives": [
@@ -1564,7 +1645,8 @@
             "strength": "symmetric",
             "key_bits": 80,
             "basis": "symmetric",
-            "source": "SKIPJACK and KEA Algorithm Specifications (NIST, 1998)"
+            "source": "SKIPJACK and KEA Algorithm Specifications (NIST, 1998)",
+            "cyclonedx": "Skipjack"
         },
         "SP800-108": {
             "primitives": [
@@ -1576,7 +1658,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-108 Rev. 1",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "SP800-108"
         },
         "SP800-56C": {
             "primitives": [
@@ -1601,9 +1684,20 @@
             ],
             "quantum_safe": true,
             "source": "RFC 7693",
+            "cyclonedx": "BLAKE2",
             "variants": {
-                "BLAKE2b": {},
-                "BLAKE2s": {},
+                "BLAKE2b": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
+                },
+                "BLAKE2s": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
+                },
                 "BLAKE2bp": {
                     "primitive": "hash",
                     "parameters": [],
@@ -1613,6 +1707,11 @@
                     "primitive": "hash",
                     "parameters": [],
                     "source": "RFC 7693 (BLAKE2); BLAKE2 paper, Section 2.10"
+                },
+                "BLAKE2Xb": {
+                    "primitive": "xof",
+                    "parameters": [],
+                    "source": "Aumasson, Neves, Wilcox-O'Hearn and Winnerlein, BLAKE2X (2016)"
                 },
                 "BLAKE2Xs": {
                     "primitive": "xof",
@@ -1625,15 +1724,15 @@
         "BLAKE3": {
             "primitives": [
                 "hash",
-                "mac",
-                "xof"
+                "mac"
             ],
             "parameters": [
                 "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "BLAKE3 specification (2020)"
+            "source": "BLAKE3 specification (2020)",
+            "cyclonedx": "BLAKE3"
         },
         "X3DH": {
             "primitives": [
@@ -1645,7 +1744,8 @@
             ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
-            "source": "Signal, The X3DH Key Agreement Protocol (2016)"
+            "source": "Signal, The X3DH Key Agreement Protocol (2016)",
+            "cyclonedx": "X3DH"
         },
         "BLS": {
             "primitives": [
@@ -1658,7 +1758,8 @@
             "quantum_safe": false,
             "basis": "pairing",
             "strength": "curve",
-            "source": "draft-irtf-cfrg-bls-signature"
+            "source": "draft-irtf-cfrg-bls-signature",
+            "cyclonedx": "BLS"
         },
         "OPAQUE": {
             "primitives": [
@@ -1670,7 +1771,8 @@
             ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
-            "source": "RFC 9807"
+            "source": "RFC 9807",
+            "cyclonedx": "OPAQUE"
         },
         "MILENAGE": {
             "primitives": [
@@ -1682,7 +1784,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "3GPP TS 35.206"
+            "source": "3GPP TS 35.206",
+            "cyclonedx": "MILENAGE"
         },
         "SPAKE2": {
             "primitives": [
@@ -1694,7 +1797,8 @@
             ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
-            "source": "RFC 9382"
+            "source": "RFC 9382",
+            "cyclonedx": "SPAKE2"
         },
         "SPAKE2PLUS": {
             "primitives": [
@@ -1706,7 +1810,8 @@
             ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
-            "source": "RFC 9383"
+            "source": "RFC 9383",
+            "cyclonedx": "SPAKE2PLUS"
         },
         "TUAK": {
             "primitives": [
@@ -1719,7 +1824,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "3GPP TS 35.231"
+            "source": "3GPP TS 35.231",
+            "cyclonedx": "TUAK"
         },
         "ZUC": {
             "primitives": [
@@ -1737,6 +1843,7 @@
             ],
             "basis": "symmetric",
             "source": "3GPP TS 35.222 (ZUC, 128-bit keys); The ZUC-256 Stream Cipher (ZUC design team, 2018)",
+            "cyclonedx": "ZUC",
             "variants": {
                 "ZUC-256": {
                     "key_bits": 256,
@@ -1754,7 +1861,8 @@
             "strength": "symmetric",
             "key_bits": 128,
             "basis": "symmetric",
-            "source": "3GPP TS 35.216"
+            "source": "3GPP TS 35.216",
+            "cyclonedx": "SNOW3G"
         },
         "3GPP-XOR": {
             "primitives": [
@@ -1766,7 +1874,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "3GPP TS 34.108 (UNVERIFIED)"
+            "source": "3GPP TS 34.108 (UNVERIFIED)",
+            "cyclonedx": "3GPP-XOR"
         },
         "MD2": {
             "primitives": [
@@ -1774,7 +1883,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 1319",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "MD2"
         },
         "MD4": {
             "primitives": [
@@ -1782,7 +1892,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 1320",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "MD4"
         },
         "MD5": {
             "primitives": [
@@ -1790,13 +1901,15 @@
             ],
             "quantum_safe": true,
             "source": "RFC 1321",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "MD5"
         },
         "RIPEMD": {
             "primitives": [
                 "hash"
             ],
             "quantum_safe": true,
+            "cyclonedx": "RIPEMD",
             "variants": {
                 "RIPEMD-128": {},
                 "RIPEMD-160": {},
@@ -1812,7 +1925,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "ISO/IEC 10118-3"
+            "source": "ISO/IEC 10118-3",
+            "cyclonedx": "Whirlpool"
         },
         "Serpent": {
             "primitives": [
@@ -1832,7 +1946,8 @@
                 256
             ],
             "basis": "symmetric",
-            "source": "Anderson, Biham and Knudsen, Serpent (1998)"
+            "source": "Anderson, Biham and Knudsen, Serpent (1998)",
+            "cyclonedx": "Serpent"
         },
         "CAST5": {
             "primitives": [
@@ -1863,7 +1978,8 @@
                 "CAST-128"
             ],
             "source": "RFC 2144 (keys of 40 to 128 bits in 8-bit steps)",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "CAST5"
         },
         "CAST6": {
             "primitives": [
@@ -1888,7 +2004,8 @@
                 "CAST-256"
             ],
             "source": "RFC 2612, Section 1",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "CAST6"
         },
         "RC5": {
             "primitives": [
@@ -1903,7 +2020,8 @@
             "strength": "symmetric",
             "max_key_bits": 2040,
             "basis": "symmetric",
-            "source": "RFC 2040 (keys of 0 to 255 bytes, Section 3)"
+            "source": "RFC 2040 (keys of 0 to 255 bytes, Section 3)",
+            "cyclonedx": "RC5"
         },
         "RC6": {
             "primitives": [
@@ -1918,7 +2036,8 @@
             "quantum_safe": true,
             "strength": "symmetric",
             "basis": "symmetric",
-            "source": "Rivest et al., The RC6 Block Cipher (1998)"
+            "source": "Rivest et al., The RC6 Block Cipher (1998)",
+            "cyclonedx": "RC6"
         },
         "HC": {
             "primitives": [
@@ -1930,7 +2049,8 @@
             "quantum_safe": true,
             "strength": "symmetric",
             "basis": "symmetric",
-            "source": "Wu, The Stream Cipher HC-128 (eSTREAM, 2008)"
+            "source": "Wu, The Stream Cipher HC-128 (eSTREAM, 2008)",
+            "cyclonedx": "HC"
         },
         "RABBIT": {
             "primitives": [
@@ -1941,7 +2061,8 @@
             "strength": "symmetric",
             "key_bits": 128,
             "source": "RFC 4503",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "RABBIT"
         },
         "Ascon": {
             "primitives": [
@@ -1954,6 +2075,7 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-232",
+            "cyclonedx": "Ascon",
             "variants": {
                 "Ascon-AEAD128": {
                     "primitive": "aead",
@@ -2000,11 +2122,11 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "Aumasson and Bernstein, SipHash (2012)"
+            "source": "Aumasson and Bernstein, SipHash (2012)",
+            "cyclonedx": "SipHash"
         },
         "Argon2": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2012,6 +2134,7 @@
             ],
             "quantum_safe": true,
             "source": "RFC 9106",
+            "cyclonedx": "Argon2",
             "variants": {
                 "Argon2d": {},
                 "Argon2i": {},
@@ -2021,7 +2144,6 @@
         },
         "PBKDF1": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2030,11 +2152,11 @@
             ],
             "quantum_safe": true,
             "source": "RFC 8018",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "PBKDF1"
         },
         "PBKDF2": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2043,12 +2165,12 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-132",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "PBKDF2"
         },
         "PBES1": {
             "primitives": [
-                "block-cipher",
-                "kdf"
+                "block-cipher"
             ],
             "parameters": [
                 "mode",
@@ -2058,12 +2180,12 @@
             ],
             "quantum_safe": true,
             "source": "RFC 8018",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "PBES1"
         },
         "PBES2": {
             "primitives": [
-                "block-cipher",
-                "kdf"
+                "block-cipher"
             ],
             "parameters": [
                 "mode",
@@ -2073,7 +2195,8 @@
             ],
             "quantum_safe": true,
             "source": "RFC 8018",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "PBES2"
         },
         "PBMAC1": {
             "primitives": [
@@ -2085,11 +2208,11 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "RFC 8018, Appendix A.5"
+            "source": "RFC 8018, Appendix A.5",
+            "cyclonedx": "PBMAC1"
         },
         "bcrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2098,16 +2221,15 @@
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Provos and Mazieres, A Future-Adaptable Password Scheme (1999)",
+            "cyclonedx": "bcrypt",
             "variants": {
                 "bcrypt-pbkdf": {
-                    "primitive": "kdf",
                     "source": "OpenBSD lib/libutil/bcrypt_pbkdf.c; OpenSSH PROTOCOL.key"
                 }
             }
         },
         "scrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2115,11 +2237,11 @@
             ],
             "quantum_safe": true,
             "source": "RFC 7914",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "scrypt"
         },
         "yescrypt": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -2127,7 +2249,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "yescrypt specification (Openwall, UNVERIFIED)"
+            "source": "yescrypt specification (Openwall, UNVERIFIED)",
+            "cyclonedx": "yescrypt"
         },
         "CMEA": {
             "primitives": [
@@ -2140,7 +2263,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "TIA/EIA IS-54 (UNVERIFIED)"
+            "source": "TIA/EIA IS-54 (UNVERIFIED)",
+            "cyclonedx": "CMEA"
         },
         "Fortuna": {
             "primitives": [
@@ -2148,7 +2272,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "Ferguson and Schneier, Practical Cryptography (2003), Chapter 10"
+            "source": "Ferguson and Schneier, Practical Cryptography (2003), Chapter 10",
+            "cyclonedx": "Fortuna"
         },
         "Yarrow": {
             "primitives": [
@@ -2156,7 +2281,8 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "Kelsey, Schneier and Ferguson, Yarrow-160 (1999)"
+            "source": "Kelsey, Schneier and Ferguson, Yarrow-160 (1999)",
+            "cyclonedx": "Yarrow"
         },
         "CTR_DRBG": {
             "primitives": [
@@ -2167,7 +2293,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "CTR_DRBG"
         },
         "Hash_DRBG": {
             "primitives": [
@@ -2178,7 +2305,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "Hash_DRBG"
         },
         "HMAC_DRBG": {
             "primitives": [
@@ -2189,7 +2317,8 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "cyclonedx": "HMAC_DRBG"
         },
         "RSA": {
             "primitives": [
@@ -2227,10 +2356,6 @@
                 "mac",
                 "signature"
             ],
-            "parameters": [
-                "padding",
-                "key_bits"
-            ],
             "quantum_safe": true,
             "source": "RFC 7518, section 3.6",
             "addition": "the JWS algorithm 'none' of unsecured JSON Web Tokens, which have neither a signature nor a MAC",
@@ -2252,7 +2377,6 @@
         },
         "NaCl-box": {
             "primitives": [
-                "aead",
                 "public-key-encryption"
             ],
             "parameters": [],
@@ -2269,7 +2393,88 @@
             ],
             "source": "https://nacl.cr.yp.to/box.html",
             "addition": "NaCl's and libsodium's crypto_box, which CycloneDX does not name",
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "variants": {
+                "curve25519xchacha20poly1305": {
+                    "components": [
+                        "X25519",
+                        "XChaCha20-Poly1305"
+                    ],
+                    "source": "libsodium documentation: Public-key authenticated encryption, crypto_box_curve25519xchacha20poly1305"
+                }
+            }
+        },
+        "CRC-32": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash32 (hash/crc32)",
+            "basis": "symmetric",
+            "source": "IEEE 802.3, Clause 3.2.9",
+            "variants": {
+                "CRC-32C": {
+                    "source": "RFC 3720, Section 12.1"
+                },
+                "CRC-32K": {
+                    "source": "Koopman, 32-Bit Cyclic Redundancy Codes for Internet Applications (DSN 2002)"
+                }
+            }
+        },
+        "CRC-64": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash64 (hash/crc64)",
+            "basis": "symmetric",
+            "source": "ISO 3309; ECMA-182",
+            "variants": {
+                "CRC-64-ISO": {
+                    "source": "ISO 3309"
+                },
+                "CRC-64-ECMA": {
+                    "source": "ECMA-182"
+                }
+            }
+        },
+        "Adler-32": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash32 (hash/adler32)",
+            "basis": "symmetric",
+            "source": "RFC 1950, Section 2.2"
+        },
+        "FNV": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "non-cryptographic hash behind Go's hash.Hash32 and hash.Hash64 (hash/fnv)",
+            "basis": "symmetric",
+            "source": "draft-eastlake-fnv",
+            "variants": {
+                "FNV-1-32": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-32": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1-64": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-64": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1-128": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-128": {
+                    "source": "draft-eastlake-fnv"
+                }
+            }
         },
         "Tiger": {
             "primitives": [
@@ -2316,7 +2521,8 @@
                 "A5/1"
             ],
             "basis": "symmetric",
-            "source": "Briceno, Goldberg and Wagner, A pedagogical implementation of A5/1 (1999)"
+            "source": "Briceno, Goldberg and Wagner, A pedagogical implementation of A5/1 (1999)",
+            "cyclonedx": "A5/1"
         },
         "A5-2": {
             "primitives": [
@@ -2330,7 +2536,8 @@
                 "A5/2"
             ],
             "basis": "symmetric",
-            "source": "Briceno, Goldberg and Wagner (1999, UNVERIFIED)"
+            "source": "Briceno, Goldberg and Wagner (1999, UNVERIFIED)",
+            "cyclonedx": "A5/2"
         },
         "EC": {
             "primitives": [
@@ -2357,10 +2564,18 @@
             "addition": "Keccak with its pre-SHA-3 padding, as used by Ethereum (go-ethereum Keccak256, OpenSSL KECCAK-256).",
             "source": "The Keccak reference, version 3.0 (2011)",
             "variants": {
-                "Keccak-224": {},
-                "Keccak-256": {},
-                "Keccak-384": {},
-                "Keccak-512": {},
+                "Keccak-224": {
+                    "primitive": "hash"
+                },
+                "Keccak-256": {
+                    "primitive": "hash"
+                },
+                "Keccak-384": {
+                    "primitive": "hash"
+                },
+                "Keccak-512": {
+                    "primitive": "hash"
+                },
                 "Keccak-288": {
                     "primitive": "hash",
                     "source": "Bertoni et al., The Keccak reference, version 3.0 (2011); Bouncy Castle KeccakDigest(288)"
@@ -2468,7 +2683,6 @@
         },
         "ECDH-MLKEM": {
             "primitives": [
-                "combiner",
                 "kem"
             ],
             "parameters": [
@@ -2511,12 +2725,9 @@
         },
         "X-Wing": {
             "primitives": [
-                "combiner",
                 "kem"
             ],
-            "parameters": [
-                "hash"
-            ],
+            "hash": "SHA3-256",
             "basis": [
                 "elliptic-curve",
                 "lattice"
@@ -2588,7 +2799,7 @@
         },
         "PKCS12-KDF": {
             "primitives": [
-                "kdf"
+                "password-hash"
             ],
             "parameters": [
                 "key_bits",
@@ -2607,7 +2818,6 @@
                 "password-hash"
             ],
             "parameters": [
-                "key_bits",
                 "hash"
             ],
             "basis": "symmetric",
@@ -2615,10 +2825,18 @@
             "addition": "The Unix crypt(3) password hashing schemes, in commons-codec and passlib.",
             "source": "Drepper, Unix crypt using SHA-256 and SHA-512 (2007)",
             "variants": {
-                "DES-crypt": {},
-                "MD5-crypt": {},
-                "SHA256-crypt": {},
-                "SHA512-crypt": {}
+                "DES-crypt": {
+                    "parameters": []
+                },
+                "MD5-crypt": {
+                    "hash": "MD5"
+                },
+                "SHA256-crypt": {
+                    "hash": "SHA-256"
+                },
+                "SHA512-crypt": {
+                    "hash": "SHA-512"
+                }
             }
         },
         "HOTP": {
@@ -2631,6 +2849,7 @@
             ],
             "quantum_safe": true,
             "source": "RFC 4226",
+            "addition": "HMAC-based one-time passwords, which CycloneDX does not name",
             "basis": "symmetric"
         },
         "TOTP": {
@@ -2643,6 +2862,7 @@
             ],
             "quantum_safe": true,
             "source": "RFC 6238",
+            "addition": "time-based one-time passwords, which CycloneDX does not name",
             "basis": "symmetric"
         },
         "Kalyna": {
@@ -3153,7 +3373,6 @@
         },
         "EVP_BytesToKey": {
             "primitives": [
-                "kdf",
                 "password-hash"
             ],
             "parameters": [
@@ -3322,6 +3541,130 @@
             "basis": "elliptic-curve",
             "addition": "Anonymous Rate-Limited Credentials, keyed-verification anonymous credentials, in swift-crypto's CryptoExtras (P256._ARCV1).",
             "source": "draft-yun-cfrg-arc"
+        },
+        "AEGIS": {
+            "primitives": [
+                "aead"
+            ],
+            "parameters": [
+                "key_bits"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                256
+            ],
+            "basis": "symmetric",
+            "variants": {
+                "AEGIS-128L": {
+                    "key_bits": 128
+                },
+                "AEGIS-256": {
+                    "key_bits": 256
+                }
+            },
+            "addition": "The AEGIS authenticated ciphers, in libsodium (crypto_aead_aegis128l, crypto_aead_aegis256).",
+            "source": "draft-irtf-cfrg-aegis-aead"
+        },
+        "ipcrypt": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "parameters": [],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "basis": "symmetric",
+            "variants": {
+                "ipcrypt-deterministic": {
+                    "key_bits": 128,
+                    "source": "draft-denis-ipcrypt (AES-128 on the 16-byte address)"
+                },
+                "ipcrypt-nd": {
+                    "key_bits": 128,
+                    "source": "draft-denis-ipcrypt (KIASU-BC with an 8-byte tweak)"
+                },
+                "ipcrypt-ndx": {
+                    "key_bits": 256,
+                    "strength": "double-length",
+                    "source": "draft-denis-ipcrypt (AES-XTS with a 16-byte tweak)"
+                },
+                "ipcrypt-pfx": {
+                    "key_bits": 256,
+                    "strength": "double-length",
+                    "source": "draft-denis-ipcrypt (prefix-preserving, two AES-128 keys)"
+                }
+            },
+            "addition": "IP address encryption, in libsodium (crypto_ipcrypt_*).",
+            "source": "draft-denis-ipcrypt"
+        },
+        "KEA": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "key_bits": 1024,
+            "basis": "finite-field",
+            "addition": "the Fortezza Key Exchange Algorithm, in Windows CryptoAPI (CALG_KEA_KEYX)",
+            "source": "SKIPJACK and KEA Algorithm Specifications (NIST, 1998)"
+        },
+        "CBC-MAC": {
+            "primitives": [
+                "mac"
+            ],
+            "parameters": [
+                "key_bits"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the CBC-MAC of a block cipher, in Windows CryptoAPI (CALG_MAC)",
+            "source": "ISO/IEC 9797-1:2011, MAC algorithm 1; FIPS 113"
+        },
+        "CAPI-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the key derivation of CryptoAPI's CryptDeriveKey, also in CNG (BCRYPT_CAPI_KDF_ALGORITHM)",
+            "source": "Microsoft: CryptDeriveKey function (wincrypt.h), Remarks"
+        },
+        "FIPS186-RNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the DSA random number generator of FIPS 186-2, in Windows CNG (BCRYPT_RNG_FIPS186_DSA_ALGORITHM)",
+            "source": "FIPS 186-2 (2000), Appendix 3"
+        },
+        "Composite-ML-KEM": {
+            "primitives": [
+                "kem"
+            ],
+            "parameters": [],
+            "quantum_safe": true,
+            "basis": [
+                "elliptic-curve",
+                "integer-factorization",
+                "lattice"
+            ],
+            "addition": "composite ML-KEM, in Windows CNG (BCRYPT_COMPOSITE_MLKEM_ALGORITHM)",
+            "source": "draft-ietf-lamps-pq-composite-kem"
+        },
+        "HAVEGE": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "a random generator from processor timing, in Mbed TLS 2.28 (mbedtls_havege_*), removed in 3.0",
+            "source": "Seznec and Sendrier, HAVEGE: a user-level software heuristic for generating empirically strong random numbers, ACM TOMACS 13(4), 2003"
         }
     },
     "curves": {
@@ -3329,7 +3672,8 @@
             "security_bits": 80,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
             "field_bits": 160,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160r1"
         },
         "P-192": {
             "security_bits": 80,
@@ -3339,7 +3683,8 @@
             ],
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
             "field_bits": 192,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-192"
         },
         "P-224": {
             "security_bits": 112,
@@ -3348,7 +3693,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-224"
         },
         "P-256": {
             "security_bits": 128,
@@ -3360,7 +3706,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-256"
         },
         "P-384": {
             "security_bits": 192,
@@ -3370,7 +3717,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 384,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-384"
         },
         "P-521": {
             "security_bits": 256,
@@ -3380,43 +3728,50 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 521,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-521"
         },
         "secp256k1": {
             "security_bits": 128,
             "source": "SP 800-186, Appendix H",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp256k1"
         },
         "brainpoolP224r1": {
             "security_bits": 112,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP224r1"
         },
         "brainpoolP256r1": {
             "security_bits": 128,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP256r1"
         },
         "brainpoolP320r1": {
             "security_bits": 128,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 320,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP320r1"
         },
         "brainpoolP384r1": {
             "security_bits": 192,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 384-511)",
             "field_bits": 384,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP384r1"
         },
         "brainpoolP512r1": {
             "security_bits": 256,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 512+)",
             "field_bits": 512,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP512r1"
         },
         "Curve25519": {
             "security_bits": 128,
@@ -3425,7 +3780,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Curve25519"
         },
         "Curve448": {
             "security_bits": 224,
@@ -3434,7 +3790,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Curve448"
         },
         "Edwards25519": {
             "security_bits": 128,
@@ -3443,7 +3800,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Ed25519"
         },
         "Edwards448": {
             "security_bits": 224,
@@ -3453,7 +3811,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Ed448"
         },
         "SM2-P256": {
             "security_bits": 128,
@@ -3463,61 +3822,71 @@
             ],
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "oscaa/SM2"
         },
         "brainpoolP160r1": {
             "security_bits": 80,
             "field_bits": 160,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP160r1"
         },
         "brainpoolP160t1": {
             "security_bits": 80,
             "field_bits": 160,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP160t1"
         },
         "brainpoolP192r1": {
             "security_bits": 80,
             "field_bits": 192,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP192r1"
         },
         "brainpoolP192t1": {
             "security_bits": 80,
             "field_bits": 192,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP192t1"
         },
         "brainpoolP224t1": {
             "security_bits": 112,
             "field_bits": 224,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP224t1"
         },
         "brainpoolP256t1": {
             "security_bits": 128,
             "field_bits": 256,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP256t1"
         },
         "brainpoolP320t1": {
             "security_bits": 128,
             "field_bits": 320,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP320t1"
         },
         "brainpoolP384t1": {
             "security_bits": 192,
             "field_bits": 384,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP384t1"
         },
         "brainpoolP512t1": {
             "security_bits": 256,
             "field_bits": 512,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP512t1"
         },
         "K-163": {
             "security_bits": 80,
@@ -3526,7 +3895,8 @@
             "aliases": [
                 "sect163k1"
             ],
-            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "nist/K-163"
         },
         "B-163": {
             "security_bits": 80,
@@ -3535,7 +3905,8 @@
             "aliases": [
                 "sect163r2"
             ],
-            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "nist/B-163"
         },
         "K-233": {
             "security_bits": 112,
@@ -3544,7 +3915,8 @@
             "aliases": [
                 "sect233k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-233"
         },
         "B-233": {
             "security_bits": 112,
@@ -3553,7 +3925,8 @@
             "aliases": [
                 "sect233r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-233"
         },
         "K-283": {
             "security_bits": 128,
@@ -3562,7 +3935,8 @@
             "aliases": [
                 "sect283k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-283"
         },
         "B-283": {
             "security_bits": 128,
@@ -3571,7 +3945,8 @@
             "aliases": [
                 "sect283r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-283"
         },
         "K-409": {
             "security_bits": 192,
@@ -3580,7 +3955,8 @@
             "aliases": [
                 "sect409k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-409"
         },
         "B-409": {
             "security_bits": 192,
@@ -3589,7 +3965,8 @@
             "aliases": [
                 "sect409r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-409"
         },
         "K-571": {
             "security_bits": 256,
@@ -3598,7 +3975,8 @@
             "aliases": [
                 "sect571k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-571"
         },
         "B-571": {
             "security_bits": 256,
@@ -3607,7 +3985,8 @@
             "aliases": [
                 "sect571r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-571"
         },
         "TC26-256-A": {
             "security_bits": 112,
@@ -3616,7 +3995,8 @@
             "aliases": [
                 "id-tc26-gost-3410-2012-256-paramSetA"
             ],
-            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits)"
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-2012-256-paramSetA"
         },
         "CryptoPro-A": {
             "security_bits": 128,
@@ -3630,7 +4010,8 @@
                 "id-tc26-gost-3410-2012-256-paramSetB",
                 "gc256b"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-A-ParamSet"
         },
         "CryptoPro-B": {
             "security_bits": 128,
@@ -3641,7 +4022,8 @@
                 "id-GostR3410-2001-CryptoPro-B-ParamSet",
                 "id-tc26-gost-3410-2012-256-paramSetC"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-B-ParamSet"
         },
         "CryptoPro-C": {
             "security_bits": 128,
@@ -3654,7 +4036,8 @@
                 "id-GostR3410-2001-CryptoPro-XchB-ParamSet",
                 "id-tc26-gost-3410-2012-256-paramSetD"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-C-ParamSet"
         },
         "TC26-512-A": {
             "security_bits": 256,
@@ -3665,7 +4048,8 @@
                 "id-tc26-gost-3410-2012-512-paramSetA",
                 "gc512a"
             ],
-            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-12-512-paramSetA"
         },
         "TC26-512-B": {
             "security_bits": 256,
@@ -3675,7 +4059,8 @@
                 "id-tc26-gost-3410-12-512-paramSetB",
                 "id-tc26-gost-3410-2012-512-paramSetB"
             ],
-            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-12-512-paramSetB"
         },
         "TC26-512-C": {
             "security_bits": 192,
@@ -3684,7 +4069,8 @@
             "aliases": [
                 "id-tc26-gost-3410-2012-512-paramSetC"
             ],
-            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 510 bits)"
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 510 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-2012-512-paramSetC"
         },
         "ristretto255": {
             "security_bits": 128,
@@ -3702,7 +4088,8 @@
             "security_bits": 112,
             "field_bits": 381,
             "basis": "pairing",
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits); note: the pairing literature estimates about 117 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits); note: the pairing literature estimates about 117 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)",
+            "cyclonedx": "bls/BLS12-381"
         },
         "BN254": {
             "security_bits": 112,
@@ -3711,7 +4098,8 @@
             "aliases": [
                 "alt_bn128"
             ],
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 254 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 254 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)",
+            "cyclonedx": "bn/bn254"
         },
         "BN256-NNS": {
             "security_bits": 128,
@@ -3732,18 +4120,104 @@
             "security_bits": 80,
             "source": "SEC 2 v2.0, 2.2.1",
             "field_bits": 192,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp192k1"
         },
         "secp224k1": {
             "security_bits": 112,
             "source": "SEC 2 v2.0, 2.3.1",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp224k1"
         },
         "FRP256v1": {
             "security_bits": 128,
             "source": "ANSSI, JORF n°241 du 16 octobre 2011",
             "field_bits": 256,
+            "basis": "elliptic-curve",
+            "cyclonedx": "anssi/FRP256v1"
+        },
+        "secp160k1": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160k1"
+        },
+        "secp160r2": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160r2"
+        },
+        "prime192v2": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime192v2"
+        },
+        "prime192v3": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime192v3"
+        },
+        "prime239v1": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v1"
+        },
+        "prime239v2": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v2"
+        },
+        "prime239v3": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
+            "field_bits": 239,
+            "basis": "elliptic-curve",
+            "cyclonedx": "x962/prime239v3"
+        },
+        "wtls9": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 160,
+            "basis": "elliptic-curve",
+            "cyclonedx": "wtls/wap-wsg-idm-ecid-wtls9"
+        },
+        "numsP256t1": {
+            "security_bits": 128,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
+            "field_bits": 256,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp256t1"
+        },
+        "numsP384t1": {
+            "security_bits": 192,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 384-511)",
+            "field_bits": 384,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp384t1"
+        },
+        "numsP512t1": {
+            "security_bits": 256,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 512+)",
+            "field_bits": 512,
+            "basis": "elliptic-curve",
+            "cyclonedx": "nums/numsp512t1"
+        },
+        "ec192wapi": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
+            "field_bits": 192,
             "basis": "elliptic-curve"
         }
     },
@@ -3836,5 +4310,41 @@
             "key_bits": 2048,
             "source": "RFC 5114, Section 2.3"
         }
+    },
+    "used_by": {
+        "mode": [
+            "encrypt",
+            "decrypt",
+            "authenticate",
+            "wrap-key",
+            "unwrap-key"
+        ],
+        "padding": [
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify",
+            "wrap-key",
+            "unwrap-key"
+        ],
+        "hash": [
+            "hash",
+            "sign",
+            "verify",
+            "encrypt",
+            "decrypt",
+            "authenticate",
+            "derive-key",
+            "generate-random",
+            "wrap-key",
+            "unwrap-key",
+            "encapsulate",
+            "decapsulate",
+            "blind",
+            "evaluate",
+            "finalize",
+            "issue",
+            "present"
+        ]
     }
 }

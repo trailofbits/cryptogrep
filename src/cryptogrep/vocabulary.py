@@ -34,7 +34,6 @@ PRIMITIVES = (
     "kdf",
     "password-hash",
     "key-wrap",
-    "combiner",
     "non-cryptographic-hash",
     "secret-sharing",
     "oprf",
@@ -88,7 +87,6 @@ MODES = (
     "kwp",
 )
 PADDINGS = (
-    "pkcs5",
     "pkcs7",
     "pkcs1v15",
     "oaep",

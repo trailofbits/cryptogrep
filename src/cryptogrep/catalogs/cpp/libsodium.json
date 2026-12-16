@@ -1,0 +1,1820 @@
+{
+    "library": "libsodium",
+    "version": 3,
+    "modules": {
+        "sodium/core.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/core.h"
+            ],
+            "symbols": [
+                "sodium_init",
+                "sodium_misuse",
+                "sodium_set_misuse_handler"
+            ]
+        },
+        "sodium/crypto_aead_aegis128l.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_aead_aegis128l.h"
+            ],
+            "symbols": [
+                "crypto_aead_aegis128l_abytes",
+                "crypto_aead_aegis128l_decrypt",
+                "crypto_aead_aegis128l_decrypt_detached",
+                "crypto_aead_aegis128l_encrypt",
+                "crypto_aead_aegis128l_encrypt_detached",
+                "crypto_aead_aegis128l_keybytes",
+                "crypto_aead_aegis128l_keygen",
+                "crypto_aead_aegis128l_messagebytes_max",
+                "crypto_aead_aegis128l_npubbytes",
+                "crypto_aead_aegis128l_nsecbytes"
+            ]
+        },
+        "sodium/crypto_aead_aegis256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_aead_aegis256.h"
+            ],
+            "symbols": [
+                "crypto_aead_aegis256_abytes",
+                "crypto_aead_aegis256_decrypt",
+                "crypto_aead_aegis256_decrypt_detached",
+                "crypto_aead_aegis256_encrypt",
+                "crypto_aead_aegis256_encrypt_detached",
+                "crypto_aead_aegis256_keybytes",
+                "crypto_aead_aegis256_keygen",
+                "crypto_aead_aegis256_messagebytes_max",
+                "crypto_aead_aegis256_npubbytes",
+                "crypto_aead_aegis256_nsecbytes"
+            ]
+        },
+        "sodium/crypto_aead_aes256gcm.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_aead_aes256gcm.h"
+            ],
+            "symbols": [
+                "crypto_aead_aes256gcm_abytes",
+                "crypto_aead_aes256gcm_beforenm",
+                "crypto_aead_aes256gcm_decrypt",
+                "crypto_aead_aes256gcm_decrypt_afternm",
+                "crypto_aead_aes256gcm_decrypt_detached",
+                "crypto_aead_aes256gcm_decrypt_detached_afternm",
+                "crypto_aead_aes256gcm_encrypt",
+                "crypto_aead_aes256gcm_encrypt_afternm",
+                "crypto_aead_aes256gcm_encrypt_detached",
+                "crypto_aead_aes256gcm_encrypt_detached_afternm",
+                "crypto_aead_aes256gcm_is_available",
+                "crypto_aead_aes256gcm_keybytes",
+                "crypto_aead_aes256gcm_keygen",
+                "crypto_aead_aes256gcm_messagebytes_max",
+                "crypto_aead_aes256gcm_npubbytes",
+                "crypto_aead_aes256gcm_nsecbytes",
+                "crypto_aead_aes256gcm_state",
+                "crypto_aead_aes256gcm_statebytes"
+            ],
+            "types": {
+                "crypto_aead_aes256gcm_state": []
+            }
+        },
+        "sodium/crypto_aead_chacha20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_aead_chacha20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_aead_chacha20poly1305_abytes",
+                "crypto_aead_chacha20poly1305_decrypt",
+                "crypto_aead_chacha20poly1305_decrypt_detached",
+                "crypto_aead_chacha20poly1305_encrypt",
+                "crypto_aead_chacha20poly1305_encrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_abytes",
+                "crypto_aead_chacha20poly1305_ietf_decrypt",
+                "crypto_aead_chacha20poly1305_ietf_decrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_encrypt",
+                "crypto_aead_chacha20poly1305_ietf_encrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_keybytes",
+                "crypto_aead_chacha20poly1305_ietf_keygen",
+                "crypto_aead_chacha20poly1305_ietf_messagebytes_max",
+                "crypto_aead_chacha20poly1305_ietf_npubbytes",
+                "crypto_aead_chacha20poly1305_ietf_nsecbytes",
+                "crypto_aead_chacha20poly1305_keybytes",
+                "crypto_aead_chacha20poly1305_keygen",
+                "crypto_aead_chacha20poly1305_messagebytes_max",
+                "crypto_aead_chacha20poly1305_npubbytes",
+                "crypto_aead_chacha20poly1305_nsecbytes"
+            ]
+        },
+        "sodium/crypto_aead_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_aead_xchacha20poly1305.h",
+                "sodium/crypto_secretstream_xchacha20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_aead_xchacha20poly1305_ietf_abytes",
+                "crypto_aead_xchacha20poly1305_ietf_decrypt",
+                "crypto_aead_xchacha20poly1305_ietf_decrypt_detached",
+                "crypto_aead_xchacha20poly1305_ietf_encrypt",
+                "crypto_aead_xchacha20poly1305_ietf_encrypt_detached",
+                "crypto_aead_xchacha20poly1305_ietf_keybytes",
+                "crypto_aead_xchacha20poly1305_ietf_keygen",
+                "crypto_aead_xchacha20poly1305_ietf_messagebytes_max",
+                "crypto_aead_xchacha20poly1305_ietf_npubbytes",
+                "crypto_aead_xchacha20poly1305_ietf_nsecbytes"
+            ]
+        },
+        "sodium/crypto_auth.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth.h"
+            ],
+            "symbols": [
+                "crypto_auth",
+                "crypto_auth_bytes",
+                "crypto_auth_keybytes",
+                "crypto_auth_keygen",
+                "crypto_auth_primitive",
+                "crypto_auth_verify"
+            ]
+        },
+        "sodium/crypto_auth_hmacsha256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth_hmacsha256.h",
+                "sodium/crypto_kdf_hkdf_sha256.h"
+            ],
+            "symbols": [
+                "crypto_auth_hmacsha256",
+                "crypto_auth_hmacsha256_bytes",
+                "crypto_auth_hmacsha256_final",
+                "crypto_auth_hmacsha256_init",
+                "crypto_auth_hmacsha256_keybytes",
+                "crypto_auth_hmacsha256_keygen",
+                "crypto_auth_hmacsha256_state",
+                "crypto_auth_hmacsha256_statebytes",
+                "crypto_auth_hmacsha256_update",
+                "crypto_auth_hmacsha256_verify"
+            ],
+            "types": {
+                "crypto_auth_hmacsha256_state": []
+            },
+            "fields": {
+                "crypto_auth_hmacsha256_state::ictx": {
+                    "module": "sodium/crypto_hash_sha256.h",
+                    "name": "crypto_hash_sha256_state"
+                },
+                "crypto_auth_hmacsha256_state::octx": {
+                    "module": "sodium/crypto_hash_sha256.h",
+                    "name": "crypto_hash_sha256_state"
+                }
+            }
+        },
+        "sodium/crypto_auth_hmacsha512.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth.h",
+                "sodium/crypto_auth_hmacsha512.h",
+                "sodium/crypto_auth_hmacsha512256.h",
+                "sodium/crypto_kdf_hkdf_sha512.h"
+            ],
+            "symbols": [
+                "crypto_auth_hmacsha512",
+                "crypto_auth_hmacsha512_bytes",
+                "crypto_auth_hmacsha512_final",
+                "crypto_auth_hmacsha512_init",
+                "crypto_auth_hmacsha512_keybytes",
+                "crypto_auth_hmacsha512_keygen",
+                "crypto_auth_hmacsha512_state",
+                "crypto_auth_hmacsha512_statebytes",
+                "crypto_auth_hmacsha512_update",
+                "crypto_auth_hmacsha512_verify"
+            ],
+            "types": {
+                "crypto_auth_hmacsha512_state": []
+            },
+            "fields": {
+                "crypto_auth_hmacsha512_state::ictx": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                },
+                "crypto_auth_hmacsha512_state::octx": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                }
+            }
+        },
+        "sodium/crypto_auth_hmacsha512256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth.h",
+                "sodium/crypto_auth_hmacsha512256.h"
+            ],
+            "symbols": [
+                "crypto_auth_hmacsha512256",
+                "crypto_auth_hmacsha512256_bytes",
+                "crypto_auth_hmacsha512256_final",
+                "crypto_auth_hmacsha512256_init",
+                "crypto_auth_hmacsha512256_keybytes",
+                "crypto_auth_hmacsha512256_keygen",
+                "crypto_auth_hmacsha512256_state",
+                "crypto_auth_hmacsha512256_statebytes",
+                "crypto_auth_hmacsha512256_update",
+                "crypto_auth_hmacsha512256_verify"
+            ],
+            "types": {
+                "crypto_auth_hmacsha512256_state": [
+                    {
+                        "module": "sodium/crypto_auth_hmacsha512.h",
+                        "name": "crypto_auth_hmacsha512_state"
+                    }
+                ]
+            },
+            "fields": {
+                "crypto_auth_hmacsha512256_state::ictx": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                },
+                "crypto_auth_hmacsha512256_state::octx": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                }
+            }
+        },
+        "sodium/crypto_box.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_box.h"
+            ],
+            "symbols": [
+                "crypto_box",
+                "crypto_box_afternm",
+                "crypto_box_beforenm",
+                "crypto_box_beforenmbytes",
+                "crypto_box_boxzerobytes",
+                "crypto_box_detached",
+                "crypto_box_detached_afternm",
+                "crypto_box_easy",
+                "crypto_box_easy_afternm",
+                "crypto_box_keypair",
+                "crypto_box_macbytes",
+                "crypto_box_messagebytes_max",
+                "crypto_box_noncebytes",
+                "crypto_box_open",
+                "crypto_box_open_afternm",
+                "crypto_box_open_detached",
+                "crypto_box_open_detached_afternm",
+                "crypto_box_open_easy",
+                "crypto_box_open_easy_afternm",
+                "crypto_box_primitive",
+                "crypto_box_publickeybytes",
+                "crypto_box_seal",
+                "crypto_box_seal_open",
+                "crypto_box_sealbytes",
+                "crypto_box_secretkeybytes",
+                "crypto_box_seed_keypair",
+                "crypto_box_seedbytes",
+                "crypto_box_zerobytes"
+            ]
+        },
+        "sodium/crypto_box_curve25519xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_box_curve25519xchacha20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_box_curve25519xchacha20poly1305_beforenm",
+                "crypto_box_curve25519xchacha20poly1305_beforenmbytes",
+                "crypto_box_curve25519xchacha20poly1305_detached",
+                "crypto_box_curve25519xchacha20poly1305_detached_afternm",
+                "crypto_box_curve25519xchacha20poly1305_easy",
+                "crypto_box_curve25519xchacha20poly1305_easy_afternm",
+                "crypto_box_curve25519xchacha20poly1305_keypair",
+                "crypto_box_curve25519xchacha20poly1305_macbytes",
+                "crypto_box_curve25519xchacha20poly1305_messagebytes_max",
+                "crypto_box_curve25519xchacha20poly1305_noncebytes",
+                "crypto_box_curve25519xchacha20poly1305_open_detached",
+                "crypto_box_curve25519xchacha20poly1305_open_detached_afternm",
+                "crypto_box_curve25519xchacha20poly1305_open_easy",
+                "crypto_box_curve25519xchacha20poly1305_open_easy_afternm",
+                "crypto_box_curve25519xchacha20poly1305_publickeybytes",
+                "crypto_box_curve25519xchacha20poly1305_seal",
+                "crypto_box_curve25519xchacha20poly1305_seal_open",
+                "crypto_box_curve25519xchacha20poly1305_sealbytes",
+                "crypto_box_curve25519xchacha20poly1305_secretkeybytes",
+                "crypto_box_curve25519xchacha20poly1305_seed_keypair",
+                "crypto_box_curve25519xchacha20poly1305_seedbytes"
+            ]
+        },
+        "sodium/crypto_box_curve25519xsalsa20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_box.h",
+                "sodium/crypto_box_curve25519xsalsa20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_box_curve25519xsalsa20poly1305",
+                "crypto_box_curve25519xsalsa20poly1305_afternm",
+                "crypto_box_curve25519xsalsa20poly1305_beforenm",
+                "crypto_box_curve25519xsalsa20poly1305_beforenmbytes",
+                "crypto_box_curve25519xsalsa20poly1305_boxzerobytes",
+                "crypto_box_curve25519xsalsa20poly1305_keypair",
+                "crypto_box_curve25519xsalsa20poly1305_macbytes",
+                "crypto_box_curve25519xsalsa20poly1305_messagebytes_max",
+                "crypto_box_curve25519xsalsa20poly1305_noncebytes",
+                "crypto_box_curve25519xsalsa20poly1305_open",
+                "crypto_box_curve25519xsalsa20poly1305_open_afternm",
+                "crypto_box_curve25519xsalsa20poly1305_publickeybytes",
+                "crypto_box_curve25519xsalsa20poly1305_secretkeybytes",
+                "crypto_box_curve25519xsalsa20poly1305_seed_keypair",
+                "crypto_box_curve25519xsalsa20poly1305_seedbytes",
+                "crypto_box_curve25519xsalsa20poly1305_zerobytes"
+            ]
+        },
+        "sodium/crypto_core_ed25519.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_ed25519.h"
+            ],
+            "symbols": [
+                "crypto_core_ed25519_add",
+                "crypto_core_ed25519_bytes",
+                "crypto_core_ed25519_from_hash",
+                "crypto_core_ed25519_from_uniform",
+                "crypto_core_ed25519_hashbytes",
+                "crypto_core_ed25519_is_valid_point",
+                "crypto_core_ed25519_nonreducedscalarbytes",
+                "crypto_core_ed25519_random",
+                "crypto_core_ed25519_scalar_add",
+                "crypto_core_ed25519_scalar_complement",
+                "crypto_core_ed25519_scalar_invert",
+                "crypto_core_ed25519_scalar_mul",
+                "crypto_core_ed25519_scalar_negate",
+                "crypto_core_ed25519_scalar_random",
+                "crypto_core_ed25519_scalar_reduce",
+                "crypto_core_ed25519_scalar_sub",
+                "crypto_core_ed25519_scalarbytes",
+                "crypto_core_ed25519_sub",
+                "crypto_core_ed25519_uniformbytes"
+            ]
+        },
+        "sodium/crypto_core_hchacha20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_hchacha20.h"
+            ],
+            "symbols": [
+                "crypto_core_hchacha20",
+                "crypto_core_hchacha20_constbytes",
+                "crypto_core_hchacha20_inputbytes",
+                "crypto_core_hchacha20_keybytes",
+                "crypto_core_hchacha20_outputbytes"
+            ]
+        },
+        "sodium/crypto_core_hsalsa20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_hsalsa20.h"
+            ],
+            "symbols": [
+                "crypto_core_hsalsa20",
+                "crypto_core_hsalsa20_constbytes",
+                "crypto_core_hsalsa20_inputbytes",
+                "crypto_core_hsalsa20_keybytes",
+                "crypto_core_hsalsa20_outputbytes"
+            ]
+        },
+        "sodium/crypto_core_keccak1600.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_keccak1600.h"
+            ],
+            "symbols": [
+                "crypto_core_keccak1600_extract_bytes",
+                "crypto_core_keccak1600_init",
+                "crypto_core_keccak1600_permute_12",
+                "crypto_core_keccak1600_permute_24",
+                "crypto_core_keccak1600_state",
+                "crypto_core_keccak1600_statebytes",
+                "crypto_core_keccak1600_xor_bytes"
+            ],
+            "types": {
+                "crypto_core_keccak1600_state": []
+            }
+        },
+        "sodium/crypto_core_ristretto255.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_ristretto255.h"
+            ],
+            "symbols": [
+                "crypto_core_ristretto255_add",
+                "crypto_core_ristretto255_bytes",
+                "crypto_core_ristretto255_from_hash",
+                "crypto_core_ristretto255_hashbytes",
+                "crypto_core_ristretto255_is_valid_point",
+                "crypto_core_ristretto255_nonreducedscalarbytes",
+                "crypto_core_ristretto255_random",
+                "crypto_core_ristretto255_scalar_add",
+                "crypto_core_ristretto255_scalar_complement",
+                "crypto_core_ristretto255_scalar_invert",
+                "crypto_core_ristretto255_scalar_mul",
+                "crypto_core_ristretto255_scalar_negate",
+                "crypto_core_ristretto255_scalar_random",
+                "crypto_core_ristretto255_scalar_reduce",
+                "crypto_core_ristretto255_scalar_sub",
+                "crypto_core_ristretto255_scalarbytes",
+                "crypto_core_ristretto255_sub"
+            ]
+        },
+        "sodium/crypto_core_salsa20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_salsa20.h"
+            ],
+            "symbols": [
+                "crypto_core_salsa20",
+                "crypto_core_salsa20_constbytes",
+                "crypto_core_salsa20_inputbytes",
+                "crypto_core_salsa20_keybytes",
+                "crypto_core_salsa20_outputbytes"
+            ]
+        },
+        "sodium/crypto_core_salsa2012.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_salsa2012.h"
+            ],
+            "symbols": [
+                "crypto_core_salsa2012",
+                "crypto_core_salsa2012_constbytes",
+                "crypto_core_salsa2012_inputbytes",
+                "crypto_core_salsa2012_keybytes",
+                "crypto_core_salsa2012_outputbytes"
+            ]
+        },
+        "sodium/crypto_core_salsa208.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_core_salsa208.h"
+            ],
+            "symbols": [
+                "crypto_core_salsa208",
+                "crypto_core_salsa208_constbytes",
+                "crypto_core_salsa208_inputbytes",
+                "crypto_core_salsa208_keybytes",
+                "crypto_core_salsa208_outputbytes"
+            ]
+        },
+        "sodium/crypto_generichash.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_generichash.h"
+            ],
+            "symbols": [
+                "crypto_generichash",
+                "crypto_generichash_bytes",
+                "crypto_generichash_bytes_max",
+                "crypto_generichash_bytes_min",
+                "crypto_generichash_final",
+                "crypto_generichash_init",
+                "crypto_generichash_keybytes",
+                "crypto_generichash_keybytes_max",
+                "crypto_generichash_keybytes_min",
+                "crypto_generichash_keygen",
+                "crypto_generichash_primitive",
+                "crypto_generichash_state",
+                "crypto_generichash_statebytes",
+                "crypto_generichash_update"
+            ],
+            "types": {
+                "crypto_generichash_state": [
+                    {
+                        "module": "sodium/crypto_generichash_blake2b.h",
+                        "name": "crypto_generichash_blake2b_state"
+                    }
+                ]
+            }
+        },
+        "sodium/crypto_generichash_blake2b.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_generichash.h",
+                "sodium/crypto_generichash_blake2b.h"
+            ],
+            "symbols": [
+                "crypto_generichash_blake2b",
+                "crypto_generichash_blake2b_bytes",
+                "crypto_generichash_blake2b_bytes_max",
+                "crypto_generichash_blake2b_bytes_min",
+                "crypto_generichash_blake2b_final",
+                "crypto_generichash_blake2b_init",
+                "crypto_generichash_blake2b_init_salt_personal",
+                "crypto_generichash_blake2b_keybytes",
+                "crypto_generichash_blake2b_keybytes_max",
+                "crypto_generichash_blake2b_keybytes_min",
+                "crypto_generichash_blake2b_keygen",
+                "crypto_generichash_blake2b_personalbytes",
+                "crypto_generichash_blake2b_salt_personal",
+                "crypto_generichash_blake2b_saltbytes",
+                "crypto_generichash_blake2b_state",
+                "crypto_generichash_blake2b_statebytes",
+                "crypto_generichash_blake2b_update"
+            ],
+            "types": {
+                "crypto_generichash_blake2b_state": []
+            }
+        },
+        "sodium/crypto_hash.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_hash.h"
+            ],
+            "symbols": [
+                "crypto_hash",
+                "crypto_hash_bytes",
+                "crypto_hash_primitive"
+            ]
+        },
+        "sodium/crypto_hash_sha256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth_hmacsha256.h",
+                "sodium/crypto_hash_sha256.h",
+                "sodium/crypto_kdf_hkdf_sha256.h"
+            ],
+            "symbols": [
+                "crypto_hash_sha256",
+                "crypto_hash_sha256_bytes",
+                "crypto_hash_sha256_final",
+                "crypto_hash_sha256_init",
+                "crypto_hash_sha256_state",
+                "crypto_hash_sha256_statebytes",
+                "crypto_hash_sha256_update"
+            ],
+            "types": {
+                "crypto_hash_sha256_state": []
+            }
+        },
+        "sodium/crypto_hash_sha3.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_hash_sha3.h"
+            ],
+            "symbols": [
+                "crypto_hash_sha3256",
+                "crypto_hash_sha3256_bytes",
+                "crypto_hash_sha3256_final",
+                "crypto_hash_sha3256_init",
+                "crypto_hash_sha3256_state",
+                "crypto_hash_sha3256_statebytes",
+                "crypto_hash_sha3256_update",
+                "crypto_hash_sha3512",
+                "crypto_hash_sha3512_bytes",
+                "crypto_hash_sha3512_final",
+                "crypto_hash_sha3512_init",
+                "crypto_hash_sha3512_state",
+                "crypto_hash_sha3512_statebytes",
+                "crypto_hash_sha3512_update"
+            ],
+            "types": {
+                "crypto_hash_sha3256_state": [],
+                "crypto_hash_sha3512_state": []
+            }
+        },
+        "sodium/crypto_hash_sha512.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_auth.h",
+                "sodium/crypto_auth_hmacsha512.h",
+                "sodium/crypto_auth_hmacsha512256.h",
+                "sodium/crypto_hash.h",
+                "sodium/crypto_hash_sha512.h",
+                "sodium/crypto_kdf_hkdf_sha512.h",
+                "sodium/crypto_sign.h",
+                "sodium/crypto_sign_ed25519.h"
+            ],
+            "symbols": [
+                "crypto_hash_sha512",
+                "crypto_hash_sha512_bytes",
+                "crypto_hash_sha512_final",
+                "crypto_hash_sha512_init",
+                "crypto_hash_sha512_state",
+                "crypto_hash_sha512_statebytes",
+                "crypto_hash_sha512_update"
+            ],
+            "types": {
+                "crypto_hash_sha512_state": []
+            }
+        },
+        "sodium/crypto_ipcrypt.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_ipcrypt.h"
+            ],
+            "symbols": [
+                "crypto_ipcrypt_bytes",
+                "crypto_ipcrypt_decrypt",
+                "crypto_ipcrypt_encrypt",
+                "crypto_ipcrypt_keybytes",
+                "crypto_ipcrypt_keygen",
+                "crypto_ipcrypt_nd_decrypt",
+                "crypto_ipcrypt_nd_encrypt",
+                "crypto_ipcrypt_nd_inputbytes",
+                "crypto_ipcrypt_nd_keybytes",
+                "crypto_ipcrypt_nd_keygen",
+                "crypto_ipcrypt_nd_outputbytes",
+                "crypto_ipcrypt_nd_tweakbytes",
+                "crypto_ipcrypt_ndx_decrypt",
+                "crypto_ipcrypt_ndx_encrypt",
+                "crypto_ipcrypt_ndx_inputbytes",
+                "crypto_ipcrypt_ndx_keybytes",
+                "crypto_ipcrypt_ndx_keygen",
+                "crypto_ipcrypt_ndx_outputbytes",
+                "crypto_ipcrypt_ndx_tweakbytes",
+                "crypto_ipcrypt_pfx_bytes",
+                "crypto_ipcrypt_pfx_decrypt",
+                "crypto_ipcrypt_pfx_encrypt",
+                "crypto_ipcrypt_pfx_keybytes",
+                "crypto_ipcrypt_pfx_keygen"
+            ]
+        },
+        "sodium/crypto_kdf.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kdf.h",
+                "sodium/crypto_kdf_hkdf_sha256.h",
+                "sodium/crypto_kdf_hkdf_sha512.h"
+            ],
+            "symbols": [
+                "crypto_kdf_bytes_max",
+                "crypto_kdf_bytes_min",
+                "crypto_kdf_contextbytes",
+                "crypto_kdf_derive_from_key",
+                "crypto_kdf_keybytes",
+                "crypto_kdf_keygen",
+                "crypto_kdf_primitive"
+            ]
+        },
+        "sodium/crypto_kdf_blake2b.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kdf.h",
+                "sodium/crypto_kdf_blake2b.h",
+                "sodium/crypto_kdf_hkdf_sha256.h",
+                "sodium/crypto_kdf_hkdf_sha512.h"
+            ],
+            "symbols": [
+                "crypto_kdf_blake2b_bytes_max",
+                "crypto_kdf_blake2b_bytes_min",
+                "crypto_kdf_blake2b_contextbytes",
+                "crypto_kdf_blake2b_derive_from_key",
+                "crypto_kdf_blake2b_keybytes"
+            ]
+        },
+        "sodium/crypto_kdf_hkdf_sha256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kdf_hkdf_sha256.h"
+            ],
+            "symbols": [
+                "crypto_kdf_hkdf_sha256_bytes_max",
+                "crypto_kdf_hkdf_sha256_bytes_min",
+                "crypto_kdf_hkdf_sha256_expand",
+                "crypto_kdf_hkdf_sha256_extract",
+                "crypto_kdf_hkdf_sha256_extract_final",
+                "crypto_kdf_hkdf_sha256_extract_init",
+                "crypto_kdf_hkdf_sha256_extract_update",
+                "crypto_kdf_hkdf_sha256_keybytes",
+                "crypto_kdf_hkdf_sha256_keygen",
+                "crypto_kdf_hkdf_sha256_state",
+                "crypto_kdf_hkdf_sha256_statebytes"
+            ],
+            "types": {
+                "crypto_kdf_hkdf_sha256_state": []
+            },
+            "fields": {
+                "crypto_kdf_hkdf_sha256_state::st": {
+                    "module": "sodium/crypto_auth_hmacsha256.h",
+                    "name": "crypto_auth_hmacsha256_state"
+                }
+            }
+        },
+        "sodium/crypto_kdf_hkdf_sha512.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kdf_hkdf_sha512.h"
+            ],
+            "symbols": [
+                "crypto_kdf_hkdf_sha512_bytes_max",
+                "crypto_kdf_hkdf_sha512_bytes_min",
+                "crypto_kdf_hkdf_sha512_expand",
+                "crypto_kdf_hkdf_sha512_extract",
+                "crypto_kdf_hkdf_sha512_extract_final",
+                "crypto_kdf_hkdf_sha512_extract_init",
+                "crypto_kdf_hkdf_sha512_extract_update",
+                "crypto_kdf_hkdf_sha512_keybytes",
+                "crypto_kdf_hkdf_sha512_keygen",
+                "crypto_kdf_hkdf_sha512_state",
+                "crypto_kdf_hkdf_sha512_statebytes"
+            ],
+            "types": {
+                "crypto_kdf_hkdf_sha512_state": []
+            },
+            "fields": {
+                "crypto_kdf_hkdf_sha512_state::st": {
+                    "module": "sodium/crypto_auth_hmacsha512.h",
+                    "name": "crypto_auth_hmacsha512_state"
+                }
+            }
+        },
+        "sodium/crypto_kem.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kem.h"
+            ],
+            "symbols": [
+                "crypto_kem_ciphertextbytes",
+                "crypto_kem_dec",
+                "crypto_kem_enc",
+                "crypto_kem_keypair",
+                "crypto_kem_primitive",
+                "crypto_kem_publickeybytes",
+                "crypto_kem_secretkeybytes",
+                "crypto_kem_seed_keypair",
+                "crypto_kem_seedbytes",
+                "crypto_kem_sharedsecretbytes"
+            ]
+        },
+        "sodium/crypto_kem_mlkem768.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kem_mlkem768.h"
+            ],
+            "symbols": [
+                "crypto_kem_mlkem768_ciphertextbytes",
+                "crypto_kem_mlkem768_dec",
+                "crypto_kem_mlkem768_enc",
+                "crypto_kem_mlkem768_enc_deterministic",
+                "crypto_kem_mlkem768_keypair",
+                "crypto_kem_mlkem768_publickeybytes",
+                "crypto_kem_mlkem768_secretkeybytes",
+                "crypto_kem_mlkem768_seed_keypair",
+                "crypto_kem_mlkem768_seedbytes",
+                "crypto_kem_mlkem768_sharedsecretbytes"
+            ]
+        },
+        "sodium/crypto_kem_xwing.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kem.h",
+                "sodium/crypto_kem_xwing.h"
+            ],
+            "symbols": [
+                "crypto_kem_xwing_ciphertextbytes",
+                "crypto_kem_xwing_dec",
+                "crypto_kem_xwing_enc",
+                "crypto_kem_xwing_enc_deterministic",
+                "crypto_kem_xwing_keypair",
+                "crypto_kem_xwing_publickeybytes",
+                "crypto_kem_xwing_secretkeybytes",
+                "crypto_kem_xwing_seed_keypair",
+                "crypto_kem_xwing_seedbytes",
+                "crypto_kem_xwing_sharedsecretbytes"
+            ]
+        },
+        "sodium/crypto_kx.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_kx.h"
+            ],
+            "symbols": [
+                "crypto_kx_client_session_keys",
+                "crypto_kx_keypair",
+                "crypto_kx_primitive",
+                "crypto_kx_publickeybytes",
+                "crypto_kx_secretkeybytes",
+                "crypto_kx_seed_keypair",
+                "crypto_kx_seedbytes",
+                "crypto_kx_server_session_keys",
+                "crypto_kx_sessionkeybytes"
+            ]
+        },
+        "sodium/crypto_onetimeauth.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_onetimeauth.h"
+            ],
+            "symbols": [
+                "crypto_onetimeauth",
+                "crypto_onetimeauth_bytes",
+                "crypto_onetimeauth_final",
+                "crypto_onetimeauth_init",
+                "crypto_onetimeauth_keybytes",
+                "crypto_onetimeauth_keygen",
+                "crypto_onetimeauth_primitive",
+                "crypto_onetimeauth_state",
+                "crypto_onetimeauth_statebytes",
+                "crypto_onetimeauth_update",
+                "crypto_onetimeauth_verify"
+            ],
+            "types": {
+                "crypto_onetimeauth_state": [
+                    {
+                        "module": "sodium/crypto_onetimeauth_poly1305.h",
+                        "name": "crypto_onetimeauth_poly1305_state"
+                    }
+                ]
+            }
+        },
+        "sodium/crypto_onetimeauth_poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_onetimeauth.h",
+                "sodium/crypto_onetimeauth_poly1305.h"
+            ],
+            "symbols": [
+                "crypto_onetimeauth_poly1305",
+                "crypto_onetimeauth_poly1305_bytes",
+                "crypto_onetimeauth_poly1305_final",
+                "crypto_onetimeauth_poly1305_init",
+                "crypto_onetimeauth_poly1305_keybytes",
+                "crypto_onetimeauth_poly1305_keygen",
+                "crypto_onetimeauth_poly1305_state",
+                "crypto_onetimeauth_poly1305_statebytes",
+                "crypto_onetimeauth_poly1305_update",
+                "crypto_onetimeauth_poly1305_verify"
+            ],
+            "types": {
+                "crypto_onetimeauth_poly1305_state": []
+            }
+        },
+        "sodium/crypto_pwhash.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_pwhash.h"
+            ],
+            "symbols": [
+                "crypto_pwhash",
+                "crypto_pwhash_ALG_ARGON2I13",
+                "crypto_pwhash_ALG_ARGON2ID13",
+                "crypto_pwhash_ALG_DEFAULT",
+                "crypto_pwhash_alg_argon2i13",
+                "crypto_pwhash_alg_argon2id13",
+                "crypto_pwhash_alg_default",
+                "crypto_pwhash_bytes_max",
+                "crypto_pwhash_bytes_min",
+                "crypto_pwhash_memlimit_interactive",
+                "crypto_pwhash_memlimit_max",
+                "crypto_pwhash_memlimit_min",
+                "crypto_pwhash_memlimit_moderate",
+                "crypto_pwhash_memlimit_sensitive",
+                "crypto_pwhash_opslimit_interactive",
+                "crypto_pwhash_opslimit_max",
+                "crypto_pwhash_opslimit_min",
+                "crypto_pwhash_opslimit_moderate",
+                "crypto_pwhash_opslimit_sensitive",
+                "crypto_pwhash_passwd_max",
+                "crypto_pwhash_passwd_min",
+                "crypto_pwhash_primitive",
+                "crypto_pwhash_saltbytes",
+                "crypto_pwhash_str",
+                "crypto_pwhash_str_alg",
+                "crypto_pwhash_str_needs_rehash",
+                "crypto_pwhash_str_verify",
+                "crypto_pwhash_strbytes",
+                "crypto_pwhash_strprefix"
+            ],
+            "values": {
+                "crypto_pwhash_ALG_ARGON2I13": 1,
+                "crypto_pwhash_ALG_ARGON2ID13": 2,
+                "crypto_pwhash_ALG_DEFAULT": 2
+            }
+        },
+        "sodium/crypto_pwhash_argon2i.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_pwhash.h",
+                "sodium/crypto_pwhash_argon2i.h"
+            ],
+            "symbols": [
+                "crypto_pwhash_argon2i",
+                "crypto_pwhash_argon2i_ALG_ARGON2I13",
+                "crypto_pwhash_argon2i_alg_argon2i13",
+                "crypto_pwhash_argon2i_bytes_max",
+                "crypto_pwhash_argon2i_bytes_min",
+                "crypto_pwhash_argon2i_memlimit_interactive",
+                "crypto_pwhash_argon2i_memlimit_max",
+                "crypto_pwhash_argon2i_memlimit_min",
+                "crypto_pwhash_argon2i_memlimit_moderate",
+                "crypto_pwhash_argon2i_memlimit_sensitive",
+                "crypto_pwhash_argon2i_opslimit_interactive",
+                "crypto_pwhash_argon2i_opslimit_max",
+                "crypto_pwhash_argon2i_opslimit_min",
+                "crypto_pwhash_argon2i_opslimit_moderate",
+                "crypto_pwhash_argon2i_opslimit_sensitive",
+                "crypto_pwhash_argon2i_passwd_max",
+                "crypto_pwhash_argon2i_passwd_min",
+                "crypto_pwhash_argon2i_saltbytes",
+                "crypto_pwhash_argon2i_str",
+                "crypto_pwhash_argon2i_str_needs_rehash",
+                "crypto_pwhash_argon2i_str_verify",
+                "crypto_pwhash_argon2i_strbytes",
+                "crypto_pwhash_argon2i_strprefix"
+            ],
+            "values": {
+                "crypto_pwhash_argon2i_ALG_ARGON2I13": 1
+            }
+        },
+        "sodium/crypto_pwhash_argon2id.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_pwhash.h",
+                "sodium/crypto_pwhash_argon2id.h"
+            ],
+            "symbols": [
+                "crypto_pwhash_argon2id",
+                "crypto_pwhash_argon2id_ALG_ARGON2ID13",
+                "crypto_pwhash_argon2id_alg_argon2id13",
+                "crypto_pwhash_argon2id_bytes_max",
+                "crypto_pwhash_argon2id_bytes_min",
+                "crypto_pwhash_argon2id_memlimit_interactive",
+                "crypto_pwhash_argon2id_memlimit_max",
+                "crypto_pwhash_argon2id_memlimit_min",
+                "crypto_pwhash_argon2id_memlimit_moderate",
+                "crypto_pwhash_argon2id_memlimit_sensitive",
+                "crypto_pwhash_argon2id_opslimit_interactive",
+                "crypto_pwhash_argon2id_opslimit_max",
+                "crypto_pwhash_argon2id_opslimit_min",
+                "crypto_pwhash_argon2id_opslimit_moderate",
+                "crypto_pwhash_argon2id_opslimit_sensitive",
+                "crypto_pwhash_argon2id_passwd_max",
+                "crypto_pwhash_argon2id_passwd_min",
+                "crypto_pwhash_argon2id_saltbytes",
+                "crypto_pwhash_argon2id_str",
+                "crypto_pwhash_argon2id_str_needs_rehash",
+                "crypto_pwhash_argon2id_str_verify",
+                "crypto_pwhash_argon2id_strbytes",
+                "crypto_pwhash_argon2id_strprefix"
+            ],
+            "values": {
+                "crypto_pwhash_argon2id_ALG_ARGON2ID13": 2
+            }
+        },
+        "sodium/crypto_pwhash_scryptsalsa208sha256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_pwhash_scryptsalsa208sha256.h"
+            ],
+            "symbols": [
+                "crypto_pwhash_scryptsalsa208sha256",
+                "crypto_pwhash_scryptsalsa208sha256_bytes_max",
+                "crypto_pwhash_scryptsalsa208sha256_bytes_min",
+                "crypto_pwhash_scryptsalsa208sha256_ll",
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_interactive",
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_max",
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_min",
+                "crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive",
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_interactive",
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_max",
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_min",
+                "crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive",
+                "crypto_pwhash_scryptsalsa208sha256_passwd_max",
+                "crypto_pwhash_scryptsalsa208sha256_passwd_min",
+                "crypto_pwhash_scryptsalsa208sha256_saltbytes",
+                "crypto_pwhash_scryptsalsa208sha256_str",
+                "crypto_pwhash_scryptsalsa208sha256_str_needs_rehash",
+                "crypto_pwhash_scryptsalsa208sha256_str_verify",
+                "crypto_pwhash_scryptsalsa208sha256_strbytes",
+                "crypto_pwhash_scryptsalsa208sha256_strprefix"
+            ]
+        },
+        "sodium/crypto_scalarmult.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_scalarmult.h"
+            ],
+            "symbols": [
+                "crypto_scalarmult",
+                "crypto_scalarmult_base",
+                "crypto_scalarmult_bytes",
+                "crypto_scalarmult_primitive",
+                "crypto_scalarmult_scalarbytes"
+            ]
+        },
+        "sodium/crypto_scalarmult_curve25519.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_scalarmult.h",
+                "sodium/crypto_scalarmult_curve25519.h"
+            ],
+            "symbols": [
+                "crypto_scalarmult_curve25519",
+                "crypto_scalarmult_curve25519_base",
+                "crypto_scalarmult_curve25519_bytes",
+                "crypto_scalarmult_curve25519_scalarbytes"
+            ]
+        },
+        "sodium/crypto_scalarmult_ed25519.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_scalarmult_ed25519.h"
+            ],
+            "symbols": [
+                "crypto_scalarmult_ed25519",
+                "crypto_scalarmult_ed25519_base",
+                "crypto_scalarmult_ed25519_base_noclamp",
+                "crypto_scalarmult_ed25519_bytes",
+                "crypto_scalarmult_ed25519_noclamp",
+                "crypto_scalarmult_ed25519_scalarbytes"
+            ]
+        },
+        "sodium/crypto_scalarmult_ristretto255.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_scalarmult_ristretto255.h"
+            ],
+            "symbols": [
+                "crypto_scalarmult_ristretto255",
+                "crypto_scalarmult_ristretto255_base",
+                "crypto_scalarmult_ristretto255_bytes",
+                "crypto_scalarmult_ristretto255_scalarbytes"
+            ]
+        },
+        "sodium/crypto_secretbox.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_secretbox.h"
+            ],
+            "symbols": [
+                "crypto_secretbox",
+                "crypto_secretbox_boxzerobytes",
+                "crypto_secretbox_detached",
+                "crypto_secretbox_easy",
+                "crypto_secretbox_keybytes",
+                "crypto_secretbox_keygen",
+                "crypto_secretbox_macbytes",
+                "crypto_secretbox_messagebytes_max",
+                "crypto_secretbox_noncebytes",
+                "crypto_secretbox_open",
+                "crypto_secretbox_open_detached",
+                "crypto_secretbox_open_easy",
+                "crypto_secretbox_primitive",
+                "crypto_secretbox_zerobytes"
+            ]
+        },
+        "sodium/crypto_secretbox_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_secretbox_xchacha20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_secretbox_xchacha20poly1305_detached",
+                "crypto_secretbox_xchacha20poly1305_easy",
+                "crypto_secretbox_xchacha20poly1305_keybytes",
+                "crypto_secretbox_xchacha20poly1305_macbytes",
+                "crypto_secretbox_xchacha20poly1305_messagebytes_max",
+                "crypto_secretbox_xchacha20poly1305_noncebytes",
+                "crypto_secretbox_xchacha20poly1305_open_detached",
+                "crypto_secretbox_xchacha20poly1305_open_easy"
+            ]
+        },
+        "sodium/crypto_secretbox_xsalsa20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_secretbox.h",
+                "sodium/crypto_secretbox_xsalsa20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_secretbox_xsalsa20poly1305",
+                "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
+                "crypto_secretbox_xsalsa20poly1305_keybytes",
+                "crypto_secretbox_xsalsa20poly1305_keygen",
+                "crypto_secretbox_xsalsa20poly1305_macbytes",
+                "crypto_secretbox_xsalsa20poly1305_messagebytes_max",
+                "crypto_secretbox_xsalsa20poly1305_noncebytes",
+                "crypto_secretbox_xsalsa20poly1305_open",
+                "crypto_secretbox_xsalsa20poly1305_zerobytes"
+            ]
+        },
+        "sodium/crypto_secretstream_xchacha20poly1305.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_secretstream_xchacha20poly1305.h"
+            ],
+            "symbols": [
+                "crypto_secretstream_xchacha20poly1305_abytes",
+                "crypto_secretstream_xchacha20poly1305_headerbytes",
+                "crypto_secretstream_xchacha20poly1305_init_pull",
+                "crypto_secretstream_xchacha20poly1305_init_push",
+                "crypto_secretstream_xchacha20poly1305_keybytes",
+                "crypto_secretstream_xchacha20poly1305_keygen",
+                "crypto_secretstream_xchacha20poly1305_messagebytes_max",
+                "crypto_secretstream_xchacha20poly1305_pull",
+                "crypto_secretstream_xchacha20poly1305_push",
+                "crypto_secretstream_xchacha20poly1305_rekey",
+                "crypto_secretstream_xchacha20poly1305_state",
+                "crypto_secretstream_xchacha20poly1305_statebytes",
+                "crypto_secretstream_xchacha20poly1305_tag_final",
+                "crypto_secretstream_xchacha20poly1305_tag_message",
+                "crypto_secretstream_xchacha20poly1305_tag_push",
+                "crypto_secretstream_xchacha20poly1305_tag_rekey"
+            ],
+            "types": {
+                "crypto_secretstream_xchacha20poly1305_state": []
+            }
+        },
+        "sodium/crypto_shorthash.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_shorthash.h"
+            ],
+            "symbols": [
+                "crypto_shorthash",
+                "crypto_shorthash_bytes",
+                "crypto_shorthash_keybytes",
+                "crypto_shorthash_keygen",
+                "crypto_shorthash_primitive"
+            ]
+        },
+        "sodium/crypto_shorthash_siphash24.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_shorthash.h",
+                "sodium/crypto_shorthash_siphash24.h"
+            ],
+            "symbols": [
+                "crypto_shorthash_siphash24",
+                "crypto_shorthash_siphash24_bytes",
+                "crypto_shorthash_siphash24_keybytes",
+                "crypto_shorthash_siphashx24",
+                "crypto_shorthash_siphashx24_bytes",
+                "crypto_shorthash_siphashx24_keybytes"
+            ]
+        },
+        "sodium/crypto_sign.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_sign.h"
+            ],
+            "symbols": [
+                "crypto_sign",
+                "crypto_sign_bytes",
+                "crypto_sign_detached",
+                "crypto_sign_final_create",
+                "crypto_sign_final_verify",
+                "crypto_sign_init",
+                "crypto_sign_keypair",
+                "crypto_sign_messagebytes_max",
+                "crypto_sign_open",
+                "crypto_sign_primitive",
+                "crypto_sign_publickeybytes",
+                "crypto_sign_secretkeybytes",
+                "crypto_sign_seed_keypair",
+                "crypto_sign_seedbytes",
+                "crypto_sign_state",
+                "crypto_sign_statebytes",
+                "crypto_sign_update",
+                "crypto_sign_verify_detached"
+            ],
+            "types": {
+                "crypto_sign_state": [
+                    {
+                        "module": "sodium/crypto_sign_ed25519.h",
+                        "name": "crypto_sign_ed25519ph_state"
+                    }
+                ]
+            },
+            "fields": {
+                "crypto_sign_state::hs": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                }
+            }
+        },
+        "sodium/crypto_sign_ed25519.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_sign.h",
+                "sodium/crypto_sign_ed25519.h"
+            ],
+            "symbols": [
+                "crypto_sign_ed25519",
+                "crypto_sign_ed25519_bytes",
+                "crypto_sign_ed25519_detached",
+                "crypto_sign_ed25519_keypair",
+                "crypto_sign_ed25519_messagebytes_max",
+                "crypto_sign_ed25519_open",
+                "crypto_sign_ed25519_pk_to_curve25519",
+                "crypto_sign_ed25519_publickeybytes",
+                "crypto_sign_ed25519_secretkeybytes",
+                "crypto_sign_ed25519_seed_keypair",
+                "crypto_sign_ed25519_seedbytes",
+                "crypto_sign_ed25519_sk_to_curve25519",
+                "crypto_sign_ed25519_sk_to_pk",
+                "crypto_sign_ed25519_sk_to_seed",
+                "crypto_sign_ed25519_verify_detached",
+                "crypto_sign_ed25519ph_final_create",
+                "crypto_sign_ed25519ph_final_verify",
+                "crypto_sign_ed25519ph_init",
+                "crypto_sign_ed25519ph_state",
+                "crypto_sign_ed25519ph_statebytes",
+                "crypto_sign_ed25519ph_update"
+            ],
+            "types": {
+                "crypto_sign_ed25519ph_state": []
+            },
+            "fields": {
+                "crypto_sign_ed25519ph_state::hs": {
+                    "module": "sodium/crypto_hash_sha512.h",
+                    "name": "crypto_hash_sha512_state"
+                }
+            }
+        },
+        "sodium/crypto_sign_edwards25519sha512batch.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "symbols": [
+                "crypto_sign_edwards25519sha512batch",
+                "crypto_sign_edwards25519sha512batch_keypair",
+                "crypto_sign_edwards25519sha512batch_open"
+            ]
+        },
+        "sodium/crypto_stream.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_stream.h"
+            ],
+            "symbols": [
+                "crypto_stream",
+                "crypto_stream_keybytes",
+                "crypto_stream_keygen",
+                "crypto_stream_messagebytes_max",
+                "crypto_stream_noncebytes",
+                "crypto_stream_primitive",
+                "crypto_stream_xor"
+            ]
+        },
+        "sodium/crypto_stream_chacha20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_secretstream_xchacha20poly1305.h",
+                "sodium/crypto_stream_chacha20.h"
+            ],
+            "symbols": [
+                "crypto_stream_chacha20",
+                "crypto_stream_chacha20_ietf",
+                "crypto_stream_chacha20_ietf_keybytes",
+                "crypto_stream_chacha20_ietf_keygen",
+                "crypto_stream_chacha20_ietf_messagebytes_max",
+                "crypto_stream_chacha20_ietf_noncebytes",
+                "crypto_stream_chacha20_ietf_xor",
+                "crypto_stream_chacha20_ietf_xor_ic",
+                "crypto_stream_chacha20_keybytes",
+                "crypto_stream_chacha20_keygen",
+                "crypto_stream_chacha20_messagebytes_max",
+                "crypto_stream_chacha20_noncebytes",
+                "crypto_stream_chacha20_xor",
+                "crypto_stream_chacha20_xor_ic"
+            ]
+        },
+        "sodium/crypto_stream_salsa20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_stream_salsa20.h"
+            ],
+            "symbols": [
+                "crypto_stream_salsa20",
+                "crypto_stream_salsa20_keybytes",
+                "crypto_stream_salsa20_keygen",
+                "crypto_stream_salsa20_messagebytes_max",
+                "crypto_stream_salsa20_noncebytes",
+                "crypto_stream_salsa20_xor",
+                "crypto_stream_salsa20_xor_ic"
+            ]
+        },
+        "sodium/crypto_stream_salsa2012.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_stream_salsa2012.h"
+            ],
+            "symbols": [
+                "crypto_stream_salsa2012",
+                "crypto_stream_salsa2012_keybytes",
+                "crypto_stream_salsa2012_keygen",
+                "crypto_stream_salsa2012_messagebytes_max",
+                "crypto_stream_salsa2012_noncebytes",
+                "crypto_stream_salsa2012_xor"
+            ]
+        },
+        "sodium/crypto_stream_salsa208.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_stream_salsa208.h"
+            ],
+            "symbols": [
+                "crypto_stream_salsa208",
+                "crypto_stream_salsa208_keybytes",
+                "crypto_stream_salsa208_keygen",
+                "crypto_stream_salsa208_messagebytes_max",
+                "crypto_stream_salsa208_noncebytes",
+                "crypto_stream_salsa208_xor"
+            ]
+        },
+        "sodium/crypto_stream_xchacha20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_box_curve25519xchacha20poly1305.h",
+                "sodium/crypto_secretbox_xchacha20poly1305.h",
+                "sodium/crypto_stream_xchacha20.h"
+            ],
+            "symbols": [
+                "crypto_stream_xchacha20",
+                "crypto_stream_xchacha20_keybytes",
+                "crypto_stream_xchacha20_keygen",
+                "crypto_stream_xchacha20_messagebytes_max",
+                "crypto_stream_xchacha20_noncebytes",
+                "crypto_stream_xchacha20_xor",
+                "crypto_stream_xchacha20_xor_ic"
+            ]
+        },
+        "sodium/crypto_stream_xsalsa20.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_box.h",
+                "sodium/crypto_box_curve25519xsalsa20poly1305.h",
+                "sodium/crypto_secretbox.h",
+                "sodium/crypto_secretbox_xsalsa20poly1305.h",
+                "sodium/crypto_stream.h",
+                "sodium/crypto_stream_xsalsa20.h"
+            ],
+            "symbols": [
+                "crypto_stream_xsalsa20",
+                "crypto_stream_xsalsa20_keybytes",
+                "crypto_stream_xsalsa20_keygen",
+                "crypto_stream_xsalsa20_messagebytes_max",
+                "crypto_stream_xsalsa20_noncebytes",
+                "crypto_stream_xsalsa20_xor",
+                "crypto_stream_xsalsa20_xor_ic"
+            ]
+        },
+        "sodium/crypto_verify_16.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_verify_16.h"
+            ],
+            "symbols": [
+                "crypto_verify_16",
+                "crypto_verify_16_bytes"
+            ]
+        },
+        "sodium/crypto_verify_32.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_verify_32.h"
+            ],
+            "symbols": [
+                "crypto_verify_32",
+                "crypto_verify_32_bytes"
+            ]
+        },
+        "sodium/crypto_verify_64.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_verify_64.h"
+            ],
+            "symbols": [
+                "crypto_verify_64",
+                "crypto_verify_64_bytes"
+            ]
+        },
+        "sodium/crypto_xof_shake128.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_xof_shake128.h"
+            ],
+            "symbols": [
+                "crypto_xof_shake128",
+                "crypto_xof_shake128_blockbytes",
+                "crypto_xof_shake128_domain_standard",
+                "crypto_xof_shake128_init",
+                "crypto_xof_shake128_init_with_domain",
+                "crypto_xof_shake128_squeeze",
+                "crypto_xof_shake128_state",
+                "crypto_xof_shake128_statebytes",
+                "crypto_xof_shake128_update"
+            ],
+            "types": {
+                "crypto_xof_shake128_state": []
+            }
+        },
+        "sodium/crypto_xof_shake256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_xof_shake256.h"
+            ],
+            "symbols": [
+                "crypto_xof_shake256",
+                "crypto_xof_shake256_blockbytes",
+                "crypto_xof_shake256_domain_standard",
+                "crypto_xof_shake256_init",
+                "crypto_xof_shake256_init_with_domain",
+                "crypto_xof_shake256_squeeze",
+                "crypto_xof_shake256_state",
+                "crypto_xof_shake256_statebytes",
+                "crypto_xof_shake256_update"
+            ],
+            "types": {
+                "crypto_xof_shake256_state": []
+            }
+        },
+        "sodium/crypto_xof_turboshake128.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_xof_turboshake128.h"
+            ],
+            "symbols": [
+                "crypto_xof_turboshake128",
+                "crypto_xof_turboshake128_blockbytes",
+                "crypto_xof_turboshake128_domain_standard",
+                "crypto_xof_turboshake128_init",
+                "crypto_xof_turboshake128_init_with_domain",
+                "crypto_xof_turboshake128_squeeze",
+                "crypto_xof_turboshake128_state",
+                "crypto_xof_turboshake128_statebytes",
+                "crypto_xof_turboshake128_update"
+            ],
+            "types": {
+                "crypto_xof_turboshake128_state": []
+            }
+        },
+        "sodium/crypto_xof_turboshake256.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/crypto_xof_turboshake256.h"
+            ],
+            "symbols": [
+                "crypto_xof_turboshake256",
+                "crypto_xof_turboshake256_blockbytes",
+                "crypto_xof_turboshake256_domain_standard",
+                "crypto_xof_turboshake256_init",
+                "crypto_xof_turboshake256_init_with_domain",
+                "crypto_xof_turboshake256_squeeze",
+                "crypto_xof_turboshake256_state",
+                "crypto_xof_turboshake256_statebytes",
+                "crypto_xof_turboshake256_update"
+            ],
+            "types": {
+                "crypto_xof_turboshake256_state": []
+            }
+        },
+        "sodium/export.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/core.h",
+                "sodium/crypto_aead_aegis128l.h",
+                "sodium/crypto_aead_aegis256.h",
+                "sodium/crypto_aead_aes256gcm.h",
+                "sodium/crypto_aead_chacha20poly1305.h",
+                "sodium/crypto_aead_xchacha20poly1305.h",
+                "sodium/crypto_auth.h",
+                "sodium/crypto_auth_hmacsha256.h",
+                "sodium/crypto_auth_hmacsha512.h",
+                "sodium/crypto_auth_hmacsha512256.h",
+                "sodium/crypto_box.h",
+                "sodium/crypto_box_curve25519xchacha20poly1305.h",
+                "sodium/crypto_box_curve25519xsalsa20poly1305.h",
+                "sodium/crypto_core_ed25519.h",
+                "sodium/crypto_core_hchacha20.h",
+                "sodium/crypto_core_hsalsa20.h",
+                "sodium/crypto_core_keccak1600.h",
+                "sodium/crypto_core_ristretto255.h",
+                "sodium/crypto_core_salsa20.h",
+                "sodium/crypto_core_salsa2012.h",
+                "sodium/crypto_core_salsa208.h",
+                "sodium/crypto_generichash.h",
+                "sodium/crypto_generichash_blake2b.h",
+                "sodium/crypto_hash.h",
+                "sodium/crypto_hash_sha256.h",
+                "sodium/crypto_hash_sha3.h",
+                "sodium/crypto_hash_sha512.h",
+                "sodium/crypto_ipcrypt.h",
+                "sodium/crypto_kdf.h",
+                "sodium/crypto_kdf_blake2b.h",
+                "sodium/crypto_kdf_hkdf_sha256.h",
+                "sodium/crypto_kdf_hkdf_sha512.h",
+                "sodium/crypto_kem.h",
+                "sodium/crypto_kem_mlkem768.h",
+                "sodium/crypto_kem_xwing.h",
+                "sodium/crypto_kx.h",
+                "sodium/crypto_onetimeauth.h",
+                "sodium/crypto_onetimeauth_poly1305.h",
+                "sodium/crypto_pwhash.h",
+                "sodium/crypto_pwhash_argon2i.h",
+                "sodium/crypto_pwhash_argon2id.h",
+                "sodium/crypto_pwhash_scryptsalsa208sha256.h",
+                "sodium/crypto_scalarmult.h",
+                "sodium/crypto_scalarmult_curve25519.h",
+                "sodium/crypto_scalarmult_ed25519.h",
+                "sodium/crypto_scalarmult_ristretto255.h",
+                "sodium/crypto_secretbox.h",
+                "sodium/crypto_secretbox_xchacha20poly1305.h",
+                "sodium/crypto_secretbox_xsalsa20poly1305.h",
+                "sodium/crypto_secretstream_xchacha20poly1305.h",
+                "sodium/crypto_shorthash.h",
+                "sodium/crypto_shorthash_siphash24.h",
+                "sodium/crypto_sign.h",
+                "sodium/crypto_sign_ed25519.h",
+                "sodium/crypto_sign_edwards25519sha512batch.h",
+                "sodium/crypto_stream.h",
+                "sodium/crypto_stream_chacha20.h",
+                "sodium/crypto_stream_salsa20.h",
+                "sodium/crypto_stream_salsa2012.h",
+                "sodium/crypto_stream_salsa208.h",
+                "sodium/crypto_stream_xchacha20.h",
+                "sodium/crypto_stream_xsalsa20.h",
+                "sodium/crypto_verify_16.h",
+                "sodium/crypto_verify_32.h",
+                "sodium/crypto_verify_64.h",
+                "sodium/crypto_xof_shake128.h",
+                "sodium/crypto_xof_shake256.h",
+                "sodium/crypto_xof_turboshake128.h",
+                "sodium/crypto_xof_turboshake256.h",
+                "sodium/export.h",
+                "sodium/randombytes.h",
+                "sodium/randombytes_internal_random.h",
+                "sodium/randombytes_sysrandom.h",
+                "sodium/runtime.h",
+                "sodium/utils.h",
+                "sodium/version.h"
+            ],
+            "symbols": [
+                "CRYPTO_ALIGN",
+                "SODIUM_MIN"
+            ]
+        },
+        "sodium/randombytes.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/randombytes.h",
+                "sodium/randombytes_internal_random.h",
+                "sodium/randombytes_sysrandom.h"
+            ],
+            "symbols": [
+                "randombytes",
+                "randombytes_buf",
+                "randombytes_buf_deterministic",
+                "randombytes_close",
+                "randombytes_implementation",
+                "randombytes_implementation_name",
+                "randombytes_random",
+                "randombytes_seedbytes",
+                "randombytes_set_implementation",
+                "randombytes_stir",
+                "randombytes_uniform"
+            ],
+            "types": {
+                "randombytes_implementation": []
+            }
+        },
+        "sodium/randombytes_internal_random.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/randombytes_internal_random.h"
+            ],
+            "symbols": [
+                "randombytes_internal_implementation",
+                "randombytes_salsa20_implementation"
+            ]
+        },
+        "sodium/randombytes_sysrandom.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/randombytes_sysrandom.h"
+            ],
+            "symbols": [
+                "randombytes_sysrandom_implementation"
+            ]
+        },
+        "sodium/runtime.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/runtime.h"
+            ],
+            "symbols": [
+                "_sodium_runtime_get_cpu_features",
+                "sodium_runtime_has_aesni",
+                "sodium_runtime_has_armcrypto",
+                "sodium_runtime_has_avx",
+                "sodium_runtime_has_avx2",
+                "sodium_runtime_has_avx512f",
+                "sodium_runtime_has_neon",
+                "sodium_runtime_has_pclmul",
+                "sodium_runtime_has_rdrand",
+                "sodium_runtime_has_sse2",
+                "sodium_runtime_has_sse3",
+                "sodium_runtime_has_sse41",
+                "sodium_runtime_has_ssse3"
+            ]
+        },
+        "sodium/utils.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/utils.h"
+            ],
+            "symbols": [
+                "SODIUM_C99",
+                "_sodium_alloc_init",
+                "sodium_add",
+                "sodium_allocarray",
+                "sodium_base642bin",
+                "sodium_base64_ENCODED_LEN",
+                "sodium_base64_encoded_len",
+                "sodium_bin2base64",
+                "sodium_bin2hex",
+                "sodium_bin2ip",
+                "sodium_compare",
+                "sodium_free",
+                "sodium_hex2bin",
+                "sodium_increment",
+                "sodium_ip2bin",
+                "sodium_is_zero",
+                "sodium_malloc",
+                "sodium_memcmp",
+                "sodium_memzero",
+                "sodium_mlock",
+                "sodium_mprotect_noaccess",
+                "sodium_mprotect_readonly",
+                "sodium_mprotect_readwrite",
+                "sodium_munlock",
+                "sodium_pad",
+                "sodium_stackzero",
+                "sodium_sub",
+                "sodium_unpad"
+            ]
+        },
+        "sodium/version.h": {
+            "version": "1.0.22",
+            "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+            "paths": [
+                "sodium.h",
+                "sodium/version.h"
+            ],
+            "symbols": [
+                "sodium_library_minimal",
+                "sodium_library_version_major",
+                "sodium_library_version_minor",
+                "sodium_version_string"
+            ]
+        }
+    }
+}

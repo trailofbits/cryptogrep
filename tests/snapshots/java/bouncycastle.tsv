@@ -1361,16 +1361,16 @@ org.bouncycastle.crypto	MultiBlockCipher.init		block cipher	configure		primitive
 org.bouncycastle.crypto	MultiBlockCipher.processBlock		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.processBlocks		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.reset		library				symbol
-org.bouncycastle.crypto	PBEParametersGenerator					primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator		password hash			primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS12PasswordToBytes		library				symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS5PasswordToBytes		library				symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS5PasswordToUTF8Bytes		library				symbol
-org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedMacParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getIterationCount			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getPassword			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getSalt			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.init			configure		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedMacParameters		password hash	derive-key		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedParameters		password hash	derive-key		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getIterationCount		password hash	inspect		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getPassword		password hash	inspect		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getSalt		password hash	inspect		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.init		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	PasswordConverter		library				symbol
 org.bouncycastle.crypto	PasswordConverter.ASCII		library				prefix:PasswordConverter.
 org.bouncycastle.crypto	PasswordConverter.PKCS12		library				prefix:PasswordConverter.
@@ -2779,16 +2779,16 @@ org.bouncycastle.crypto.engines	ARIAEngine.processBlock	ARIA	block cipher			prim
 org.bouncycastle.crypto.engines	ARIAEngine.reset		library				symbol
 org.bouncycastle.crypto.engines	ARIAEngine.reverseKeys	ARIA	block cipher			primitive=block-cipher;key_bits=set-elsewhere	prefix:ARIAEngine.
 org.bouncycastle.crypto.engines	ARIAEngine.xor	ARIA	block cipher			primitive=block-cipher;key_bits=set-elsewhere	prefix:ARIAEngine.
-org.bouncycastle.crypto.engines	ARIAWrapEngine	ARIA-KW	block cipher			primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapEngine.getAlgorithmName	ARIA-KW	block cipher	inspect		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapEngine.init	ARIA-KW	block cipher	configure		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapEngine.unwrap	ARIA-KW	block cipher	unwrap-key		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapEngine.wrap	ARIA-KW	block cipher	wrap-key		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapPadEngine	ARIA-KWP	block cipher			primitive=block-cipher;mode=kwp;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapPadEngine.getAlgorithmName	ARIA-KWP	block cipher	inspect		primitive=block-cipher;mode=kwp;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapPadEngine.init	ARIA-KWP	block cipher	configure		primitive=block-cipher;mode=kwp;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapPadEngine.unwrap	ARIA-KWP	block cipher	unwrap-key		primitive=block-cipher;mode=kwp;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	ARIAWrapPadEngine.wrap	ARIA-KWP	block cipher	wrap-key		primitive=block-cipher;mode=kwp;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapEngine	ARIA-KW	key wrap			primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapEngine.getAlgorithmName	ARIA-KW	key wrap	inspect		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapEngine.init	ARIA-KW	key wrap	configure		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapEngine.unwrap	ARIA-KW	key wrap	unwrap-key		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapEngine.wrap	ARIA-KW	key wrap	wrap-key		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapPadEngine	ARIA-KWP	key wrap			primitive=key-wrap;mode=kwp;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapPadEngine.getAlgorithmName	ARIA-KWP	key wrap	inspect		primitive=key-wrap;mode=kwp;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapPadEngine.init	ARIA-KWP	key wrap	configure		primitive=key-wrap;mode=kwp;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapPadEngine.unwrap	ARIA-KWP	key wrap	unwrap-key		primitive=key-wrap;mode=kwp;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	ARIAWrapPadEngine.wrap	ARIA-KWP	key wrap	wrap-key		primitive=key-wrap;mode=kwp;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	AsconAEAD128	Ascon-AEAD128	AEAD		128	primitive=aead	symbol
 org.bouncycastle.crypto.engines	AsconAEAD128.ascon_aeadinit	Ascon-AEAD128	AEAD		128	primitive=aead	prefix:AsconAEAD128.
 org.bouncycastle.crypto.engines	AsconAEAD128.checkAAD	Ascon-AEAD128	AEAD		128	primitive=aead	prefix:AsconAEAD128.
@@ -2942,10 +2942,10 @@ org.bouncycastle.crypto.engines	CamelliaLightEngine.init	CAMELLIA	block cipher	c
 org.bouncycastle.crypto.engines	CamelliaLightEngine.processBlock	CAMELLIA	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	CamelliaLightEngine.reset		library				symbol
 org.bouncycastle.crypto.engines	CamelliaWrapEngine	CAMELLIA-KW	key wrap			primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	CamelliaWrapEngine.getAlgorithmName	CAMELLIA-KW	block cipher	inspect		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	CamelliaWrapEngine.init	CAMELLIA-KW	block cipher	configure		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	CamelliaWrapEngine.unwrap	CAMELLIA-KW	block cipher	unwrap-key		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	CamelliaWrapEngine.wrap	CAMELLIA-KW	block cipher	wrap-key		primitive=block-cipher;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	CamelliaWrapEngine.getAlgorithmName	CAMELLIA-KW	key wrap	inspect		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	CamelliaWrapEngine.init	CAMELLIA-KW	key wrap	configure		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	CamelliaWrapEngine.unwrap	CAMELLIA-KW	key wrap	unwrap-key		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	CamelliaWrapEngine.wrap	CAMELLIA-KW	key wrap	wrap-key		primitive=key-wrap;mode=kw;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	ChaCha7539Engine	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
 org.bouncycastle.crypto.engines	ChaCha7539Engine.DEFAULT_ROUNDS	ChaCha20	stream cipher		256	primitive=stream-cipher	prefix:ChaCha7539Engine.
 org.bouncycastle.crypto.engines	ChaCha7539Engine.advanceCounter	ChaCha20	stream cipher		256	primitive=stream-cipher	prefix:ChaCha7539Engine.
@@ -3011,10 +3011,10 @@ org.bouncycastle.crypto.engines	CramerShoupCoreEngine.getOutputBlockSize	Cramer-
 org.bouncycastle.crypto.engines	CramerShoupCoreEngine.init	Cramer-Shoup	public-key encryption	configure		primitive=public-key-encryption	symbol
 org.bouncycastle.crypto.engines	CramerShoupCoreEngine.initSecureRandom	Cramer-Shoup	public-key encryption			primitive=public-key-encryption	prefix:CramerShoupCoreEngine.
 org.bouncycastle.crypto.engines	CryptoProWrapEngine	GOST28147-KW	key wrap		256	primitive=key-wrap	symbol
-org.bouncycastle.crypto.engines	CryptoProWrapEngine.getAlgorithmName	GOST28147	block cipher	inspect	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	CryptoProWrapEngine.init	GOST28147	block cipher	configure	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	CryptoProWrapEngine.unwrap	GOST28147	block cipher	unwrap-key	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	CryptoProWrapEngine.wrap	GOST28147	block cipher	wrap-key	256	primitive=block-cipher	symbol
+org.bouncycastle.crypto.engines	CryptoProWrapEngine.getAlgorithmName	GOST28147-KW	key wrap	inspect	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	CryptoProWrapEngine.init	GOST28147-KW	key wrap	configure	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	CryptoProWrapEngine.unwrap	GOST28147-KW	key wrap	unwrap-key	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	CryptoProWrapEngine.wrap	GOST28147-KW	key wrap	wrap-key	256	primitive=key-wrap	symbol
 org.bouncycastle.crypto.engines	DESEngine	DES	block cipher		56	primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	DESEngine.BLOCK_SIZE	DES	block cipher		56	primitive=block-cipher	prefix:DESEngine.
 org.bouncycastle.crypto.engines	DESEngine.desFunc	DES	block cipher		56	primitive=block-cipher	prefix:DESEngine.
@@ -3034,10 +3034,10 @@ org.bouncycastle.crypto.engines	DESedeEngine.init	3DES	block cipher	configure		p
 org.bouncycastle.crypto.engines	DESedeEngine.processBlock	3DES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	DESedeEngine.reset		library				symbol
 org.bouncycastle.crypto.engines	DESedeWrapEngine	3DES	key wrap			primitive=key-wrap;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	DESedeWrapEngine.getAlgorithmName	3DES	block cipher	inspect		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	DESedeWrapEngine.init	3DES	block cipher	configure		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	DESedeWrapEngine.unwrap	3DES	block cipher	unwrap-key		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	DESedeWrapEngine.wrap	3DES	block cipher	wrap-key		primitive=block-cipher;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	DESedeWrapEngine.getAlgorithmName	3DES	key wrap	inspect		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	DESedeWrapEngine.init	3DES	key wrap	configure		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	DESedeWrapEngine.unwrap	3DES	key wrap	unwrap-key		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	DESedeWrapEngine.wrap	3DES	key wrap	wrap-key		primitive=key-wrap;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	DSTU7624Engine	Kalyna	block cipher			primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	DSTU7624Engine.getAlgorithmName	Kalyna	block cipher	inspect		primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	DSTU7624Engine.getBlockSize	Kalyna	block cipher	inspect		primitive=block-cipher	symbol
@@ -3112,10 +3112,10 @@ org.bouncycastle.crypto.engines	GOST28147Engine.init	GOST28147	block cipher	conf
 org.bouncycastle.crypto.engines	GOST28147Engine.processBlock	GOST28147	block cipher		256	primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	GOST28147Engine.reset		library				symbol
 org.bouncycastle.crypto.engines	GOST28147WrapEngine	GOST28147-KW	key wrap		256	primitive=key-wrap	symbol
-org.bouncycastle.crypto.engines	GOST28147WrapEngine.getAlgorithmName	GOST28147	block cipher	inspect	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	GOST28147WrapEngine.init	GOST28147	block cipher	configure	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	GOST28147WrapEngine.unwrap	GOST28147	block cipher	unwrap-key	256	primitive=block-cipher	symbol
-org.bouncycastle.crypto.engines	GOST28147WrapEngine.wrap	GOST28147	block cipher	wrap-key	256	primitive=block-cipher	symbol
+org.bouncycastle.crypto.engines	GOST28147WrapEngine.getAlgorithmName	GOST28147-KW	key wrap	inspect	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	GOST28147WrapEngine.init	GOST28147-KW	key wrap	configure	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	GOST28147WrapEngine.unwrap	GOST28147-KW	key wrap	unwrap-key	256	primitive=key-wrap	symbol
+org.bouncycastle.crypto.engines	GOST28147WrapEngine.wrap	GOST28147-KW	key wrap	wrap-key	256	primitive=key-wrap	symbol
 org.bouncycastle.crypto.engines	GOST3412_2015Engine	Kuznyechik	block cipher		256	primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	GOST3412_2015Engine.BLOCK_SIZE	Kuznyechik	block cipher		256	primitive=block-cipher	prefix:GOST3412_2015Engine.
 org.bouncycastle.crypto.engines	GOST3412_2015Engine.getAlgorithmName	Kuznyechik	block cipher	inspect	256	primitive=block-cipher	symbol
@@ -3348,10 +3348,10 @@ org.bouncycastle.crypto.engines	RC2Engine.init	RC2	block cipher	configure		primi
 org.bouncycastle.crypto.engines	RC2Engine.processBlock	RC2	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC2Engine.reset		library				symbol
 org.bouncycastle.crypto.engines	RC2WrapEngine	RC2	key wrap			primitive=key-wrap;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	RC2WrapEngine.getAlgorithmName	RC2	block cipher	inspect		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	RC2WrapEngine.init	RC2	block cipher	configure		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	RC2WrapEngine.unwrap	RC2	block cipher	unwrap-key		primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.engines	RC2WrapEngine.wrap	RC2	block cipher	wrap-key		primitive=block-cipher;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	RC2WrapEngine.getAlgorithmName	RC2	key wrap	inspect		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	RC2WrapEngine.init	RC2	key wrap	configure		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	RC2WrapEngine.unwrap	RC2	key wrap	unwrap-key		primitive=key-wrap;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.engines	RC2WrapEngine.wrap	RC2	key wrap	wrap-key		primitive=key-wrap;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC4Engine	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC4Engine.getAlgorithmName	RC4	stream cipher	inspect		primitive=stream-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC4Engine.init	RC4	stream cipher	configure		primitive=stream-cipher;key_bits=set-elsewhere	symbol
@@ -3376,11 +3376,11 @@ org.bouncycastle.crypto.engines	RC6Engine.getBlockSize	RC6	block cipher	inspect	
 org.bouncycastle.crypto.engines	RC6Engine.init	RC6	block cipher	configure		primitive=block-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC6Engine.processBlock	RC6	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.engines	RC6Engine.reset		library				symbol
-org.bouncycastle.crypto.engines	RFC3211WrapEngine					primitive=block-cipher,key-wrap;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.engines	RFC3211WrapEngine.getAlgorithmName			inspect		primitive=block-cipher,key-wrap;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.engines	RFC3211WrapEngine.init			configure		primitive=block-cipher,key-wrap;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.engines	RFC3211WrapEngine.unwrap			unwrap-key		primitive=block-cipher,key-wrap;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.engines	RFC3211WrapEngine.wrap			wrap-key		primitive=block-cipher,key-wrap;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.engines	RFC3211WrapEngine		key wrap			primitive=key-wrap;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.engines	RFC3211WrapEngine.getAlgorithmName		key wrap	inspect		primitive=key-wrap;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.engines	RFC3211WrapEngine.init		key wrap	configure		primitive=key-wrap;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.engines	RFC3211WrapEngine.unwrap		key wrap	unwrap-key		primitive=key-wrap;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.engines	RFC3211WrapEngine.wrap		key wrap	wrap-key		primitive=key-wrap;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.engines	RFC3394WrapEngine		key wrap			primitive=key-wrap;algorithm=selected-by-argument:1;mode=kw	symbol
 org.bouncycastle.crypto.engines	RFC3394WrapEngine.getAlgorithmName		key wrap	inspect		primitive=key-wrap;algorithm=selected-by-receiver;mode=kw	symbol
 org.bouncycastle.crypto.engines	RFC3394WrapEngine.init		key wrap	configure		primitive=key-wrap;algorithm=selected-by-receiver;mode=kw	symbol
@@ -3461,10 +3461,10 @@ org.bouncycastle.crypto.engines	SEEDEngine.init	SEED	block cipher	configure	128	
 org.bouncycastle.crypto.engines	SEEDEngine.processBlock	SEED	block cipher		128	primitive=block-cipher	symbol
 org.bouncycastle.crypto.engines	SEEDEngine.reset		library				symbol
 org.bouncycastle.crypto.engines	SEEDWrapEngine	SEED-KW	key wrap		128	primitive=key-wrap;mode=kw	symbol
-org.bouncycastle.crypto.engines	SEEDWrapEngine.getAlgorithmName	SEED-KW	block cipher	inspect	128	primitive=block-cipher;mode=kw	symbol
-org.bouncycastle.crypto.engines	SEEDWrapEngine.init	SEED-KW	block cipher	configure	128	primitive=block-cipher;mode=kw	symbol
-org.bouncycastle.crypto.engines	SEEDWrapEngine.unwrap	SEED-KW	block cipher	unwrap-key	128	primitive=block-cipher;mode=kw	symbol
-org.bouncycastle.crypto.engines	SEEDWrapEngine.wrap	SEED-KW	block cipher	wrap-key	128	primitive=block-cipher;mode=kw	symbol
+org.bouncycastle.crypto.engines	SEEDWrapEngine.getAlgorithmName	SEED-KW	key wrap	inspect	128	primitive=key-wrap;mode=kw	symbol
+org.bouncycastle.crypto.engines	SEEDWrapEngine.init	SEED-KW	key wrap	configure	128	primitive=key-wrap;mode=kw	symbol
+org.bouncycastle.crypto.engines	SEEDWrapEngine.unwrap	SEED-KW	key wrap	unwrap-key	128	primitive=key-wrap;mode=kw	symbol
+org.bouncycastle.crypto.engines	SEEDWrapEngine.wrap	SEED-KW	key wrap	wrap-key	128	primitive=key-wrap;mode=kw	symbol
 org.bouncycastle.crypto.engines	SM2Engine	SM2	public-key encryption		128	primitive=public-key-encryption;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.engines	SM2Engine.Mode	SM2	public-key encryption		128	primitive=public-key-encryption	symbol
 org.bouncycastle.crypto.engines	SM2Engine.Mode.C1C2C3	SM2	public-key encryption		128	primitive=public-key-encryption	prefix:SM2Engine.Mode.
@@ -3840,7 +3840,7 @@ org.bouncycastle.crypto.fpe	FPEFF3_1Engine.init	FF3-1	block cipher	configure		pr
 org.bouncycastle.crypto.fpe	FPEFF3_1Engine.processBlock	FF3-1	block cipher			primitive=block-cipher	symbol
 org.bouncycastle.crypto.fpe	FPEFF3_1Engine.toByteArray		library				symbol
 org.bouncycastle.crypto.fpe	FPEFF3_1Engine.toShortArray		library				symbol
-org.bouncycastle.crypto.generators	Argon2BytesGenerator	Argon2	KDF			primitive=kdf	symbol
+org.bouncycastle.crypto.generators	Argon2BytesGenerator	Argon2	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.Block		library				symbol
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.Block.clear		library				symbol
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.BlockPool		library				symbol
@@ -3849,13 +3849,13 @@ org.bouncycastle.crypto.generators	Argon2BytesGenerator.BlockPool.deallocate		li
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.FixedBlockPool		library				symbol
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.FixedBlockPool.allocate		library				symbol
 org.bouncycastle.crypto.generators	Argon2BytesGenerator.FixedBlockPool.deallocate		library				symbol
-org.bouncycastle.crypto.generators	Argon2BytesGenerator.generateBytes	Argon2	KDF	derive-key		primitive=kdf	symbol
-org.bouncycastle.crypto.generators	Argon2BytesGenerator.getBlockCount	Argon2	KDF	inspect		primitive=kdf	symbol
-org.bouncycastle.crypto.generators	Argon2BytesGenerator.init	Argon2	KDF	configure		primitive=kdf	symbol
+org.bouncycastle.crypto.generators	Argon2BytesGenerator.generateBytes	Argon2	password hash	derive-key		primitive=password-hash	symbol
+org.bouncycastle.crypto.generators	Argon2BytesGenerator.getBlockCount	Argon2	password hash	inspect		primitive=password-hash	symbol
+org.bouncycastle.crypto.generators	Argon2BytesGenerator.init	Argon2	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	BCrypt	bcrypt	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	BCrypt.generate	bcrypt	password hash	hash		primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	BCrypt.passwordToByteArray		password	serialize		related_material=password	symbol
-org.bouncycastle.crypto.generators	BCrypt.pbkdfGenerate	bcrypt-pbkdf	KDF	derive-key		primitive=kdf	symbol
+org.bouncycastle.crypto.generators	BCrypt.pbkdfGenerate	bcrypt-pbkdf	password hash	derive-key		primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator	BLS-BLS12-381	signature		112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator.generateKeyPair	BLS-BLS12-381	key pair	generate-key	112	curve=BLS12-381;related_material=key-pair	prefix:BLSKeyPairGenerator.
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator.init	BLS-BLS12-381	signature	configure	112	primitive=signature;curve=BLS12-381	symbol
@@ -3980,49 +3980,49 @@ org.bouncycastle.crypto.generators	OneStepKDFBytesGenerator.init	SP800-56C	KDF	c
 org.bouncycastle.crypto.generators	OpenBSDBCrypt	bcrypt	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	OpenBSDBCrypt.checkPassword	bcrypt	password hash	verify		primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	OpenBSDBCrypt.generate	bcrypt	password hash	hash		primitive=password-hash	symbol
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator	EVP_BytesToKey	KDF			primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator	EVP_BytesToKey	password hash			primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.PKCS12PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.PKCS5PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.PKCS5PasswordToUTF8Bytes		password	serialize		related_material=password	symbol
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.generateDerivedMacParameters	EVP_BytesToKey	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.generateDerivedParameters	EVP_BytesToKey	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getIterationCount	EVP_BytesToKey	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getPassword	EVP_BytesToKey	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getSalt	EVP_BytesToKey	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
-org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.init	EVP_BytesToKey	KDF	configure		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator	PKCS12-KDF	KDF			primitive=kdf;hash=selected-by-argument:1	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.IV_MATERIAL	PKCS12-KDF	KDF			primitive=kdf	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.KEY_MATERIAL	PKCS12-KDF	KDF			primitive=kdf	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.MAC_MATERIAL	PKCS12-KDF	KDF			primitive=kdf	symbol
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.generateDerivedMacParameters	EVP_BytesToKey	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.generateDerivedParameters	EVP_BytesToKey	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getIterationCount	EVP_BytesToKey	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getPassword	EVP_BytesToKey	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.getSalt	EVP_BytesToKey	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:OpenSSLPBEParametersGenerator.
+org.bouncycastle.crypto.generators	OpenSSLPBEParametersGenerator.init	EVP_BytesToKey	password hash	configure		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator	PKCS12-KDF	password hash			primitive=password-hash;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.IV_MATERIAL	PKCS12-KDF	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.KEY_MATERIAL	PKCS12-KDF	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.MAC_MATERIAL	PKCS12-KDF	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.PKCS12PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.PKCS5PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.PKCS5PasswordToUTF8Bytes		password	serialize		related_material=password	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.generateDerivedMacParameters	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.generateDerivedParameters	PKCS12-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getIterationCount	PKCS12-KDF	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getPassword	PKCS12-KDF	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getSalt	PKCS12-KDF	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.init	PKCS12-KDF	KDF	configure		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator	PBKDF1	KDF			primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.generateDerivedMacParameters	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.generateDerivedParameters	PKCS12-KDF	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getIterationCount	PKCS12-KDF	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getPassword	PKCS12-KDF	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.getSalt	PKCS12-KDF	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS12ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS12ParametersGenerator.init	PKCS12-KDF	password hash	configure		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator	PBKDF1	password hash			primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.PKCS12PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.PKCS5PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.PKCS5PasswordToUTF8Bytes		password	serialize		related_material=password	symbol
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.generateDerivedMacParameters	PBKDF1	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.generateDerivedParameters	PBKDF1	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getIterationCount	PBKDF1	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getPassword	PBKDF1	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getSalt	PBKDF1	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.init	PBKDF1	KDF	configure		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator	PBKDF2	KDF			primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.generateDerivedMacParameters	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.generateDerivedParameters	PBKDF1	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getIterationCount	PBKDF1	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getPassword	PBKDF1	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.getSalt	PBKDF1	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S1ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S1ParametersGenerator.init	PBKDF1	password hash	configure		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator	PBKDF2	password hash			primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.PKCS12PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.PKCS5PasswordToBytes		password	serialize		related_material=password	symbol
 org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.PKCS5PasswordToUTF8Bytes		password	serialize		related_material=password	symbol
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.generateDerivedMacParameters	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.generateDerivedParameters	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getIterationCount	PBKDF2	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getPassword	PBKDF2	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getSalt	PBKDF2	KDF	inspect		primitive=kdf;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
-org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.init	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.generateDerivedMacParameters	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.generateDerivedParameters	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getIterationCount	PBKDF2	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getPassword	PBKDF2	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.getSalt	PBKDF2	password hash	inspect		primitive=password-hash;hash=selected-by-receiver	prefix:PKCS5S2ParametersGenerator.
+org.bouncycastle.crypto.generators	PKCS5S2ParametersGenerator.init	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-receiver	symbol
 org.bouncycastle.crypto.generators	Poly1305KeyGenerator	Poly1305	MAC			primitive=mac	symbol
 org.bouncycastle.crypto.generators	Poly1305KeyGenerator.checkKey	Poly1305	secret key	validate		related_material=secret-key	symbol
 org.bouncycastle.crypto.generators	Poly1305KeyGenerator.clamp	Poly1305	secret key			related_material=secret-key	symbol
@@ -4036,8 +4036,8 @@ org.bouncycastle.crypto.generators	RSAKeyPairGenerator.chooseRandomPrime	RSA				
 org.bouncycastle.crypto.generators	RSAKeyPairGenerator.generateKeyPair	RSA	key pair	generate-key		key_bits=set-elsewhere;related_material=key-pair	symbol
 org.bouncycastle.crypto.generators	RSAKeyPairGenerator.init	RSA		configure		primitive=kem,public-key-encryption,signature;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.generators	RSAKeyPairGenerator.isProbablePrime	RSA		validate		primitive=kem,public-key-encryption,signature;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.generators	SCrypt	scrypt	KDF			primitive=kdf	symbol
-org.bouncycastle.crypto.generators	SCrypt.generate	scrypt	KDF	derive-key		primitive=kdf	symbol
+org.bouncycastle.crypto.generators	SCrypt	scrypt	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.generators	SCrypt.generate	scrypt	password hash	derive-key		primitive=password-hash	symbol
 org.bouncycastle.crypto.generators	SLHDSAKeyPairGenerator	SLH-DSA	signature			primitive=signature	symbol
 org.bouncycastle.crypto.generators	SLHDSAKeyPairGenerator.generateKeyPair	SLH-DSA	key pair	generate-key		related_material=key-pair	symbol
 org.bouncycastle.crypto.generators	SLHDSAKeyPairGenerator.init	SLH-DSA	signature	configure		primitive=signature	symbol
@@ -5065,10 +5065,10 @@ org.bouncycastle.crypto.params	AEADParameters.getNonce		nonce	inspect		related_m
 org.bouncycastle.crypto.params	Argon2Parameters	Argon2	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_VERSION_10	Argon2	password hash	inspect		primitive=password-hash	prefix:Argon2Parameters.
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_VERSION_13	Argon2	password hash	inspect		primitive=password-hash	prefix:Argon2Parameters.
-org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_d	Argon2d				primitive=kdf,password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_i	Argon2i				primitive=kdf,password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_id	Argon2id				primitive=kdf,password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder		password hash			primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder	Argon2d or Argon2i or Argon2id	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.build	Argon2	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.clear		password hash	zeroize		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.withAdditional		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
@@ -5597,27 +5597,27 @@ org.bouncycastle.crypto.params	IESWithCipherParameters.getEncodingV		public-key 
 org.bouncycastle.crypto.params	IESWithCipherParameters.getMacKeySize		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	prefix:IESWithCipherParameters.
 org.bouncycastle.crypto.params	ISO18033KDFParameters		shared secret			algorithm=set-elsewhere;related_material=shared-secret	symbol
 org.bouncycastle.crypto.params	ISO18033KDFParameters.getSeed		seed	inspect		algorithm=selected-by-receiver;related_material=seed	symbol
-org.bouncycastle.crypto.params	KDFCounterParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterPrefix	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterSuffix	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFCounterParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFCounterParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithoutCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.useCounter	SP800-108	key	inspect		related_material=key	prefix:KDFDoublePipelineIterationParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters	SP800-108	key			related_material=key	symbol
-org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithoutCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterPrefix	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getFixedInputDataCounterSuffix	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFCounterParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFCounterParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.createWithoutCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFDoublePipelineIterationParameters.useCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFDoublePipelineIterationParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.createWithoutCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
 org.bouncycastle.crypto.params	KDFFeedbackParameters.getIV	SP800-108	IV	inspect		related_material=initialization-vector	symbol
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getKI	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.getR	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
-org.bouncycastle.crypto.params	KDFFeedbackParameters.useCounter	SP800-108	key	inspect		related_material=key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getKI	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.getR	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
+org.bouncycastle.crypto.params	KDFFeedbackParameters.useCounter	SP800-108	secret key	inspect		related_material=secret-key	prefix:KDFFeedbackParameters.
 org.bouncycastle.crypto.params	KDFParameters		shared secret			algorithm=set-elsewhere;related_material=shared-secret	symbol
 org.bouncycastle.crypto.params	KDFParameters.getIV		IV	inspect		related_material=initialization-vector	symbol
 org.bouncycastle.crypto.params	KDFParameters.getSharedSecret		shared secret	inspect		algorithm=selected-by-receiver;related_material=shared-secret	symbol
@@ -6086,28 +6086,28 @@ org.bouncycastle.crypto.params	SM9SigUserKeyParametersGenerator.generateUserKey	
 org.bouncycastle.crypto.params	SRP6GroupParameters	SRP	domain parameters			group=runtime-value;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.params	SRP6GroupParameters.getG	SRP	domain parameters	inspect		group=runtime-value;related_material=domain-parameters	prefix:SRP6GroupParameters.
 org.bouncycastle.crypto.params	SRP6GroupParameters.getN	SRP	domain parameters	inspect		group=runtime-value;related_material=domain-parameters	prefix:SRP6GroupParameters.
-org.bouncycastle.crypto.params	SkeinParameters	Skein	key			related_material=key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.Builder	Skein	key	configure		related_material=key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.Builder.build	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.set	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setKey	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setKeyIdentifier	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setNonce	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setPersonalisation	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.Builder.setPublicKey	Skein	key	configure		related_material=key	prefix:SkeinParameters.Builder.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_CONFIG	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY_IDENTIFIER	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_MESSAGE	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_NONCE	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_OUTPUT	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PERSONALISATION	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PUBLIC_KEY	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters	Skein	secret key			related_material=secret-key	symbol
+org.bouncycastle.crypto.params	SkeinParameters.Builder	Skein	secret key	configure		related_material=secret-key	symbol
+org.bouncycastle.crypto.params	SkeinParameters.Builder.build	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.set	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setKeyIdentifier	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setNonce	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setPersonalisation	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.Builder.setPublicKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameters.Builder.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_CONFIG	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_KEY_IDENTIFIER	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_MESSAGE	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_NONCE	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_OUTPUT	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PERSONALISATION	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.PARAM_TYPE_PUBLIC_KEY	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getKey	Skein	secret key	inspect		related_material=secret-key	symbol
-org.bouncycastle.crypto.params	SkeinParameters.getKeyIdentifier	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getKeyIdentifier	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getNonce	Skein	nonce	inspect		related_material=nonce	symbol
-org.bouncycastle.crypto.params	SkeinParameters.getParameters	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
-org.bouncycastle.crypto.params	SkeinParameters.getPersonalisation	Skein	key	inspect		related_material=key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getParameters	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
+org.bouncycastle.crypto.params	SkeinParameters.getPersonalisation	Skein	secret key	inspect		related_material=secret-key	prefix:SkeinParameters.
 org.bouncycastle.crypto.params	SkeinParameters.getPublicKey	Skein	public key	inspect		related_material=public-key	symbol
 org.bouncycastle.crypto.params	TweakableBlockCipherParameters		secret key			algorithm=set-elsewhere;related_material=secret-key	symbol
 org.bouncycastle.crypto.params	TweakableBlockCipherParameters.getKey		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	prefix:TweakableBlockCipherParameters.
@@ -6920,23 +6920,23 @@ org.bouncycastle.crypto.util	OtherInfoGenerator.PartyV.PartyV	ML-KEM	KEM			primi
 org.bouncycastle.crypto.util	OtherInfoGenerator.PartyV.generate	ML-KEM	KEM			primitive=kem	symbol
 org.bouncycastle.crypto.util	OtherInfoGenerator.PartyV.getSuppPrivInfoPartB	ML-KEM	KEM	encapsulate		primitive=kem	symbol
 org.bouncycastle.crypto.util	OtherInfoGenerator.PartyV.withSuppPubInfo	ML-KEM	KEM	configure		primitive=kem	symbol
-org.bouncycastle.crypto.util	PBKDF2Config	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.Builder	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.Builder.build	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.Builder.withIterationCount	PBKDF2	KDF	configure		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.Builder.withPRF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.Builder.withSaltLength	PBKDF2	KDF	configure		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA1	PBKDF2-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA256	PBKDF2-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA3_256	PBKDF2-SHA3-256	KDF			primitive=kdf;hash=SHA3-256	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA3_512	PBKDF2-SHA3-512	KDF			primitive=kdf;hash=SHA3-512	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA512	PBKDF2-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.getAlgorithm	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.getIterationCount	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.getPRF	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDF2Config.getSaltLength	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDFConfig					primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.crypto.util	PBKDFConfig.getAlgorithm			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	prefix:PBKDFConfig.
+org.bouncycastle.crypto.util	PBKDF2Config	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.Builder	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.Builder.build	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.Builder.withIterationCount	PBKDF2	password hash	configure		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.Builder.withPRF	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.Builder.withSaltLength	PBKDF2	password hash	configure		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA1	PBKDF2-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA256	PBKDF2-SHA-256	password hash			primitive=password-hash;hash=SHA-256	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA3_256	PBKDF2-SHA3-256	password hash			primitive=password-hash;hash=SHA3-256	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA3_512	PBKDF2-SHA3-512	password hash			primitive=password-hash;hash=SHA3-512	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.PRF_SHA512	PBKDF2-SHA-512	password hash			primitive=password-hash;hash=SHA-512	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.getAlgorithm	PBKDF2	password hash	inspect		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.getIterationCount	PBKDF2	password hash	inspect		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.getPRF	PBKDF2	password hash	inspect		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDF2Config.getSaltLength	PBKDF2	password hash	inspect		primitive=password-hash;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.util	PBKDFConfig		password hash			primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.util	PBKDFConfig.getAlgorithm		password hash	inspect		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	prefix:PBKDFConfig.
 org.bouncycastle.crypto.util	Pack		library				symbol
 org.bouncycastle.crypto.util	Pack.bigEndianToInt		library				prefix:Pack.
 org.bouncycastle.crypto.util	Pack.bigEndianToLong		library				prefix:Pack.
@@ -6962,15 +6962,15 @@ org.bouncycastle.crypto.util	SSHNamedCurves.getByName		domain parameters	inspect
 org.bouncycastle.crypto.util	SSHNamedCurves.getName		domain parameters	inspect		curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.util	SSHNamedCurves.getNameForParameters		domain parameters	inspect		curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.util	SSHNamedCurves.getParameters		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-org.bouncycastle.crypto.util	ScryptConfig	scrypt	KDF			primitive=kdf	symbol
-org.bouncycastle.crypto.util	ScryptConfig.Builder	scrypt	KDF			primitive=kdf	symbol
-org.bouncycastle.crypto.util	ScryptConfig.Builder.build	scrypt	KDF			primitive=kdf	prefix:ScryptConfig.Builder.
-org.bouncycastle.crypto.util	ScryptConfig.Builder.withSaltLength	scrypt	KDF	configure		primitive=kdf	symbol
-org.bouncycastle.crypto.util	ScryptConfig.getAlgorithm	scrypt	KDF	inspect		primitive=kdf	prefix:ScryptConfig.
-org.bouncycastle.crypto.util	ScryptConfig.getBlockSize	scrypt	KDF	inspect		primitive=kdf	prefix:ScryptConfig.
-org.bouncycastle.crypto.util	ScryptConfig.getCostParameter	scrypt	KDF	inspect		primitive=kdf	prefix:ScryptConfig.
-org.bouncycastle.crypto.util	ScryptConfig.getParallelizationParameter	scrypt	KDF	inspect		primitive=kdf	prefix:ScryptConfig.
-org.bouncycastle.crypto.util	ScryptConfig.getSaltLength	scrypt	KDF	inspect		primitive=kdf	prefix:ScryptConfig.
+org.bouncycastle.crypto.util	ScryptConfig	scrypt	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.util	ScryptConfig.Builder	scrypt	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.util	ScryptConfig.Builder.build	scrypt	password hash			primitive=password-hash	prefix:ScryptConfig.Builder.
+org.bouncycastle.crypto.util	ScryptConfig.Builder.withSaltLength	scrypt	password hash	configure		primitive=password-hash	symbol
+org.bouncycastle.crypto.util	ScryptConfig.getAlgorithm	scrypt	password hash	inspect		primitive=password-hash	prefix:ScryptConfig.
+org.bouncycastle.crypto.util	ScryptConfig.getBlockSize	scrypt	password hash	inspect		primitive=password-hash	prefix:ScryptConfig.
+org.bouncycastle.crypto.util	ScryptConfig.getCostParameter	scrypt	password hash	inspect		primitive=password-hash	prefix:ScryptConfig.
+org.bouncycastle.crypto.util	ScryptConfig.getParallelizationParameter	scrypt	password hash	inspect		primitive=password-hash	prefix:ScryptConfig.
+org.bouncycastle.crypto.util	ScryptConfig.getSaltLength	scrypt	password hash	inspect		primitive=password-hash	prefix:ScryptConfig.
 org.bouncycastle.crypto.util	SubjectPublicKeyInfoFactory		library				symbol
 org.bouncycastle.crypto.util	SubjectPublicKeyInfoFactory.createSubjectPublicKeyInfo		public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
 org.bouncycastle.jcajce.provider.digest	Ascon		library				symbol
@@ -7143,7 +7143,7 @@ org.bouncycastle.jcajce.provider.digest	GOST3411.Mappings.addHMACAlias		library	
 org.bouncycastle.jcajce.provider.digest	GOST3411.Mappings.addKMACAlgorithm		library				prefix:GOST3411.Mappings.
 org.bouncycastle.jcajce.provider.digest	GOST3411.Mappings.addKMACAlias		library				prefix:GOST3411.Mappings.
 org.bouncycastle.jcajce.provider.digest	GOST3411.Mappings.configure		library				prefix:GOST3411.Mappings.
-org.bouncycastle.jcajce.provider.digest	GOST3411.PBEWithMacKeyFactory	PKCS12-KDF-GOSTR3411-94	KDF			primitive=kdf;hash=GOSTR3411-94	symbol
+org.bouncycastle.jcajce.provider.digest	GOST3411.PBEWithMacKeyFactory	PKCS12-KDF-GOSTR3411-94	password hash			primitive=password-hash;hash=GOSTR3411-94	symbol
 org.bouncycastle.jcajce.provider.digest	Haraka		library				symbol
 org.bouncycastle.jcajce.provider.digest	Haraka.Digest256	Haraka	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	Haraka.Digest256.clone		library				symbol
@@ -7292,7 +7292,7 @@ org.bouncycastle.jcajce.provider.digest	RIPEMD160.Mappings.addKMACAlgorithm		lib
 org.bouncycastle.jcajce.provider.digest	RIPEMD160.Mappings.addKMACAlias		library				symbol
 org.bouncycastle.jcajce.provider.digest	RIPEMD160.Mappings.configure		library				symbol
 org.bouncycastle.jcajce.provider.digest	RIPEMD160.PBEWithHmac	HMAC-RIPEMD-160	MAC			primitive=mac;hash=RIPEMD-160	symbol
-org.bouncycastle.jcajce.provider.digest	RIPEMD160.PBEWithHmacKeyFactory	PKCS12-KDF-RIPEMD-160	KDF			primitive=kdf;hash=RIPEMD-160	symbol
+org.bouncycastle.jcajce.provider.digest	RIPEMD160.PBEWithHmacKeyFactory	PKCS12-KDF-RIPEMD-160	password hash			primitive=password-hash;hash=RIPEMD-160	symbol
 org.bouncycastle.jcajce.provider.digest	RIPEMD256		library				symbol
 org.bouncycastle.jcajce.provider.digest	RIPEMD256.Digest	RIPEMD-256	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	RIPEMD256.Digest.clone		library				symbol
@@ -7345,7 +7345,7 @@ org.bouncycastle.jcajce.provider.digest	SHA1.Mappings.addHMACAlias		library				s
 org.bouncycastle.jcajce.provider.digest	SHA1.Mappings.addKMACAlgorithm		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA1.Mappings.addKMACAlias		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA1.Mappings.configure		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA1.PBEWithMacKeyFactory	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA1.PBEWithMacKeyFactory	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jcajce.provider.digest	SHA1.SHA1Mac	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
 org.bouncycastle.jcajce.provider.digest	SHA224		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA224.Digest	SHA-224	hash			primitive=hash	symbol
@@ -7379,7 +7379,7 @@ org.bouncycastle.jcajce.provider.digest	SHA256.Mappings.addHMACAlias		library			
 org.bouncycastle.jcajce.provider.digest	SHA256.Mappings.addKMACAlgorithm		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA256.Mappings.addKMACAlias		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA256.Mappings.configure		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA256.PBEWithMacKeyFactory	PKCS12-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+org.bouncycastle.jcajce.provider.digest	SHA256.PBEWithMacKeyFactory	PKCS12-KDF-SHA-256	password hash			primitive=password-hash;hash=SHA-256	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.Digest224	SHA3-224	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.Digest224.clone		library				symbol
@@ -7733,7 +7733,7 @@ org.bouncycastle.jcajce.provider.digest	Tiger.Mappings.addKMACAlgorithm		library
 org.bouncycastle.jcajce.provider.digest	Tiger.Mappings.addKMACAlias		library				symbol
 org.bouncycastle.jcajce.provider.digest	Tiger.Mappings.configure		library				symbol
 org.bouncycastle.jcajce.provider.digest	Tiger.PBEWithHashMac	HMAC-Tiger	MAC			primitive=mac;hash=Tiger	symbol
-org.bouncycastle.jcajce.provider.digest	Tiger.PBEWithMacKeyFactory	PKCS12-KDF-Tiger	KDF			primitive=kdf;hash=Tiger	symbol
+org.bouncycastle.jcajce.provider.digest	Tiger.PBEWithMacKeyFactory	PKCS12-KDF-Tiger	password hash			primitive=password-hash;hash=Tiger	symbol
 org.bouncycastle.jcajce.provider.digest	Tiger.TigerHmac	HMAC-Tiger	MAC			primitive=mac;hash=Tiger	symbol
 org.bouncycastle.jcajce.provider.digest	Whirlpool		library				symbol
 org.bouncycastle.jcajce.provider.digest	Whirlpool.Digest	Whirlpool	hash			primitive=hash	symbol
@@ -7757,9 +7757,9 @@ org.bouncycastle.jcajce.spec	AEADParameterSpec.getNonce		nonce	inspect		related_
 org.bouncycastle.jcajce.spec	Argon2KeySpec		password			algorithm=selected-by-argument:1;key_bits=runtime-value;related_material=password	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_VERSION_10		library				symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_VERSION_13		library				symbol
-org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_d	Argon2d				primitive=kdf,password-hash	symbol
-org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_i	Argon2i				primitive=kdf,password-hash	symbol
-org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_id	Argon2id				primitive=kdf,password-hash	symbol
+org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_d	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_i	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.jcajce.spec	Argon2KeySpec.ARGON2_id	Argon2id	password hash			primitive=password-hash	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec.getAdditional		password	inspect		algorithm=selected-by-receiver;key_bits=runtime-value;related_material=password	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec.getIterations		password	inspect		algorithm=selected-by-receiver;key_bits=runtime-value;related_material=password	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec.getKeyLength		password	inspect		algorithm=selected-by-receiver;key_bits=runtime-value;related_material=password	symbol
@@ -7850,9 +7850,9 @@ org.bouncycastle.jcajce.spec	GOST28147ParameterSpec	GOST28147	IV		256	related_ma
 org.bouncycastle.jcajce.spec	GOST28147ParameterSpec.getIV	GOST28147	IV	inspect	256	related_material=initialization-vector	prefix:GOST28147ParameterSpec.
 org.bouncycastle.jcajce.spec	GOST28147ParameterSpec.getSBox	GOST28147	IV	inspect	256	related_material=initialization-vector	prefix:GOST28147ParameterSpec.
 org.bouncycastle.jcajce.spec	GOST28147ParameterSpec.getSbox	GOST28147	IV	inspect	256	related_material=initialization-vector	prefix:GOST28147ParameterSpec.
-org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec	GOST28147	salt		256	related_material=salt	symbol
-org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec.getSBox	GOST28147	salt	inspect	256	related_material=salt	prefix:GOST28147WrapParameterSpec.
-org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec.getUKM	GOST28147	salt	inspect	256	related_material=salt	prefix:GOST28147WrapParameterSpec.
+org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec	GOST28147-KW	salt		256	related_material=salt	symbol
+org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec.getSBox	GOST28147-KW	salt	inspect	256	related_material=salt	prefix:GOST28147WrapParameterSpec.
+org.bouncycastle.jcajce.spec	GOST28147WrapParameterSpec.getUKM	GOST28147-KW	salt	inspect	256	related_material=salt	prefix:GOST28147WrapParameterSpec.
 org.bouncycastle.jcajce.spec	GOST3410ParameterSpec	GOSTR3410-2001 or GOSTR3410-2012	domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.jcajce.spec	GOST3410ParameterSpec.getDigestParamSet	GOSTR3410-2001 or GOSTR3410-2012	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	prefix:GOST3410ParameterSpec.
 org.bouncycastle.jcajce.spec	GOST3410ParameterSpec.getEncryptionParamSet	GOSTR3410-2001 or GOSTR3410-2012	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	prefix:GOST3410ParameterSpec.
@@ -7874,13 +7874,13 @@ org.bouncycastle.jcajce.spec	HybridValueParameterSpec.isPrependedT		shared secre
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec	ECIES	public-key encryption			primitive=public-key-encryption	symbol
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec.getRecipientInfo	ECIES	public-key encryption	inspect		primitive=public-key-encryption	prefix:IESKEMParameterSpec.
 org.bouncycastle.jcajce.spec	IESKEMParameterSpec.hasUsePointCompression	ECIES	public-key encryption	inspect		primitive=public-key-encryption	prefix:IESKEMParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec	SP800-108	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getCounterBits	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getFixedInputData	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec	SP800-108	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getCounterBits	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getFixedInputData	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
 org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getIV	SP800-108	IV	inspect		related_material=initialization-vector	symbol
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getKeyIn	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getOutputLength	SP800-108	key	inspect		related_material=key	prefix:KBKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KBKDFParameterSpec.withIV	SP800-108	key	configure		related_material=key	symbol
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getKeyIn	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.getOutputLength	SP800-108	secret key	inspect		related_material=secret-key	prefix:KBKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KBKDFParameterSpec.withIV	SP800-108	secret key	configure		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec		KEM			primitive=kem;algorithm=set-elsewhere	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec.Builder		KEM	configure		primitive=kem;algorithm=set-elsewhere	symbol
 org.bouncycastle.jcajce.spec	KEMExtractSpec.Builder.build		KEM	configure		primitive=kem;algorithm=selected-by-receiver	prefix:KEMExtractSpec.Builder.
@@ -7917,11 +7917,11 @@ org.bouncycastle.jcajce.spec	KEMParameterSpec.getKeySize		KEM	inspect		primitive
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getKeySizeInBits		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getOtherInfo		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
 org.bouncycastle.jcajce.spec	KEMParameterSpec.getParameterSpec		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	prefix:KEMParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec	KMAC128 or KMAC256	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getContext	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getCustomization	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getOutputLength	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
-org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getSecret	KMAC128 or KMAC256	key	inspect		related_material=key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec	KMAC128 or KMAC256	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getContext	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getCustomization	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getOutputLength	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
+org.bouncycastle.jcajce.spec	KMACKDFParameterSpec.getSecret	KMAC128 or KMAC256	secret key	inspect		related_material=secret-key	prefix:KMACKDFParameterSpec.
 org.bouncycastle.jcajce.spec	KMACParameterSpec	KMAC128 or KMAC256	MAC			primitive=mac	symbol
 org.bouncycastle.jcajce.spec	KMACParameterSpec.getCustomizationString	KMAC128 or KMAC256	MAC	inspect		primitive=mac	prefix:KMACParameterSpec.
 org.bouncycastle.jcajce.spec	KMACParameterSpec.getMacSizeInBits	KMAC128 or KMAC256	MAC	inspect		primitive=mac	prefix:KMACParameterSpec.
@@ -8059,15 +8059,15 @@ org.bouncycastle.jcajce.spec	ScryptKeySpec.getKeyLength	scrypt	password	inspect	
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getParallelizationParameter	scrypt	password	inspect		key_bits=selected-by-receiver;related_material=password	prefix:ScryptKeySpec.
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getPassword	scrypt	password	inspect		key_bits=selected-by-receiver;related_material=password	prefix:ScryptKeySpec.
 org.bouncycastle.jcajce.spec	ScryptKeySpec.getSalt	scrypt	salt	inspect		related_material=salt	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec	Skein	key			related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder	Skein	key	configure		related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.build	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.set	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKey	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKeyIdentifier	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setNonce	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPersonalisation	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPublicKey	Skein	key	configure		related_material=key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec	Skein	secret key			related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder	Skein	secret key	configure		related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.build	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.set	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setKeyIdentifier	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setNonce	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPersonalisation	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.Builder.setPublicKey	Skein	secret key	configure		related_material=secret-key	prefix:SkeinParameterSpec.Builder.
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_CONFIG		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_KEY		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_KEY_IDENTIFIER		library				symbol
@@ -8077,10 +8077,10 @@ org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_OUTPUT		library				sy
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_PERSONALISATION		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.PARAM_TYPE_PUBLIC_KEY		library				symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKey	Skein	secret key	inspect		related_material=secret-key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKeyIdentifier	Skein	key	inspect		related_material=key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getKeyIdentifier	Skein	secret key	inspect		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getNonce	Skein	nonce	inspect		related_material=nonce	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getParameters	Skein	key	inspect		related_material=key	symbol
-org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPersonalisation	Skein	key	inspect		related_material=key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getParameters	Skein	secret key	inspect		related_material=secret-key	symbol
+org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPersonalisation	Skein	secret key	inspect		related_material=secret-key	symbol
 org.bouncycastle.jcajce.spec	SkeinParameterSpec.getPublicKey	Skein	public key	inspect		related_material=public-key	symbol
 org.bouncycastle.jcajce.spec	TLSKeyMaterialSpec	TLS-PRF	shared secret			related_material=shared-secret	symbol
 org.bouncycastle.jcajce.spec	TLSKeyMaterialSpec.KEY_EXPANSION		library				symbol
@@ -8394,15 +8394,15 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES	PBES1-C
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S2		library				symbol
@@ -8425,15 +8425,15 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES	PBES1-
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S2		library				symbol
@@ -8453,19 +8453,19 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engine
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engineUpdate	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engineWrap	PBES1-CBC-SHA-1	block cipher	wrap-key		primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S2		library				symbol
@@ -8479,26 +8479,26 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.eng
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetOutputSize	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetParameters	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	PKCS12-KDF-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetMode	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetPadding	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUnwrap	3DES-2KEY-CBC	block cipher	unwrap-key	80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUpdate	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineWrap	3DES-2KEY-CBC	block cipher	wrap-key	80	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S2		library				symbol
@@ -8512,7 +8512,7 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.eng
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc	symbol
@@ -8521,19 +8521,19 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.eng
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.MD5		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OLD_PKCS12		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	prefix:BrokenJCEBlockCipher.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S2		library				symbol
@@ -8547,26 +8547,26 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engin
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUpdate	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineWrap	3DES-3KEY-CBC	block cipher	wrap-key	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OLD_PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S2		library				symbol
@@ -8580,7 +8580,7 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engin
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetOutputSize	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetParameters	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	PKCS12-KDF-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetMode	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetPadding	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUnwrap	Twofish-256-CBC	block cipher	unwrap-key	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
@@ -9041,22 +9041,22 @@ org.bouncycastle.openssl	PEMParser.readObject			parse		algorithm=runtime-value;r
 org.bouncycastle.openssl	PEMWriter					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl	PEMWriter.writeObject			serialize		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl	PKCS8Generator		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl	PKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl	PKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl	PKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACGOST3411	HMAC-GOSTR3411-94	MAC			primitive=mac	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACSHA1	HMAC-SHA-1	MAC			primitive=mac	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACSHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
@@ -9089,22 +9089,22 @@ org.bouncycastle.openssl.jcajce	JcaPEMKeyConverter.setProvider		library				symbo
 org.bouncycastle.openssl.jcajce	JcaPEMWriter					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl.jcajce	JcaPEMWriter.writeObject			serialize		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACGOST3411	HMAC-GOSTR3411-94	MAC			primitive=mac	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACSHA1	HMAC-SHA-1	MAC			primitive=mac	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACSHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
@@ -9129,26 +9129,26 @@ org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder		library
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder.build			decrypt		primitive=block-cipher,stream-cipher;algorithm=runtime-value;material_format=pkcs8	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8DecryptorProviderBuilder.setProvider		library				symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder					primitive=block-cipher,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.SM4_CBC	SM4-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.build			encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPRF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setIterationCount		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPRF	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPasssword		password	configure		related_material=password	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPassword		password	configure		related_material=password	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setProvider		library				symbol
@@ -9561,14 +9561,14 @@ org.bouncycastle.pkcs.bc	BcPKCS10CertificationRequestBuilder.setLeaveOffEmptyAtt
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.build	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
+org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilderProvider	HMAC	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilderProvider.get	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBEInputDecryptorProviderBuilder					primitive=block-cipher,stream-cipher;algorithm=runtime-value	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBEInputDecryptorProviderBuilder.build			decrypt		primitive=block-cipher,stream-cipher;algorithm=runtime-value	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder		block cipher			primitive=block-cipher;algorithm=selected-by-argument:2;mode=cbc	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder.build		block cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
+org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder.setIterationCount	PKCS12-KDF	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder	PBMAC1	MAC			primitive=mac;hash=runtime-value;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder.build	PBMAC1	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
@@ -9610,8 +9610,8 @@ org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.PRF_SHA3_384	HMAC-SHA3-3
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.PRF_SHA3_512	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.PRF_SHA512	HMAC-SHA-512	MAC			primitive=mac	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.build	PBMAC1	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
-org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setIterationCount	PBKDF2	KDF	configure		primitive=kdf	symbol
-org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setPrf	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setIterationCount	PBKDF2	password hash	configure		primitive=password-hash	symbol
+org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setPrf	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder.setSalt		salt	configure		related_material=salt	symbol
@@ -9622,7 +9622,7 @@ org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorProviderBuilder.setProvider		lib
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.build	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
+org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.setProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilderProvider	HMAC	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilderProvider.get	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
@@ -9634,9 +9634,9 @@ org.bouncycastle.pkcs.jcajce	JcePKCSPBEInputDecryptorProviderBuilder.setProvider
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEInputDecryptorProviderBuilder.setTryWrongPKCS12Zero		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.build			encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setIterationCount		password hash	configure		primitive=password-hash;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setKeySizeProvider		library				symbol
-org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setPRF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
+org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setPRF	PBKDF2	password hash	configure		primitive=password-hash;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.util	PKCS12Util		library				symbol
@@ -9686,12 +9686,12 @@ org.bouncycastle.crypto.hpke	HPKE #2 table bc-hpke-kems	HPKE	public-key encrypti
 org.bouncycastle.crypto.hpke	HPKE #3 table bc-hpke-kdfs	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.macs	KMAC #1 128	KMAC128	MAC			primitive=mac;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KMAC #1 256	KMAC256	MAC			primitive=mac;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.params	DSAParameterGenerationParameters #1 integer → key_bits	DSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.params	RC2Parameters #2 integer → key_bits	RC2	secret key			key_bits=selected-by-argument:2;related_material=secret-key	symbol
 org.bouncycastle.crypto.params	RSAKeyGenerationParameters #3 integer → key_bits	RSA				primitive=kem,public-key-encryption,signature;key_bits=selected-by-argument:3	symbol
@@ -10052,51 +10052,51 @@ org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha384'	PBMAC1-SHA-384	
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512'	PBMAC1-SHA-512	MAC			primitive=mac;hash=SHA-512;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512-224'	PBMAC1-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha512-256'	PBMAC1-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;material_format=pkcs12	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CBC'	AES-128-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CFB'	AES-128-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-ECB'	AES-128-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-OFB'	AES-128-OFB	block cipher	decrypt	128	primitive=block-cipher;mode=ofb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CBC'	AES-192-CBC	block cipher	decrypt	192	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CFB'	AES-192-CFB	block cipher	decrypt	192	primitive=block-cipher;mode=cfb;padding=none;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-ECB'	AES-192-ECB	block cipher	decrypt	192	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-OFB'	AES-192-OFB	block cipher	decrypt	192	primitive=block-cipher;mode=ofb;padding=none;key_bits=192;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CBC'	AES-256-CBC	block cipher	decrypt	256	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CFB'	AES-256-CFB	block cipher	decrypt	256	primitive=block-cipher;mode=cfb;padding=none;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-ECB'	AES-256-ECB	block cipher	decrypt	256	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-OFB'	AES-256-OFB	block cipher	decrypt	256	primitive=block-cipher;mode=ofb;padding=none;key_bits=256;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-CBC'	Blowfish-128-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CBC'	AES-128-CBC	block cipher	decrypt	128	primitive=block-cipher;padding=pkcs7;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-CFB'	AES-128-CFB	block cipher	decrypt	128	primitive=block-cipher;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-ECB'	AES-128-ECB	block cipher	decrypt	128	primitive=block-cipher;padding=pkcs7;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-128-OFB'	AES-128-OFB	block cipher	decrypt	128	primitive=block-cipher;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CBC'	AES-192-CBC	block cipher	decrypt	192	primitive=block-cipher;padding=pkcs7;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-CFB'	AES-192-CFB	block cipher	decrypt	192	primitive=block-cipher;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-ECB'	AES-192-ECB	block cipher	decrypt	192	primitive=block-cipher;padding=pkcs7;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-192-OFB'	AES-192-OFB	block cipher	decrypt	192	primitive=block-cipher;key_bits=192;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CBC'	AES-256-CBC	block cipher	decrypt	256	primitive=block-cipher;padding=pkcs7;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-CFB'	AES-256-CFB	block cipher	decrypt	256	primitive=block-cipher;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-ECB'	AES-256-ECB	block cipher	decrypt	256	primitive=block-cipher;padding=pkcs7;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'AES-256-OFB'	AES-256-OFB	block cipher	decrypt	256	primitive=block-cipher;key_bits=256;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-CBC'	Blowfish-128-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-CFB'	Blowfish-128-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-ECB'	Blowfish-128-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-ECB'	Blowfish-128-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'BF-OFB'	Blowfish-128-OFB	block cipher	decrypt	128	primitive=block-cipher;mode=ofb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-CBC'	DES-CBC	block cipher	decrypt	56	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=56;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-CBC'	DES-CBC	block cipher	decrypt	56	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=56;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-CFB'	DES-CFB	block cipher	decrypt	56	primitive=block-cipher;mode=cfb;padding=none;key_bits=56;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-ECB'	DES-ECB	block cipher	decrypt	56	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=56;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE'	3DES-2KEY-ECB	block cipher	decrypt	80	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=112;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-CBC'	3DES-2KEY-CBC	block cipher	decrypt	80	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=112;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-ECB'	DES-ECB	block cipher	decrypt	56	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=56;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE'	3DES-2KEY-ECB	block cipher	decrypt	80	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=112;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-CBC'	3DES-2KEY-CBC	block cipher	decrypt	80	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=112;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-CFB'	3DES-2KEY-CFB	block cipher	decrypt	80	primitive=block-cipher;mode=cfb;padding=none;key_bits=112;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-ECB'	3DES-2KEY-ECB	block cipher	decrypt	80	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=112;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-ECB'	3DES-2KEY-ECB	block cipher	decrypt	80	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=112;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE-OFB'	3DES-2KEY-OFB	block cipher	decrypt	80	primitive=block-cipher;mode=ofb;padding=none;key_bits=112;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3'	3DES-3KEY-ECB	block cipher	decrypt	112	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=168;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-CBC'	3DES-3KEY-CBC	block cipher	decrypt	112	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=168;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3'	3DES-3KEY-ECB	block cipher	decrypt	112	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=168;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-CBC'	3DES-3KEY-CBC	block cipher	decrypt	112	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=168;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-CFB'	3DES-3KEY-CFB	block cipher	decrypt	112	primitive=block-cipher;mode=cfb;padding=none;key_bits=168;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-ECB'	3DES-3KEY-ECB	block cipher	decrypt	112	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=168;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-ECB'	3DES-3KEY-ECB	block cipher	decrypt	112	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=168;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-EDE3-OFB'	3DES-3KEY-OFB	block cipher	decrypt	112	primitive=block-cipher;mode=ofb;padding=none;key_bits=168;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'DES-OFB'	DES-OFB	block cipher	decrypt	56	primitive=block-cipher;mode=ofb;padding=none;key_bits=56;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=40;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=40;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-CFB'	RC2-CFB	block cipher	decrypt		primitive=block-cipher;mode=cfb;padding=none;key_bits=40;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=40;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=40;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-40-OFB'	RC2-OFB	block cipher	decrypt		primitive=block-cipher;mode=ofb;padding=none;key_bits=40;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=64;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=64;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-CFB'	RC2-CFB	block cipher	decrypt		primitive=block-cipher;mode=cfb;padding=none;key_bits=64;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=64;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=64;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-64-OFB'	RC2-OFB	block cipher	decrypt		primitive=block-cipher;mode=ofb;padding=none;key_bits=64;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-CBC'	RC2-CBC	block cipher	decrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-CFB'	RC2-CFB	block cipher	decrypt		primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-ECB'	RC2-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'RC2-OFB'	RC2-OFB	block cipher	decrypt		primitive=block-cipher;mode=ofb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-CBC'	SM4-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-CBC'	SM4-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-CFB'	SM4-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb;padding=none;key_bits=128;material_format=pem	symbol
-org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-ECB'	SM4-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=128;material_format=pem	symbol
+org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-ECB'	SM4-ECB	block cipher	decrypt	128	primitive=block-cipher;mode=ecb;padding=pkcs7;key_bits=128;material_format=pem	symbol
 org.bouncycastle.openssl	table bc-pem-ciphers: 'SM4-OFB'	SM4-OFB	block cipher	decrypt	128	primitive=block-cipher;mode=ofb;padding=none;key_bits=128;material_format=pem	symbol
 org.bouncycastle.operator	table bc-signatures: 'composite'	Composite-ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'dilithium'	Dilithium	signature			primitive=signature;hash=selected-by-argument:1	symbol

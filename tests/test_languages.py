@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 from cryptogrep import plugin
-from cryptogrep.languages import available_languages, load_plugin
+from cryptogrep.languages import available_languages, load_plugin, shared_catalogs
+from cryptogrep.scanner import BUILTIN_CATALOGS
 
 
 def test_go_is_available() -> None:
@@ -201,6 +202,21 @@ def test_member_separators() -> None:
 
 def test_catalogs_default_to_the_plugin_name() -> None:
     assert load_plugin("go").catalogs == ("go",)
+
+
+@pytest.mark.parametrize("name", available_languages())
+def test_catalogs_name_existing_directories(name: str) -> None:
+    # A misspelt entry (`catalogs = ["jav"]`) would give an empty catalog.
+    for catalog in load_plugin(name).catalogs:
+        assert (BUILTIN_CATALOGS / catalog).is_dir(), (name, catalog)
+
+
+def test_shared_catalogs_agree_with_the_plugins() -> None:
+    assert shared_catalogs() == {
+        name: list(plugin.catalogs)
+        for name in available_languages()
+        if (plugin := load_plugin(name)).catalogs != (name,)
+    }
 
 
 def test_catalogs_from_language_toml(

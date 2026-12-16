@@ -162,10 +162,36 @@ Options for every language:
   `scripts/catalogs/cpp-openssl.sh` selects the protocol versions, the
   identifiers of hashes, curves, groups, key types and signature schemes,
   padding and direction selectors, and cipher modes.
+- Enum values (`MBEDTLS_MD_SHA256`) count as constants, like object-like
+  macros: `build` lists them only if they match a `--constant` pattern.
+- A macro is a constant also when its value is a cast literal
+  (`((psa_algorithm_t) 0x02000009)`), a wide string (`L"AES"`), or an
+  expression of other constants of the library
+  (`(ALG_CLASS_HASH | ALG_TYPE_ANY | ALG_SID_MD5)`).
+- String and integer constants keep their value in the catalog
+  (`"values": {"BCRYPT_AES_ALGORITHM": "AES"}`), so a rule that reads
+  strings also reads the constant.
+- A macro that names another listed constant has that constant's value
+  (`NCRYPT_SHA1_ALGORITHM` is `SHA1`).
 - Headers generated at build time, or that declare functions through
   macros, must be generated and preprocessed first.
   `scripts/catalogs/cpp-openssl.sh` shows how. It needs perl, make and a C
   compiler.
+- `scripts/catalogs/cpp-libsodium.sh` builds the libsodium catalog. It
+  needs git and a C compiler.
+- `scripts/catalogs/cpp-windows.sh` builds the Windows CryptoAPI and CNG
+  catalogs from the Windows SDK headers of the NuGet package
+  `Microsoft.Windows.SDK.CPP`, whose SHA-512 it checks. To use an
+  installed SDK of the same version instead, set `WINDOWS_SDK` to its
+  directory. It needs curl, unzip, jq, openssl, uv and a C compiler, and
+  runs on any system.
+- `scripts/catalogs/cpp-mbedtls.sh` builds one Mbed TLS catalog from three
+  releases: 4.3.0 (with TF-PSA-Crypto 1.3.0), 3.6.8 and 2.28.10. Mbed TLS 4
+  made the classic API private (`mbedtls_aes_crypt_ecb`), and 3.0 removed
+  ARC4, Blowfish, MD2, MD4 and XTEA; code still calls all of them.
+- `scripts/catalogs/merge.py --union` joins several releases of one
+  library: a header in several releases gets every name they declare, and
+  its `version` lists the releases, newest first (`4.3.0, 3.6.8, 2.28.10`).
 
 ### Python
 
@@ -381,7 +407,8 @@ The rules:
 - `"strings"`, `"integers"` and `"constants"`: map a string literal, an
   integer literal, or a constant of the same library to the facts it
   selects. If the value names several algorithms that are each used, map it
-  to a list of classifications.
+  to a list of classifications. A list replaces the classification: a later
+  argument fills only the facts that the listed uses select.
 - `"case": "insensitive"`: compare strings without regard to case.
 - `"split"`: read a string part by part.
   - `{"separator": ":", "join": "list"}` reads a list such as
@@ -445,6 +472,11 @@ Some arguments need no rule:
 To use a library without changing cryptogrep, put its files in
 `<dir>/<language>/` and pass `--catalog <dir>`. Example:
 `<dir>/go/example.json` and `<dir>/go/example.classification.json`.
+
+A language reads the catalog directories its plugin's `language.toml`
+lists under `catalogs`, by default its own. Kotlin lists `["java"]`: it
+reads `<dir>/java/`, and a library added there for Java is also found in
+Kotlin code.
 
 - Classification files are read after every catalog.
 - So a classification file in `<dir>` can cover a built-in library's

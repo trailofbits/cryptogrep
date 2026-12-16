@@ -580,19 +580,19 @@
             "version": "v0.61.0",
             "symbols": {
                 "IDKey": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2id",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "Argon2i",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Version": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": [
                         "Argon2i",
                         "Argon2id"
@@ -716,22 +716,15 @@
                     ]
                 },
                 "NewXOF": {
-                    "algorithm": "BLAKE2b",
+                    "algorithm": "BLAKE2Xb",
                     "operation": "hash",
-                    "note": "UNSURE: BLAKE2Xb (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof",
+                    "note": "keyed when argument 2 is not empty"
                 },
                 "OutputLengthUnknown": {
-                    "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xb",
                     "operation": "inspect",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "Size": {
                     "algorithm": "BLAKE2b",
@@ -773,47 +766,28 @@
                     "operation": "hash"
                 },
                 "XOF": {
-                    "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "algorithm": "BLAKE2Xb",
+                    "primitive": "xof"
                 },
                 "XOF.Clone": {
-                    "algorithm": "BLAKE2b",
-                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "algorithm": "BLAKE2Xb",
+                    "primitive": "xof",
+                    "note": "copies the XOF state"
                 },
                 "XOF.Read": {
-                    "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xb",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "XOF.Reset": {
-                    "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xb",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "XOF.Write": {
-                    "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xb",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 }
             }
         },
@@ -844,22 +818,15 @@
                     ]
                 },
                 "NewXOF": {
-                    "algorithm": "BLAKE2s",
+                    "algorithm": "BLAKE2Xs",
                     "operation": "hash",
-                    "note": "UNSURE: BLAKE2Xs (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof",
+                    "note": "keyed when argument 2 is not empty"
                 },
                 "OutputLengthUnknown": {
-                    "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xs",
                     "operation": "inspect",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "Size": {
                     "algorithm": "BLAKE2s",
@@ -883,47 +850,28 @@
                     "operation": "hash"
                 },
                 "XOF": {
-                    "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "algorithm": "BLAKE2Xs",
+                    "primitive": "xof"
                 },
                 "XOF.Clone": {
-                    "algorithm": "BLAKE2s",
-                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "algorithm": "BLAKE2Xs",
+                    "primitive": "xof",
+                    "note": "copies the XOF state"
                 },
                 "XOF.Read": {
-                    "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xs",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "XOF.Reset": {
-                    "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xs",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 },
                 "XOF.Write": {
-                    "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "algorithm": "BLAKE2Xs",
                     "operation": "hash",
-                    "primitive": [
-                        "hash",
-                        "mac"
-                    ]
+                    "primitive": "xof"
                 }
             }
         },
@@ -1511,12 +1459,10 @@
                     "operation": "decrypt"
                 },
                 "OpenAfterPrecomputation": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
-                    "algorithm": "NaCl-box",
-                    "operation": "decrypt"
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from Precompute"
                 },
                 "OpenAnonymous": {
                     "primitive": "public-key-encryption",
@@ -1529,10 +1475,7 @@
                     "operation": "inspect"
                 },
                 "Precompute": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "derive-key",
                     "note": "computes the X25519 shared key for the *AfterPrecomputation functions"
@@ -1543,12 +1486,10 @@
                     "operation": "encrypt"
                 },
                 "SealAfterPrecomputation": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
-                    "algorithm": "NaCl-box",
-                    "operation": "encrypt"
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from Precompute"
                 },
                 "SealAnonymous": {
                     "primitive": "public-key-encryption",
@@ -2170,7 +2111,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "operation": "derive-key",
                     "hash": {
@@ -2320,7 +2261,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 }

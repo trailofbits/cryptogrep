@@ -136,6 +136,12 @@ ARGUMENT_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (56, "crypto.SHA256"): (OK, OK, OK),
     (57, "sha256.New"): (OK, OK, OK),
     (58, "s.Sum"): (OK, OK, OK),
+    (63, "ecdh.X25519().GenerateKey"): (OK, "ECC-128", QV),
+    (63, "ecdh.X25519"): (OK, "ECC-128", QV),
+    (63, "rand.Reader"): (OK, OK, OK),
+    # The key's later uses keep the curve that X25519 fixes.
+    (64, "k.PublicKey"): (OK, "ECC-128", QV),
+    (65, "k.Bytes"): (OK, "ECC-128", QV),
 }
 
 
@@ -278,6 +284,321 @@ def test_argument_values_are_evidence() -> None:
     _, findings, _ = scan(fixture=ARGUMENT_FIXTURE)
     actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
     assert actual == ARGUMENT_STATUSES
+
+
+SODIUM_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "sodium.c"
+# libsodium's findings that are not ok under some policy; every other
+# finding of the fixture is ok under all three. X25519 and Ed25519 have
+# 128-bit security, which ecc-128 flags. randombytes_buf names no generator.
+SODIUM_ECC = (OK, "ECC-128", QV)
+SODIUM_STATUSES: list[tuple[int, str, tuple[str, str, str]]] = [
+    (8, "crypto_box_keypair", SODIUM_ECC),
+    (9, "crypto_box_easy", SODIUM_ECC),
+    (11, "crypto_sign_detached", SODIUM_ECC),
+    (19, "randombytes_buf", (UNKNOWN, OK, OK)),
+    (26, "crypto_box_beforenm", SODIUM_ECC),
+    (29, "crypto_box_curve25519xchacha20poly1305_easy", SODIUM_ECC),
+    (30, "crypto_box_seal", SODIUM_ECC),
+    # Two uses: X25519 is flagged, the BLAKE2b hash of the keys is not.
+    (31, "crypto_kx_client_session_keys", SODIUM_ECC),
+    (40, "crypto_core_ed25519_add", SODIUM_ECC),
+    (44, "crypto_scalarmult_base", SODIUM_ECC),
+    (45, "crypto_scalarmult", SODIUM_ECC),
+    (46, "crypto_scalarmult_ed25519_base", SODIUM_ECC),
+    (47, "crypto_sign_ed25519_pk_to_curve25519", SODIUM_ECC),
+]
+
+
+def test_status_of_every_libsodium_finding_under_each_policy() -> None:
+    code, findings, _ = scan(fixture=SODIUM_FIXTURE)
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert len(statuses) == 52
+    assert [s for s in statuses if s[2] != (OK, OK, OK)] == SODIUM_STATUSES
+    # The plan's rows: ML-KEM and Argon2 are ok under all three.
+    assert (17, "crypto_kem_mlkem768_keypair", (OK, OK, OK)) in statuses
+    assert (14, "crypto_pwhash", (OK, OK, OK)) in statuses
+    assert (15, "crypto_pwhash_ALG_ARGON2I13", (OK, OK, OK)) in statuses
+
+
+def test_libsodium_fail_on_counts() -> None:
+    code, _, stderr = scan(
+        "--fail-on", "violations", "--fail-on", "unknown", fixture=SODIUM_FIXTURE
+    )
+    assert code == 3
+    assert stderr.endswith(
+        "12 findings violate policies\n1 finding has an unknown policy status\n"
+    )
+
+
+CRYPTOAPI_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "windows_cryptoapi.c"
+CNG_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "windows_cng.c"
+# The findings of the Windows fixtures that violate a policy; every other
+# finding is ok or unknown (an algorithm set elsewhere is never a violation).
+CRYPTOAPI_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
+    (10, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (10, "CALG_KEA_KEYX", ("LOW-STRENGTH", OK, QV)),
+    (12, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (12, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # A computed key size stays unknown: RSA without a length.
+    (13, "CryptGenKey", (OK, OK, QV)),
+    (13, "CALG_RSA_KEYX", (OK, OK, QV)),
+    (15, "CryptGenKey", ("BROKEN-CIPHER", OK, OK)),
+    (15, "CALG_RC4", ("BROKEN-CIPHER", OK, OK)),
+    (22, "CryptCreateHash", ("BROKEN-HASH", OK, OK)),
+    (22, "CALG_HUGHES_MD5", ("BROKEN-HASH", OK, OK)),
+    (25, "CryptCreateHash", ("BROKEN-HASH", OK, OK)),
+    (25, "CALG_MD5", ("BROKEN-HASH", OK, OK)),
+    (30, "CALG_TEK", ("LOW-STRENGTH, SKIPJACK", OK, OK)),
+    (32, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # Algorithm 0 is MD5, as Microsoft documents.
+    (42, "CryptHashPublicKeyInfo", ("BROKEN-HASH", OK, OK)),
+    (54, "SP_PROT_TLS1_0_CLIENT", ("OLD-TLS", OK, OK)),
+    (55, "SP_PROT_TLS1_1PLUS", ("OLD-TLS", OK, OK)),
+    (62, "CALG_SSL3_MASTER", ("OLD-TLS", OK, OK)),
+    (63, "CALG_SSL2_MASTER", ("OLD-TLS", OK, OK)),
+    # A set of flags keeps the key size it names.
+    (68, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (68, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # The redraft page's items. Item 6: turning TLS 1.0 off is flagged as if
+    # it were used, the accepted false positive.
+    (84, "SP_PROT_TLS1_0", ("OLD-TLS", OK, OK)),
+    (88, "CALG_RC4", ("BROKEN-CIPHER", OK, OK)),
+    (91, "KEAPUBKEY", ("LOW-STRENGTH", OK, QV)),
+    (93, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (96, "TEKPUBKEY", ("LOW-STRENGTH, SKIPJACK", OK, OK)),
+    # The Cylink MEK is a 40-bit DES key.
+    (102, "CryptGenKey", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (102, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (103, "CryptDeriveKey", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (103, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+]
+CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
+    (21, "NCRYPT_ECDSA_ALGORITHM_GROUP", (OK, OK, QV)),
+    (29, "BCryptOpenAlgorithmProvider", (OK, "ECC-128", QV)),
+    (29, "BCRYPT_ECDSA_P256_ALGORITHM", (OK, "ECC-128", QV)),
+    (30, "BCryptOpenAlgorithmProvider", ("LOW-STRENGTH, TDEA", OK, OK)),
+    (31, "BCryptOpenAlgorithmProvider", (OK, OK, QV)),
+    (33, "BCRYPT_ECC_CURVE_SECP160K1", ("LOW-STRENGTH", "ECC-128", QV)),
+    (38, "NCryptCreatePersistedKey", (OK, OK, QV)),
+    (38, "BCRYPT_ECDH_P384_ALGORITHM", (OK, OK, QV)),
+    (39, "BCRYPT_RSAKEY_BLOB", (OK, OK, QV)),
+    (40, "BCRYPT_PKCS1_PADDING_INFO", (OK, OK, QV)),
+    (48, "BCryptOpenAlgorithmProvider", ("BROKEN-CIPHER", OK, OK)),
+    # WTLS curves 7 and 12 are secp160r2 and P-224.
+    (63, "BCRYPT_ECC_CURVE_WTLS7", ("LOW-STRENGTH", "ECC-128", QV)),
+    (64, "BCRYPT_ECC_CURVE_WTLS9", ("LOW-STRENGTH", "ECC-128", QV)),
+    (65, "BCRYPT_ECC_CURVE_WTLS12", (OK, "ECC-128", QV)),
+    # The redraft page's items 4 and 13.
+    (73, "BCRYPT_3DES_CBC_ALG_HANDLE", ("TDEA", OK, OK)),
+    (75, "BCRYPT_HMAC_MD5_ALG_HANDLE", ("BROKEN-HASH", OK, OK)),
+    (83, "NCryptCreatePersistedKey", (OK, OK, QV)),
+    (83, "NCRYPT_RSA_ALGORITHM", (OK, OK, QV)),
+]
+
+
+@pytest.mark.parametrize(
+    ("fixture", "violations"),
+    [(CRYPTOAPI_FIXTURE, CRYPTOAPI_VIOLATIONS), (CNG_FIXTURE, CNG_VIOLATIONS)],
+)
+def test_windows_violations_under_each_policy(
+    fixture: Path, violations: list[tuple[int, str, tuple[str, str, str]]]
+) -> None:
+    code, findings, _ = scan(fixture=fixture)
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [
+        s for s in statuses if any(v not in (OK, UNKNOWN) for v in s[2])
+    ] == violations
+
+
+def test_windows_flag_sets_keep_the_padding() -> None:
+    # `NCRYPT_PAD_PSS_FLAG | NCRYPT_SILENT_FLAG` selects PSS padding, as the
+    # flag alone does.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    paddings = [
+        (key(f)[0], f["classification"]["padding"])
+        for f in findings
+        if f["text"] == "NCryptSignHash"
+    ]
+    assert paddings == [(19, "pss"), (53, "pss")]
+    # NCrypt's "no padding" flag, as BCRYPT_PAD_NONE for BCrypt.
+    [encrypt] = [f for f in findings if f["text"] == "NCryptEncrypt"]
+    assert key(encrypt)[0] == 69
+    assert encrypt["classification"]["padding"] == "none"
+
+
+def test_windows_no_sign_placeholder_is_ok() -> None:
+    # CALG_NO_SIGN names no signature algorithm; it is not an unsigned JWT.
+    _, findings, _ = scan(fixture=CRYPTOAPI_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [s for s in statuses if s[0] == 77] == [
+        (77, "ALG_ID", (OK, OK, OK)),
+        (77, "CALG_NO_SIGN", (OK, OK, OK)),
+    ]
+
+
+def test_windows_bcrypt_gen_random_is_unknown_to_quantum_vulnerable() -> None:
+    # The redraft page's item 21: the handle may be the elliptic-curve
+    # DUALECRNG, so BCryptGenRandom has no basis.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert (78, "BCryptGenRandom", (UNKNOWN, OK, UNKNOWN)) in statuses
+
+
+def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:
+    # A SHA-1 hash alone is no signature: the legacy policy does not flag it.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [s[2] for s in statuses if s[0] in (47, 49)] == [(OK, OK, OK)] * 3
+
+
+def test_windows_ncrypt_names_read_the_algorithm_table() -> None:
+    # NCRYPT_RSA_ALGORITHM names BCRYPT_RSA_ALGORITHM, so it has its value
+    # and reads the table: the hash is chosen when signing, and a hash
+    # algorithm is not its own hash.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    hashes = [
+        (*key(f), f["classification"].get("hash"))
+        for f in findings
+        if key(f)[0] in (83, 84)
+    ]
+    assert hashes == [
+        (83, "NCryptCreatePersistedKey", {"unknown": "set-elsewhere"}),
+        (83, "NCRYPT_RSA_ALGORITHM", None),
+        (84, "BCryptOpenAlgorithmProvider", None),
+        (84, "NCRYPT_SHA256_ALGORITHM", None),
+    ]
+
+
+def test_windows_kdf_names_do_not_wait_for_the_argument() -> None:
+    # TRUNCATE derives nothing: the call gives the raw shared secret. HASH
+    # and HMAC have no registry name: the KDF is the library's.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    found = [
+        (*key(f), f["classification"].get("related_material"))
+        if f["classification"]["asset_type"] != "algorithm"
+        else (*key(f), f["classification"]["algorithm"])
+        for f in findings
+        if key(f)[0] in (11, 57, 58, 88, 89, 90, 91)
+    ]
+    default = {"unknown": "library-default"}
+    assert found == [
+        (11, "BCryptDeriveKey", default),
+        (11, "BCRYPT_KDF_HASH", default),
+        (57, "BCryptDeriveKey", "shared-secret"),
+        (57, "BCRYPT_KDF_RAW_SECRET", "shared-secret"),
+        (58, "BCryptDeriveKey", default),
+        (58, "BCRYPT_KDF_HMAC", default),
+        (88, "BCryptDeriveKey", "shared-secret"),
+        (89, "NCryptDeriveKey", "shared-secret"),
+        (90, "BCryptDeriveKey", default),
+        (91, "NCryptDeriveKey", default),
+    ]
+
+
+MBEDTLS_FIXTURES = ROOT / "tests" / "fixtures" / "cpp"
+# The findings of the Mbed TLS fixtures (one per review group) that violate a
+# policy; every other finding is ok or unknown.
+MBEDTLS_VIOLATIONS: dict[str, list[tuple[int, str, tuple[str, str, str]]]] = {
+    "C": [
+        (14, "mbedtls_arc4_context", ("BROKEN-CIPHER", OK, OK)),
+        (19, "mbedtls_cipher_info_from_type", ("TDEA", OK, OK)),
+        (19, "MBEDTLS_CIPHER_DES_EDE3_CBC", ("TDEA", OK, OK)),
+        (20, "mbedtls_md_info_from_type", ("BROKEN-HASH", OK, OK)),
+        (20, "MBEDTLS_MD_MD5", ("BROKEN-HASH", OK, OK)),
+        (22, "mbedtls_arc4_setup", ("BROKEN-CIPHER", OK, OK)),
+        (26, "mbedtls_des3_context", ("TDEA", OK, OK)),
+        (29, "mbedtls_md5", ("BROKEN-HASH", OK, OK)),
+        (33, "mbedtls_des3_set2key_enc", ("LOW-STRENGTH, TDEA", OK, OK)),
+        (34, "mbedtls_des3_crypt_cbc", ("TDEA", OK, OK)),
+    ],
+    "D": [
+        (15, "mbedtls_rsa_context", (OK, OK, QV)),
+        (15, "mbedtls_ecp_group", (OK, OK, QV)),
+        (15, "mbedtls_ecdsa_context", (OK, OK, QV)),
+        (17, "mbedtls_rsa_gen_key", ("LOW-STRENGTH", OK, QV)),
+        (18, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (18, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (19, "mbedtls_rsa_rsassa_pss_sign", (OK, OK, QV)),
+        (20, "mbedtls_rsa_pkcs1_encrypt", (OK, OK, QV)),
+        (21, "mbedtls_ecp_group_load", ("LOW-STRENGTH", "ECC-128", QV)),
+        (21, "MBEDTLS_ECP_DP_SECP192R1", ("LOW-STRENGTH", "ECC-128", QV)),
+        (22, "mbedtls_ecdsa_genkey", (OK, "ECC-128", QV)),
+        (22, "MBEDTLS_ECP_DP_SECP256R1", (OK, "ECC-128", QV)),
+        (23, "mbedtls_ecdsa_write_signature", (OK, OK, QV)),
+        (24, "mbedtls_pk_setup", (OK, OK, QV)),
+        (24, "mbedtls_pk_info_from_type", (OK, OK, QV)),
+        (24, "MBEDTLS_PK_ECKEY", (OK, OK, QV)),
+        (30, "mbedtls_ecdh_context", (OK, OK, QV)),
+        (31, "mbedtls_ecdh_setup", (OK, "ECC-128", QV)),
+        (31, "MBEDTLS_ECP_DP_CURVE25519", (OK, "ECC-128", QV)),
+        (32, "mbedtls_ecdh_calc_secret", (OK, OK, QV)),
+        (45, "mbedtls_rsa_context", (OK, OK, QV)),
+        (46, "mbedtls_rsa_init", (OK, OK, QV)),
+        (47, "mbedtls_rsa_init", (OK, OK, QV)),
+        (47, "mbedtls_rsa_init", (OK, OK, QV)),
+        # 2.28's PKCS #1 v1.5 setup, as mbedtls_rsa_set_padding's.
+        (48, "mbedtls_rsa_init", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
+        (48, "mbedtls_rsa_init", (OK, OK, QV)),
+        (54, "mbedtls_rsa_context", (OK, OK, QV)),
+        # The hash is argument 2; argument 5 is the MGF1 hash (SHA-1 here).
+        (55, "mbedtls_rsa_rsassa_pss_verify_ext", (OK, OK, QV)),
+        (58, "mbedtls_ecdsa_context", (OK, OK, QV)),
+        (59, "mbedtls_ecdsa_write_signature_det", (OK, OK, QV)),
+        (62, "mbedtls_rsa_context", (OK, OK, QV)),
+        # PKCS #1 v1.5 encryption takes no hash; the signature takes SHA-256.
+        (63, "mbedtls_rsa_set_padding", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
+        (63, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (64, "mbedtls_rsa_init", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
+        (64, "mbedtls_rsa_init", (OK, OK, QV)),
+    ],
+    "E": [
+        (20, "psa_sign_hash", (OK, OK, QV)),
+        (20, "PSA_ALG_ECDSA", (OK, OK, QV)),
+        (21, "psa_verify_hash", ("BROKEN-HASH", OK, QV)),
+        (21, "PSA_ALG_RSA_PKCS1V15_SIGN", ("BROKEN-HASH", OK, QV)),
+        (21, "PSA_ALG_MD5", ("BROKEN-HASH", OK, OK)),
+        (22, "psa_asymmetric_encrypt", (OK, OK, QV)),
+        (22, "PSA_ALG_RSA_OAEP", (OK, OK, QV)),
+        (23, "psa_raw_key_agreement", (OK, OK, QV)),
+        (23, "PSA_ALG_ECDH", (OK, OK, QV)),
+        (30, "psa_set_key_type", (OK, OK, QV)),
+        (30, "PSA_KEY_TYPE_ECC_KEY_PAIR", (OK, OK, QV)),
+        (31, "psa_set_key_type", (OK, OK, QV)),
+        (31, "PSA_KEY_TYPE_ECC_KEY_PAIR", (OK, OK, QV)),
+        (32, "psa_set_key_type", (OK, OK, QV)),
+        (32, "PSA_KEY_TYPE_RSA_KEY_PAIR", (OK, OK, QV)),
+        (41, "psa_set_key_type", (OK, OK, QV)),
+        (41, "PSA_KEY_TYPE_ECC_PUBLIC_KEY", (OK, OK, QV)),
+        (42, "psa_set_key_type", (OK, OK, QV)),
+        (42, "PSA_KEY_TYPE_RSA_PUBLIC_KEY", (OK, OK, QV)),
+        (43, "psa_set_key_type", (OK, OK, QV)),
+        (43, "PSA_KEY_TYPE_DH_KEY_PAIR", (OK, OK, QV)),
+        (43, "PSA_DH_FAMILY_RFC7919", (OK, OK, QV)),
+        (44, "psa_set_key_type", (OK, OK, QV)),
+        (44, "PSA_KEY_TYPE_DH_PUBLIC_KEY", (OK, OK, QV)),
+        (44, "PSA_DH_FAMILY_RFC7919", (OK, OK, QV)),
+        (45, "psa_set_key_type", (OK, OK, QV)),
+        (45, "PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR", (OK, OK, QV)),
+        (45, "PSA_KEY_TYPE_RSA_KEY_PAIR", (OK, OK, QV)),
+    ],
+    "F": [
+        (15, "mbedtls_ssl_conf_min_version", ("OLD-TLS", OK, OK)),
+        (15, "MBEDTLS_SSL_MINOR_VERSION_1", ("OLD-TLS", OK, OK)),
+        (22, "mbedtls_ssl_conf_arc4_support", ("BROKEN-CIPHER", OK, OK)),
+    ],
+}
+
+
+@pytest.mark.parametrize("group", sorted(MBEDTLS_VIOLATIONS))
+def test_mbedtls_violations_under_each_policy(group: str) -> None:
+    code, findings, _ = scan(fixture=MBEDTLS_FIXTURES / f"mbedtls_{group}.c")
+    assert code == 0
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [
+        s for s in statuses if any(v not in (OK, UNKNOWN) for v in s[2])
+    ] == MBEDTLS_VIOLATIONS[group]
 
 
 JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
@@ -455,3 +776,43 @@ def test_legacy_policy_flags_android_names() -> None:
     findings = json.loads(result.stdout)
     actual = {key(f): status(f["policies"][0]) for f in findings}
     assert actual == ANDROID_VIOLATIONS
+
+
+KOTLIN = ROOT / "tests" / "fixtures" / "kotlin"
+KOTLIN_VIOLATIONS: dict[tuple[int, str], str] = {
+    (46, "KeyGenerator.getInstance"): "TDEA",
+    (46, "KeyProperties.KEY_ALGORITHM_3DES"): "TDEA",
+    (
+        47,
+        'KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (47, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+    (48, "Cipher.getInstance"): "RSA-PKCS1V15-ENCRYPTION",
+    (48, "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1"): "RSA-PKCS1V15-ENCRYPTION",
+    # The digests passed to the variable-length parameter.
+    (
+        59,
+        'KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (59, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+}
+
+
+def test_legacy_policy_flags_kotlin() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(KOTLIN / "Android.kt"),
+            str(KOTLIN / "AndroidTls.kt"),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == KOTLIN_VIOLATIONS

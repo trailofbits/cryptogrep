@@ -4796,7 +4796,7 @@
             "version": "go1.27.5",
             "symbols": {
                 "Key": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -5039,29 +5039,21 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "curve": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
                     "note": "the HPKE KEM with the given ID",
                     "arguments": {
                         "1": {
                             "integers": {
                                 "16": {
-                                    "algorithm": "DHKEM",
-                                    "curve": "P-256"
+                                    "algorithm": "DHKEM-P-256"
                                 },
                                 "17": {
-                                    "algorithm": "DHKEM",
-                                    "curve": "P-384"
+                                    "algorithm": "DHKEM-P-384"
                                 },
                                 "18": {
-                                    "algorithm": "DHKEM",
-                                    "curve": "P-521"
+                                    "algorithm": "DHKEM-P-521"
                                 },
                                 "32": {
-                                    "algorithm": "DHKEM",
-                                    "curve": "Curve25519"
+                                    "algorithm": "DHKEM-X25519"
                                 },
                                 "65": {
                                     "algorithm": "ML-KEM-768"

@@ -12,10 +12,11 @@ await jwtVerify(jws, key, { algorithms: ["ES256"] });  // expect:  |  | verify |
 export const unverified = decodeJwt(jws);  // expect:  | library |  |
 export const unsigned = new UnsecuredJWT({ sub: "1" }).encode();  // expect: none |  | sign |, none |  |  |
 
-export const jwe = await new CompactEncrypt(data).setProtectedHeader({ alg: "ECDH-ES+A256KW", enc: "A256GCM" }).encrypt(publicKey);  // expect:  | AEAD | encrypt |, AES-256-GCM | AEAD | configure | 256,  | AEAD |  |, ECDH | key agreement | configure |, AES-256-KW | key wrap | configure | 256, AES-256-GCM | AEAD | configure | 256
+export const jwe = await new CompactEncrypt(data).setProtectedHeader({ alg: "ECDH-ES+A256KW", enc: "A256GCM" }).encrypt(publicKey);  // expect:  | AEAD | encrypt |, AES-256-GCM | AEAD | configure | 256,  | AEAD |  |, ECDH | key agreement | configure |, SP800-56C-SHA-256 | KDF | configure |, AES-256-KW | key wrap | configure | 256, AES-256-GCM | AEAD | configure | 256
 await compactDecrypt(jwe, privateKey, { keyManagementAlgorithms: ["RSA-OAEP"] });  // expect:  | AEAD | decrypt |, RSAES-OAEP-SHA-1 | public-key encryption | decrypt |
 export const pair = await generateKeyPair("PS256", { modulusLength: 3072 });  // expect: RSASSA-PSS-3072-SHA-256 | signature | generate-key | 128,  | key pair | configure |
 const signOptions = { algorithm: "none", header: { alg: "none" } };  // expect: none |  | sign |, none |  | configure |
 jwt.sign({ sub: "2" }, secret, signOptions);  // expect:  |  | sign |
 const verifyOptions = { algorithms: ["HS512"] };  // expect: HMAC-SHA-512 | MAC | verify |
 await jwtVerify(jws, secret, verifyOptions);  // expect:  |  | verify |
+await compactDecrypt(jwe, privateKey, { keyManagementAlgorithms: ["ECDH-ES"] });  // expect:  | AEAD | decrypt |, ECDH | key agreement | decrypt |, SP800-56C-SHA-256 | KDF | decrypt |

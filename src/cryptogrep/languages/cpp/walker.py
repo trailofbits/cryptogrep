@@ -12,8 +12,10 @@ import tree_sitter
 
 from ...catalog import Catalog
 from ...model import (
+    MAX_ITEMS,
     MAX_LITERAL,
     Argument,
+    ArrayValue,
     Literal,
     Location,
     SiteValue,
@@ -32,6 +34,8 @@ from ...scopes import (
     find_member,
 )
 from ...treesitter import Captures, Grammar, node_text
+from .branches import Spans
+from .literals import c_int, c_string
 from .names import (
     POINTER_FACTORIES,
     SMART_POINTERS,
@@ -125,20 +129,6 @@ Expression = Generator[tree_sitter.Node, Type | None, Type | None]
 NodeKey = tuple[int, int, str]
 # The names assigned in a function and the calls that may change each.
 Changes = tuple[frozenset[str] | None, dict[str, list[Call]]]
-# C's simple escape sequences.
-ESCAPES = {
-    "a": 7,
-    "b": 8,
-    "f": 12,
-    "n": 10,
-    "r": 13,
-    "t": 9,
-    "v": 11,
-    "\\": 92,
-    "'": 39,
-    '"': 34,
-    "?": 63,
-}
 # A feature test in a macro body, with line continuations.
 FEATURE_TEST = re.compile(
     rb"\bdefined(?:\s|\\\n)*(?:\((?:\s|\\\n)*\w+(?:\s|\\\n)*\)|\w+)"
@@ -156,7 +146,11 @@ class Walker:
     catalog declares under the file's included headers is a site, called or
     not (`sk_X509_pop_free(chain, X509_free)` reports both). Function
     declarations do not shadow catalog names: in C, a function with a
-    library function's name is that function.
+    library function's name is that function. A function that the file
+    defines does, in the `#if` branch that holds the definition or else in
+    the whole file: it is the file's own (a replacement for one a newer
+    release of the library removed). In C++, which overloads names, only a
+    definition with C linkage does.
 
     The walker tracks the types of values, so that method calls, fields and
     constructions on values of catalog types are sites: from declarations,
@@ -173,14 +167,26 @@ class Walker:
         modules: frozenset[str],
         parser: Grammar,
         declared: dict[str, bool] | None = None,
+        only: Spans | None = None,
+        skip: Spans | None = None,
     ) -> None:
         self.file = file
+        # The parts of the file that copies with one branch of each `#if`
+        # parse differently (see `branches.changed`): a copy walks only the
+        # bodies of the functions there, `only`, and the file itself does
+        # not walk them, `skip`, so that what it misparsed there does not
+        # change the rest.
+        self.only = only
+        self.skip = skip
         self.data = parsed.data
         self.grammar = parsed.grammar
         self.parser = parser
         self.catalog = catalog
         self.modules = modules
         self.sites: list[UsageSite] = []
+        # The functions the file defines, with the byte spans where each
+        # hides the library's name (see `hoist`).
+        self.own_functions: dict[str, list[tuple[int, int]]] = {}
         # The file's contents, and where `data` starts in them: a walker
         # over a part of the file that was parsed again (`reparse`) records
         # sites at their places in the file.
@@ -220,7 +226,49 @@ class Walker:
         """Walks the file; `captures` are the matches of the plugin's query."""
         self.file_scope = Scope()
         self.find_changes(captures)
+        self.hoist(root)
         self.walk(root, self.file_scope)
+
+    def hoist(self, root: tree_sitter.Node) -> None:
+        """
+        Records the functions that the file defines at the top level, also
+        in `extern "C"` blocks and `#if` branches, with the part of the file
+        where each hides the library's name: the `#if` branch that holds
+        the definition, or the whole file. Code in that branch is always
+        compiled with the definition, also before it; elsewhere the
+        function may be the library's (a replacement for builds with an
+        older release). C++ overloads names, so there only a function with
+        C linkage (`extern "C"`) hides the library's.
+        """
+        c_linkage = self.grammar != "cpp"
+        pending = [(root, (root.start_byte, root.end_byte), c_linkage)]
+        while pending:
+            node, span, linked = pending.pop()
+            if node.type in ("translation_unit", "declaration_list"):
+                pending.extend((child, span, linked) for child in node.named_children)
+            elif node.type == "linkage_specification":
+                value = node.child_by_field_name("value")
+                body = node.child_by_field_name("body")
+                if body is not None:
+                    c = value is not None and self.text(value) == '"C"'
+                    pending.append((body, span, linked or c))
+            elif node.type in PREPROCESSOR_TESTS or node.type == "preproc_else":
+                alternative = node.child_by_field_name("alternative")
+                end = node.end_byte if alternative is None else alternative.start_byte
+                children = (
+                    node.named_children
+                    if node.type == "preproc_else"
+                    else branches(node)
+                )
+                for child in children:
+                    if child == alternative:
+                        pending.append((child, span, linked))
+                    else:
+                        pending.append((child, (node.start_byte, end), linked))
+            elif node.type == "function_definition" and linked:
+                name = function_name(node.child_by_field_name("declarator"))
+                if name is not None and name.type == "identifier":
+                    self.own_functions.setdefault(self.text(name), []).append(span)
 
     def find_changes(self, captures: list[Captures]) -> None:
         """
@@ -392,6 +440,7 @@ class Walker:
         walker.namespaces = self.namespaces
         walker.directives = self.directives
         walker.classes = self.classes
+        walker.own_functions = self.own_functions
         walker.file_data = self.file_data
         walker.redefined = self.redefined
         walker.unstable = self.unstable
@@ -428,6 +477,8 @@ class Walker:
         """
         kind = node.type
         if kind in SKIPPED:
+            return []
+        if self.skip is not None and self.skip.holds(node.start_byte, node.end_byte):
             return []
         if kind == "function_definition":
             self.function(node, scope)
@@ -677,6 +728,8 @@ class Walker:
         The body of a method, also one defined outside its class
         (`void S::run() {...}`), sees the class's members and `this`.
         """
+        if self.skip is not None and self.skip.holds(node.start_byte, node.end_byte):
+            return
         declarator = node.child_by_field_name("declarator")
         result = node.child_by_field_name("type")
         if result is not None:
@@ -687,10 +740,16 @@ class Walker:
             owner = self.method_owner(name, scope)
         body_scope = Scope(scope if owner is None else self.member_scope(owner, scope))
         self.parameters(declarator, body_scope)
+        body = node.child_by_field_name("body")
         if name is not None and name.type == "identifier" and owner is None:
             results = self.results(result, declarator, scope)
             self.declare_function(self.text(name), scope, results)
-        body = node.child_by_field_name("body")
+        if (
+            body is not None
+            and self.only is not None
+            and not self.only.meets(node.start_byte, node.end_byte)
+        ):
+            return
         outer = self.enter(body) if body is not None else None
         for child in node.named_children:
             if child.type == "declaration":
@@ -1498,6 +1557,10 @@ class Walker:
             parts = qualified_name(self.data, node).split("::")
             absolute = node.child_by_field_name("scope") is None
             return self.resolve_name(parts, scope, absolute)
+        spans = self.own_functions.get(self.text(node), ())
+        offset = node.start_byte + self.offset[0]
+        if any(start <= offset < end for start, end in spans):
+            return None
         return self.resolve_name([self.text(node)], scope, False)
 
     def resolve_name(
@@ -1591,8 +1654,9 @@ class Walker:
     def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
         """
         The value of the expression `node`, already walked, if it is known:
-        a literal, a site's value, or a name bound to a known value, also in
-        parentheses or behind `&` or `*`, and a site's value cast.
+        a literal, a site's value, a set of flags, or a name bound to a known
+        value, also in parentheses or behind `&` or `*`, and a site's value or
+        a set of flags cast.
         """
         while True:
             if (site := self.produced.get(_key(node))) is not None:
@@ -1611,11 +1675,11 @@ class Walker:
                 if value is None:
                     return None
                 known = self.known(value, scope)
-                return known if isinstance(known, SiteValue) else None
+                return known if isinstance(known, SiteValue | ArrayValue) else None
             else:
                 break
         if kind == "number_literal":
-            number = _c_int(self.text(node))
+            number = c_int(self.text(node))
             return None if number is None else Literal(number)
         if kind in ("string_literal", "concatenated_string"):
             text = _c_string(node, self.data)
@@ -1626,7 +1690,58 @@ class Walker:
             binding = scope.lookup(self.text(node))
             if isinstance(binding, Value):
                 return binding.known
+        if kind == "binary_expression":
+            return self.flags(node, scope)
         return None
+
+    def flags(self, node: tree_sitter.Node, scope: Scope) -> ArrayValue | None:
+        """
+        The set of flags `a | b | …` that `node` is, if one of them is a
+        library constant: the known value of each, None where not known.
+        Other operations, also on one of the flags (`a | b << 1`), and sets of
+        numbers alone (`1 | 2`), are not known.
+        """
+        items: list[Argument | None] = []
+        # Sets are thousands long in generated code: read them with a stack.
+        pending = [node]
+        while pending:
+            current = pending.pop()
+            inner = _flag_operand(current)
+            if inner.type == "binary_expression":
+                operator = inner.child_by_field_name("operator")
+                left = inner.child_by_field_name("left")
+                right = inner.child_by_field_name("right")
+                if operator is None or operator.type != "|" or not (left and right):
+                    return None
+                pending += (right, left)
+                continue
+            known = self.known(current, scope)
+            if isinstance(known, ArrayValue):
+                items.extend(known.items)
+            else:
+                items.append(known)
+            if len(items) > MAX_ITEMS:
+                return None
+        if not any(isinstance(i, SiteValue) for i in items):
+            return None
+        return ArrayValue(tuple(items))
+
+
+def _flag_operand(node: tree_sitter.Node) -> tree_sitter.Node:
+    """`node` without the parentheses and casts around it."""
+    while True:
+        if node.type == "parenthesized_expression":
+            children = [c for c in node.named_children if c.type != "comment"]
+            if len(children) != 1:
+                return node
+            node = children[0]
+        elif node.type == "cast_expression":
+            value = node.child_by_field_name("value")
+            if value is None:
+                return node
+            node = value
+        else:
+            return node
 
 
 # Statements that hold other statements and expressions in one scope.
@@ -1757,53 +1872,13 @@ def _key(node: tree_sitter.Node) -> NodeKey:
     return (node.start_byte, node.end_byte, node.type)
 
 
-def _c_int(text: str) -> int | None:
-    """
-    The value of a C or C++ integer literal, with its sign: decimal, `0x`,
-    `0b` or `0` octal, with `u`/`l`/`z` suffixes and `'` separators.
-    """
-    digits = text.replace("'", "")
-    sign = -1 if digits.startswith("-") else 1
-    digits = digits.lstrip("+-").rstrip("uUlLzZ")
-    try:
-        if len(digits) > 1 and digits[0] == "0" and digits[1].isdigit():
-            return sign * int(digits, 8)
-        if digits[:2] in ("0x", "0X") or digits[:2] in ("0b", "0B"):
-            return sign * int(digits, 0)
-        return sign * int(digits, 10)
-    except ValueError:
-        return None
-
-
 def _c_string(node: tree_sitter.Node, data: bytes) -> str | None:
     """
-    The value of a plain or `u8` string literal, or of adjacent ones; None
-    for wide literals, parts that are not literals, escapes other than
-    simple, octal and hexadecimal ones, and bytes that are not UTF-8 text.
+    The value of a string literal, wide ones included, or of adjacent ones;
+    None for parts that are not literals and for escapes and bytes that
+    `c_string` does not read.
     """
     parts = node.named_children if node.type == "concatenated_string" else [node]
-    value = bytearray()
-    for part in parts:
-        if part.type != "string_literal":
-            return None
-        children = part.children
-        if not children or node_text(data, children[0]) not in ('"', 'u8"'):
-            return None
-        for child in children[1:-1]:
-            text = node_text(data, child)
-            if child.type == "string_content":
-                value += text.encode("utf-8")
-            elif child.type != "escape_sequence":
-                return None
-            elif text[1] in ESCAPES:
-                value.append(ESCAPES[text[1]])
-            elif text[1] == "x":
-                value.append(int(text[2:], 16) & 0xFF)
-            elif text[1].isdigit():
-                value.append(int(text[1:], 8) & 0xFF)
-            else:
-                return None
-    try:
-        return value.decode("utf-8")
-    except UnicodeDecodeError:
+    if any(part.type != "string_literal" for part in parts):
         return None
+    return c_string([node_text(data, part) for part in parts])

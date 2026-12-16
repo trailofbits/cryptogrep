@@ -395,7 +395,7 @@
                 },
                 "KDF.Insecure.PBKDF2": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "set-elsewhere"
                     },
@@ -403,7 +403,7 @@
                 },
                 "KDF.Insecure.PBKDF2.HashFunction": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "set-elsewhere"
                     },
@@ -411,37 +411,37 @@
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.insecureMD5": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "MD5"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.insecureSHA1": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "SHA-1"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.insecureSHA224": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "SHA-224"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.sha256": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "SHA-256"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.sha384": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "SHA-384"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.sha512": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": "SHA-512"
                 },
                 "KDF.Insecure.PBKDF2.deriveKey": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 3
@@ -463,12 +463,12 @@
                 },
                 "KDF.Scrypt": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "note": "namespace of scrypt"
                 },
                 "KDF.Scrypt.deriveKey": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "key_bits": {
                         "unknown": "selected-by-argument",
                         "argument": 3

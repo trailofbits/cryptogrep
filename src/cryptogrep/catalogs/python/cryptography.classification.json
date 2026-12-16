@@ -4696,7 +4696,10 @@
             "version": "51.0.1",
             "symbols": {
                 "KeyDerivationFunction": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -4704,7 +4707,10 @@
                     "note": "the base type of the KDF objects"
                 },
                 "KeyDerivationFunction.derive": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -4712,7 +4718,10 @@
                     "operation": "derive-key"
                 },
                 "KeyDerivationFunction.derive_into": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -4720,7 +4729,10 @@
                     "operation": "derive-key"
                 },
                 "KeyDerivationFunction.verify": {
-                    "primitive": "kdf",
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -4734,17 +4746,17 @@
             "symbols": {
                 "Argon2d": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2d.derive": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2d.derive_into": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2d.derive_phc_encoded": {
@@ -4755,7 +4767,7 @@
                 },
                 "Argon2d.verify": {
                     "algorithm": "Argon2d",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "verify",
                     "note": "derives a key and compares it with argument 2"
                 },
@@ -4767,17 +4779,17 @@
                 },
                 "Argon2i": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2i.derive": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2i.derive_into": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2i.derive_phc_encoded": {
@@ -4788,7 +4800,7 @@
                 },
                 "Argon2i.verify": {
                     "algorithm": "Argon2i",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "verify",
                     "note": "derives a key and compares it with argument 2"
                 },
@@ -4800,17 +4812,17 @@
                 },
                 "Argon2id": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2id.derive": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2id.derive_into": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Argon2id.derive_phc_encoded": {
@@ -4821,7 +4833,7 @@
                 },
                 "Argon2id.verify": {
                     "algorithm": "Argon2id",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "verify",
                     "note": "derives a key and compares it with argument 2"
                 },
@@ -5078,7 +5090,7 @@
             "symbols": {
                 "PBKDF2HMAC": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -5088,7 +5100,7 @@
                 },
                 "PBKDF2HMAC.derive": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5096,7 +5108,7 @@
                 },
                 "PBKDF2HMAC.derive_into": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5104,7 +5116,7 @@
                 },
                 "PBKDF2HMAC.verify": {
                     "algorithm": "PBKDF2",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5118,22 +5130,22 @@
             "symbols": {
                 "Scrypt": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Scrypt.derive": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Scrypt.derive_into": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key"
                 },
                 "Scrypt.verify": {
                     "algorithm": "scrypt",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "verify",
                     "note": "derives a key and compares it with argument 2"
                 }
@@ -5653,16 +5665,13 @@
                     "note": "the enum type of PKCS #12 encryption schemes"
                 },
                 "PBES.PBESv1SHA1And3KeyTripleDESCBC": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PKCS12-KDF",
                     "hash": "SHA-1",
                     "note": "UNSURE: PKCS #12 pbeWithSHAAnd3-KeyTripleDES-CBC: the PKCS #12 KDF with SHA-1 and 3DES-CBC; one algorithm fact cannot name both"
                 },
                 "PBES.PBESv2SHA256AndAES256CBC": {
-                    "primitive": [
-                        "block-cipher",
-                        "kdf"
-                    ],
+                    "primitive": "block-cipher",
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
                     "note": "PBES2 with PBKDF2-HMAC-SHA-256 and AES-256-CBC"

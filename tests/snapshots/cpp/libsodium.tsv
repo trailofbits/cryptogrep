@@ -1,0 +1,802 @@
+sodium/core.h	sodium_init		library				default
+sodium/core.h	sodium_misuse		library				default
+sodium/core.h	sodium_set_misuse_handler		library				default
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_abytes	AEGIS-128L	AEAD	inspect	128	primitive=aead	default
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_decrypt	AEGIS-128L	AEAD	decrypt	128	primitive=aead	symbol
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_decrypt_detached	AEGIS-128L	AEAD	decrypt	128	primitive=aead	symbol
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_encrypt	AEGIS-128L	AEAD	encrypt	128	primitive=aead	symbol
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_encrypt_detached	AEGIS-128L	AEAD	encrypt	128	primitive=aead	symbol
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_keybytes	AEGIS-128L	AEAD	inspect	128	primitive=aead	default
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_keygen	AEGIS-128L	AEAD	generate-key	128	primitive=aead	symbol
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_messagebytes_max	AEGIS-128L	AEAD	inspect	128	primitive=aead	default
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_npubbytes	AEGIS-128L	AEAD	inspect	128	primitive=aead	default
+sodium/crypto_aead_aegis128l.h	crypto_aead_aegis128l_nsecbytes	AEGIS-128L	AEAD	inspect	128	primitive=aead	default
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_abytes	AEGIS-256	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_decrypt	AEGIS-256	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_decrypt_detached	AEGIS-256	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_encrypt	AEGIS-256	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_encrypt_detached	AEGIS-256	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_keybytes	AEGIS-256	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_keygen	AEGIS-256	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_messagebytes_max	AEGIS-256	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_npubbytes	AEGIS-256	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_aegis256.h	crypto_aead_aegis256_nsecbytes	AEGIS-256	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_abytes	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_beforenm	AES-256-GCM	AEAD	configure	256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_decrypt	AES-256-GCM	AEAD	decrypt	256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_decrypt_afternm	AES-256-GCM	AEAD	decrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_decrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_decrypt_detached	AES-256-GCM	AEAD	decrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_decrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_decrypt_detached_afternm	AES-256-GCM	AEAD	decrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_decrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_encrypt	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_encrypt_afternm	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_encrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_encrypt_detached	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_encrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_encrypt_detached_afternm	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	prefix:crypto_aead_aes256gcm_encrypt_
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_is_available	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_keybytes	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_keygen	AES-256-GCM	AEAD	generate-key	256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_messagebytes_max	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_npubbytes	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_nsecbytes	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_state	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+sodium/crypto_aead_aes256gcm.h	crypto_aead_aes256gcm_statebytes	AES-256-GCM	AEAD	inspect	256	primitive=aead;key_bits=256	default
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_abytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_decrypt	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_decrypt_detached	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_encrypt	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_encrypt_detached	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_abytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_decrypt	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_decrypt_detached	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_encrypt	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_encrypt_detached	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_keybytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_keygen	ChaCha20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_messagebytes_max	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_npubbytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_ietf_nsecbytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_keybytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_keygen	ChaCha20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_messagebytes_max	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_npubbytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_chacha20poly1305.h	crypto_aead_chacha20poly1305_nsecbytes	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_abytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_decrypt	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_decrypt_detached	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_encrypt	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_encrypt_detached	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_keybytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_keygen	XChaCha20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_messagebytes_max	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_npubbytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_aead_xchacha20poly1305.h	crypto_aead_xchacha20poly1305_ietf_nsecbytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_auth.h	crypto_auth	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth.h	crypto_auth_bytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth.h	crypto_auth_keybytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth.h	crypto_auth_keygen	HMAC-SHA-512	MAC	generate-key		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth.h	crypto_auth_primitive	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth.h	crypto_auth_verify	HMAC-SHA-512	MAC	verify		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_bytes	HMAC-SHA-256	MAC	inspect		primitive=mac;hash=SHA-256	default
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_final	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_init	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_keybytes	HMAC-SHA-256	MAC	inspect		primitive=mac;hash=SHA-256	default
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_keygen	HMAC-SHA-256	MAC	generate-key		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_state	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_statebytes	HMAC-SHA-256	MAC	inspect		primitive=mac;hash=SHA-256	default
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_update	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha256.h	crypto_auth_hmacsha256_verify	HMAC-SHA-256	MAC	verify		primitive=mac;hash=SHA-256	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_bytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_final	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_init	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_keybytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_keygen	HMAC-SHA-512	MAC	generate-key		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_state	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_statebytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_update	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512.h	crypto_auth_hmacsha512_verify	HMAC-SHA-512	MAC	verify		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_bytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_final	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_init	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_keybytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_keygen	HMAC-SHA-512	MAC	generate-key		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_state	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_statebytes	HMAC-SHA-512	MAC	inspect		primitive=mac;hash=SHA-512	default
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_update	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_auth_hmacsha512256.h	crypto_auth_hmacsha512256_verify	HMAC-SHA-512	MAC	verify		primitive=mac;hash=SHA-512	symbol
+sodium/crypto_box.h	crypto_box	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_afternm	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_beforenm	NaCl-box	public-key encryption	derive-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_beforenmbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_boxzerobytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_detached	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_detached_afternm	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_easy	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_easy_afternm	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_keypair	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_macbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_messagebytes_max	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_noncebytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_open	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_open_afternm	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_open_detached	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_open_detached_afternm	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_open_easy	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_open_easy_afternm	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box.h	crypto_box_primitive	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_publickeybytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_seal	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_seal_open	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_sealbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_secretkeybytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_seed_keypair	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box.h	crypto_box_seedbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box.h	crypto_box_zerobytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	default
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_beforenm	curve25519xchacha20poly1305	public-key encryption	derive-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_beforenmbytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_detached	curve25519xchacha20poly1305	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_detached_afternm	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_easy	curve25519xchacha20poly1305	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_easy_afternm	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_keypair	curve25519xchacha20poly1305	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_macbytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_messagebytes_max	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_noncebytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_open_detached	curve25519xchacha20poly1305	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_open_detached_afternm	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_open_easy	curve25519xchacha20poly1305	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_open_easy_afternm	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_publickeybytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_seal	curve25519xchacha20poly1305	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_seal_open	curve25519xchacha20poly1305	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_sealbytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_secretkeybytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_seed_keypair	curve25519xchacha20poly1305	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xchacha20poly1305.h	crypto_box_curve25519xchacha20poly1305_seedbytes	curve25519xchacha20poly1305	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_afternm	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_beforenm	NaCl-box	public-key encryption	derive-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_beforenmbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_boxzerobytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_keypair	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_macbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_messagebytes_max	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_noncebytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_open	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_open_afternm	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_publickeybytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_secretkeybytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_seed_keypair	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_seedbytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_box_curve25519xsalsa20poly1305.h	crypto_box_curve25519xsalsa20poly1305_zerobytes	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_add	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_bytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_from_hash	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_from_uniform	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_hashbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_is_valid_point	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_nonreducedscalarbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_random	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_add	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_complement	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_invert	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_mul	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_negate	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_random	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_reduce	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalar_sub	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_scalarbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_sub	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_ed25519.h	crypto_core_ed25519_uniformbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_core_hchacha20.h	crypto_core_hchacha20	XChaCha20	stream cipher	derive-key	256	primitive=stream-cipher	symbol
+sodium/crypto_core_hchacha20.h	crypto_core_hchacha20_constbytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hchacha20.h	crypto_core_hchacha20_inputbytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hchacha20.h	crypto_core_hchacha20_keybytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hchacha20.h	crypto_core_hchacha20_outputbytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hsalsa20.h	crypto_core_hsalsa20	XSalsa20	stream cipher	derive-key	256	primitive=stream-cipher	symbol
+sodium/crypto_core_hsalsa20.h	crypto_core_hsalsa20_constbytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hsalsa20.h	crypto_core_hsalsa20_inputbytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hsalsa20.h	crypto_core_hsalsa20_keybytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_hsalsa20.h	crypto_core_hsalsa20_outputbytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_extract_bytes	Keccak		hash		primitive=hash,xof	default
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_init	Keccak		hash		primitive=hash,xof	default
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_permute_12	Keccak		hash		primitive=hash,xof	default
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_permute_24	Keccak		hash		primitive=hash,xof	default
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_state	Keccak				primitive=hash,xof	symbol
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_statebytes	Keccak		inspect		primitive=hash,xof	symbol
+sodium/crypto_core_keccak1600.h	crypto_core_keccak1600_xor_bytes	Keccak		hash		primitive=hash,xof	default
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_add	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	default
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_bytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_from_hash	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	default
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_hashbytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_is_valid_point	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	default
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_nonreducedscalarbytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_random	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	default
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_add	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_complement	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_invert	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_mul	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_negate	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_random	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_reduce	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalar_sub	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	prefix:crypto_core_ristretto255_scalar_
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_scalarbytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_core_ristretto255.h	crypto_core_ristretto255_sub	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	default
+sodium/crypto_core_salsa20.h	crypto_core_salsa20	Salsa20-256	stream cipher		256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_core_salsa20.h	crypto_core_salsa20_constbytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa20.h	crypto_core_salsa20_inputbytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa20.h	crypto_core_salsa20_keybytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa20.h	crypto_core_salsa20_outputbytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa2012.h	crypto_core_salsa2012	Salsa20-256-12	stream cipher		256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_core_salsa2012.h	crypto_core_salsa2012_constbytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa2012.h	crypto_core_salsa2012_inputbytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa2012.h	crypto_core_salsa2012_keybytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa2012.h	crypto_core_salsa2012_outputbytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa208.h	crypto_core_salsa208	Salsa20-256-8	stream cipher		256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_core_salsa208.h	crypto_core_salsa208_constbytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa208.h	crypto_core_salsa208_inputbytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa208.h	crypto_core_salsa208_keybytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_core_salsa208.h	crypto_core_salsa208_outputbytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_generichash.h	crypto_generichash	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash.h	crypto_generichash_bytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_bytes_max	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_bytes_min	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_final	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash.h	crypto_generichash_init	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash.h	crypto_generichash_keybytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_keybytes_max	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_keybytes_min	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_keygen	BLAKE2b	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_generichash.h	crypto_generichash_primitive	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_state	BLAKE2b				primitive=hash,mac	symbol
+sodium/crypto_generichash.h	crypto_generichash_statebytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash.h	crypto_generichash_update	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_bytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_bytes_max	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_bytes_min	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_final	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_init	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_init_salt_personal	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_keybytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_keybytes_max	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_keybytes_min	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_keygen	BLAKE2b	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_personalbytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_salt_personal	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_saltbytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_state	BLAKE2b				primitive=hash,mac	symbol
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_statebytes	BLAKE2b		inspect		primitive=hash,mac	default
+sodium/crypto_generichash_blake2b.h	crypto_generichash_blake2b_update	BLAKE2b		hash		primitive=hash,mac	symbol
+sodium/crypto_hash.h	crypto_hash	SHA-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash.h	crypto_hash_bytes	SHA-512	hash	inspect		primitive=hash	default
+sodium/crypto_hash.h	crypto_hash_primitive	SHA-512	hash	inspect		primitive=hash	default
+sodium/crypto_hash_sha256.h	crypto_hash_sha256	SHA-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_bytes	SHA-256	hash	inspect		primitive=hash	default
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_final	SHA-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_init	SHA-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_state	SHA-256	hash			primitive=hash	symbol
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_statebytes	SHA-256	hash	inspect		primitive=hash	default
+sodium/crypto_hash_sha256.h	crypto_hash_sha256_update	SHA-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256	SHA3-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_bytes	SHA3-256	hash	inspect		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_final	SHA3-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_init	SHA3-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_state	SHA3-256	hash			primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_statebytes	SHA3-256	hash	inspect		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3256_update	SHA3-256	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512	SHA3-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_bytes	SHA3-512	hash	inspect		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_final	SHA3-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_init	SHA3-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_state	SHA3-512	hash			primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_statebytes	SHA3-512	hash	inspect		primitive=hash	symbol
+sodium/crypto_hash_sha3.h	crypto_hash_sha3512_update	SHA3-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha512.h	crypto_hash_sha512	SHA-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_bytes	SHA-512	hash	inspect		primitive=hash	default
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_final	SHA-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_init	SHA-512	hash	hash		primitive=hash	symbol
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_state	SHA-512	hash			primitive=hash	symbol
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_statebytes	SHA-512	hash	inspect		primitive=hash	default
+sodium/crypto_hash_sha512.h	crypto_hash_sha512_update	SHA-512	hash	hash		primitive=hash	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_bytes	ipcrypt-deterministic	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_decrypt	ipcrypt-deterministic	block cipher	decrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_encrypt	ipcrypt-deterministic	block cipher	encrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_keybytes	ipcrypt-deterministic	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_keygen	ipcrypt-deterministic	block cipher	generate-key	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_decrypt	ipcrypt-nd	block cipher	decrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_encrypt	ipcrypt-nd	block cipher	encrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_inputbytes	ipcrypt-nd	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_keybytes	ipcrypt-nd	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_keygen	ipcrypt-nd	block cipher	generate-key	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_outputbytes	ipcrypt-nd	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_nd_tweakbytes	ipcrypt-nd	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_decrypt	ipcrypt-ndx	block cipher	decrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_encrypt	ipcrypt-ndx	block cipher	encrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_inputbytes	ipcrypt-ndx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_keybytes	ipcrypt-ndx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_keygen	ipcrypt-ndx	block cipher	generate-key	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_outputbytes	ipcrypt-ndx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_ndx_tweakbytes	ipcrypt-ndx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_pfx_bytes	ipcrypt-pfx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_pfx_decrypt	ipcrypt-pfx	block cipher	decrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_pfx_encrypt	ipcrypt-pfx	block cipher	encrypt	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_pfx_keybytes	ipcrypt-pfx	block cipher	inspect	128	primitive=block-cipher	symbol
+sodium/crypto_ipcrypt.h	crypto_ipcrypt_pfx_keygen	ipcrypt-pfx	block cipher	generate-key	128	primitive=block-cipher	symbol
+sodium/crypto_kdf.h	crypto_kdf_bytes_max	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf.h	crypto_kdf_bytes_min	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf.h	crypto_kdf_contextbytes	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf.h	crypto_kdf_derive_from_key	BLAKE2b	MAC	derive-key		primitive=mac	symbol
+sodium/crypto_kdf.h	crypto_kdf_keybytes	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf.h	crypto_kdf_keygen	BLAKE2b	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_kdf.h	crypto_kdf_primitive	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf_blake2b.h	crypto_kdf_blake2b_bytes_max	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf_blake2b.h	crypto_kdf_blake2b_bytes_min	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf_blake2b.h	crypto_kdf_blake2b_contextbytes	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf_blake2b.h	crypto_kdf_blake2b_derive_from_key	BLAKE2b	MAC	derive-key		primitive=mac	symbol
+sodium/crypto_kdf_blake2b.h	crypto_kdf_blake2b_keybytes	BLAKE2b	MAC	inspect		primitive=mac	default
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_bytes_max	HKDF-SHA-256	KDF	inspect		primitive=kdf;hash=SHA-256	default
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_bytes_min	HKDF-SHA-256	KDF	inspect		primitive=kdf;hash=SHA-256	default
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_expand	HKDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_extract	HKDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_extract_final	HKDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	prefix:crypto_kdf_hkdf_sha256_extract_
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_extract_init	HKDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	prefix:crypto_kdf_hkdf_sha256_extract_
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_extract_update	HKDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	prefix:crypto_kdf_hkdf_sha256_extract_
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_keybytes	HKDF-SHA-256	KDF	inspect		primitive=kdf;hash=SHA-256	default
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_keygen	HKDF-SHA-256	KDF	generate-key		primitive=kdf;hash=SHA-256	symbol
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_state	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+sodium/crypto_kdf_hkdf_sha256.h	crypto_kdf_hkdf_sha256_statebytes	HKDF-SHA-256	KDF	inspect		primitive=kdf;hash=SHA-256	default
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_bytes_max	HKDF-SHA-512	KDF	inspect		primitive=kdf;hash=SHA-512	default
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_bytes_min	HKDF-SHA-512	KDF	inspect		primitive=kdf;hash=SHA-512	default
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_expand	HKDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_extract	HKDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_extract_final	HKDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	prefix:crypto_kdf_hkdf_sha512_extract_
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_extract_init	HKDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	prefix:crypto_kdf_hkdf_sha512_extract_
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_extract_update	HKDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	prefix:crypto_kdf_hkdf_sha512_extract_
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_keybytes	HKDF-SHA-512	KDF	inspect		primitive=kdf;hash=SHA-512	default
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_keygen	HKDF-SHA-512	KDF	generate-key		primitive=kdf;hash=SHA-512	symbol
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_state	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+sodium/crypto_kdf_hkdf_sha512.h	crypto_kdf_hkdf_sha512_statebytes	HKDF-SHA-512	KDF	inspect		primitive=kdf;hash=SHA-512	default
+sodium/crypto_kem.h	crypto_kem_ciphertextbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem.h	crypto_kem_dec	X-Wing	KEM	decapsulate		primitive=kem	symbol
+sodium/crypto_kem.h	crypto_kem_enc	X-Wing	KEM	encapsulate		primitive=kem	symbol
+sodium/crypto_kem.h	crypto_kem_keypair	X-Wing	KEM	generate-key		primitive=kem	symbol
+sodium/crypto_kem.h	crypto_kem_primitive	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem.h	crypto_kem_publickeybytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem.h	crypto_kem_secretkeybytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem.h	crypto_kem_seed_keypair	X-Wing	KEM	generate-key		primitive=kem	symbol
+sodium/crypto_kem.h	crypto_kem_seedbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem.h	crypto_kem_sharedsecretbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_ciphertextbytes	ML-KEM-768	KEM	inspect	192	primitive=kem	default
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_dec	ML-KEM-768	KEM	decapsulate	192	primitive=kem	symbol
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_enc	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_enc_deterministic	ML-KEM-768	KEM	encapsulate	192	primitive=kem	symbol
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_keypair	ML-KEM-768	KEM	generate-key	192	primitive=kem	symbol
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_publickeybytes	ML-KEM-768	KEM	inspect	192	primitive=kem	default
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_secretkeybytes	ML-KEM-768	KEM	inspect	192	primitive=kem	default
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_seed_keypair	ML-KEM-768	KEM	generate-key	192	primitive=kem	symbol
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_seedbytes	ML-KEM-768	KEM	inspect	192	primitive=kem	default
+sodium/crypto_kem_mlkem768.h	crypto_kem_mlkem768_sharedsecretbytes	ML-KEM-768	KEM	inspect	192	primitive=kem	default
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_ciphertextbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_dec	X-Wing	KEM	decapsulate		primitive=kem	symbol
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_enc	X-Wing	KEM	encapsulate		primitive=kem	symbol
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_enc_deterministic	X-Wing	KEM	encapsulate		primitive=kem	symbol
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_keypair	X-Wing	KEM	generate-key		primitive=kem	symbol
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_publickeybytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_secretkeybytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_seed_keypair	X-Wing	KEM	generate-key		primitive=kem	symbol
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_seedbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kem_xwing.h	crypto_kem_xwing_sharedsecretbytes	X-Wing	KEM	inspect		primitive=kem	default
+sodium/crypto_kx.h	crypto_kx_client_session_keys	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
+sodium/crypto_kx.h	crypto_kx_client_session_keys	BLAKE2b	hash	derive-key		primitive=hash	symbol
+sodium/crypto_kx.h	crypto_kx_keypair	X25519	key agreement	generate-key	128	primitive=key-agreement	symbol
+sodium/crypto_kx.h	crypto_kx_primitive	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
+sodium/crypto_kx.h	crypto_kx_publickeybytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_kx.h	crypto_kx_secretkeybytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_kx.h	crypto_kx_seed_keypair	X25519	key agreement	generate-key	128	primitive=key-agreement	symbol
+sodium/crypto_kx.h	crypto_kx_seedbytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_kx.h	crypto_kx_server_session_keys	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
+sodium/crypto_kx.h	crypto_kx_server_session_keys	BLAKE2b	hash	derive-key		primitive=hash	symbol
+sodium/crypto_kx.h	crypto_kx_sessionkeybytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_onetimeauth.h	crypto_onetimeauth	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_bytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_final	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_init	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_keybytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_keygen	Poly1305	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_primitive	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_state	Poly1305	MAC			primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_statebytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_update	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth.h	crypto_onetimeauth_verify	Poly1305	MAC	verify		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_bytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_final	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_init	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_keybytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_keygen	Poly1305	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_state	Poly1305	MAC			primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_statebytes	Poly1305	MAC	inspect		primitive=mac	default
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_update	Poly1305	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_onetimeauth_poly1305.h	crypto_onetimeauth_poly1305_verify	Poly1305	MAC	verify		primitive=mac	symbol
+sodium/crypto_pwhash.h	crypto_pwhash		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:8;basis=symmetric	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2I13	Argon2i	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_ARGON2ID13	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_ALG_DEFAULT	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2i13	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_argon2id13	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_alg_default	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_bytes_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_bytes_
+sodium/crypto_pwhash.h	crypto_pwhash_bytes_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_bytes_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_memlimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_memlimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_opslimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_opslimit_
+sodium/crypto_pwhash.h	crypto_pwhash_passwd_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_passwd_
+sodium/crypto_pwhash.h	crypto_pwhash_passwd_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_passwd_
+sodium/crypto_pwhash.h	crypto_pwhash_primitive	Argon2i or Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_saltbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_str	Argon2id	password hash	hash		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_str_alg		password hash	hash		primitive=password-hash;algorithm=selected-by-argument:6;basis=symmetric	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_str_needs_rehash	Argon2i or Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_str_verify	Argon2i or Argon2id	password hash	verify		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_strbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_strprefix	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i	Argon2i	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_alg_argon2i13	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_bytes_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_bytes_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_bytes_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_interactive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_moderate	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_memlimit_sensitive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_memlimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_interactive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_moderate	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_opslimit_sensitive	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_opslimit_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_max	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_passwd_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_passwd_min	Argon2i	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2i_passwd_
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_saltbytes	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str	Argon2i	password hash	hash		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str_needs_rehash	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_str_verify	Argon2i	password hash	verify		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strbytes	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2i.h	crypto_pwhash_argon2i_strprefix	Argon2i	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id	Argon2id	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	password hash			primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_alg_argon2id13	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_bytes_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_bytes_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_bytes_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_memlimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_memlimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_interactive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_moderate	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_opslimit_sensitive	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_opslimit_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_max	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_passwd_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_passwd_min	Argon2id	password hash	inspect		primitive=password-hash	prefix:crypto_pwhash_argon2id_passwd_
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_saltbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str	Argon2id	password hash	hash		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str_needs_rehash	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_str_verify	Argon2id	password hash	verify		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strbytes	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_argon2id.h	crypto_pwhash_argon2id_strprefix	Argon2id	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256	scrypt	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_bytes_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_ll	scrypt	password hash	derive-key		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_interactive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_interactive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_max	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_passwd_min	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_saltbytes	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str	scrypt	password hash	hash		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str_needs_rehash	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_str_verify	scrypt	password hash	verify		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strbytes	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strprefix	scrypt	password hash	inspect		primitive=password-hash	symbol
+sodium/crypto_scalarmult.h	crypto_scalarmult	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
+sodium/crypto_scalarmult.h	crypto_scalarmult_base	X25519	public key		128	related_material=public-key	symbol
+sodium/crypto_scalarmult.h	crypto_scalarmult_bytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_scalarmult.h	crypto_scalarmult_primitive	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_scalarmult.h	crypto_scalarmult_scalarbytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
+sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
+sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_base	X25519	public key		128	related_material=public-key	symbol
+sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_bytes	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
+sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_scalarbytes	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519	Edwards25519	shared secret		128	curve=Edwards25519;related_material=shared-secret	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base	Edwards25519	public key		128	curve=Edwards25519;related_material=public-key	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base_noclamp	Edwards25519	public key		128	curve=Edwards25519;related_material=public-key	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_bytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_noclamp	Edwards25519	shared secret		128	curve=Edwards25519;related_material=shared-secret	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_scalarbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255	ristretto255	shared secret		128	curve=ristretto255;related_material=shared-secret	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_base	ristretto255	public key		128	curve=ristretto255;related_material=public-key	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_bytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_scalarbytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_secretbox.h	crypto_secretbox	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox.h	crypto_secretbox_boxzerobytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_detached	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox.h	crypto_secretbox_easy	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox.h	crypto_secretbox_keybytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_keygen	XSalsa20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_secretbox.h	crypto_secretbox_macbytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_messagebytes_max	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_noncebytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_open	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox.h	crypto_secretbox_open_detached	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	prefix:crypto_secretbox_open_
+sodium/crypto_secretbox.h	crypto_secretbox_open_easy	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	prefix:crypto_secretbox_open_
+sodium/crypto_secretbox.h	crypto_secretbox_primitive	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox.h	crypto_secretbox_zerobytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_detached	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_easy	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_keybytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_macbytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_messagebytes_max	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_noncebytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_open_detached	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xchacha20poly1305.h	crypto_secretbox_xchacha20poly1305_open_easy	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_boxzerobytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_keybytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_keygen	XSalsa20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_macbytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_messagebytes_max	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_noncebytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_open	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretbox_xsalsa20poly1305.h	crypto_secretbox_xsalsa20poly1305_zerobytes	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	default
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_abytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_headerbytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_init_pull	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_init_push	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_keybytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_keygen	XChaCha20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_messagebytes_max	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_pull	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_push	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_rekey	XChaCha20-Poly1305	AEAD	derive-key	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_state	XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_statebytes	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_tag_final	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	prefix:crypto_secretstream_xchacha20poly1305_tag_
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_tag_message	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	prefix:crypto_secretstream_xchacha20poly1305_tag_
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_tag_push	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	prefix:crypto_secretstream_xchacha20poly1305_tag_
+sodium/crypto_secretstream_xchacha20poly1305.h	crypto_secretstream_xchacha20poly1305_tag_rekey	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	prefix:crypto_secretstream_xchacha20poly1305_tag_
+sodium/crypto_shorthash.h	crypto_shorthash	SipHash	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_shorthash.h	crypto_shorthash_bytes	SipHash	MAC	inspect		primitive=mac	default
+sodium/crypto_shorthash.h	crypto_shorthash_keybytes	SipHash	MAC	inspect		primitive=mac	default
+sodium/crypto_shorthash.h	crypto_shorthash_keygen	SipHash	MAC	generate-key		primitive=mac	symbol
+sodium/crypto_shorthash.h	crypto_shorthash_primitive	SipHash	MAC	inspect		primitive=mac	default
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphash24	SipHash	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphash24_bytes	SipHash	MAC	inspect		primitive=mac	prefix:crypto_shorthash_siphash24_
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphash24_keybytes	SipHash	MAC	inspect		primitive=mac	prefix:crypto_shorthash_siphash24_
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphashx24	SipHash	MAC	authenticate		primitive=mac	symbol
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphashx24_bytes	SipHash	MAC	inspect		primitive=mac	prefix:crypto_shorthash_siphashx24_
+sodium/crypto_shorthash_siphash24.h	crypto_shorthash_siphashx24_keybytes	SipHash	MAC	inspect		primitive=mac	prefix:crypto_shorthash_siphashx24_
+sodium/crypto_sign.h	crypto_sign	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_bytes	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_detached	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_final_create	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_final_verify	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_init	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_keypair	Ed25519	signature	generate-key	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_messagebytes_max	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_open	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_primitive	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_publickeybytes	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_secretkeybytes	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_seed_keypair	Ed25519	signature	generate-key	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_seedbytes	Ed25519	signature	inspect	128	primitive=signature	default
+sodium/crypto_sign.h	crypto_sign_state	Ed25519	signature		128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_statebytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_update	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_verify_detached	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_bytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_detached	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_keypair	Ed25519	signature	generate-key	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_messagebytes_max	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_open	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_pk_to_curve25519	X25519	public key	derive-key	128	related_material=public-key	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_publickeybytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_secretkeybytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_seed_keypair	Ed25519	signature	generate-key	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_seedbytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_sk_to_curve25519	X25519	private key	derive-key	128	related_material=private-key	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_sk_to_pk	Ed25519	public key	inspect	128	related_material=public-key	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_sk_to_seed	Ed25519	seed	inspect	128	related_material=seed	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_verify_detached	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_final_create	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_final_verify	Ed25519	signature	verify	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_init	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_state	Ed25519	signature		128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_statebytes	Ed25519	signature	inspect	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_update	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch	EdDSA-SHA-512	signature	sign		primitive=signature;hash=SHA-512	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_keypair	EdDSA-SHA-512	signature	generate-key		primitive=signature;hash=SHA-512	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_open	EdDSA-SHA-512	signature	verify		primitive=signature;hash=SHA-512	symbol
+sodium/crypto_stream.h	crypto_stream	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream.h	crypto_stream_keybytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream.h	crypto_stream_keygen	XSalsa20	stream cipher	generate-key	256	primitive=stream-cipher	symbol
+sodium/crypto_stream.h	crypto_stream_messagebytes_max	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream.h	crypto_stream_noncebytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream.h	crypto_stream_primitive	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream.h	crypto_stream_xor	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_keybytes	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_keygen	ChaCha20	stream cipher	generate-key	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_messagebytes_max	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_noncebytes	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_xor	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_ietf_xor_ic	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_keybytes	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_keygen	ChaCha20	stream cipher	generate-key	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_messagebytes_max	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_noncebytes	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_xor	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_chacha20.h	crypto_stream_chacha20_xor_ic	ChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20	Salsa20-256	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_keybytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_keygen	Salsa20-256	stream cipher	generate-key	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_messagebytes_max	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_noncebytes	Salsa20-256	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_xor	Salsa20-256	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa20.h	crypto_stream_salsa20_xor_ic	Salsa20-256	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012	Salsa20-256-12	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012_keybytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012_keygen	Salsa20-256-12	stream cipher	generate-key	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012_messagebytes_max	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012_noncebytes	Salsa20-256-12	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa2012.h	crypto_stream_salsa2012_xor	Salsa20-256-12	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208	Salsa20-256-8	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208_keybytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208_keygen	Salsa20-256-8	stream cipher	generate-key	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208_messagebytes_max	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208_noncebytes	Salsa20-256-8	stream cipher	inspect	256	primitive=stream-cipher;key_bits=256	default
+sodium/crypto_stream_salsa208.h	crypto_stream_salsa208_xor	Salsa20-256-8	stream cipher	decrypt or encrypt	256	primitive=stream-cipher;key_bits=256	symbol
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20	XChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_keybytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_keygen	XChaCha20	stream cipher	generate-key	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_messagebytes_max	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_noncebytes	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_xor	XChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xchacha20.h	crypto_stream_xchacha20_xor_ic	XChaCha20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_keybytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_keygen	XSalsa20	stream cipher	generate-key	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_messagebytes_max	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_noncebytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_xor	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_stream_xsalsa20.h	crypto_stream_xsalsa20_xor_ic	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
+sodium/crypto_verify_16.h	crypto_verify_16		utility	compare			symbol
+sodium/crypto_verify_16.h	crypto_verify_16_bytes		utility	inspect			symbol
+sodium/crypto_verify_32.h	crypto_verify_32		utility	compare			symbol
+sodium/crypto_verify_32.h	crypto_verify_32_bytes		utility	inspect			symbol
+sodium/crypto_verify_64.h	crypto_verify_64		utility	compare			symbol
+sodium/crypto_verify_64.h	crypto_verify_64_bytes		utility	inspect			symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128	SHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_blockbytes	SHAKE128	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_domain_standard	SHAKE128	XOF	inspect		primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_init	SHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_init_with_domain	SHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_squeeze	SHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_state	SHAKE128	XOF			primitive=xof	symbol
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_statebytes	SHAKE128	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_shake128.h	crypto_xof_shake128_update	SHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256	SHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_blockbytes	SHAKE256	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_domain_standard	SHAKE256	XOF	inspect		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_init	SHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_init_with_domain	SHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_squeeze	SHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_state	SHAKE256	XOF			primitive=xof	symbol
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_statebytes	SHAKE256	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_shake256.h	crypto_xof_shake256_update	SHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128	TurboSHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_blockbytes	TurboSHAKE128	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_domain_standard	TurboSHAKE128	XOF	inspect		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_init	TurboSHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_init_with_domain	TurboSHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_squeeze	TurboSHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_state	TurboSHAKE128	XOF			primitive=xof	symbol
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_statebytes	TurboSHAKE128	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_turboshake128.h	crypto_xof_turboshake128_update	TurboSHAKE128	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256	TurboSHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_blockbytes	TurboSHAKE256	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_domain_standard	TurboSHAKE256	XOF	inspect		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_init	TurboSHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_init_with_domain	TurboSHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_squeeze	TurboSHAKE256	XOF	hash		primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_state	TurboSHAKE256	XOF			primitive=xof	symbol
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_statebytes	TurboSHAKE256	XOF	inspect		primitive=xof	default
+sodium/crypto_xof_turboshake256.h	crypto_xof_turboshake256_update	TurboSHAKE256	XOF	hash		primitive=xof	symbol
+sodium/export.h	CRYPTO_ALIGN		library				default
+sodium/export.h	SODIUM_MIN		library				default
+sodium/randombytes.h	randombytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_buf		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_buf_deterministic	ChaCha20	stream cipher	generate-random	256	primitive=stream-cipher	symbol
+sodium/randombytes.h	randombytes_close		library				symbol
+sodium/randombytes.h	randombytes_implementation		RNG			primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_implementation_name		RNG	inspect		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_random		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_seedbytes	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
+sodium/randombytes.h	randombytes_set_implementation		RNG	configure		primitive=rng;algorithm=selected-by-argument:1;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_stir		RNG	configure		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes.h	randombytes_uniform		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+sodium/randombytes_internal_random.h	randombytes_internal_implementation	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
+sodium/randombytes_internal_random.h	randombytes_salsa20_implementation	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
+sodium/randombytes_sysrandom.h	randombytes_sysrandom_implementation	OS-RNG	RNG			primitive=rng	symbol
+sodium/runtime.h	_sodium_runtime_get_cpu_features		library				default
+sodium/runtime.h	sodium_runtime_has_aesni		library				default
+sodium/runtime.h	sodium_runtime_has_armcrypto		library				default
+sodium/runtime.h	sodium_runtime_has_avx		library				default
+sodium/runtime.h	sodium_runtime_has_avx2		library				default
+sodium/runtime.h	sodium_runtime_has_avx512f		library				default
+sodium/runtime.h	sodium_runtime_has_neon		library				default
+sodium/runtime.h	sodium_runtime_has_pclmul		library				default
+sodium/runtime.h	sodium_runtime_has_rdrand		library				default
+sodium/runtime.h	sodium_runtime_has_sse2		library				default
+sodium/runtime.h	sodium_runtime_has_sse3		library				default
+sodium/runtime.h	sodium_runtime_has_sse41		library				default
+sodium/runtime.h	sodium_runtime_has_ssse3		library				default
+sodium/utils.h	SODIUM_C99		library				symbol
+sodium/utils.h	_sodium_alloc_init		library				symbol
+sodium/utils.h	sodium_add		library				symbol
+sodium/utils.h	sodium_allocarray		library				symbol
+sodium/utils.h	sodium_base642bin		library				symbol
+sodium/utils.h	sodium_base64_ENCODED_LEN		library				prefix:sodium_base64_
+sodium/utils.h	sodium_base64_encoded_len		library				prefix:sodium_base64_
+sodium/utils.h	sodium_bin2base64		library				symbol
+sodium/utils.h	sodium_bin2hex		library				symbol
+sodium/utils.h	sodium_bin2ip		library				symbol
+sodium/utils.h	sodium_compare		utility	compare			symbol
+sodium/utils.h	sodium_free		utility	zeroize			symbol
+sodium/utils.h	sodium_hex2bin		library				symbol
+sodium/utils.h	sodium_increment		library				symbol
+sodium/utils.h	sodium_ip2bin		library				symbol
+sodium/utils.h	sodium_is_zero		utility	compare			symbol
+sodium/utils.h	sodium_malloc		library				symbol
+sodium/utils.h	sodium_memcmp		utility	compare			symbol
+sodium/utils.h	sodium_memzero		utility	zeroize			symbol
+sodium/utils.h	sodium_mlock		library				symbol
+sodium/utils.h	sodium_mprotect_noaccess		library				prefix:sodium_mprotect_
+sodium/utils.h	sodium_mprotect_readonly		library				prefix:sodium_mprotect_
+sodium/utils.h	sodium_mprotect_readwrite		library				prefix:sodium_mprotect_
+sodium/utils.h	sodium_munlock		utility	zeroize			symbol
+sodium/utils.h	sodium_pad		library				symbol
+sodium/utils.h	sodium_stackzero		utility	zeroize			symbol
+sodium/utils.h	sodium_sub		library				symbol
+sodium/utils.h	sodium_unpad		library				symbol
+sodium/version.h	sodium_library_minimal		library				default
+sodium/version.h	sodium_library_version_major		library				default
+sodium/version.h	sodium_library_version_minor		library				default
+sodium/version.h	sodium_version_string		library				default
+sodium/crypto_pwhash.h	crypto_pwhash #8 table pwhash-algorithms		password hash	derive-key		primitive=password-hash;algorithm=selected-by-argument:8;basis=symmetric	symbol
+sodium/crypto_pwhash.h	crypto_pwhash_str_alg #6 table pwhash-algorithms		password hash	hash		primitive=password-hash;algorithm=selected-by-argument:6;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: 1	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: 2	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2I13	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_ARGON2ID13	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_ALG_DEFAULT	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2i_ALG_ARGON2I13	Argon2i	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol
+sodium/crypto_pwhash.h	table pwhash-algorithms: crypto_pwhash_argon2id_ALG_ARGON2ID13	Argon2id	password hash	derive-key		primitive=password-hash;basis=symmetric	symbol

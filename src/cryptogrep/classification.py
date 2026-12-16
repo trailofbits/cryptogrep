@@ -65,7 +65,6 @@ PRIMITIVE_NAMES = {
     "kdf": "KDF",
     "password-hash": "password hash",
     "key-wrap": "key wrap",
-    "combiner": "combiner",
     "non-cryptographic-hash": "non-cryptographic hash",
     "secret-sharing": "secret sharing",
     "oprf": "OPRF",
@@ -143,6 +142,8 @@ Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
 # The facts an algorithm can fix (X25519's curve, AES-GCM's mode).
 FIXED = ("mode", "padding", "key_bits", "curve", "hash")
+# A setting that the use takes but its classification does not state.
+NOT_STATED = Unknown("not-stated")
 # The facts the registry lists as an algorithm's parameters.
 PARAMETERS = ("mode", "padding", "key_bits", "curve", "group", "hash")
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
@@ -315,10 +316,7 @@ class Classification:
             "modulus": [self.key_bits, self.group],
             "curve": [self.curve],
         }[algorithm.strength]
-        return next(
-            (fact for fact in needs if isinstance(fact, Unknown)),
-            Unknown("runtime-value"),
-        )
+        return next((fact for fact in needs if isinstance(fact, Unknown)), NOT_STATED)
 
     def given_or_fixed(
         self, name: str, registry: Registry
@@ -342,6 +340,77 @@ class Classification:
             return _single(values)
         return None
 
+    def setting(
+        self, name: str, registry: Registry
+    ) -> str | int | Unknown | frozenset[str | int | None] | None:
+        """
+        The value of fact `name` as `given_or_fixed` gives it, except that a
+        setting (`PARAMETERS`) that the use takes and the classification
+        does not state is unknown: an RSA signature whose hash is not named.
+        """
+        value = self.given_or_fixed(name, registry)
+        if name not in PARAMETERS or getattr(self, name) is not None:
+            return value
+        return NOT_STATED if self._takes(name, registry) else value
+
+    def _takes(self, name: str, registry: Registry) -> bool:
+        """
+        Whether the use takes setting `name` without fixing it: its
+        operation uses the setting (a hash is used to sign, not to generate
+        a key; a use without an operation uses only the key's settings), and
+        its algorithm, or one of a set, takes it. A known curve or group
+        fixes the key length and excludes the other. The registry cannot say
+        what an unknown algorithm takes.
+        """
+        if name == "key_bits" and (
+            isinstance(self.curve, str) or isinstance(self.group, str)
+        ):
+            return False
+        if (name, isinstance(self.group, str), isinstance(self.curve, str)) in (
+            ("curve", True, False),
+            ("group", False, True),
+        ):
+            return False
+        operations = registry.used_by(name)
+        if operations is not None and not (
+            isinstance(self.operation, Unknown)
+            or bool(_values_of(self.operation) & operations)
+        ):
+            return False
+        return any(
+            self._algorithm_takes(registry, id, name)
+            for id in _values_of(self.algorithm)
+        )
+
+    def _algorithm_takes(self, registry: Registry, id: str, name: str) -> bool:
+        """
+        Whether algorithm `id` takes setting `name`. A family takes it only
+        if, for each value the classification states that some of its
+        variants fix, one of those variants takes or fixes it: AES with the
+        mode GCM is AES-GCM, which takes no padding, and EdDSA with the hash
+        SHA-512 is Ed25519, which has a curve.
+        """
+        algorithm = registry.algorithm(id)
+        if name not in algorithm.parameters:
+            return False
+        if not algorithm.is_family:
+            return True
+        for fact in FIXED:
+            stated = getattr(self, fact)
+            if fact == name or not isinstance(stated, str | int):
+                continue
+            variants = [
+                v
+                for v in registry.members(id)
+                if not v.is_family and getattr(v, fact) == stated
+            ]
+            if variants and not any(
+                name in v.parameters or getattr(v, name, None) is not None
+                for v in variants
+            ):
+                return False
+        return True
+
     def to_dict(self, registry: Registry) -> dict[str, Any]:
         """The classification and its derived facts as JSON-compatible data."""
         facts: dict[str, Any] = {
@@ -350,12 +419,12 @@ class Classification:
             "algorithm": self.algorithm,
             "family": self.family(registry),
             "operation": self.operation,
-            "mode": self.given_or_fixed("mode", registry),
-            "padding": self.given_or_fixed("padding", registry),
-            "key_bits": self.given_or_fixed("key_bits", registry),
-            "curve": self.given_or_fixed("curve", registry),
-            "group": self.group,
-            "hash": self.given_or_fixed("hash", registry),
+            "mode": self.setting("mode", registry),
+            "padding": self.setting("padding", registry),
+            "key_bits": self.setting("key_bits", registry),
+            "curve": self.setting("curve", registry),
+            "group": self.setting("group", registry),
+            "hash": self.setting("hash", registry),
             "security_bits": self.security_bits(registry),
             "basis": self.resolved_basis(registry),
             "quantum_safe": self.quantum_safe(registry),
@@ -800,7 +869,11 @@ class _Arguments:
                     for value in table.get(kind, {}).values()
                 )
             )
-            if not selected and not replaces:
+            # A set of primitives, algorithms or operations is a fact this
+            # argument's own values can narrow (the Argon2 type picks one
+            # of three).
+            narrows = self.narrows_a_fact(table, data, seen)
+            if not selected and not replaces and not narrows:
                 raise CatalogError(
                     f"{source}: {where}: argument {position} selects no fact "
                     "of this classification"
@@ -917,6 +990,37 @@ class _Arguments:
                 return True
         return False
 
+    def narrows_a_fact(
+        self, table: Mapping[str, Any], data: Mapping[str, Any], seen: frozenset[str]
+    ) -> bool:
+        """
+        Whether a rule's own values, or those of rules it refers to, narrow
+        a primitive, algorithm or operation that `data` states as a list.
+        """
+        for kind in VALUE_KINDS:
+            for value in table.get(kind, {}).values():
+                if not isinstance(value, dict):
+                    continue
+                if any(
+                    fact in ("primitive", "algorithm", "operation")
+                    and isinstance(data.get(fact), list)
+                    for fact in value
+                ):
+                    return True
+        inner = list(table.get("properties", {}).values())
+        inner += [table[kind] for kind in ("items", "flags") if kind in table]
+        for rule in inner:
+            if "table" not in rule:
+                if self.narrows_a_fact(rule, data, seen):
+                    return True
+                continue
+            name = rule["table"]
+            if name in seen or name not in self.tables:
+                continue
+            if self.narrows_a_fact(self.tables[name], data, seen | {name}):
+                return True
+        return False
+
     def check_value(
         self,
         path: str,
@@ -962,7 +1066,13 @@ class _Arguments:
                 if name not in selected and name not in ("arguments", "note")
             }
             facts |= {name: fact for name, fact in value.items() if name != "note"}
-            _check_facts(facts, self.registry, f"{source}: {path}", value.keys())
+            # The hash of the classification, stated or read from another
+            # argument, stays on the algorithm that the value names: PKCS #1
+            # v1.5 encryption with a hash is a mistake.
+            checked = set(value.keys())
+            if "algorithm" in value and "hash" in facts:
+                checked.add("hash")
+            _check_facts(facts, self.registry, f"{source}: {path}", checked)
 
 
 # The value keys that cannot stand beside `flags`, in the order errors name
@@ -1107,7 +1217,8 @@ def _check_parameters(
 ) -> None:
     """
     Checks that a fact given or selected for known algorithms is a parameter
-    one of them takes, or the value one of them fixes (X25519's curve). Of
+    one of them takes, or the value one of them fixes (X25519's curve), or a
+    key length one of them lists besides its own (DES's 40 bits). Of
     an argument value merged with its classification, only the facts the
     `value` gives are checked: the algorithm the value picks may leave out
     a fact of the classification (a key size is not a fact of EC keys).
@@ -1121,6 +1232,7 @@ def _check_parameters(
         if any(
             fact in registry.algorithm(id).parameters
             or getattr(registry.algorithm(id), fact, None) == given
+            or (fact == "key_bits" and given in registry.algorithm(id).key_sizes)
             for id in algorithms
         ):
             continue
@@ -1293,6 +1405,15 @@ def _flatten(values: Iterable[T | frozenset[T]]) -> Iterator[T]:
             yield from value
         else:
             yield value
+
+
+def _values_of(value: Value | None) -> frozenset[str]:
+    """The known values of a fact that may be a set of them."""
+    if isinstance(value, str):
+        return frozenset({value})
+    if isinstance(value, frozenset):
+        return value
+    return frozenset()
 
 
 def _single(values: frozenset[T]) -> T | frozenset[T]:

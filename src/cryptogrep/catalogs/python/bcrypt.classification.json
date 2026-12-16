@@ -23,7 +23,7 @@
                 },
                 "kdf": {
                     "algorithm": "bcrypt-pbkdf",
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "operation": "derive-key",
                     "note": "bcrypt_pbkdf from OpenSSH (used for encrypted OpenSSH keys), not bcrypt password hashing"
                 }

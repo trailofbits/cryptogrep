@@ -105,9 +105,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    classification and the three report columns (`classification.py`). A
    symbol with several classifications gives one finding per
    classification at the same site.
-7. `scan` prints findings as JSON. The reports (`report.py`) render them as
-   tables. `build` (`build.py`) asks a plugin for a library's definitions and
-   writes them as a catalog.
+7. `scan` prints findings as JSON, or as a CycloneDX CBOM (`cbom.py`). The
+   reports (`report.py`) render them as tables. `build` (`build.py`) asks a
+   plugin for a library's definitions and writes them as a catalog.
 
 ## What the plugins support
 
@@ -139,6 +139,10 @@ file's imports or includes, is listed in a catalog.
   `#define` bodies.
 - Uses of a macro are not expanded.
 - Every branch of `#if` is scanned.
+- A function that the file defines is the file's own, not the library's:
+  in the whole file, or only in the `#if` branch that holds the
+  definition. A prototype alone does not change this. In C++, only
+  functions with C linkage (`extern "C"`) count.
 - In C++, names are resolved through namespaces, namespace aliases, `using`
   declarations and directives, and type aliases.
 - In C++, the plugin tracks the types of values. So it reports method calls
@@ -192,6 +196,45 @@ use:
   classes, are resolved.
 - A method of a value whose type is unknown is not reported. Examples: an
   untyped lambda parameter, or an element of a collection.
+
+### Kotlin
+
+- Kotlin code calls Java libraries by their Java names, so the plugin
+  reads the Java catalogs (`catalogs = ["java"]` in its `language.toml`).
+  It reads `.kt` and `.kts` files and has no `build`.
+- Names are looked up as Kotlin does: local and nested declarations, then
+  explicit imports (an alias hides the original name), then the file's
+  package (its own top-level declarations included), then star imports of
+  packages or of a class's static members.
+  Fully qualified names and `typealias` resolve too.
+- Kotlin fixes every variable's type where it is declared, so the plugin
+  binds each name once per declaration, as the Java plugin does. It
+  follows declared and inferred types, nullable types (`?.`, `!!`), `as`
+  and `as?`, smart casts after `is` (in `if`, `&&`, `||`, `when`, and
+  after `if (x !is T) return`) and after a statement `x as T`, and the
+  common type of `if`, `when`, `?:` and `try`.
+- A Java getter read as a property is a call of the getter: `cipher.iv`
+  is `Cipher.getIV`, named by the Kotlin compiler's rule. A setter is
+  called only where the getter exists too (`builder.keySize = 256`). A
+  field of the same name wins, and a name that two getters could have
+  gives nothing.
+- Constructor calls without `new`, SAM constructors, object expressions,
+  supertypes (`: SecureRandom()` constructs the class), the file's
+  classes, objects and companion objects, and its extension functions are
+  followed; a member of a type wins over an extension of the same name.
+- The standard library's `let`, `also`, `apply`, `run`, `with`, `use`,
+  `takeIf`, `takeUnless` and `by lazy` are known, unless a function of
+  the file or an import of that name hides them. A local variable,
+  parameter or local function wins over a member of an implicit receiver;
+  among receivers, the innermost wins.
+- Argument values: literals, templates and `+` joins of known parts,
+  `const val`s and `val`s that cannot be overridden, local `val`s, and
+  local `var`s that are never assigned. A library constant gives its
+  catalog value only inside a template or a join. A named argument takes
+  the position of the catalog parameter of that name and is not captured
+  without one; nothing after a spread (`*a`) is captured. Values passed to
+  a Java varargs parameter become one list, as in the Java plugin.
+- The walk is iterative, so deeply nested lambdas and long chains scan.
 
 ### JavaScript and TypeScript
 
@@ -370,7 +413,12 @@ To update to a newer API level:
      for paths that `build` skips because they are not part of a library's
      API, and `build_files`, patterns for the names of files that `build`
      reads with `definitions` and scans never read (Swift's
-     `*.symbols.json`).
+     `*.symbols.json`), and `catalogs`, the catalog directories the plugin
+     reads (its own name by default). Kotlin calls Java libraries by their
+     Java names, so it lists `catalogs = ["java"]`; plugins that list the
+     same directories share one catalog. A plugin without `definitions`,
+     like Kotlin, cannot build catalogs: `build -l kotlin` says to build
+     them with `-l java`.
    - `queries/<grammar>.scm`: tree-sitter queries for each grammar. By
      convention, `@import.*` captures imports and `@def.name` captures
      definitions.
@@ -430,9 +478,20 @@ C++ name lookup and re-parsing macro bodies.
   the scanned project, so a project that includes its own headers that way
   (nginx) only matches uses in files that include the library's headers
   themselves.
-- When `#if` branches split a statement, tree-sitter cannot parse the
-  surrounding function; its calls are still reported, but the types of its
-  local variables are unknown.
+- Windows header names are matched as the Windows SDK and lower case spell
+  them (`<Windows.h>`, `<windows.h>`). Other spellings, such as
+  `<WINDOWS.H>`, are not matched.
+- A handle type declared in two Windows headers is found only through
+  `<wincrypt.h>`.
+- Mbed TLS 4's private headers (`mbedtls/private/aes.h`) are not covered.
+- C handles do not carry their algorithm (`BCRYPT_KEY_HANDLE`,
+  `mbedtls_cipher_context_t`). Calls on them show the algorithm as set
+  elsewhere.
+- When `#if` branches split a statement, each branch is parsed on its own,
+  so constants and calls in every branch are found. A call whose argument
+  differs between such branches is reported once per branch. A variable
+  assigned in separate `#if` branches (`x = A;` in `#ifdef`, `x = B;` in
+  `#else`) is unknown.
 - C/C++ overloads share one name, and template arguments, operator
   overloading and argument-dependent lookup are not resolved. Element types
   of containers are not tracked (`for (auto &c : certs)`).
@@ -499,5 +558,26 @@ C++ name lookup and re-parsing macro bodies.
   parameters, enum constructor arguments and values held in non-final
   fields are unknown; string arrays written in place (`new String[]
   {"TLSv1"}`) are not read; reflection (`Class.forName`), annotation
-  processors and Lombok-generated members are not seen; Kotlin, Scala and
-  Groovy files are not scanned.
+  processors and Lombok-generated members are not seen; Scala and Groovy
+  files are not scanned.
+- Kotlin: Kotlin libraries and their extension functions (`androidx.core`,
+  `security-crypto-ktx` beyond the class names) are not catalogued, and
+  catalogs cannot be built from `.kt` files. Declarations in other files
+  of the package are not seen, so a project type with a library type's
+  name, declared in another file, is reported as the library type.
+  Overloads of a method are one symbol. A constructor call is matched
+  by name only, so `Cipher()` takes a class of the file over an imported
+  one. Untyped loop variables and elements of collections are not known.
+  Smart casts from `require(x is T)` and `check(x is T)`, after a loop
+  (`while (x !is T) {}`), and in the `else` of a `when` without a subject
+  are not followed. Neither are the result types of an enum entry's
+  functions (`E.A.f()`), nor the values of `this@label` and of a `?:`
+  expression (`(Cipher.getInstance("RC4") ?: throw e).doFinal()` does not
+  know the algorithm). Coroutines and `Flow` element types, destructuring,
+  delegated properties other than `lazy`, generic types beyond bounds and
+  `Class<T>` arguments, untyped lambda parameters of other functions,
+  annotation processors (Hilt, Room) and compiler plugins (Compose,
+  Parcelize), Android resources and the network security configuration
+  XML are not followed. Boolean arguments
+  (`setUserAuthenticationRequired(false)`), string arrays and flag sets
+  (`PURPOSE_ENCRYPT or PURPOSE_DECRYPT`) are not read.

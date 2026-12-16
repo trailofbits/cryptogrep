@@ -1,0 +1,326 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/JDK",
+            "name": "JDK"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-ECB@3021f309",
+            "name": "AES-ECB",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "AES",
+                    "mode": "ecb",
+                    "padding": "pkcs7",
+                    "cryptoFunctions": [
+                        "decrypt",
+                        "unknown"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L18",
+                        "line": 18,
+                        "symbol": "javax.crypto.Cipher.getInstance",
+                        "additionalContext": "Cipher.getInstance"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L19",
+                        "line": 19,
+                        "symbol": "javax.crypto.Cipher.init",
+                        "additionalContext": "ecb.init"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L21",
+                        "line": 21,
+                        "symbol": "javax.crypto.Cipher.doFinal",
+                        "additionalContext": "ecb.doFinal"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-GCM@54233db7",
+            "name": "AES-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "mode": "gcm",
+                    "cryptoFunctions": [
+                        "encrypt",
+                        "unknown"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L12",
+                        "line": 12,
+                        "symbol": "javax.crypto.Cipher.getInstance",
+                        "additionalContext": "Cipher.getInstance"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L13",
+                        "line": 13,
+                        "symbol": "javax.crypto.Cipher.init",
+                        "additionalContext": "c.init"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L14",
+                        "line": 14,
+                        "symbol": "javax.crypto.Cipher.doFinal",
+                        "additionalContext": "c.doFinal"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES@9892edb6",
+            "name": "AES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "algorithmFamily": "AES"
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/MD5@ddb08b5a",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "MD5",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L20",
+                        "line": 20,
+                        "symbol": "java.security.MessageDigest.digest",
+                        "additionalContext": "MessageDigest.getInstance(\"md5\").digest"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L20",
+                        "line": 20,
+                        "symbol": "java.security.MessageDigest.getInstance",
+                        "additionalContext": "MessageDigest.getInstance"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA-1024@1ac75ac1",
+            "name": "RSA-1024",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "unknown",
+                    "parameterSetIdentifier": "1024",
+                    "cryptoFunctions": [
+                        "other"
+                    ],
+                    "classicalSecurityLevel": 80,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L26",
+                        "line": 26,
+                        "symbol": "java.security.KeyPairGenerator.initialize",
+                        "additionalContext": "g.initialize"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA@cbf304ee",
+            "name": "RSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "unknown",
+                    "cryptoFunctions": [
+                        "keygen"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L25",
+                        "line": 25,
+                        "symbol": "java.security.KeyPairGenerator.getInstance",
+                        "additionalContext": "KeyPairGenerator.getInstance"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L27",
+                        "line": 27,
+                        "symbol": "java.security.KeyPairGenerator.generateKeyPair",
+                        "additionalContext": "g.generateKeyPair"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-256@63d2187c",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L21",
+                        "line": 21,
+                        "symbol": "java.security.MessageDigest.digest",
+                        "additionalContext": "java.security.MessageDigest.getInstance(\"SHA-256\").digest"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L21",
+                        "line": 21,
+                        "symbol": "java.security.MessageDigest.getInstance",
+                        "additionalContext": "java.security.MessageDigest.getInstance"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/AES secret key@93000a43",
+            "name": "AES secret key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "secret-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/AES@9892edb6"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L13",
+                        "line": 13,
+                        "symbol": "javax.crypto.spec.SecretKeySpec",
+                        "additionalContext": "SecretKeySpec"
+                    },
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L19",
+                        "line": 19,
+                        "symbol": "javax.crypto.spec.SecretKeySpec",
+                        "additionalContext": "SecretKeySpec"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/key pair@6cbe8793",
+            "name": "key pair",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "other"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L24",
+                        "line": 24,
+                        "symbol": "java.security.KeyPair",
+                        "additionalContext": "KeyPair"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/nonce@a3a627df",
+            "name": "nonce",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "nonce"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/java/Jdk.java#L13",
+                        "line": 13,
+                        "symbol": "javax.crypto.spec.GCMParameterSpec",
+                        "additionalContext": "GCMParameterSpec"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/JDK",
+            "provides": [
+                "algorithm/AES-ECB@3021f309",
+                "algorithm/AES-GCM@54233db7",
+                "algorithm/MD5@ddb08b5a",
+                "algorithm/RSA-1024@1ac75ac1",
+                "algorithm/RSA@cbf304ee",
+                "algorithm/SHA-256@63d2187c",
+                "related-crypto-material/AES secret key@93000a43",
+                "related-crypto-material/key pair@6cbe8793",
+                "related-crypto-material/nonce@a3a627df"
+            ]
+        }
+    ]
+}

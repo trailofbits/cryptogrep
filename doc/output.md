@@ -1,7 +1,8 @@
 # Output
 
 This page explains what cryptogrep prints: the report columns, unknown
-values, how policies treat them, and the JSON that `cryptogrep scan` prints.
+values, how policies treat them, the JSON that `cryptogrep scan` prints,
+and the CycloneDX CBOM it prints with `--format cbom`.
 
 ## Report columns
 
@@ -69,7 +70,7 @@ The cell is empty:
 
 A call often does not fix everything about the cryptography it uses. A fact
 that applies to a finding, but cannot be read from the code, is *unknown*.
-Each unknown fact has one of seven reasons:
+Each unknown fact has one of eight reasons:
 
 | Reason | Example |
 |---|---|
@@ -80,6 +81,7 @@ Each unknown fact has one of seven reasons:
 | `selected-by-type-argument` | A generic function or template uses the algorithm given as a type argument. |
 | `library-default` | The library picks a default, such as a mode or padding, when the caller names none. |
 | `negotiated` | The TLS version of a `crypto/tls` connection is agreed in the handshake. |
+| `not-stated` | An RSA signature whose classification does not name its hash. |
 
 More about some reasons:
 
@@ -92,6 +94,29 @@ More about some reasons:
   is not reassigned.
 - `set-elsewhere`: another example is a Tink keyset. It holds keys whose
   algorithms were chosen when the keyset was made.
+- `not-stated`: only cryptogrep gives this reason. Catalogs do not use it.
+  See [Settings that are not stated](#settings-that-are-not-stated).
+
+### Settings that are not stated
+
+A mode, padding, key length, curve, group or hash that a finding does not
+state is unknown (`not-stated`) when both are true:
+
+- The algorithm takes it. Example: RSA takes a hash, AES does not.
+- The use needs it. A mode, padding or hash is needed only to encrypt,
+  sign, compute a MAC, derive a key and similar operations, not to
+  generate, read or write a key. A key length, curve or group is part of
+  the key, so every use needs it. A finding with no operation (a key, or an
+  algorithm only named) needs no mode, padding or hash.
+
+Otherwise it does not apply. Examples:
+
+- An RSA signature without a hash: the hash is unknown.
+- RSA key generation without a hash: the hash does not apply.
+- AES with mode GCM: the padding does not apply, because GCM has none.
+- A known curve or group: the key length does not apply.
+- An unknown algorithm (without `flag_unknown`): no setting applies,
+  because cryptogrep cannot tell what the algorithm takes.
 
 ### Argument values
 
@@ -165,6 +190,8 @@ used securely unless it knows otherwise.
 - An unknown key length, curve, group, mode, padding or hash never makes a
   rule hold. Examples: `aes.NewCipher(key)` passes a rule against keys below
   112 bits of security, and `ecdsa.Sign` passes `policies/ecc-128.json`.
+  With `flag_unknown`, they make the rule unknown instead (see
+  [Conditions with unknown facts](#conditions-with-unknown-facts)).
 - An unknown algorithm leaves the rules that ask about it undecided.
   Example: `cipher.NewGCM`'s status under `policies/legacy.json` is unknown.
   Android's key settings, such as `setBlockModes(GCM)`, name no algorithm,
@@ -203,7 +230,7 @@ A condition is true, false or unknown:
 | unknown | unknown | unknown |
 | absent (does not apply) | false | true |
 
-Two changes to this table:
+Unless the rule has `flag_unknown`, two changes to this table:
 
 - A condition on a parameter (`key_bits`, `security_bits`, `curve`, `group`,
   `mode`, `padding` or `hash`) is false where the table says unknown. So it
@@ -214,8 +241,27 @@ Two changes to this table:
   match. Example: an RSA signature whose hash is SHA-1 or SHA-256 is not a
   SHA-1 signature.
 
-An unknown algorithm, family, primitive, basis or `quantum_safe` stays
-unknown.
+These two changes apply only to parameters: a condition on an unknown
+algorithm, family, primitive, basis or `quantum_safe` stays unknown.
+
+With `"flag_unknown": true` on the rule or its policy, the table holds as
+it is. Examples:
+
+- `"key_bits": {"lt": 2048}` is unknown for a key of 1024 or 2048 bits.
+- `{"family": "RSA", "padding": {"not": "oaep"}}` is unknown for an RSA
+  encryption whose padding is not stated. It holds for RSA key generation,
+  because no padding applies there.
+
+With `flag_unknown`, a rule for a finding with an unknown algorithm and a
+known primitive is checked with every algorithm that has the primitive
+(and the basis, if the classification states one). If there is none, the
+rule stays unknown. It is false if it is false for all of them, true if it
+is true for all of them, and unknown otherwise. Examples:
+
+- `ecc-128` with `"flag_unknown": true` does not flag a block cipher chosen
+  at run time, because no block cipher uses an elliptic curve.
+- `{"family": "AES", "mode": "ecb"}` is unknown for a block cipher chosen at
+  run time, because it may be AES in ECB mode.
 
 ### Rules and status
 
@@ -255,10 +301,11 @@ highlighted:
     "classification": {
         "asset_type": "algorithm",
         "primitive": "aead",
-        "algorithm": "AES",
+        "algorithm": "AES-GCM",
         "family": "AES",
         "mode": "gcm",
-        "security_bits": {"unknown": "runtime-value"},
+        "key_bits": {"unknown": "not-stated"},
+        "security_bits": {"unknown": "not-stated"},
         "basis": "symmetric",
         "quantum_safe": true
     },
@@ -276,7 +323,8 @@ highlighted:
 - `library`, `module` and `symbol`: the catalog symbol that matched.
 - `classification`: the facts from the classification file, plus those
   from cryptogrep's algorithm list: `family`, `security_bits`, `basis`,
-  `quantum_safe`, and the parameters the algorithm fixes.
+  `quantum_safe`, the parameters the algorithm fixes, and the settings
+  that are [not stated](#settings-that-are-not-stated).
   - Facts that do not apply are left out.
   - A fact that applies but is not known is `{"unknown": "<reason>"}`, with
     one of the reasons under [Unknown values](#unknown-values).
@@ -334,3 +382,54 @@ Example: a `cipher.NewGCM(block)` whose `block` is a parameter, with
     `"basis": ["elliptic-curve", "integer-factorization"]`.
   - An unclassified finding's facts are `{"unknown": "unclassified"}`.
 - `ok` lists no rules.
+
+## CycloneDX CBOM
+
+`cryptogrep scan --format cbom` prints a CycloneDX 1.7 CBOM
+(Cryptography Bill of Materials) instead of the list of findings.
+
+- Each algorithm, key or other material, certificate and protocol that
+  the scan finds is one component. Every place that uses it is listed
+  under `evidence.occurrences`, with the same URI as `uri` in the JSON
+  output.
+- Each library is a component too. It `provides` the components that
+  were found through it.
+- A component is named like the Algorithm column of the reports, such as
+  `AES-256-GCM`. Keys and other material add their kind: `RSA private
+  key`.
+- A use with several possible algorithms, such as `ECDSA or RSA`, is
+  listed under each of them.
+- A fact that is not known is `unknown` where CycloneDX has that value,
+  such as `"mode": "unknown"`, and left out otherwise. The reason is
+  only in the JSON output.
+- Left out: calls that are not cryptographic assets, key storage,
+  encodings and utilities, and policy results.
+
+Example: `cipher.NewGCM(block)`, where `block` comes from
+`aes.NewCipher(key)`:
+
+```json
+{
+    "type": "cryptographic-asset",
+    "bom-ref": "algorithm/AES-GCM@54233db7",
+    "name": "AES-GCM",
+    "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+            "primitive": "ae",
+            "algorithmFamily": "AES",
+            "mode": "gcm"
+        }
+    },
+    "evidence": {
+        "occurrences": [
+            {
+                "location": "file:///src/main.go#L15",
+                "line": 15,
+                "symbol": "crypto/cipher.NewGCM",
+                "additionalContext": "cipher.NewGCM"
+            }
+        ]
+    }
+}
+```

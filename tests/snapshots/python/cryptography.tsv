@@ -555,27 +555,27 @@ cryptography.hazmat.primitives.hpke	MLKEM768X25519PublicKey	X-Wing	public key			
 cryptography.hazmat.primitives.hpke	Suite	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.hpke	Suite.decrypt	HPKE	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
 cryptography.hazmat.primitives.hpke	Suite.encrypt	HPKE	public-key encryption	encrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive_into		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.verify		KDF	verify		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2d	Argon2d	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive	Argon2d	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_into	Argon2d	KDF	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction					primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive_into			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.verify			verify		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d	Argon2d	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive	Argon2d	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_into	Argon2d	password hash	derive-key		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_phc_encoded	Argon2d	password hash	hash		primitive=password-hash	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2d.verify	Argon2d	KDF	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.verify	Argon2d	password hash	verify		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2d.verify_phc_encoded	Argon2d	password hash	verify		primitive=password-hash	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2i	Argon2i	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive	Argon2i	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive_into	Argon2i	KDF	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i	Argon2i	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive	Argon2i	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive_into	Argon2i	password hash	derive-key		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive_phc_encoded	Argon2i	password hash	hash		primitive=password-hash	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2i.verify	Argon2i	KDF	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.verify	Argon2i	password hash	verify		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2i.verify_phc_encoded	Argon2i	password hash	verify		primitive=password-hash	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2id	Argon2id	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive	Argon2id	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive_into	Argon2id	KDF	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id	Argon2id	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive	Argon2id	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive_into	Argon2id	password hash	derive-key		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive_phc_encoded	Argon2id	password hash	hash		primitive=password-hash	symbol
-cryptography.hazmat.primitives.kdf.argon2	Argon2id.verify	Argon2id	KDF	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.verify	Argon2id	password hash	verify		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2id.verify_phc_encoded	Argon2id	password hash	verify		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC	SP800-56C	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC.derive	SP800-56C	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
@@ -608,14 +608,14 @@ cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC.derive_into	SP800-108	KDF	der
 cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC.verify	SP800-108	KDF	verify		primitive=kdf;hash=selected-by-receiver	symbol
 cryptography.hazmat.primitives.kdf.kbkdf	Mode		library				symbol
 cryptography.hazmat.primitives.kdf.kbkdf	Mode.CounterMode		library				symbol
-cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive_into	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.verify	PBKDF2	KDF	verify		primitive=kdf;hash=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf.scrypt	Scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive	scrypt	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive_into	scrypt	KDF	derive-key		primitive=kdf	symbol
-cryptography.hazmat.primitives.kdf.scrypt	Scrypt.verify	scrypt	KDF	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive_into	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.verify	PBKDF2	password hash	verify		primitive=password-hash;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt	scrypt	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive	scrypt	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive_into	scrypt	password hash	derive-key		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.verify	scrypt	password hash	verify		primitive=password-hash	symbol
 cryptography.hazmat.primitives.kdf.x963kdf	X963KDF	ANSI-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.kdf.x963kdf	X963KDF.derive	ANSI-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
 cryptography.hazmat.primitives.kdf.x963kdf	X963KDF.derive_into	ANSI-KDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
@@ -702,8 +702,8 @@ cryptography.hazmat.primitives.serialization	load_ssh_public_identity		public ke
 cryptography.hazmat.primitives.serialization	load_ssh_public_key		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
 cryptography.hazmat.primitives.serialization	ssh_key_fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES		library				symbol
-cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv1SHA1And3KeyTripleDESCBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
-cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256				primitive=block-cipher,kdf;hash=SHA-256	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv1SHA1And3KeyTripleDESCBC	PKCS12-KDF-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256	block cipher			primitive=block-cipher;hash=SHA-256	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PKCS12Certificate		certificate			algorithm=runtime-value	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PKCS12KeyAndCertificates		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	load_key_and_certificates		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol

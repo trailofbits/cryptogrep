@@ -1,0 +1,9 @@
+name = "kotlin"
+# Kotlin code calls Java libraries by their Java names, so it reads the
+# Java catalogs.
+catalogs = ["java"]
+# Between a class and its members in catalog names: `Cipher.getInstance`.
+separator = "."
+
+[grammars]
+kotlin = ["kt", "kts"]

@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 from .catalog import Catalog, Hit
 from .classification import (
+    FIXED,
     PARAMETERS,
     Classification,
     Columns,
@@ -172,7 +173,9 @@ class _Resolver:
             key_lengths += found.key_lengths
             evidence += found.evidence
         if by_receiver and site.receiver is not None:
-            effect = self.transfer(by_receiver, site.receiver.site)
+            effect = self.transfer(
+                by_receiver, site.receiver.site, "selected-by-receiver", None
+            )
             if effect is not None:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
@@ -183,7 +186,9 @@ class _Resolver:
             if type_argument is None:
                 continue
             selected = _selected(c, "selected-by-type-argument", position)
-            effect = self.transfer(selected, type_argument.site)
+            effect = self.transfer(
+                selected, type_argument.site, "selected-by-type-argument", position
+            )
             if effect is not None:
                 effects.append(effect)
                 evidence.append(
@@ -206,7 +211,15 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
+        A key length the algorithm lists besides its own applies (a 40-bit
+        DES key).
+        A cipher and a mode, or an algorithm and a curve, that its family
+        has a variant for name that variant (see `_named_by_mode` and
+        `_named_by_curve`), and a key of symmetric algorithms is a secret
+        key (see `_secret_key`).
         """
+        c = _named_by_curve(self.registry, _named_by_mode(self.registry, c))
+        c = _secret_key(self.registry, c)
         dropped = {
             name: None
             for name, value in _facts(c).items()
@@ -222,6 +235,7 @@ class _Resolver:
                 and not isinstance(value, Unknown)
                 and value != getattr(given, name)
                 and _cannot_have(self.registry, c, name)
+                and not (name == "key_bits" and _listed_key_length(self.registry, c))
             ):
                 c = dataclasses.replace(c, **{name: None})
         return c
@@ -248,13 +262,26 @@ class _Resolver:
         elif isinstance(value, Literal):
             self.literal(table, position, value, found, path)
         elif isinstance(value, SiteValue):
-            outcome = None if table is None else self.constant(hit, table, value)
+            outcome = None
+            if table is not None:
+                outcome = self.constant(hit, table, value)
+                if outcome is None:
+                    outcome = self.constant_value(table, value)
             effect = None
-            if outcome is None:
-                effect = self.transfer(selected, value.site)
+            # A listed call gives the facts the rule lists for it, and its
+            # own facts the rest (PSA_KEY_TYPE_ECC_KEY_PAIR(family): the
+            # primitives from the rule, the algorithm from the family).
+            rest = selected
+            if isinstance(outcome, Facts):
+                listed = {name for name, _ in outcome.facts}
+                rest = [name for name in selected if name not in listed]
+            if outcome is None or isinstance(outcome, Facts):
+                effect = self.transfer(
+                    rest, value.site, "selected-by-argument", position
+                )
                 # An argument that gives the key length or curve is the key:
                 # its algorithm narrows a set of algorithms.
-                if {"key_bits", "curve"} & set(selected):
+                if outcome is None and {"key_bits", "curve"} & set(selected):
                     narrowing = self.key_narrowing(value.site)
                     if narrowing is not None:
                         found.keys.append(narrowing)
@@ -378,6 +405,17 @@ class _Resolver:
                 return table.constants[other.symbol]
         return None
 
+    def constant_value(self, table: ValueTable, value: SiteValue) -> Outcome | None:
+        """
+        The outcome of the value that the catalog records for a library
+        constant, if `table` lists it as a string or integer: one table reads
+        `BCRYPT_AES_ALGORITHM` and `L"AES"` alike.
+        """
+        found = self.catalog.value(self.sites[value.site].target)
+        if isinstance(found, str):
+            return table.string(found) if table.separator is None else None
+        return None if found is None else table.integers.get(found)
+
     def key_length(self, table: ValueTable, value: int) -> Effect:
         """
         An integer literal that the rule reads as a key length (one it does
@@ -407,32 +445,29 @@ class _Resolver:
 
         return effect
 
-    def transfer(self, selected: list[str], index: int) -> Effect | None:
+    def transfer(
+        self, selected: list[str], index: int, reason: str, position: int | None
+    ) -> Effect | None:
         """
-        Takes the `selected` facts from the resolved classifications of site
-        `index`, where they agree on them, and narrows the sets of
-        primitives and operations to theirs. None if they give none.
+        Takes the facts that a classification selects for `reason` (and
+        `position`) from the resolved classifications of site `index`, where
+        they agree on them, and narrows the sets of primitives and
+        operations to theirs. A classification that an earlier argument
+        replaced takes only the facts it selects itself: PKCS #1 v1.5
+        encryption does not read the hash of OAEP and the signatures. None
+        if the sources give none of the `selected` facts of the
+        classification before its arguments.
         """
         sources = [
             r.classification for r in self.site(index) if r.classification is not None
         ]
-        changes: dict[str, object] = {}
-        for name in selected:
-            if name in TRANSFERRED:
-                value = self.agreed(sources, name)
-                if value is not None:
-                    changes[name] = value
-        if not changes:
+        given: dict[str, object] = {}
+        for name in TRANSFERRED:
+            value = self.agreed(sources, name)
+            if value is not None:
+                given[name] = value
+        if given.keys().isdisjoint(selected):
             return None
-        # Selected facts the sources do not give, which their algorithm
-        # cannot have, do not apply.
-        for name in selected:
-            if name not in changes:
-                given = {n: v for n, v in changes.items() if n in _FIELDS}
-                if _cannot_have(
-                    self.registry, dataclasses.replace(Classification(), **given), name
-                ):
-                    changes[name] = None
         narrowed = {
             name: value
             for name in ("primitive", "operation")
@@ -440,6 +475,24 @@ class _Resolver:
         }
 
         def effect(c: Classification) -> list[Classification]:
+            names = _selected(c, reason, position)
+            changes = {name: given[name] for name in names if name in given}
+            if not changes:
+                return [c]
+            # A fact that the use's algorithm fixes is not stated again
+            # (Ed25519's hash).
+            algorithm = changes.get("algorithm", c.algorithm)
+            for name in FIXED:
+                if name in changes and changes[name] == self.fixed(algorithm, name):
+                    changes[name] = None
+            # Selected facts the sources do not give, which their algorithm
+            # cannot have, do not apply.
+            known = {n: v for n, v in changes.items() if n in _FIELDS}
+            for name in names:
+                if name not in changes and _cannot_have(
+                    self.registry, dataclasses.replace(Classification(), **known), name
+                ):
+                    changes[name] = None
             more = {
                 name: value
                 for name, value in narrowed.items()
@@ -483,13 +536,16 @@ class _Resolver:
     def agreed(self, sources: list[Classification], name: str) -> object | None:
         """
         The value of fact `name` that every source gives, None if one does
-        not or they disagree. `hash` is a source's hash, or its algorithm if
-        that is a hash function. A source's fact that is itself still
-        selected by an argument or receiver is no value.
+        not or they disagree. A fact the source does not state is the one
+        its algorithm fixes (X25519's curve), and `hash` is else its
+        algorithm if that is a hash function. A source's fact that is itself
+        still selected by an argument or receiver is no value.
         """
         values = []
         for source in sources:
             value = getattr(source, name)
+            if value is None and name in FIXED:
+                value = self.fixed(source.algorithm, name)
             if name == "hash" and value is None:
                 value = self.hash_algorithm(source)
             if value is None or (
@@ -500,6 +556,12 @@ class _Resolver:
         if not values or any(value != values[0] for value in values):
             return None
         return values[0]
+
+    def fixed(self, algorithm: object, name: str) -> object | None:
+        """The value of fact `name` that `algorithm` fixes, if it is known."""
+        if not isinstance(algorithm, str) or algorithm not in self.registry:
+            return None
+        return getattr(self.registry.algorithm(algorithm), name)
 
     def hash_algorithm(self, source: Classification) -> str | None:
         """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""
@@ -689,6 +751,107 @@ def _fill(
     return dataclasses.replace(c, **changes)
 
 
+def _named_by_mode(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` naming the variant that its mode selects, when values gave the
+    cipher and the mode separately: AES from `aes.NewCipher` and `gcm` from
+    `cipher.NewGCM` is AES-GCM, as a catalog names `EVP_aes_256_gcm`. The
+    variant fixes the mode, and the use keeps only the primitives it has and
+    no padding `none` if the variant takes no padding (`AES/GCM/NoPadding`,
+    like the catalog's AES-GCM). A use none of whose primitives the variant
+    has stays as it is.
+    """
+    algorithm, mode = c.algorithm, c.mode
+    if not (isinstance(algorithm, str) and algorithm in registry):
+        return c
+    if not isinstance(mode, str):
+        return c
+    variant = registry.mode_variant(algorithm, mode)
+    if variant is None:
+        return c
+    primitives = _as_set(c.primitive) & variant.primitives
+    if c.primitive is not None and not isinstance(c.primitive, Unknown):
+        if not primitives:
+            return c
+        primitive = next(iter(primitives)) if len(primitives) == 1 else primitives
+    else:
+        primitive = c.primitive
+    # A variant for a key length (AES-256) gives its length to the use.
+    key_bits = c.key_bits
+    if key_bits is None:
+        key_bits = registry.algorithm(algorithm).key_bits
+    padding = c.padding
+    if padding == "none" and "padding" not in variant.parameters:
+        padding = None
+    return dataclasses.replace(
+        c,
+        algorithm=variant.id,
+        mode=None,
+        primitive=primitive,
+        key_bits=key_bits,
+        padding=padding,
+    )
+
+
+def _named_by_curve(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` naming the variant that its curve selects, when values gave the
+    algorithm and the curve separately: ECDH from `mbedtls_ecdh_setup` and
+    Curve25519 from its argument is X25519, as PSA's Montgomery keys name
+    it. The variant fixes the curve, and the use keeps only the primitives
+    it has. A use none of whose primitives the variant has, or whose hash
+    differs from the one the variant fixes, stays as it is.
+    """
+    algorithm, curve = c.algorithm, c.curve
+    if not (isinstance(algorithm, str) and algorithm in registry):
+        return c
+    if not isinstance(curve, str):
+        return c
+    variant = registry.curve_variant(algorithm, curve)
+    if variant is None:
+        return c
+    if variant.hash is not None and isinstance(c.hash, str) and c.hash != variant.hash:
+        return c
+    primitives = _as_set(c.primitive) & variant.primitives
+    if c.primitive is not None and not isinstance(c.primitive, Unknown):
+        if not primitives:
+            return c
+        primitive = next(iter(primitives)) if len(primitives) == 1 else primitives
+    else:
+        primitive = c.primitive
+    return dataclasses.replace(c, algorithm=variant.id, curve=None, primitive=primitive)
+
+
+def _secret_key(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` as a secret key when it is a key and its algorithms, which values
+    resolved, are all known and symmetric: Tink's `keyset.NewHandle` with
+    an AES-GCM template makes a secret key, with an ECDSA template a key
+    pair. HKDF's input keying material (any secret, such as a shared
+    secret) and a secret-sharing scheme's secret stay a key.
+    """
+    if c.related_material != "key":
+        return c
+    algorithm = c.algorithm
+    if isinstance(algorithm, str):
+        ids: frozenset[str] = frozenset({algorithm})
+    elif isinstance(algorithm, frozenset):
+        ids = algorithm
+    else:
+        return c
+    if not all(id in registry for id in ids):
+        return c
+    for id in ids:
+        known = registry.algorithm(id)
+        if (
+            known.basis != {"symmetric"}
+            or known.family == "HKDF"
+            or "secret-sharing" in known.primitives
+        ):
+            return c
+    return dataclasses.replace(c, related_material="secret-key")
+
+
 def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     """
     Whether `fact` does not apply to the classification `c` that values
@@ -710,6 +873,16 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     if not isinstance(algorithm, str) or algorithm not in registry:
         return False
     return fact in PARAMETERS and fact not in registry.algorithm(algorithm).parameters
+
+
+def _listed_key_length(registry: Registry, c: Classification) -> bool:
+    """Whether the key length of `c` is one its algorithm lists (DES's 40)."""
+    algorithm = c.algorithm
+    return (
+        isinstance(algorithm, str)
+        and algorithm in registry
+        and c.key_bits in registry.algorithm(algorithm).key_sizes
+    )
 
 
 _FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))

@@ -265,6 +265,40 @@ def test_npm_package_checks_the_integrity(tmp_path: Path) -> None:
     assert result.stdout == ""
 
 
+def nuget_package(src: Path, digest: str) -> subprocess.CompletedProcess[str]:
+    """
+    Runs common.sh's `nuget_package` of `Lib.Sdk` 1.0 from the package in
+    `src`, unpacking only `c/Include/`, and lists the unpacked files.
+    """
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f". \"{COMMON}\"\nnuget_package Lib.Sdk 1.0 {digest} sdk 'c/Include/*'\n"
+        'cd "$src/sdk" && find . -type f | sort\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "SRC": str(src)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_nuget_package_checks_the_digest(tmp_path: Path) -> None:
+    import base64
+
+    package = tmp_path / "lib.sdk.1.0.nupkg"
+    with zipfile.ZipFile(package, "w") as archive:
+        archive.writestr("c/Include/1.0/um/a.h", "int a(void);\n")
+        archive.writestr("c/bin/tool.exe", "")
+    digest = base64.b64encode(hashlib.sha512(package.read_bytes()).digest())
+    result = nuget_package(tmp_path, digest.decode("ascii"))
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "./c/Include/1.0/um/a.h\n"
+    result = nuget_package(tmp_path, "AAAA")
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
 def run_script(name: str, *arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(SCRIPTS / name), *arguments],
@@ -525,6 +559,102 @@ def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
         "returns": {"SecKeyCreateRandomKey": [key], "SecKeyFromCode": [key]},
         "parameters": {"SecKeyFromCode": ["_"]},
     }
+
+
+def test_edit_drop_leaves_out_a_module_without_names(tmp_path: Path) -> None:
+    catalog = tmp_path / "lib.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "L",
+                "version": 3,
+                "modules": {
+                    "compat.h": {"version": "1", "symbols": ["old"]},
+                    "new.h": {"version": "1", "symbols": ["new"]},
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "drop", str(catalog), "compat.h.*")
+    assert result.returncode == 0, result.stderr
+    assert list(json.loads(result.stdout)["modules"]) == ["new.h"]
+
+
+def test_edit_keep_leaves_out_the_other_modules(tmp_path: Path) -> None:
+    handle = {"module": "bcrypt.h", "name": "HANDLE"}
+    catalog = tmp_path / "windows.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "W",
+                "version": 3,
+                "modules": {
+                    "bcrypt.h": {
+                        "version": "1",
+                        "paths": ["Windows.h", "bcrypt.h", "wincrypt.h"],
+                        "symbols": ["HANDLE", "open"],
+                        "types": {"HANDLE": []},
+                        "returns": {"open": [handle]},
+                    },
+                    "wincrypt.h": {
+                        "version": "1",
+                        "symbols": ["acquire"],
+                        "returns": {"acquire": [handle]},
+                    },
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "keep", str(catalog), "wincrypt.h")
+    assert result.returncode == 0, result.stderr
+    # A reference to a type of a module left out becomes unknown.
+    assert json.loads(result.stdout)["modules"] == {
+        "wincrypt.h": {"version": "1", "symbols": ["acquire"]}
+    }
+    result = run_script("edit.py", "keep", str(catalog), "bcrypt.h")
+    assert list(json.loads(result.stdout)["modules"]) == ["bcrypt.h"]
+    assert json.loads(result.stdout)["modules"]["bcrypt.h"]["paths"] == [
+        "Windows.h",
+        "bcrypt.h",
+        "wincrypt.h",
+    ]
+
+
+def test_edit_once_keeps_a_name_in_the_header_that_is_included(
+    tmp_path: Path,
+) -> None:
+    # psa/crypto.h includes psa/crypto_struct.h, and both declare
+    # psa_set_key_type (in different releases): one use gave two findings.
+    catalog = tmp_path / "lib.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "L",
+                "version": 3,
+                "modules": {
+                    "psa/crypto.h": {
+                        "version": "1",
+                        "symbols": ["psa_import_key", "psa_set_key_type"],
+                    },
+                    "psa/crypto_struct.h": {
+                        "version": "1",
+                        "paths": ["psa/crypto.h", "psa/crypto_struct.h"],
+                        "symbols": ["psa_set_key_type"],
+                    },
+                    "mbedtls/compat.h": {"version": "1", "symbols": ["sha"]},
+                    "mbedtls/sha.h": {"version": "1", "symbols": ["sha"]},
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "once", str(catalog))
+    assert result.returncode == 0, result.stderr
+    modules = json.loads(result.stdout)["modules"]
+    assert modules["psa/crypto.h"]["symbols"] == ["psa_import_key"]
+    assert modules["psa/crypto_struct.h"]["symbols"] == ["psa_set_key_type"]
+    # Neither header includes the other: both keep the name.
+    assert modules["mbedtls/compat.h"]["symbols"] == ["sha"]
+    assert modules["mbedtls/sha.h"]["symbols"] == ["sha"]
 
 
 def test_edit_paths_sets_the_paths_of_a_module(tmp_path: Path) -> None:
@@ -834,3 +964,84 @@ def test_edit_prefix_paths_adds_a_renamed_path(tmp_path: Path) -> None:
     ]
     assert modules["org.bouncycastle.crypto.engines"]["values"] == {"AESEngine": "AES"}
     assert "paths" not in modules["org.bouncycastlex"]
+
+
+def flatten(tmp_path: Path, *options: str) -> subprocess.CompletedProcess[str]:
+    """Runs flatten_headers.py on a tree whose 'lib/config.h' stops with #error."""
+    include = tmp_path / "include"
+    (include / "lib").mkdir(parents=True, exist_ok=True)
+    (include / "lib" / "a.h").write_text("int a(void);\n")
+    (include / "lib" / "b.h").write_text("#include <lib/a.h>\nint b(void);\n")
+    (include / "lib" / "config.h").write_text('#error "include lib/b.h"\n')
+    (tmp_path / "stubs").mkdir(exist_ok=True)
+    script = COMMON.parent / "flatten_headers.py"
+    arguments = [str(include), "lib", str(tmp_path / "stubs"), str(tmp_path / "out")]
+    return subprocess.run(
+        [sys.executable, str(script), *arguments, *options, "--", "-std=c11"],
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_flatten_headers_keeps_each_headers_own_declarations(tmp_path: Path) -> None:
+    result = flatten(tmp_path, "--skip", "conf*.h")
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in (tmp_path / "out" / "lib").iterdir()) == [
+        "a.h",
+        "b.h",
+    ]
+    text = (tmp_path / "out" / "lib" / "b.h").read_text()
+    assert "int b(void);" in text and "#include <lib/a.h>" in text
+    assert "int a(void);" not in text
+
+
+def test_flatten_headers_stops_at_a_header_that_fails(tmp_path: Path) -> None:
+    result = flatten(tmp_path)
+    assert result.returncode != 0
+    assert "config.h" in result.stderr
+
+
+def test_flatten_headers_only_the_named_headers(tmp_path: Path) -> None:
+    result = flatten(tmp_path, "--only", "b.h", "--only", "a.h")
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in (tmp_path / "out" / "lib").iterdir()) == [
+        "a.h",
+        "b.h",
+    ]
+
+
+def test_checkout_submodules_checks_the_submodules(tmp_path: Path) -> None:
+    # SRC holds 'lib', a release with the submodule 'sub' at the commit that
+    # the release records; moving the submodule is refused.
+    sub = tmp_path / "upstream-sub"
+    sub.mkdir()
+    git(sub, "init", "-q")
+    commit(sub)
+    src = tmp_path / "src"
+    src.mkdir()
+    lib = repository(src)
+    identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+    # Git refuses submodules from local paths unless told to allow them.
+    allow = ["-c", "protocol.file.allow=always"]
+    git(lib, *allow, "submodule", "-q", "add", str(sub), "sub")
+    git(lib, *identity, "commit", "-q", "-m", "release")
+    git(lib, "tag", "v1")
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\ncheckout_submodules unused v1 lib\n'
+    )
+
+    def run() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["sh", "-c", script],
+            env={**os.environ, "SRC": str(src)},
+            capture_output=True,
+            text=True,
+        )
+
+    result = run()
+    assert result.returncode == 0, result.stderr
+    commit(lib / "sub")
+    result = run()
+    assert result.returncode != 0
+    assert "not at the commits" in result.stderr

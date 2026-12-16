@@ -53,17 +53,17 @@ CryptoExtras	Insecure.ChaCha20CTR.Nonce.withUnsafeBytes	ChaCha20	nonce	inspect	2
 CryptoExtras	Insecure.ChaCha20CTR.encrypt	ChaCha20	stream cipher	encrypt	256	primitive=stream-cipher	symbol
 CryptoExtras	KDF		library				symbol
 CryptoExtras	KDF.Insecure		library				symbol
-CryptoExtras	KDF.Insecure.PBKDF2	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureMD5	PBKDF2-MD5	KDF			primitive=kdf;hash=MD5	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA1	PBKDF2-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA224	PBKDF2-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha256	PBKDF2-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha384	PBKDF2-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha512	PBKDF2-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.deriveKey	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
-CryptoExtras	KDF.Scrypt	scrypt	KDF			primitive=kdf	symbol
-CryptoExtras	KDF.Scrypt.deriveKey	scrypt	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+CryptoExtras	KDF.Insecure.PBKDF2	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureMD5	PBKDF2-MD5	password hash			primitive=password-hash;hash=MD5	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA1	PBKDF2-SHA-1	password hash			primitive=password-hash;hash=SHA-1	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA224	PBKDF2-SHA-224	password hash			primitive=password-hash;hash=SHA-224	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha256	PBKDF2-SHA-256	password hash			primitive=password-hash;hash=SHA-256	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha384	PBKDF2-SHA-384	password hash			primitive=password-hash;hash=SHA-384	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha512	PBKDF2-SHA-512	password hash			primitive=password-hash;hash=SHA-512	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.deriveKey	PBKDF2	password hash	derive-key		primitive=password-hash;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
+CryptoExtras	KDF.Scrypt	scrypt	password hash			primitive=password-hash	symbol
+CryptoExtras	KDF.Scrypt.deriveKey	scrypt	password hash	derive-key		primitive=password-hash;key_bits=selected-by-argument:3	symbol
 CryptoExtras	P256.Signing.PrivateKey.pkcs8DERRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pkcs8	symbol
 CryptoExtras	P256._ARCV1	ARC-P-256	anonymous credential		128	primitive=anonymous-credential;curve=P-256	symbol
 CryptoExtras	P256._ARCV1.Credential	ARC-P-256	credential		128	curve=P-256;related_material=credential	symbol
@@ -259,6 +259,6 @@ CryptoExtras	_RSA.Signing.PublicKey.pkcs1PEMRepresentation	RSA	public key	serial
 CryptoExtras	_RSA.Signing.RSASignature	RSA	signature value			related_material=signature	symbol
 CryptoExtras	_RSA.Signing.RSASignature.rawRepresentation	RSA	signature value	serialize		related_material=signature;material_format=raw	symbol
 CryptoExtras	_RSA.Signing.RSASignature.withUnsafeBytes	RSA	signature value	serialize		related_material=signature;material_format=raw	symbol
-CryptoExtras	KDF.Insecure.PBKDF2.deriveKey #4 integer → key_bits	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
-CryptoExtras	KDF.Scrypt.deriveKey #3 integer → key_bits	scrypt	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.deriveKey #4 integer → key_bits	PBKDF2	password hash	derive-key		primitive=password-hash;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
+CryptoExtras	KDF.Scrypt.deriveKey #3 integer → key_bits	scrypt	password hash	derive-key		primitive=password-hash;key_bits=selected-by-argument:3	symbol
 CryptoExtras	_RSA.Signing.KeySize #1 integer → key_bits	RSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol

@@ -342,49 +342,169 @@
                 "SecKeyAlgorithm.ecdhKeyExchangeCofactor": {
                     "algorithm": "ECDH"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-1"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-224"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-256"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-384"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-512"
-                },
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-224"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-256"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-384"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-512"
+                    }
+                ],
                 "SecKeyAlgorithm.ecdhKeyExchangeStandard": {
                     "algorithm": "ECDH"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-1"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-224"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-256"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-384"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-512"
-                }
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-224"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-256"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-384"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "derive-key",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        }
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "operation": "derive-key",
+                        "hash": "SHA-512"
+                    }
+                ]
             }
         },
         "sec-key-algorithms-any": {
@@ -393,60 +513,120 @@
                     "algorithm": "ECDH",
                     "primitive": "key-agreement"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-1",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-224",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-256",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-384",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-512",
-                    "primitive": "key-agreement"
-                },
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-224"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-256"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-384"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-512"
+                    }
+                ],
                 "SecKeyAlgorithm.ecdhKeyExchangeStandard": {
                     "algorithm": "ECDH",
                     "primitive": "key-agreement"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-1",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-224",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-256",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-384",
-                    "primitive": "key-agreement"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": {
-                    "algorithm": "ECDH",
-                    "hash": "SHA-512",
-                    "primitive": "key-agreement"
-                },
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-224"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-256"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-384"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": [
+                    {
+                        "algorithm": "ECDH",
+                        "primitive": "key-agreement"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-512"
+                    }
+                ],
                 "SecKeyAlgorithm.ecdsaSignatureDigestRFC4754": {
                     "algorithm": "ECDSA",
                     "primitive": "signature"
@@ -3547,51 +3727,86 @@
                     },
                     "note": "cofactor ECDH; gives the raw shared secret"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "cofactor ECDH"
                     },
-                    "hash": "SHA-1",
-                    "note": "cofactor ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-1"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-1",
+                        "note": "the ANSI X9.63 KDF with SHA-1 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "cofactor ECDH"
                     },
-                    "hash": "SHA-224",
-                    "note": "cofactor ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-224"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-224",
+                        "note": "the ANSI X9.63 KDF with SHA-224 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "cofactor ECDH"
                     },
-                    "hash": "SHA-256",
-                    "note": "cofactor ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-256"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-256",
+                        "note": "the ANSI X9.63 KDF with SHA-256 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "cofactor ECDH"
                     },
-                    "hash": "SHA-384",
-                    "note": "cofactor ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-384"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-384",
+                        "note": "the ANSI X9.63 KDF with SHA-384 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "cofactor ECDH"
                     },
-                    "hash": "SHA-512",
-                    "note": "cofactor ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-512"
-                },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-512",
+                        "note": "the ANSI X9.63 KDF with SHA-512 over the ECDH shared secret"
+                    }
+                ],
                 "SecKeyAlgorithm.ecdhKeyExchangeStandard": {
                     "primitive": "key-agreement",
                     "algorithm": "ECDH",
@@ -3600,51 +3815,86 @@
                     },
                     "note": "standard ECDH; gives the raw shared secret"
                 },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "standard ECDH"
                     },
-                    "hash": "SHA-1",
-                    "note": "standard ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-1"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-1",
+                        "note": "the ANSI X9.63 KDF with SHA-1 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "standard ECDH"
                     },
-                    "hash": "SHA-224",
-                    "note": "standard ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-224"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-224",
+                        "note": "the ANSI X9.63 KDF with SHA-224 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "standard ECDH"
                     },
-                    "hash": "SHA-256",
-                    "note": "standard ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-256"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-256",
+                        "note": "the ANSI X9.63 KDF with SHA-256 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "standard ECDH"
                     },
-                    "hash": "SHA-384",
-                    "note": "standard ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-384"
-                },
-                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH",
-                    "curve": {
-                        "unknown": "set-elsewhere"
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-384",
+                        "note": "the ANSI X9.63 KDF with SHA-384 over the ECDH shared secret"
+                    }
+                ],
+                "SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "standard ECDH"
                     },
-                    "hash": "SHA-512",
-                    "note": "standard ECDH; the shared secret goes through the ANSI X9.63 KDF with SHA-512"
-                },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "ANSI-KDF",
+                        "hash": "SHA-512",
+                        "note": "the ANSI X9.63 KDF with SHA-512 over the ECDH shared secret"
+                    }
+                ],
                 "SecKeyAlgorithm.ecdsaSignatureDigestRFC4754": {
                     "primitive": "signature",
                     "algorithm": "ECDSA",
@@ -4832,7 +5082,7 @@
                     "note": "argument 2 is a SecPadding: .PKCS1, .OAEP (with SHA-1) or [] for raw RSA"
                 },
                 "SecKeyDeriveFromPassword": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -10008,7 +10258,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "padding": "pkcs5",
+                    "padding": "pkcs7",
                     "note": "a padding for kSecPaddingKey of an encrypt or decrypt transform"
                 },
                 "kSecPaddingPKCS7Key": {

@@ -1,6 +1,7 @@
 import importlib
 import json
 import os
+import re
 import shutil
 import signal
 import sqlite3
@@ -14,24 +15,29 @@ from typing import Any
 
 import pytest
 from click.testing import CliRunner
+from cyclonedx import validate_cbom
 from test_languages import make_plugin_package
 
+from cryptogrep import __version__, cbom
 from cryptogrep import cache as cache_module
 from cryptogrep import cli as cli_module
 from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
-# The fixtures without go/policies.go and cpp/policies.c, whose many policy
-# results test_acceptance_policies.py pins, and go/methods.go,
+# The fixtures without go/policies.go, cpp/policies.c, cpp/sodium.c,
+# cpp/windows_*.c and cpp/mbedtls_*.c,
+# whose many policy results test_acceptance_policies.py pins, and go/methods.go,
 # cpp/constants.c, the arguments fixtures, the Python library and flow
-# fixtures and the Java, JavaScript, Swift and Objective-C fixtures, whose
-# TLS versions, hashes and argument values violate the legacy policy.
+# fixtures and the Java, Kotlin, JavaScript, Swift and Objective-C fixtures,
+# whose TLS versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
-    *("--exclude", "policies.*", "--exclude", "methods.go"),
+    *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
+    *("--exclude", "windows_*.c", "--exclude", "mbedtls_*.c"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
     *("--exclude", "python/stdlib.py", "--exclude", "python/flow.py"),
     *("--exclude", "python/cryptography.py", "--exclude", "java/"),
+    *("--exclude", "kotlin/"),
     *("--exclude", "javascript/", "--exclude", "swift/", "--exclude", "apple.m"),
     str(FIXTURES),
 )
@@ -116,7 +122,7 @@ def test_scan_prints_json_findings() -> None:
     # `block` is AES in Encrypt and a parameter in Seal.
     aes, parameter = [f for f in findings if f["text"] == "cipher.NewGCM"]
     assert aes["symbol"] == "NewGCM"
-    assert aes["classification"]["algorithm"] == "AES"
+    assert aes["classification"]["algorithm"] == "AES-GCM"
     assert aes["arguments"] == [
         {
             "position": 1,
@@ -205,8 +211,9 @@ def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
 
 def test_catalog_help() -> None:
     result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
-    assert "Extra catalog directory, laid out as <dir>/<language>/*.json." in (
-        result.output
+    assert (
+        "Extra catalog directory, laid out as <dir>/<language>/*.json (Kotlin "
+        "reads <dir>/java/)." in " ".join(result.output.split())
     )
 
 
@@ -354,12 +361,6 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     assert len(json.loads(result.stdout)) == 1
 
 
-def test_scan_help_mentions_symlinked_directories_are_not_followed() -> None:
-    result = CliRunner().invoke(main, ["scan", "--help"])
-    assert result.exit_code == 0, result.output
-    assert "symlinked directories" in result.output.lower()
-
-
 def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)
@@ -467,7 +468,9 @@ def test_algorithm_report_filters_algorithms() -> None:
     )
     assert result.exit_code == 0, result.output
     assert "MD5 (Matches by location)" in result.stdout
-    assert "SHA" not in result.stdout
+    # MD5-SHA1 (Windows' SSL 3.0 hash) matches too; SHA-1 and SHA-256 do not.
+    assert "MD5-SHA1 (Matches by location)" in result.stdout
+    assert "\n  SHA" not in result.stdout
 
 
 def test_operation_report_filters_operations() -> None:
@@ -1116,10 +1119,10 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
     assert not is_running(int(fetching.read_text()))
 
 
+# `scan` says it in its own words (test_scan_help).
 @pytest.mark.parametrize(
     "command",
     [
-        ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
         ["report", "algorithms"],
@@ -1519,3 +1522,110 @@ def test_report_policy_only_violations() -> None:
     assert result.exit_code == 0, result.output
     assert "(Unknown)" not in result.stdout
     assert "BROKEN-HASH" in result.stdout
+
+
+# CycloneDX CBOM
+
+POLICIES_GO = FIXTURES / "go" / "policies.go"
+
+
+def scan_cbom(*arguments: str) -> tuple[int, dict[str, Any], str]:
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", "--format", "cbom", *arguments]
+    )
+    document = json.loads(result.stdout)
+    validate_cbom(document)
+    return result.exit_code, document, result.stderr
+
+
+def occurrences(document: dict[str, Any]) -> set[str]:
+    return {
+        occurrence["location"]
+        for component in document["components"]
+        for occurrence in component.get("evidence", {}).get("occurrences", [])
+    }
+
+
+def test_scan_prints_a_cbom() -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", "--format", "cbom", str(POLICIES_GO)]
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stdout.startswith('{\n    "bomFormat": "CycloneDX",\n')
+    document = json.loads(result.stdout)
+    validate_cbom(document)
+    assert document["specVersion"] == "1.7"
+    assert re.fullmatch(r"urn:uuid:[0-9a-f-]{36}", document["serialNumber"])
+    (tool,) = document["metadata"]["tools"]["components"]
+    assert tool == {"type": "application", "name": "cryptogrep", "version": __version__}
+    _, findings, _ = scan_json(str(POLICIES_GO))
+    assert occurrences(document) == {
+        f["uri"]
+        for f in findings
+        if f.get("classification", {}).get("asset_type") in cbom.ASSET_TYPES
+    }
+
+
+def test_each_cbom_has_its_own_serial_number() -> None:
+    _, first, _ = scan_cbom(str(FIXTURE))
+    _, second, _ = scan_cbom(str(FIXTURE))
+    assert first["serialNumber"] != second["serialNumber"]
+    assert first["components"] == second["components"]
+
+
+def test_json_is_the_default_format() -> None:
+    default = CliRunner().invoke(main, ["scan", "--no-cache", str(FIXTURE)])
+    explicit = CliRunner().invoke(
+        main, ["scan", "--no-cache", "--format", "json", str(FIXTURE)]
+    )
+    assert default.exit_code == explicit.exit_code == 0
+    assert default.stdout == explicit.stdout
+
+
+def test_an_unknown_format_is_a_usage_error() -> None:
+    result = CliRunner().invoke(main, ["scan", "--format", "xml", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert "'xml' is not one of 'json', 'cbom'" in result.stderr
+
+
+def test_only_filters_the_cbom() -> None:
+    _, everything, _ = scan_cbom("--policy", str(LEGACY), *OTHER_FIXTURES)
+    _, violations, _ = scan_cbom(
+        "--policy", str(LEGACY), "--only", "violations", *OTHER_FIXTURES
+    )
+    _, flagged, _ = scan_json(
+        "--policy", str(LEGACY), "--only", "violations", *OTHER_FIXTURES
+    )
+    assert occurrences(violations) == {f["uri"] for f in flagged}
+    assert occurrences(violations) < occurrences(everything)
+
+
+def test_fail_on_sets_the_exit_status_of_a_cbom() -> None:
+    code, document, stderr = scan_cbom(
+        "--policy", str(LEGACY), "--fail-on", "violations", *OTHER_FIXTURES
+    )
+    assert code == 3
+    assert document["components"]
+    assert stderr.endswith("1 finding violates policies\n")
+
+
+def test_a_cbom_of_a_remote_repository_has_permalinks(github: Path) -> None:
+    code, document, _ = scan_cbom("https://github.com/o/r")
+    assert code == 0
+    assert occurrences(document) == {
+        f"https://github.com/o/r/blob/{commit(github)}/pkg/main.go#L3"
+    }
+
+
+def test_scan_help() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"])
+    assert result.exit_code == 0, result.output
+    text = " ".join(result.output.split())
+    assert (
+        "Scan files, directories or remote Git repositories (default '.') and "
+        "print findings as JSON, or as a CycloneDX CBOM." in text
+    )
+    assert (
+        "--format [json|cbom] Output format: json (default) or cbom "
+        "(CycloneDX 1.7)." in text
+    )

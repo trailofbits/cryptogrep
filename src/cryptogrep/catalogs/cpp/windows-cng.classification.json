@@ -1,0 +1,3303 @@
+{
+    "library": "Windows CNG",
+    "version": 3,
+    "tables": {
+        "cng-algorithms": {
+            "strings": {
+                "3DES": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "note": "three-key 3DES"
+                },
+                "3DES_112": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "note": "two-key 3DES"
+                },
+                "AES": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES"
+                },
+                "AES-CMAC": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC"
+                },
+                "AES-GMAC": {
+                    "primitive": "mac",
+                    "algorithm": "AES-GMAC"
+                },
+                "CAPI_KDF": {
+                    "primitive": "kdf",
+                    "algorithm": "CAPI-KDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "CHACHA20_POLY1305": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "Composite-ML-DSA": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "Composite-ML-KEM": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM"
+                },
+                "CSHAKE128": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE128"
+                },
+                "CSHAKE256": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE256"
+                },
+                "DESX": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX"
+                },
+                "DES": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES"
+                },
+                "DH": {
+                    "primitive": "key-agreement",
+                    "algorithm": "FFDH"
+                },
+                "DSA": {
+                    "primitive": "signature",
+                    "algorithm": "DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDH": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDH_P256": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-256"
+                },
+                "ECDH_P384": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-384"
+                },
+                "ECDH_P521": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-521"
+                },
+                "ECDSA": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDSA_P256": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDSA_P384": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDSA_P521": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "HKDF": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "KMAC128": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC128"
+                },
+                "KMAC256": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC256"
+                },
+                "LMS": {
+                    "primitive": "signature",
+                    "algorithm": "LMS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "MD2": {
+                    "primitive": "hash",
+                    "algorithm": "MD2"
+                },
+                "MD4": {
+                    "primitive": "hash",
+                    "algorithm": "MD4"
+                },
+                "MD5": {
+                    "primitive": "hash",
+                    "algorithm": "MD5"
+                },
+                "ML-DSA": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ML-KEM": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM"
+                },
+                "PBKDF2": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RC2": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2"
+                },
+                "RC4": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "RC4"
+                },
+                "RNG": {
+                    "primitive": "rng",
+                    "algorithm": "OS-RNG",
+                    "note": "the system's random generator"
+                },
+                "DUALECRNG": {
+                    "primitive": "rng",
+                    "algorithm": "Dual_EC_DRBG"
+                },
+                "FIPS186DSARNG": {
+                    "primitive": "rng",
+                    "algorithm": "FIPS186-RNG"
+                },
+                "RSA": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSA_SIGN": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "SHA1": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-1"
+                },
+                "SHA256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "SHA384": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384"
+                },
+                "SHA512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "SHA3-256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256"
+                },
+                "SHA3-384": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-384"
+                },
+                "SHA3-512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512"
+                },
+                "SHAKE128": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128"
+                },
+                "SHAKE256": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256"
+                },
+                "SLH-DSA": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "SP800_108_CTR_HMAC": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "SP800_56A_CONCAT": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "TLS1_1_KDF": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
+                    "note": "the PRF of TLS 1.0 and 1.1"
+                },
+                "TLS1_2_KDF": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the PRF of TLS 1.2"
+                },
+                "XMSS": {
+                    "primitive": "signature",
+                    "algorithm": "XMSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "XTS-AES": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-XTS"
+                },
+                "HMAC-SHA256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-256"
+                }
+            }
+        },
+        "cng-modes": {
+            "strings": {
+                "ChainingModeECB": {
+                    "mode": "ecb"
+                },
+                "ChainingModeCBC": {
+                    "mode": "cbc"
+                },
+                "ChainingModeCFB": {
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "ChainingModeGCM": {
+                    "mode": "gcm"
+                },
+                "ChainingModeCCM": {
+                    "mode": "ccm"
+                }
+            }
+        },
+        "cng-kdfs": {
+            "strings": {
+                "TLS_PRF": {
+                    "algorithm": "TLS-PRF"
+                },
+                "HKDF": {
+                    "algorithm": "HKDF"
+                },
+                "SP800_56A_CONCAT": {
+                    "algorithm": "SP800-56C"
+                },
+                "HASH": {
+                    "algorithm": {
+                        "unknown": "library-default"
+                    }
+                },
+                "HMAC": {
+                    "algorithm": {
+                        "unknown": "library-default"
+                    }
+                },
+                "TRUNCATE": [
+                    {
+                        "asset_type": "related-crypto-material",
+                        "related_material": "shared-secret",
+                        "note": "TRUNCATE (BCRYPT_KDF_RAW_SECRET) derives nothing: it returns the raw shared secret, as Microsoft's BCryptDeriveKey page describes"
+                    }
+                ]
+            }
+        },
+        "cng-paddings": {
+            "flags": {
+                "constants": {
+                    "BCRYPT_PAD_PKCS1": {
+                        "padding": "pkcs1v15"
+                    },
+                    "BCRYPT_PAD_PSS": {
+                        "padding": "pss"
+                    },
+                    "BCRYPT_PAD_OAEP": {
+                        "padding": "oaep"
+                    },
+                    "BCRYPT_PAD_PKCS1_OPTIONAL_HASH_OID": {
+                        "padding": "pkcs1v15"
+                    },
+                    "BCRYPT_PAD_NONE": {
+                        "padding": "none"
+                    },
+                    "BCRYPT_BLOCK_PADDING": {
+                        "padding": "pkcs7"
+                    },
+                    "NCRYPT_PAD_PKCS1_FLAG": {
+                        "padding": "pkcs1v15"
+                    },
+                    "NCRYPT_PAD_PSS_FLAG": {
+                        "padding": "pss"
+                    },
+                    "NCRYPT_PAD_OAEP_FLAG": {
+                        "padding": "oaep"
+                    },
+                    "NCRYPT_NO_PADDING_FLAG": {
+                        "padding": "none"
+                    }
+                }
+            }
+        }
+    },
+    "modules": {
+        "bcrypt.h": {
+            "version": "10.0.28000.0",
+            "symbols": {
+                "BCRYPT_3DES_112_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "note": "two-key 3DES"
+                },
+                "BCRYPT_3DES_112_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "mode": "cbc"
+                },
+                "BCRYPT_3DES_112_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_3DES_112_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "mode": "ecb"
+                },
+                "BCRYPT_3DES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "note": "three-key 3DES"
+                },
+                "BCRYPT_3DES_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cbc"
+                },
+                "BCRYPT_3DES_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_3DES_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "mode": "ecb"
+                },
+                "BCRYPT_AES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES"
+                },
+                "BCRYPT_AES_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CBC"
+                },
+                "BCRYPT_AES_CCM_ALG_HANDLE": {
+                    "primitive": "aead",
+                    "algorithm": "AES-CCM"
+                },
+                "BCRYPT_AES_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CFB",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_AES_CMAC_ALGORITHM": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC"
+                },
+                "BCRYPT_AES_CMAC_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC"
+                },
+                "BCRYPT_AES_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-ECB"
+                },
+                "BCRYPT_AES_GCM_ALG_HANDLE": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM"
+                },
+                "BCRYPT_AES_GMAC_ALGORITHM": {
+                    "primitive": "mac",
+                    "algorithm": "AES-GMAC"
+                },
+                "BCRYPT_AES_GMAC_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "AES-GMAC"
+                },
+                "BCRYPT_ALGORITHM_IDENTIFIER": {
+                    "note": "entry of the list BCryptEnumAlgorithms returns; BCRYPT names the library"
+                },
+                "BCRYPT_ALG_HANDLE": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "algorithm provider handle; the algorithm shows where it is opened"
+                },
+                "BCRYPT_ALG_HANDLE_HMAC_FLAG": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "flag that turns a hash provider into HMAC"
+                },
+                "BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "nonce, tag and additional data of GCM or CCM"
+                },
+                "BCRYPT_AUTH_TAG_LENGTHS_STRUCT": {
+                    "note": "tag sizes a provider supports; BCRYPT names the library"
+                },
+                "BCRYPT_BLOCK_PADDING": {
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #7 block padding"
+                },
+                "BCRYPT_CAPI_KDF_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "CAPI-KDF"
+                },
+                "BCRYPT_CAPI_KDF_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "CAPI-KDF"
+                },
+                "BCRYPT_CHACHA20_POLY1305_ALGORITHM": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "BCRYPT_CHACHA20_POLY1305_ALG_HANDLE": {
+                    "primitive": "aead",
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "BCRYPT_CHAIN_MODE_CBC": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cbc"
+                },
+                "BCRYPT_CHAIN_MODE_CCM": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm"
+                },
+                "BCRYPT_CHAIN_MODE_CFB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_CHAIN_MODE_ECB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ecb"
+                },
+                "BCRYPT_CHAIN_MODE_GCM": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "BCRYPT_CHAIN_MODE_NA": {
+                    "note": "no chaining mode, for stream ciphers; BCRYPT names the library"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_44_ECDSA_P256_SHA256": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": "SHA-256",
+                    "note": "ML-DSA-44 with ECDSA on P-256 and SHA-256"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P256_SHA512": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": "SHA-512",
+                    "note": "ML-DSA-65 with ECDSA on P-256 and SHA-512"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P384_SHA512": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": "SHA-512",
+                    "note": "ML-DSA-65 with ECDSA on P-384 and SHA-512"
+                },
+                "BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_87_ECDSA_P384_SHA512": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": "SHA-512",
+                    "note": "ML-DSA-87 with ECDSA on P-384 and SHA-512"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_ALGORITHM": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_ALG_HANDLE": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "Composite-ML-KEM",
+                    "note": "composite ML-KEM key blob; it names the parameter set"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_1024_P384": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM",
+                    "note": "ML-KEM-1024 with ECDH on P-384"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_P256": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM",
+                    "note": "ML-KEM-768 with ECDH on P-256"
+                },
+                "BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_X25519": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM",
+                    "note": "ML-KEM-768 with X25519"
+                },
+                "BCRYPT_CSHAKE128_ALGORITHM": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE128"
+                },
+                "BCRYPT_CSHAKE128_ALG_HANDLE": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE128"
+                },
+                "BCRYPT_CSHAKE256_ALGORITHM": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE256"
+                },
+                "BCRYPT_CSHAKE256_ALG_HANDLE": {
+                    "primitive": "xof",
+                    "algorithm": "cSHAKE256"
+                },
+                "BCRYPT_DESX_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX"
+                },
+                "BCRYPT_DESX_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX",
+                    "mode": "cbc"
+                },
+                "BCRYPT_DESX_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX",
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_DESX_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX",
+                    "mode": "ecb"
+                },
+                "BCRYPT_DES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES"
+                },
+                "BCRYPT_DES_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES",
+                    "mode": "cbc"
+                },
+                "BCRYPT_DES_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES",
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_DES_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES",
+                    "mode": "ecb"
+                },
+                "BCRYPT_DH_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "FFDH"
+                },
+                "BCRYPT_DH_ALG_HANDLE": {
+                    "primitive": "key-agreement",
+                    "algorithm": "FFDH"
+                },
+                "BCRYPT_DH_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCRYPT_DH_PARAMETER_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCRYPT_DSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "DSA"
+                },
+                "BCRYPT_DSA_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "DSA"
+                },
+                "BCRYPT_DSA_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCRYPT_DSA_KEY_BLOB_V2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "FIPS 186-3 DSA key blob"
+                },
+                "BCRYPT_DSA_PARAMETER_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCRYPT_DSA_PARAMETER_HEADER_V2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCRYPT_ECCFULLKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "EC key blob with explicit curve parameters"
+                },
+                "BCRYPT_ECCKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve"
+                },
+                "BCRYPT_ECC_CURVE_25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "Curve25519"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP160R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP160r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP160T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP160t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP192R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP192r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP192T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP192t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP224R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP224r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP224T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP224t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP256R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP256T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP320R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP320r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP320T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP320t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP384R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP384T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384t1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP512R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512r1"
+                },
+                "BCRYPT_ECC_CURVE_BRAINPOOLP512T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512t1"
+                },
+                "BCRYPT_ECC_CURVE_EC192WAPI": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "ec192wapi"
+                },
+                "BCRYPT_ECC_CURVE_NAME": {
+                    "note": "property name for the curve of an EC provider or key; BCRYPT names the library"
+                },
+                "BCRYPT_ECC_CURVE_NAMES": {
+                    "note": "curve names a provider supports; BCRYPT names the library"
+                },
+                "BCRYPT_ECC_CURVE_NAME_LIST": {
+                    "note": "property name for the curves a provider supports; BCRYPT names the library"
+                },
+                "BCRYPT_ECC_CURVE_NISTP192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-192"
+                },
+                "BCRYPT_ECC_CURVE_NISTP224": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-224"
+                },
+                "BCRYPT_ECC_CURVE_NISTP256": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECC_CURVE_NISTP384": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECC_CURVE_NISTP521": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-521"
+                },
+                "BCRYPT_ECC_CURVE_NUMSP256T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "numsP256t1"
+                },
+                "BCRYPT_ECC_CURVE_NUMSP384T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "numsP384t1"
+                },
+                "BCRYPT_ECC_CURVE_NUMSP512T1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "numsP512t1"
+                },
+                "BCRYPT_ECC_CURVE_SECP160K1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp160k1"
+                },
+                "BCRYPT_ECC_CURVE_SECP160R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp160r1"
+                },
+                "BCRYPT_ECC_CURVE_SECP160R2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp160r2"
+                },
+                "BCRYPT_ECC_CURVE_SECP192K1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp192k1"
+                },
+                "BCRYPT_ECC_CURVE_SECP192R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-192"
+                },
+                "BCRYPT_ECC_CURVE_SECP224K1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp224k1"
+                },
+                "BCRYPT_ECC_CURVE_SECP224R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-224"
+                },
+                "BCRYPT_ECC_CURVE_SECP256K1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp256k1"
+                },
+                "BCRYPT_ECC_CURVE_SECP256R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECC_CURVE_SECP384R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECC_CURVE_SECP521R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-521"
+                },
+                "BCRYPT_ECC_CURVE_WTLS12": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-224",
+                    "note": "WTLS curve 12 has P-224's parameters (prime, coefficients, generator, order)"
+                },
+                "BCRYPT_ECC_CURVE_WTLS7": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp160r2",
+                    "note": "WTLS curve 7 has secp160r2's parameters (prime, coefficients, generator, order)"
+                },
+                "BCRYPT_ECC_CURVE_WTLS9": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "wtls9"
+                },
+                "BCRYPT_ECC_CURVE_X962P192V1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-192"
+                },
+                "BCRYPT_ECC_CURVE_X962P192V2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "prime192v2"
+                },
+                "BCRYPT_ECC_CURVE_X962P192V3": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "prime192v3"
+                },
+                "BCRYPT_ECC_CURVE_X962P239V1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "prime239v1"
+                },
+                "BCRYPT_ECC_CURVE_X962P239V2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "prime239v2"
+                },
+                "BCRYPT_ECC_CURVE_X962P239V3": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "prime239v3"
+                },
+                "BCRYPT_ECC_CURVE_X962P256V1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECDH_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "BCRYPT_ECDH_ALG_HANDLE": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "BCRYPT_ECDH_P256_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECDH_P256_ALG_HANDLE": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECDH_P384_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECDH_P384_ALG_HANDLE": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECDH_P521_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-521"
+                },
+                "BCRYPT_ECDH_P521_ALG_HANDLE": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-521"
+                },
+                "BCRYPT_ECDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "BCRYPT_ECDSA_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "BCRYPT_ECDSA_P256_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECDSA_P256_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256"
+                },
+                "BCRYPT_ECDSA_P384_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECDSA_P384_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384"
+                },
+                "BCRYPT_ECDSA_P521_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521"
+                },
+                "BCRYPT_ECDSA_P521_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521"
+                },
+                "BCRYPT_HANDLE": {
+                    "note": "any CNG handle; BCRYPT names the library"
+                },
+                "BCRYPT_HASH_HANDLE": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "note": "hash or HMAC state"
+                },
+                "BCRYPT_HASH_OPERATION_TYPE": {
+                    "note": "hash data or finish hash, in BCRYPT_MULTI_HASH_OPERATION; BCRYPT names the library"
+                },
+                "BCRYPT_HKDF_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF"
+                },
+                "BCRYPT_HKDF_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF"
+                },
+                "BCRYPT_HKDF_HASH_ALGORITHM": {
+                    "note": "property name for HKDF's hash; BCRYPT names the library"
+                },
+                "BCRYPT_HMAC_MD2_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "MD2"
+                },
+                "BCRYPT_HMAC_MD4_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "MD4"
+                },
+                "BCRYPT_HMAC_MD5_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "MD5"
+                },
+                "BCRYPT_HMAC_SHA1_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-1"
+                },
+                "BCRYPT_HMAC_SHA256_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-256"
+                },
+                "BCRYPT_HMAC_SHA384_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-384"
+                },
+                "BCRYPT_HMAC_SHA3_256_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-256"
+                },
+                "BCRYPT_HMAC_SHA3_384_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-384"
+                },
+                "BCRYPT_HMAC_SHA3_512_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-512"
+                },
+                "BCRYPT_HMAC_SHA512_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-512"
+                },
+                "BCRYPT_INIT_AUTH_MODE_INFO": {
+                    "note": "sets the size and version fields of BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO; BCRYPT names the library"
+                },
+                "BCRYPT_INTERFACE_VERSION": {
+                    "note": "provider interface version; BCRYPT names the library"
+                },
+                "BCRYPT_IS_INTERFACE_VERSION_COMPATIBLE": {
+                    "note": "compares provider interface versions; BCRYPT names the library"
+                },
+                "BCRYPT_KDF_HASH": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "basis": "symmetric",
+                    "note": "CNG's hash of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default"
+                },
+                "BCRYPT_KDF_HKDF": {
+                    "primitive": "kdf",
+                    "algorithm": "HKDF"
+                },
+                "BCRYPT_KDF_HMAC": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "basis": "symmetric",
+                    "note": "CNG's HMAC of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default"
+                },
+                "BCRYPT_KDF_RAW_SECRET": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "note": "TRUNCATE (BCRYPT_KDF_RAW_SECRET) derives nothing: it returns the raw shared secret, as Microsoft's BCryptDeriveKey page describes"
+                },
+                "BCRYPT_KDF_SP80056A_CONCAT": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-56C"
+                },
+                "BCRYPT_KDF_TLS_PRF": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF"
+                },
+                "BCRYPT_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "header of every asymmetric key blob; its magic names the algorithm"
+                },
+                "BCRYPT_KEY_DATA_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "symmetric key blob; the provider names the algorithm"
+                },
+                "BCRYPT_KEY_HANDLE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "key handle; the algorithm shows where its provider is opened"
+                },
+                "BCRYPT_KEY_LENGTHS_STRUCT": {
+                    "note": "key sizes a provider supports; BCRYPT names the library"
+                },
+                "BCRYPT_KMAC128_ALGORITHM": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC128"
+                },
+                "BCRYPT_KMAC128_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC128"
+                },
+                "BCRYPT_KMAC256_ALGORITHM": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC256"
+                },
+                "BCRYPT_KMAC256_ALG_HANDLE": {
+                    "primitive": "mac",
+                    "algorithm": "KMAC256"
+                },
+                "BCRYPT_LMS_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "LMS"
+                },
+                "BCRYPT_MAKE_INTERFACE_VERSION": {
+                    "note": "builds a provider interface version; BCRYPT names the library"
+                },
+                "BCRYPT_MD2_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD2"
+                },
+                "BCRYPT_MD2_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "MD2"
+                },
+                "BCRYPT_MD4_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD4"
+                },
+                "BCRYPT_MD4_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "MD4"
+                },
+                "BCRYPT_MD5_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD5"
+                },
+                "BCRYPT_MD5_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "MD5"
+                },
+                "BCRYPT_MLDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA"
+                },
+                "BCRYPT_MLDSA_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA"
+                },
+                "BCRYPT_MLDSA_PARAMETER_SET_44": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-44"
+                },
+                "BCRYPT_MLDSA_PARAMETER_SET_65": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-65"
+                },
+                "BCRYPT_MLDSA_PARAMETER_SET_87": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-87"
+                },
+                "BCRYPT_MLKEM_ALGORITHM": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM"
+                },
+                "BCRYPT_MLKEM_ALG_HANDLE": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM"
+                },
+                "BCRYPT_MLKEM_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "ML-KEM",
+                    "note": "ML-KEM key blob; it names the parameter set"
+                },
+                "BCRYPT_MLKEM_PARAMETER_SET_1024": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-1024"
+                },
+                "BCRYPT_MLKEM_PARAMETER_SET_512": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-512"
+                },
+                "BCRYPT_MLKEM_PARAMETER_SET_768": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM-768"
+                },
+                "BCRYPT_MULTI_HASH_OPERATION": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "note": "one operation of BCryptProcessMultiOperations"
+                },
+                "BCRYPT_MULTI_OBJECT_LENGTH_STRUCT": {
+                    "note": "sizes of a multi-hash object; BCRYPT names the library"
+                },
+                "BCRYPT_MULTI_OPERATION_TYPE": {
+                    "note": "kind of BCryptProcessMultiOperations operation; BCRYPT names the library"
+                },
+                "BCRYPT_OAEP_PADDING_INFO": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "its pszAlgId names the hash"
+                },
+                "BCRYPT_OID": {
+                    "note": "object identifier of a hash, read as a property; BCRYPT names the library"
+                },
+                "BCRYPT_OID_LIST": {
+                    "note": "object identifiers of a hash, read as a property; BCRYPT names the library"
+                },
+                "BCRYPT_PAD_NONE": {
+                    "note": "padding flag; the call that takes it shows the padding: no padding"
+                },
+                "BCRYPT_PAD_OAEP": {
+                    "note": "padding flag; the call that takes it shows the padding: OAEP"
+                },
+                "BCRYPT_PAD_PKCS1": {
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5"
+                },
+                "BCRYPT_PAD_PKCS1_OPTIONAL_HASH_OID": {
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5 without the hash OID"
+                },
+                "BCRYPT_PAD_PQDSA": {
+                    "note": "padding flag; the call that takes it shows the padding: post-quantum signature padding info"
+                },
+                "BCRYPT_PAD_PSS": {
+                    "note": "padding flag; the call that takes it shows the padding: PSS"
+                },
+                "BCRYPT_PARAMETER_SET_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "key blob that names a parameter set"
+                },
+                "BCRYPT_PARAMETER_SET_NAMES": {
+                    "note": "parameter set names a provider supports; BCRYPT names the library"
+                },
+                "BCRYPT_PBKDF2_ALGORITHM": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2"
+                },
+                "BCRYPT_PBKDF2_ALG_HANDLE": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2"
+                },
+                "BCRYPT_PKCS11_RSA_AES_WRAP_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": [
+                        "AES-KWP",
+                        "RSAES-OAEP"
+                    ],
+                    "operation": "unwrap-key",
+                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP)"
+                },
+                "BCRYPT_PKCS1_PADDING_INFO": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "padding": "pkcs1v15",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "its pszAlgId names the hash"
+                },
+                "BCRYPT_PQDSA_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "ML-DSA, SLH-DSA, LMS or XMSS key blob; its magic names the algorithm"
+                },
+                "BCRYPT_PQDSA_PADDING_INFO": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "context and pre-hash algorithm of an ML-DSA or SLH-DSA signature"
+                },
+                "BCRYPT_PROVIDER_NAME": {
+                    "note": "entry of the list BCryptEnumProviders returns; BCRYPT names the library"
+                },
+                "BCRYPT_PSS_PADDING_INFO": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "padding": "pss",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "its pszAlgId names the hash"
+                },
+                "BCRYPT_RC2_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2"
+                },
+                "BCRYPT_RC2_CBC_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2",
+                    "mode": "cbc"
+                },
+                "BCRYPT_RC2_CFB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2",
+                    "mode": "cfb",
+                    "note": "CNG's CFB uses 8-bit feedback unless BCRYPT_MESSAGE_BLOCK_LENGTH sets the block size"
+                },
+                "BCRYPT_RC2_ECB_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2",
+                    "mode": "ecb"
+                },
+                "BCRYPT_RC4_ALGORITHM": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "RC4"
+                },
+                "BCRYPT_RC4_ALG_HANDLE": {
+                    "primitive": "stream-cipher",
+                    "algorithm": "RC4"
+                },
+                "BCRYPT_RNG_ALGORITHM": {
+                    "primitive": "rng",
+                    "algorithm": "OS-RNG",
+                    "note": "the system's random generator"
+                },
+                "BCRYPT_RNG_ALG_HANDLE": {
+                    "primitive": "rng",
+                    "algorithm": "OS-RNG",
+                    "note": "the system's random generator"
+                },
+                "BCRYPT_RNG_DUAL_EC_ALGORITHM": {
+                    "primitive": "rng",
+                    "algorithm": "Dual_EC_DRBG"
+                },
+                "BCRYPT_RNG_FIPS186_DSA_ALGORITHM": {
+                    "primitive": "rng",
+                    "algorithm": "FIPS186-RNG"
+                },
+                "BCRYPT_RSAKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "RSA key blob"
+                },
+                "BCRYPT_RSA_ALGORITHM": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA"
+                },
+                "BCRYPT_RSA_ALG_HANDLE": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA"
+                },
+                "BCRYPT_RSA_SIGN_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "RSA"
+                },
+                "BCRYPT_RSA_SIGN_ALG_HANDLE": {
+                    "primitive": "signature",
+                    "algorithm": "RSA"
+                },
+                "BCRYPT_SECRET_HANDLE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "result of BCryptSecretAgreement"
+                },
+                "BCRYPT_SHA1_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-1"
+                },
+                "BCRYPT_SHA1_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-1"
+                },
+                "BCRYPT_SHA256_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "BCRYPT_SHA256_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "BCRYPT_SHA384_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384"
+                },
+                "BCRYPT_SHA384_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384"
+                },
+                "BCRYPT_SHA3_256_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256"
+                },
+                "BCRYPT_SHA3_256_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256"
+                },
+                "BCRYPT_SHA3_384_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-384"
+                },
+                "BCRYPT_SHA3_384_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-384"
+                },
+                "BCRYPT_SHA3_512_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512"
+                },
+                "BCRYPT_SHA3_512_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512"
+                },
+                "BCRYPT_SHA512_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "BCRYPT_SHA512_ALG_HANDLE": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "BCRYPT_SHAKE128_ALGORITHM": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128"
+                },
+                "BCRYPT_SHAKE128_ALG_HANDLE": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE128"
+                },
+                "BCRYPT_SHAKE256_ALGORITHM": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256"
+                },
+                "BCRYPT_SHAKE256_ALG_HANDLE": {
+                    "primitive": "xof",
+                    "algorithm": "SHAKE256"
+                },
+                "BCRYPT_SLHDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_128F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-128f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_128S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-128s"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_192F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-192f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_192S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-192s"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_256F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-256f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHA2_256S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHA2-256s"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_128F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-128f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_128S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-128s"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_192F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-192f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_192S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-192s"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_256F": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-256f"
+                },
+                "BCRYPT_SLHDSA_PARAMETER_SET_SHAKE_256S": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA-SHAKE-256s"
+                },
+                "BCRYPT_SP800108_CTR_HMAC_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-108"
+                },
+                "BCRYPT_SP800108_CTR_HMAC_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-108"
+                },
+                "BCRYPT_SP80056A_CONCAT_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-56C"
+                },
+                "BCRYPT_SP80056A_CONCAT_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-56C"
+                },
+                "BCRYPT_SUCCESS": {
+                    "note": "tests an NTSTATUS result; BCRYPT names the library"
+                },
+                "BCRYPT_TLS1_1_KDF_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
+                    "note": "the PRF of TLS 1.0 and 1.1"
+                },
+                "BCRYPT_TLS1_1_KDF_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
+                    "note": "the PRF of TLS 1.0 and 1.1"
+                },
+                "BCRYPT_TLS1_2_KDF_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "note": "the PRF of TLS 1.2"
+                },
+                "BCRYPT_TLS1_2_KDF_ALG_HANDLE": {
+                    "primitive": "kdf",
+                    "algorithm": "TLS-PRF",
+                    "note": "the PRF of TLS 1.2"
+                },
+                "BCRYPT_USE_SYSTEM_PREFERRED_RNG": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "basis": "symmetric",
+                    "note": "flag for the system's preferred random generator"
+                },
+                "BCRYPT_XMSS_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "XMSS"
+                },
+                "BCRYPT_XTS_AES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-XTS"
+                },
+                "BCRYPT_XTS_AES_ALG_HANDLE": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-XTS"
+                },
+                "BCryptAddContextFunction": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptBuffer": {
+                    "note": "parameter of a CNG parameter list; crypt names the library"
+                },
+                "BCryptBufferDesc": {
+                    "note": "CNG parameter list; crypt names the library"
+                },
+                "BCryptCloseAlgorithmProvider": {
+                    "note": "closes an algorithm provider handle; bcrypt names the library"
+                },
+                "BCryptConfigureContext": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptConfigureContextFunction": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptCreateContext": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptCreateHash": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "a secret makes it HMAC"
+                },
+                "BCryptCreateMultiHash": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "several parallel hash or HMAC states"
+                },
+                "BCryptDecapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decapsulate"
+                },
+                "BCryptDecrypt": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher",
+                        "aead",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 10
+                    },
+                    "arguments": {
+                        "10": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "one call for symmetric and asymmetric keys"
+                },
+                "BCryptDeleteContext": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptDeriveKey": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "derive-key",
+                    "basis": "symmetric",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "cng-kdfs"
+                        }
+                    },
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name, and TRUNCATE returns the raw shared secret"
+                },
+                "BCryptDeriveKeyCapi": {
+                    "primitive": "kdf",
+                    "algorithm": "CAPI-KDF",
+                    "operation": "derive-key",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "CryptoAPI's CryptDeriveKey construction"
+                },
+                "BCryptDeriveKeyPBKDF2": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2",
+                    "operation": "derive-key",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the hash comes from the HMAC handle in argument 1; PBKDF2 is classified as a password hash"
+                },
+                "BCryptDestroyHash": {
+                    "note": "frees a hash handle; bcrypt names the library"
+                },
+                "BCryptDestroyKey": {
+                    "note": "frees a key handle, which Microsoft does not document as zeroizing; bcrypt names the library"
+                },
+                "BCryptDestroySecret": {
+                    "note": "frees a secret handle, which Microsoft does not document as zeroizing; bcrypt names the library"
+                },
+                "BCryptDuplicateHash": {
+                    "note": "copies a hash state; bcrypt names the library"
+                },
+                "BCryptDuplicateKey": {
+                    "note": "copies a key handle; bcrypt names the library"
+                },
+                "BCryptEncapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encapsulate"
+                },
+                "BCryptEncrypt": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher",
+                        "aead",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 10
+                    },
+                    "arguments": {
+                        "10": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "one call for symmetric and asymmetric keys"
+                },
+                "BCryptEnumAlgorithms": {
+                    "note": "lists the algorithms of the installed providers; bcrypt names the library"
+                },
+                "BCryptEnumContextFunctionProviders": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptEnumContextFunctions": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptEnumContexts": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptEnumProviders": {
+                    "note": "lists the providers of an algorithm; bcrypt names the library"
+                },
+                "BCryptEnumRegisteredProviders": {
+                    "note": "lists the registered providers; bcrypt names the library"
+                },
+                "BCryptExportKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "BCryptFinalizeKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "finishes the key pair that BCryptGenerateKeyPair started"
+                },
+                "BCryptFinishHash": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "the hash or HMAC object was made elsewhere"
+                },
+                "BCryptFreeBuffer": {
+                    "note": "frees memory CNG allocated; bcrypt names the library"
+                },
+                "BCryptGenRandom": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the provider handle or BCRYPT_USE_SYSTEM_PREFERRED_RNG picks the generator"
+                },
+                "BCryptGenerateKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "integer": "key_bits",
+                            "integers": {
+                                "0": {}
+                            }
+                        }
+                    },
+                    "note": "UNSURE: argument 3 is the key size; ML-KEM, ML-DSA and SLH-DSA pass 0, which stays unknown"
+                },
+                "BCryptGenerateSymmetricKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "UNSURE: makes a key from the caller's bytes, so it reads a key"
+                },
+                "BCryptGetFipsAlgorithmMode": {
+                    "note": "reports whether FIPS mode is on; bcrypt names the library"
+                },
+                "BCryptGetProperty": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "reads a property of a CNG object"
+                },
+                "BCryptHash": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "one-shot hash or HMAC; argument 1 is a provider handle opened elsewhere"
+                },
+                "BCryptHashData": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "the hash or HMAC object was made elsewhere"
+                },
+                "BCryptImportKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCryptImportKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "BCryptKeyDerivation": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "basis": "symmetric",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the key's provider picks the KDF, which may be PBKDF2"
+                },
+                "BCryptOpenAlgorithmProvider": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "cng-algorithms"
+                        }
+                    },
+                    "note": "argument 2 is an algorithm ID string constant (L\"AES\", BCRYPT_AES_ALGORITHM), matched in the SDK's spelling"
+                },
+                "BCryptProcessMultiOperations": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "basis": "symmetric",
+                    "note": "hashes into the states of BCryptCreateMultiHash"
+                },
+                "BCryptQueryContextConfiguration": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptQueryContextFunctionConfiguration": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptQueryContextFunctionProperty": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptQueryProviderRegistration": {
+                    "note": "reads a provider's registration; bcrypt names the library"
+                },
+                "BCryptRegisterConfigChangeNotify": {
+                    "note": "waits for configuration changes; bcrypt names the library"
+                },
+                "BCryptRemoveContextFunction": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptResolveProviders": {
+                    "note": "finds the providers of a configuration context; bcrypt names the library"
+                },
+                "BCryptSecretAgreement": {
+                    "primitive": "key-agreement",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "note": "the shared secret only; BCryptDeriveKey derives the key"
+                },
+                "BCryptSetContextFunctionProperty": {
+                    "note": "manages CNG configuration contexts; bcrypt names the library"
+                },
+                "BCryptSetProperty": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "table": "cng-modes"
+                        }
+                    },
+                    "note": "only chaining-mode string constants are read from argument 3"
+                },
+                "BCryptSignHash": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "arguments": {
+                        "8": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "the hash is named in the padding info or was applied by the caller"
+                },
+                "BCryptUnregisterConfigChangeNotify": {
+                    "note": "stops waiting for configuration changes; bcrypt names the library"
+                },
+                "BCryptVerifySignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "arguments": {
+                        "7": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "the hash is named in the padding info or was applied by the caller"
+                },
+                "CRYPT_CONTEXTS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_CONTEXT_CONFIG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_CONTEXT_FUNCTIONS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_CONTEXT_FUNCTION_CONFIG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_CONTEXT_FUNCTION_PROVIDERS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_IMAGE_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_IMAGE_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_INTERFACE_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_PROPERTY_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_PROVIDERS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_PROVIDER_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_PROVIDER_REFS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CRYPT_PROVIDER_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "CngGetFipsAlgorithmMode": {
+                    "note": "reports whether FIPS mode is on"
+                },
+                "DSAFIPSVERSION_ENUM": {
+                    "note": "FIPS 186 version of a DSA key blob"
+                },
+                "ECC_CURVE_ALG_ID_ENUM": {
+                    "note": "how an explicit curve was generated"
+                },
+                "ECC_CURVE_TYPE_ENUM": {
+                    "note": "form of an explicit curve"
+                },
+                "HASHALGORITHM_ENUM": {
+                    "note": "hash of a FIPS 186-3 DSA key blob; its values are not in the catalog"
+                },
+                "MS_PLATFORM_CRYPTO_PROVIDER": {
+                    "note": "names the Microsoft Platform Crypto Provider (TPM)"
+                },
+                "MS_PRIMITIVE_PROVIDER": {
+                    "note": "names the Microsoft Primitive Provider, the default CNG provider"
+                },
+                "PBCRYPT_AUTHENTICATED_CIPHER_MODE_INFO": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "nonce, tag and additional data of GCM or CCM"
+                },
+                "PBCRYPT_COMPOSITE_MLKEM_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "Composite-ML-KEM",
+                    "note": "composite ML-KEM key blob; it names the parameter set"
+                },
+                "PBCRYPT_DH_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "PBCRYPT_DSA_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "PBCRYPT_DSA_KEY_BLOB_V2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "FIPS 186-3 DSA key blob"
+                },
+                "PBCRYPT_ECCFULLKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "EC key blob with explicit curve parameters"
+                },
+                "PBCRYPT_ECCKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve"
+                },
+                "PBCRYPT_INTERFACE_VERSION": {
+                    "note": "provider interface version; BCRYPT names the library"
+                },
+                "PBCRYPT_KEY_DATA_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "symmetric key blob; the provider names the algorithm"
+                },
+                "PBCRYPT_MLKEM_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": "ML-KEM",
+                    "note": "ML-KEM key blob; it names the parameter set"
+                },
+                "PBCRYPT_PARAMETER_SET_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "key blob that names a parameter set"
+                },
+                "PBCRYPT_PARAMETER_SET_NAMES": {
+                    "note": "parameter set names a provider supports; BCRYPT names the library"
+                },
+                "PBCRYPT_PKCS11_RSA_AES_WRAP_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": [
+                        "AES-KWP",
+                        "RSAES-OAEP"
+                    ],
+                    "operation": "unwrap-key",
+                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP)"
+                },
+                "PBCRYPT_PQDSA_KEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "ML-DSA, SLH-DSA, LMS or XMSS key blob; its magic names the algorithm"
+                },
+                "PBCryptBuffer": {
+                    "note": "parameter of a CNG parameter list; crypt names the library"
+                },
+                "PBCryptBufferDesc": {
+                    "note": "CNG parameter list; crypt names the library"
+                },
+                "PCRYPT_CONTEXTS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_CONTEXT_CONFIG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_CONTEXT_FUNCTIONS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_CONTEXT_FUNCTION_CONFIG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_CONTEXT_FUNCTION_PROVIDERS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_IMAGE_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_IMAGE_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_INTERFACE_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_PROPERTY_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_PROVIDERS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_PROVIDER_REF": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_PROVIDER_REFS": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PCRYPT_PROVIDER_REG": {
+                    "note": "CNG configuration and provider registration structure; CRYPT names the library"
+                },
+                "PSSL_ECCKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's EC public key blob, with the curve type and key size"
+                },
+                "PTLS_HYBRID_KEYEXCHANGE_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's TLS hybrid key share: the blobs of each key exchange (ML-KEM with ECDH)"
+                },
+                "PTLS_KEM_CIPHERTEXT_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "ciphertext",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's TLS KEM ciphertext; its magic names the KEM"
+                },
+                "SSL_ECCKEY_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's EC public key blob, with the curve type and key size"
+                },
+                "TLS_HYBRID_KEYEXCHANGE_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's TLS hybrid key share: the blobs of each key exchange (ML-KEM with ECDH)"
+                },
+                "TLS_KEM_CIPHERTEXT_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "ciphertext",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "Schannel's TLS KEM ciphertext; its magic names the KEM"
+                }
+            }
+        },
+        "ncrypt.h": {
+            "version": "10.0.28000.0",
+            "prefixes": {
+                "MS_": {
+                    "note": "names a key storage provider"
+                },
+                "NCRYPT_VBS_": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "PNCRYPT_VBS_": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "NCRYPT_PCP_": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "PFN_NCRYPT_": {
+                    "note": "memory callbacks"
+                }
+            },
+            "symbols": {
+                "MS_KEY_STORAGE_PROVIDER": {
+                    "note": "names the Microsoft Software Key Storage Provider"
+                },
+                "MS_NGC_KEY_STORAGE_PROVIDER": {
+                    "note": "names the Microsoft Passport Key Storage Provider"
+                },
+                "MS_PLATFORM_KEY_STORAGE_PROVIDER": {
+                    "note": "names the Microsoft Platform Crypto Provider (TPM)"
+                },
+                "MS_PLUTON_CRYPTO_PROVIDER": {
+                    "note": "names the Microsoft Pluton Cryptographic Provider"
+                },
+                "MS_SMART_CARD_KEY_STORAGE_PROVIDER": {
+                    "note": "names the Microsoft Smart Card Key Storage Provider"
+                },
+                "NCRYPT_3DES_112_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-2KEY",
+                    "note": "two-key 3DES"
+                },
+                "NCRYPT_3DES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES-3KEY",
+                    "note": "three-key 3DES"
+                },
+                "NCRYPT_AES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES"
+                },
+                "NCRYPT_AES_ALGORITHM_GROUP": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES"
+                },
+                "NCRYPT_ALLOC_PARA": {
+                    "note": "memory allocation callbacks"
+                },
+                "NCRYPT_CAPI_KDF_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "CAPI-KDF"
+                },
+                "NCRYPT_CIPHER_PADDING_INFO": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "IV and padding of a symmetric key storage key"
+                },
+                "NCRYPT_COMPOSITE_MLDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA"
+                },
+                "NCRYPT_COMPOSITE_MLDSA_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "Composite-ML-DSA"
+                },
+                "NCRYPT_COMPOSITE_MLKEM_ALGORITHM": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM"
+                },
+                "NCRYPT_COMPOSITE_MLKEM_ALGORITHM_GROUP": {
+                    "primitive": "kem",
+                    "algorithm": "Composite-ML-KEM"
+                },
+                "NCRYPT_DESX_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DESX"
+                },
+                "NCRYPT_DES_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "DES"
+                },
+                "NCRYPT_DES_ALGORITHM_GROUP": {
+                    "primitive": "block-cipher",
+                    "algorithm": [
+                        "DES",
+                        "3DES"
+                    ],
+                    "note": "the group of DES, DESX and both 3DES"
+                },
+                "NCRYPT_DH_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "FFDH"
+                },
+                "NCRYPT_DH_ALGORITHM_GROUP": {
+                    "primitive": "key-agreement",
+                    "algorithm": "FFDH"
+                },
+                "NCRYPT_DSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "DSA"
+                },
+                "NCRYPT_DSA_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "DSA"
+                },
+                "NCRYPT_ECC_CURVE_NAME_LIST_PROPERTY": {
+                    "note": "property name for the curves a provider supports"
+                },
+                "NCRYPT_ECC_CURVE_NAME_PROPERTY": {
+                    "note": "property name for the curve of an EC key"
+                },
+                "NCRYPT_ECDH_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "NCRYPT_ECDH_ALGORITHM_GROUP": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "NCRYPT_ECDH_P256_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-256"
+                },
+                "NCRYPT_ECDH_P384_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-384"
+                },
+                "NCRYPT_ECDH_P521_ALGORITHM": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH",
+                    "curve": "P-521"
+                },
+                "NCRYPT_ECDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "NCRYPT_ECDSA_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "NCRYPT_ECDSA_P256_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256"
+                },
+                "NCRYPT_ECDSA_P384_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384"
+                },
+                "NCRYPT_ECDSA_P521_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521"
+                },
+                "NCRYPT_EXPORTED_ISOLATED_KEY_ENVELOPE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a VBS isolated key exported encrypted under a wrapping key; it names the algorithm"
+                },
+                "NCRYPT_EXPORTED_ISOLATED_KEY_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "header of an exported, encrypted VBS isolated key; it names the algorithm"
+                },
+                "NCRYPT_HANDLE": {
+                    "note": "any NCrypt handle"
+                },
+                "NCRYPT_HASH_HANDLE": {
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "note": "hash or HMAC state"
+                },
+                "NCRYPT_HMAC_SHA256_ALGORITHM": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-256"
+                },
+                "NCRYPT_ISOLATED_KEY_ATTESTED_ATTRIBUTES": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "NCRYPT_KEY_ACCESS_POLICY_BLOB": {
+                    "asset_type": "key-storage",
+                    "note": "access policy of a stored key"
+                },
+                "NCRYPT_KEY_ATTEST_PADDING_INFO": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "NCRYPT_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "header of an NCrypt key blob; it names the algorithm"
+                },
+                "NCRYPT_KEY_HANDLE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "key handle; the algorithm shows where the key is made"
+                },
+                "NCRYPT_KEY_STORAGE_ALGORITHM": {
+                    "asset_type": "key-storage",
+                    "note": "UNSURE: a TPM storage key, which names no algorithm"
+                },
+                "NCRYPT_LMS_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "LMS"
+                },
+                "NCRYPT_LMS_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "LMS"
+                },
+                "NCRYPT_MD2_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD2"
+                },
+                "NCRYPT_MD4_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD4"
+                },
+                "NCRYPT_MD5_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "MD5"
+                },
+                "NCRYPT_MLDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA"
+                },
+                "NCRYPT_MLDSA_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA"
+                },
+                "NCRYPT_MLKEM_ALGORITHM": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM"
+                },
+                "NCRYPT_MLKEM_ALGORITHM_GROUP": {
+                    "primitive": "kem",
+                    "algorithm": "ML-KEM"
+                },
+                "NCRYPT_NO_PADDING_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: no padding"
+                },
+                "NCRYPT_PAD_CIPHER_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: symmetric padding info"
+                },
+                "NCRYPT_PAD_OAEP_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: OAEP"
+                },
+                "NCRYPT_PAD_PKCS1_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5"
+                },
+                "NCRYPT_PAD_PQDSA_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: post-quantum signature padding info"
+                },
+                "NCRYPT_PAD_PSS_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding: PSS"
+                },
+                "NCRYPT_PBKDF2_ALGORITHM": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2"
+                },
+                "NCRYPT_PCP_HMAC_AUTH_SIGNATURE_INFO": {
+                    "note": "TPM policy data: an HMAC authorization signature for a TPM policy"
+                },
+                "NCRYPT_PLATFORM_ATTEST_PADDING_INFO": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "NCRYPT_PQ_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "post-quantum key blob of a key storage provider; it holds a BCRYPT_PQDSA_KEY_BLOB"
+                },
+                "NCRYPT_PROV_HANDLE": {
+                    "asset_type": "key-storage",
+                    "note": "key storage provider handle"
+                },
+                "NCRYPT_RC2_ALGORITHM": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2"
+                },
+                "NCRYPT_RC2_ALGORITHM_GROUP": {
+                    "primitive": "block-cipher",
+                    "algorithm": "RC2"
+                },
+                "NCRYPT_RSA_ALGORITHM": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA"
+                },
+                "NCRYPT_RSA_ALGORITHM_GROUP": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA"
+                },
+                "NCRYPT_RSA_SIGN_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "RSA"
+                },
+                "NCRYPT_SECRET_HANDLE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "result of NCryptSecretAgreement"
+                },
+                "NCRYPT_SHA1_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-1"
+                },
+                "NCRYPT_SHA256_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "NCRYPT_SHA384_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384"
+                },
+                "NCRYPT_SHA512_ALGORITHM": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "NCRYPT_SLHDSA_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA"
+                },
+                "NCRYPT_SLHDSA_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "SLH-DSA"
+                },
+                "NCRYPT_SP800108_CTR_HMAC_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-108"
+                },
+                "NCRYPT_SP80056A_CONCAT_ALGORITHM": {
+                    "primitive": "kdf",
+                    "algorithm": "SP800-56C"
+                },
+                "NCRYPT_SUPPORTED_LENGTHS": {
+                    "note": "key sizes a key storage provider supports"
+                },
+                "NCRYPT_TPM_LOADABLE_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "TPM key blob"
+                },
+                "NCRYPT_TPM_PERSISTENT_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "TPM key blob"
+                },
+                "NCRYPT_TPM_PLATFORM_ATTESTATION_STATEMENT": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "NCRYPT_UI_POLICY": {
+                    "asset_type": "key-storage",
+                    "note": "protection policy of a stored key"
+                },
+                "NCRYPT_XMSS_ALGORITHM": {
+                    "primitive": "signature",
+                    "algorithm": "XMSS"
+                },
+                "NCRYPT_XMSS_ALGORITHM_GROUP": {
+                    "primitive": "signature",
+                    "algorithm": "XMSS"
+                },
+                "NCryptAlgorithmName": {
+                    "note": "entry of the list NCryptEnumAlgorithms returns; crypt names the library"
+                },
+                "NCryptBuffer": {
+                    "note": "parameter of an NCrypt parameter list; crypt names the library"
+                },
+                "NCryptBufferDesc": {
+                    "note": "NCrypt parameter list; crypt names the library"
+                },
+                "NCryptCreateClaim": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "UNSURE: a TPM or VBS key attestation claim, signed by the authority key"
+                },
+                "NCryptCreatePersistedKey": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "3": {
+                            "table": "cng-algorithms"
+                        }
+                    },
+                    "note": "argument 3 is an algorithm ID string constant; NCryptFinalizeKey makes the key"
+                },
+                "NCryptDecapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decapsulate"
+                },
+                "NCryptDecrypt": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher",
+                        "aead",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "arguments": {
+                        "8": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "one call for symmetric and asymmetric keys"
+                },
+                "NCryptDeleteKey": {
+                    "asset_type": "key-storage",
+                    "note": "deletes a stored key"
+                },
+                "NCryptDeriveKey": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "derive-key",
+                    "basis": "symmetric",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "cng-kdfs"
+                        }
+                    },
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name, and TRUNCATE returns the raw shared secret"
+                },
+                "NCryptEncapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encapsulate"
+                },
+                "NCryptEncrypt": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher",
+                        "aead",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "arguments": {
+                        "8": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "one call for symmetric and asymmetric keys"
+                },
+                "NCryptEnumAlgorithms": {
+                    "note": "lists the algorithms of a key storage provider; crypt names the library"
+                },
+                "NCryptEnumKeys": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect",
+                    "note": "lists the keys of a key storage provider"
+                },
+                "NCryptEnumStorageProviders": {
+                    "note": "lists the key storage providers; crypt names the library"
+                },
+                "NCryptExportKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "NCryptFinalizeKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "makes the key that NCryptCreatePersistedKey started"
+                },
+                "NCryptFreeBuffer": {
+                    "note": "frees memory CNG allocated; crypt names the library"
+                },
+                "NCryptFreeObject": {
+                    "note": "frees a CNG key storage handle, which Microsoft does not document as zeroizing; crypt names the library"
+                },
+                "NCryptGetProperty": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "reads a property of a CNG object"
+                },
+                "NCryptImportKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the blob names the algorithm"
+                },
+                "NCryptIsAlgSupported": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "inspect",
+                    "arguments": {
+                        "2": {
+                            "table": "cng-algorithms"
+                        }
+                    },
+                    "note": "argument 2 is an algorithm ID string constant (L\"AES\", BCRYPT_AES_ALGORITHM), matched in the SDK's spelling"
+                },
+                "NCryptIsKeyHandle": {
+                    "note": "tests whether a handle is a key handle; crypt names the library"
+                },
+                "NCryptKeyDerivation": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "basis": "symmetric",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the key's provider picks the KDF, which may be PBKDF2"
+                },
+                "NCryptKeyName": {
+                    "note": "entry of the list NCryptEnumKeys returns; crypt names the library"
+                },
+                "NCryptNotifyChangeKey": {
+                    "asset_type": "key-storage",
+                    "note": "waits for changes to stored keys"
+                },
+                "NCryptOpenKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "opens a stored key, whose algorithm was chosen when it was made"
+                },
+                "NCryptOpenStorageProvider": {
+                    "asset_type": "key-storage",
+                    "note": "opens a key storage provider"
+                },
+                "NCryptProviderName": {
+                    "note": "entry of the list NCryptEnumStorageProviders returns; crypt names the library"
+                },
+                "NCryptSecretAgreement": {
+                    "primitive": "key-agreement",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "note": "the shared secret only; NCryptDeriveKey derives the key"
+                },
+                "NCryptSetProperty": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "table": "cng-modes"
+                        }
+                    },
+                    "note": "only chaining-mode string constants are read from argument 3"
+                },
+                "NCryptSignHash": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "arguments": {
+                        "8": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "the hash is named in the padding info or was applied by the caller"
+                },
+                "NCryptTranslateHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "turns a CryptoAPI provider and key into CNG handles"
+                },
+                "NCryptVerifyClaim": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "note": "UNSURE: checks a TPM or VBS key attestation claim"
+                },
+                "NCryptVerifySignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "arguments": {
+                        "7": {
+                            "table": "cng-paddings"
+                        }
+                    },
+                    "note": "the hash is named in the padding info or was applied by the caller"
+                },
+                "PFN_NCRYPT_ALLOC": {
+                    "note": "memory allocation callback"
+                },
+                "PFN_NCRYPT_FREE": {
+                    "note": "memory free callback"
+                },
+                "PNCRYPT_CIPHER_PADDING_INFO": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "IV and padding of a symmetric key storage key"
+                },
+                "PNCRYPT_EXPORTED_ISOLATED_KEY_ENVELOPE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a VBS isolated key exported encrypted under a wrapping key; it names the algorithm"
+                },
+                "PNCRYPT_EXPORTED_ISOLATED_KEY_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "header of an exported, encrypted VBS isolated key; it names the algorithm"
+                },
+                "PNCRYPT_ISOLATED_KEY_ATTESTED_ATTRIBUTES": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "PNCRYPT_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "header of an NCrypt key blob; it names the algorithm"
+                },
+                "PNCRYPT_PCP_TPM_WEB_AUTHN_ATTESTATION_STATEMENT": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "PNCRYPT_PQ_BLOB": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "post-quantum key blob of a key storage provider; it holds a BCRYPT_PQDSA_KEY_BLOB"
+                },
+                "PNCRYPT_TPM_LOADABLE_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "TPM key blob"
+                },
+                "PNCRYPT_TPM_PERSISTENT_KEY_BLOB_HEADER": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "TPM key blob"
+                },
+                "PNCRYPT_TPM_PLATFORM_ATTESTATION_STATEMENT": {
+                    "note": "TPM or VBS attestation data"
+                },
+                "PNCryptBuffer": {
+                    "note": "parameter of an NCrypt parameter list; crypt names the library"
+                },
+                "PNCryptBufferDesc": {
+                    "note": "NCrypt parameter list; crypt names the library"
+                }
+            }
+        }
+    }
+}

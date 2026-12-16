@@ -1,0 +1,308 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/Node.js",
+            "name": "Node.js"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-256-GCM@5712a1ae",
+            "name": "AES-256-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "256",
+                    "mode": "gcm",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "classicalSecurityLevel": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L9",
+                        "line": 9,
+                        "symbol": "crypto.createCipheriv",
+                        "additionalContext": "crypto.createCipheriv"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L10",
+                        "line": 10,
+                        "symbol": "crypto.CipherGCM.update",
+                        "additionalContext": "c.update"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L10",
+                        "line": 10,
+                        "symbol": "crypto.CipherGCM.final",
+                        "additionalContext": "c.final"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L11",
+                        "line": 11,
+                        "symbol": "crypto.CipherGCM.getAuthTag",
+                        "additionalContext": "c.getAuthTag"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/FFDH-modp2048@309a0d35",
+            "name": "FFDH-modp2048",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "key-agree",
+                    "algorithmFamily": "FFDH",
+                    "cryptoFunctions": [
+                        "keygen"
+                    ],
+                    "classicalSecurityLevel": 112,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L27",
+                        "line": 27,
+                        "symbol": "crypto.getDiffieHellman",
+                        "additionalContext": "crypto.getDiffieHellman"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L28",
+                        "line": 28,
+                        "symbol": "crypto.DiffieHellmanGroup.generateKeys",
+                        "additionalContext": "dh.generateKeys"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/MD5@ddb08b5a",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "MD5",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L5",
+                        "line": 5,
+                        "symbol": "crypto.Hash.digest",
+                        "additionalContext": "createHash(\"md5\").update(data).digest"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L5",
+                        "line": 5,
+                        "symbol": "crypto.Hash.update",
+                        "additionalContext": "createHash(\"md5\").update"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L5",
+                        "line": 5,
+                        "symbol": "crypto.createHash",
+                        "additionalContext": "createHash"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA-1024@1ac75ac1",
+            "name": "RSA-1024",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "unknown",
+                    "parameterSetIdentifier": "1024",
+                    "cryptoFunctions": [
+                        "keygen"
+                    ],
+                    "classicalSecurityLevel": 80,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L14",
+                        "line": 14,
+                        "symbol": "crypto.generateKeyPairSync",
+                        "additionalContext": "crypto.generateKeyPairSync"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSAES-PKCS1@48ec8f81",
+            "name": "RSAES-PKCS1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "RSAES-PKCS1",
+                    "padding": "pkcs1v15",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L15",
+                        "line": 15,
+                        "symbol": "crypto.publicEncrypt",
+                        "additionalContext": "crypto.publicEncrypt"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-256@63d2187c",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L18",
+                        "line": 18,
+                        "symbol": "crypto.createHash",
+                        "additionalContext": "crypto.createHash"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L19",
+                        "line": 19,
+                        "symbol": "crypto.Hash.write",
+                        "additionalContext": "h.write"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L20",
+                        "line": 20,
+                        "symbol": "crypto.Hash.end",
+                        "additionalContext": "h.end"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/signature@a0e6ff03",
+            "name": "signature",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "cryptoFunctions": [
+                        "sign"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L21",
+                        "line": 21,
+                        "symbol": "crypto.createSign",
+                        "additionalContext": "crypto.createSign"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L22",
+                        "line": 22,
+                        "symbol": "crypto.Sign.write",
+                        "additionalContext": "s.write"
+                    },
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L23",
+                        "line": 23,
+                        "symbol": "crypto.Sign.end",
+                        "additionalContext": "s.end"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/signature@d416179d",
+            "name": "signature",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "padding": "unknown",
+                    "cryptoFunctions": [
+                        "sign"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/javascript/node.js#L24",
+                        "line": 24,
+                        "symbol": "crypto.Sign.sign",
+                        "additionalContext": "s.sign"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/Node.js",
+            "provides": [
+                "algorithm/AES-256-GCM@5712a1ae",
+                "algorithm/FFDH-modp2048@309a0d35",
+                "algorithm/MD5@ddb08b5a",
+                "algorithm/RSA-1024@1ac75ac1",
+                "algorithm/RSAES-PKCS1@48ec8f81",
+                "algorithm/SHA-256@63d2187c",
+                "algorithm/signature@a0e6ff03",
+                "algorithm/signature@d416179d"
+            ]
+        }
+    ]
+}

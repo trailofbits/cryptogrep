@@ -31,6 +31,7 @@ from cryptogrep.arguments import apply
 from cryptogrep.catalog import CLASSIFICATION_SUFFIX, Catalog, CatalogError
 from cryptogrep.classification import (
     Classification,
+    Facts,
     Rules,
     Unknown,
     ValueTable,
@@ -523,6 +524,8 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
             if a.id == "EdDSA"
             and curve.id not in {v.curve for v in registry.members(a.id)}
         ]
+    if isinstance(c.algorithm, str) and isinstance(c.curve, str):
+        problems += _variant_problems(c.algorithm, c.curve, registry)
     # A digest is its hash's output, so it names the hash as its algorithm;
     # other material that names a hash (a key) is a mistake.
     if c.asset_type == "related-crypto-material" and c.related_material != "digest":
@@ -532,6 +535,61 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
             if a.primitives <= {"hash", "xof"}
         ]
     return problems
+
+
+def _variant_problems(algorithm: str, curve: str, registry: Registry) -> list[str]:
+    """
+    The variant to write for an algorithm and a curve that one rule or
+    value states together (ECDH on Curve25519 is X25519): facts known
+    before a scan are not renamed during it.
+    """
+    variant = registry.curve_variant(algorithm, curve)
+    return [] if variant is None else [f"{algorithm} on curve {curve} is {variant.id}"]
+
+
+def value_variants(library: Library) -> list[tuple[str, str]]:
+    """
+    Argument values, inline and in tables, that state an algorithm and a
+    curve that a variant fixes, as (where, problem).
+    """
+    hits: list[tuple[str, str]] = []
+    named = {id(table) for table in library.tables.values()}
+    for module in sorted(library.rules):
+        rules = library.rules[module]
+        for rule in sorted(rules.arguments):
+            text = _rule_text(rule).replace("`", "")
+            for arguments in rules.arguments[rule]:
+                for position, table in sorted(arguments.items()):
+                    if id(table) not in named:
+                        where = f"{module} {text} argument {position}"
+                        hits += _table_variants(table, where, library.registry)
+    for name in sorted(library.tables):
+        table = library.tables[name]
+        hits += _table_variants(table, f"table {name}", library.registry)
+    return hits
+
+
+def _table_variants(
+    table: ValueTable, where: str, registry: Registry
+) -> list[tuple[str, str]]:
+    outcomes = [(f"whole '{k}'", o) for k, o in sorted(table.whole.items())]
+    outcomes += [(f"'{k}'", o) for k, o in sorted(table.strings.items())]
+    outcomes += [(str(k), o) for k, o in sorted(table.integers.items())]
+    outcomes += sorted(table.constants.items())
+    hits = []
+    for key, outcome in outcomes:
+        if isinstance(outcome, Facts):
+            facts = dict(outcome.facts)
+            pairs = [(facts.get("algorithm"), facts.get("curve"))]
+        else:
+            pairs = [(c.algorithm, c.curve) for c in outcome]
+        for algorithm, curve in pairs:
+            if isinstance(algorithm, str) and isinstance(curve, str):
+                hits += [
+                    (f"{where} {key}", problem)
+                    for problem in _variant_problems(algorithm, curve, registry)
+                ]
+    return hits
 
 
 def version_problems(library: Library) -> list[str]:
@@ -586,6 +644,7 @@ def check(library: Library, acceptance: Path) -> int:
             for module, symbol, function, owner in lint_constructors(library)
         ]
         problems += [f"lint: {m} {r}: {p}" for m, r, p in contradictions(library)]
+        problems += [f"lint: {w}: {p}" for w, p in value_variants(library)]
         problems += [
             f"lint: {module}.{subject}: argument {position} selects "
             f"{', '.join(facts)}, and the note names a literal or constant, but "

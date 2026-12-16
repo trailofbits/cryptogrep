@@ -87,8 +87,11 @@ NEW_GCM = """\
         "algorithm": "AES",
         "family": "AES",
         "mode": "gcm",
+        "key_bits": {
+            "unknown": "not-stated"
+        },
         "security_bits": {
-            "unknown": "runtime-value"
+            "unknown": "not-stated"
         },
         "basis": "symmetric",
         "quantum_safe": true

@@ -28,8 +28,8 @@ hashlib	blake2s.update	BLAKE2s		hash		primitive=hash,mac	symbol
 hashlib	file_digest			hash		primitive=hash,xof;algorithm=selected-by-argument:2;basis=symmetric	symbol
 hashlib	md5	MD5	hash	hash		primitive=hash	symbol
 hashlib	new			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
-hashlib	pbkdf2_hmac	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-hashlib	scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
+hashlib	pbkdf2_hmac	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:1	symbol
+hashlib	scrypt	scrypt	password hash	derive-key		primitive=password-hash	symbol
 hashlib	sha1	SHA-1	hash	hash		primitive=hash	symbol
 hashlib	sha224	SHA-224	hash	hash		primitive=hash	symbol
 hashlib	sha256	SHA-256	hash	hash		primitive=hash	symbol
@@ -43,59 +43,59 @@ hashlib	shake_128	SHAKE128	XOF	hash		primitive=xof	symbol
 hashlib	shake_256	SHAKE256	XOF	hash		primitive=xof	symbol
 hashlib	file_digest #2 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:2;basis=symmetric	symbol
 hashlib	new #1 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
-hashlib	pbkdf2_hmac #1 table hashlib-hash-names	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-hashlib	table hashlib-hash-names: 'blake2b'	PBKDF2-BLAKE2b	KDF	derive-key		primitive=kdf;hash=BLAKE2b	symbol
-hashlib	table hashlib-hash-names: 'blake2b-512'	PBKDF2-BLAKE2b	KDF	derive-key		primitive=kdf;hash=BLAKE2b	symbol
-hashlib	table hashlib-hash-names: 'blake2b512'	PBKDF2-BLAKE2b	KDF	derive-key		primitive=kdf;hash=BLAKE2b	symbol
-hashlib	table hashlib-hash-names: 'blake2s'	PBKDF2-BLAKE2s	KDF	derive-key		primitive=kdf;hash=BLAKE2s	symbol
-hashlib	table hashlib-hash-names: 'blake2s-256'	PBKDF2-BLAKE2s	KDF	derive-key		primitive=kdf;hash=BLAKE2s	symbol
-hashlib	table hashlib-hash-names: 'blake2s256'	PBKDF2-BLAKE2s	KDF	derive-key		primitive=kdf;hash=BLAKE2s	symbol
-hashlib	table hashlib-hash-names: 'keccak-224'	PBKDF2-Keccak-224	KDF	derive-key		primitive=kdf;hash=Keccak-224	symbol
-hashlib	table hashlib-hash-names: 'keccak-256'	PBKDF2-Keccak-256	KDF	derive-key		primitive=kdf;hash=Keccak-256	symbol
-hashlib	table hashlib-hash-names: 'keccak-384'	PBKDF2-Keccak-384	KDF	derive-key		primitive=kdf;hash=Keccak-384	symbol
-hashlib	table hashlib-hash-names: 'keccak-512'	PBKDF2-Keccak-512	KDF	derive-key		primitive=kdf;hash=Keccak-512	symbol
-hashlib	table hashlib-hash-names: 'md4'	PBKDF2-MD4	KDF	derive-key		primitive=kdf;hash=MD4	symbol
-hashlib	table hashlib-hash-names: 'md5'	PBKDF2-MD5	KDF	derive-key		primitive=kdf;hash=MD5	symbol
-hashlib	table hashlib-hash-names: 'md5-sha1'	PBKDF2-MD5-SHA1	KDF	derive-key		primitive=kdf;hash=MD5-SHA1	symbol
-hashlib	table hashlib-hash-names: 'mdc2'	PBKDF2-MDC2	KDF	derive-key		primitive=kdf;hash=MDC2	symbol
-hashlib	table hashlib-hash-names: 'ripemd'	PBKDF2-RIPEMD-160	KDF	derive-key		primitive=kdf;hash=RIPEMD-160	symbol
-hashlib	table hashlib-hash-names: 'ripemd-160'	PBKDF2-RIPEMD-160	KDF	derive-key		primitive=kdf;hash=RIPEMD-160	symbol
-hashlib	table hashlib-hash-names: 'ripemd160'	PBKDF2-RIPEMD-160	KDF	derive-key		primitive=kdf;hash=RIPEMD-160	symbol
-hashlib	table hashlib-hash-names: 'rmd160'	PBKDF2-RIPEMD-160	KDF	derive-key		primitive=kdf;hash=RIPEMD-160	symbol
-hashlib	table hashlib-hash-names: 'sha-1'	PBKDF2-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
-hashlib	table hashlib-hash-names: 'sha-224'	PBKDF2-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
-hashlib	table hashlib-hash-names: 'sha-256'	PBKDF2-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
-hashlib	table hashlib-hash-names: 'sha-384'	PBKDF2-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
-hashlib	table hashlib-hash-names: 'sha-512'	PBKDF2-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
-hashlib	table hashlib-hash-names: 'sha-512/224'	PBKDF2-SHA-512-224	KDF	derive-key		primitive=kdf;hash=SHA-512-224	symbol
-hashlib	table hashlib-hash-names: 'sha-512/256'	PBKDF2-SHA-512-256	KDF	derive-key		primitive=kdf;hash=SHA-512-256	symbol
-hashlib	table hashlib-hash-names: 'sha1'	PBKDF2-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
-hashlib	table hashlib-hash-names: 'sha2-224'	PBKDF2-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
-hashlib	table hashlib-hash-names: 'sha2-256'	PBKDF2-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
-hashlib	table hashlib-hash-names: 'sha2-384'	PBKDF2-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
-hashlib	table hashlib-hash-names: 'sha2-512'	PBKDF2-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
-hashlib	table hashlib-hash-names: 'sha2-512/224'	PBKDF2-SHA-512-224	KDF	derive-key		primitive=kdf;hash=SHA-512-224	symbol
-hashlib	table hashlib-hash-names: 'sha2-512/256'	PBKDF2-SHA-512-256	KDF	derive-key		primitive=kdf;hash=SHA-512-256	symbol
-hashlib	table hashlib-hash-names: 'sha224'	PBKDF2-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
-hashlib	table hashlib-hash-names: 'sha256'	PBKDF2-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
-hashlib	table hashlib-hash-names: 'sha3-224'	PBKDF2-SHA3-224	KDF	derive-key		primitive=kdf;hash=SHA3-224	symbol
-hashlib	table hashlib-hash-names: 'sha3-256'	PBKDF2-SHA3-256	KDF	derive-key		primitive=kdf;hash=SHA3-256	symbol
-hashlib	table hashlib-hash-names: 'sha3-384'	PBKDF2-SHA3-384	KDF	derive-key		primitive=kdf;hash=SHA3-384	symbol
-hashlib	table hashlib-hash-names: 'sha3-512'	PBKDF2-SHA3-512	KDF	derive-key		primitive=kdf;hash=SHA3-512	symbol
-hashlib	table hashlib-hash-names: 'sha384'	PBKDF2-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
-hashlib	table hashlib-hash-names: 'sha3_224'	PBKDF2-SHA3-224	KDF	derive-key		primitive=kdf;hash=SHA3-224	symbol
-hashlib	table hashlib-hash-names: 'sha3_256'	PBKDF2-SHA3-256	KDF	derive-key		primitive=kdf;hash=SHA3-256	symbol
-hashlib	table hashlib-hash-names: 'sha3_384'	PBKDF2-SHA3-384	KDF	derive-key		primitive=kdf;hash=SHA3-384	symbol
-hashlib	table hashlib-hash-names: 'sha3_512'	PBKDF2-SHA3-512	KDF	derive-key		primitive=kdf;hash=SHA3-512	symbol
-hashlib	table hashlib-hash-names: 'sha512'	PBKDF2-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
-hashlib	table hashlib-hash-names: 'sha512-224'	PBKDF2-SHA-512-224	KDF	derive-key		primitive=kdf;hash=SHA-512-224	symbol
-hashlib	table hashlib-hash-names: 'sha512-256'	PBKDF2-SHA-512-256	KDF	derive-key		primitive=kdf;hash=SHA-512-256	symbol
-hashlib	table hashlib-hash-names: 'sha512_224'	PBKDF2-SHA-512-224	KDF	derive-key		primitive=kdf;hash=SHA-512-224	symbol
-hashlib	table hashlib-hash-names: 'sha512_256'	PBKDF2-SHA-512-256	KDF	derive-key		primitive=kdf;hash=SHA-512-256	symbol
-hashlib	table hashlib-hash-names: 'sm3'	PBKDF2-SM3	KDF	derive-key		primitive=kdf;hash=SM3	symbol
-hashlib	table hashlib-hash-names: 'ssl3-md5'	PBKDF2-MD5	KDF	derive-key		primitive=kdf;hash=MD5	symbol
-hashlib	table hashlib-hash-names: 'ssl3-sha1'	PBKDF2-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
-hashlib	table hashlib-hash-names: 'whirlpool'	PBKDF2-Whirlpool	KDF	derive-key		primitive=kdf;hash=Whirlpool	symbol
+hashlib	pbkdf2_hmac #1 table hashlib-hash-names	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:1	symbol
+hashlib	table hashlib-hash-names: 'blake2b'	PBKDF2-BLAKE2b	password hash	derive-key		primitive=password-hash;hash=BLAKE2b	symbol
+hashlib	table hashlib-hash-names: 'blake2b-512'	PBKDF2-BLAKE2b	password hash	derive-key		primitive=password-hash;hash=BLAKE2b	symbol
+hashlib	table hashlib-hash-names: 'blake2b512'	PBKDF2-BLAKE2b	password hash	derive-key		primitive=password-hash;hash=BLAKE2b	symbol
+hashlib	table hashlib-hash-names: 'blake2s'	PBKDF2-BLAKE2s	password hash	derive-key		primitive=password-hash;hash=BLAKE2s	symbol
+hashlib	table hashlib-hash-names: 'blake2s-256'	PBKDF2-BLAKE2s	password hash	derive-key		primitive=password-hash;hash=BLAKE2s	symbol
+hashlib	table hashlib-hash-names: 'blake2s256'	PBKDF2-BLAKE2s	password hash	derive-key		primitive=password-hash;hash=BLAKE2s	symbol
+hashlib	table hashlib-hash-names: 'keccak-224'	PBKDF2-Keccak-224	password hash	derive-key		primitive=password-hash;hash=Keccak-224	symbol
+hashlib	table hashlib-hash-names: 'keccak-256'	PBKDF2-Keccak-256	password hash	derive-key		primitive=password-hash;hash=Keccak-256	symbol
+hashlib	table hashlib-hash-names: 'keccak-384'	PBKDF2-Keccak-384	password hash	derive-key		primitive=password-hash;hash=Keccak-384	symbol
+hashlib	table hashlib-hash-names: 'keccak-512'	PBKDF2-Keccak-512	password hash	derive-key		primitive=password-hash;hash=Keccak-512	symbol
+hashlib	table hashlib-hash-names: 'md4'	PBKDF2-MD4	password hash	derive-key		primitive=password-hash;hash=MD4	symbol
+hashlib	table hashlib-hash-names: 'md5'	PBKDF2-MD5	password hash	derive-key		primitive=password-hash;hash=MD5	symbol
+hashlib	table hashlib-hash-names: 'md5-sha1'	PBKDF2-MD5-SHA1	password hash	derive-key		primitive=password-hash;hash=MD5-SHA1	symbol
+hashlib	table hashlib-hash-names: 'mdc2'	PBKDF2-MDC2	password hash	derive-key		primitive=password-hash;hash=MDC2	symbol
+hashlib	table hashlib-hash-names: 'ripemd'	PBKDF2-RIPEMD-160	password hash	derive-key		primitive=password-hash;hash=RIPEMD-160	symbol
+hashlib	table hashlib-hash-names: 'ripemd-160'	PBKDF2-RIPEMD-160	password hash	derive-key		primitive=password-hash;hash=RIPEMD-160	symbol
+hashlib	table hashlib-hash-names: 'ripemd160'	PBKDF2-RIPEMD-160	password hash	derive-key		primitive=password-hash;hash=RIPEMD-160	symbol
+hashlib	table hashlib-hash-names: 'rmd160'	PBKDF2-RIPEMD-160	password hash	derive-key		primitive=password-hash;hash=RIPEMD-160	symbol
+hashlib	table hashlib-hash-names: 'sha-1'	PBKDF2-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
+hashlib	table hashlib-hash-names: 'sha-224'	PBKDF2-SHA-224	password hash	derive-key		primitive=password-hash;hash=SHA-224	symbol
+hashlib	table hashlib-hash-names: 'sha-256'	PBKDF2-SHA-256	password hash	derive-key		primitive=password-hash;hash=SHA-256	symbol
+hashlib	table hashlib-hash-names: 'sha-384'	PBKDF2-SHA-384	password hash	derive-key		primitive=password-hash;hash=SHA-384	symbol
+hashlib	table hashlib-hash-names: 'sha-512'	PBKDF2-SHA-512	password hash	derive-key		primitive=password-hash;hash=SHA-512	symbol
+hashlib	table hashlib-hash-names: 'sha-512/224'	PBKDF2-SHA-512-224	password hash	derive-key		primitive=password-hash;hash=SHA-512-224	symbol
+hashlib	table hashlib-hash-names: 'sha-512/256'	PBKDF2-SHA-512-256	password hash	derive-key		primitive=password-hash;hash=SHA-512-256	symbol
+hashlib	table hashlib-hash-names: 'sha1'	PBKDF2-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
+hashlib	table hashlib-hash-names: 'sha2-224'	PBKDF2-SHA-224	password hash	derive-key		primitive=password-hash;hash=SHA-224	symbol
+hashlib	table hashlib-hash-names: 'sha2-256'	PBKDF2-SHA-256	password hash	derive-key		primitive=password-hash;hash=SHA-256	symbol
+hashlib	table hashlib-hash-names: 'sha2-384'	PBKDF2-SHA-384	password hash	derive-key		primitive=password-hash;hash=SHA-384	symbol
+hashlib	table hashlib-hash-names: 'sha2-512'	PBKDF2-SHA-512	password hash	derive-key		primitive=password-hash;hash=SHA-512	symbol
+hashlib	table hashlib-hash-names: 'sha2-512/224'	PBKDF2-SHA-512-224	password hash	derive-key		primitive=password-hash;hash=SHA-512-224	symbol
+hashlib	table hashlib-hash-names: 'sha2-512/256'	PBKDF2-SHA-512-256	password hash	derive-key		primitive=password-hash;hash=SHA-512-256	symbol
+hashlib	table hashlib-hash-names: 'sha224'	PBKDF2-SHA-224	password hash	derive-key		primitive=password-hash;hash=SHA-224	symbol
+hashlib	table hashlib-hash-names: 'sha256'	PBKDF2-SHA-256	password hash	derive-key		primitive=password-hash;hash=SHA-256	symbol
+hashlib	table hashlib-hash-names: 'sha3-224'	PBKDF2-SHA3-224	password hash	derive-key		primitive=password-hash;hash=SHA3-224	symbol
+hashlib	table hashlib-hash-names: 'sha3-256'	PBKDF2-SHA3-256	password hash	derive-key		primitive=password-hash;hash=SHA3-256	symbol
+hashlib	table hashlib-hash-names: 'sha3-384'	PBKDF2-SHA3-384	password hash	derive-key		primitive=password-hash;hash=SHA3-384	symbol
+hashlib	table hashlib-hash-names: 'sha3-512'	PBKDF2-SHA3-512	password hash	derive-key		primitive=password-hash;hash=SHA3-512	symbol
+hashlib	table hashlib-hash-names: 'sha384'	PBKDF2-SHA-384	password hash	derive-key		primitive=password-hash;hash=SHA-384	symbol
+hashlib	table hashlib-hash-names: 'sha3_224'	PBKDF2-SHA3-224	password hash	derive-key		primitive=password-hash;hash=SHA3-224	symbol
+hashlib	table hashlib-hash-names: 'sha3_256'	PBKDF2-SHA3-256	password hash	derive-key		primitive=password-hash;hash=SHA3-256	symbol
+hashlib	table hashlib-hash-names: 'sha3_384'	PBKDF2-SHA3-384	password hash	derive-key		primitive=password-hash;hash=SHA3-384	symbol
+hashlib	table hashlib-hash-names: 'sha3_512'	PBKDF2-SHA3-512	password hash	derive-key		primitive=password-hash;hash=SHA3-512	symbol
+hashlib	table hashlib-hash-names: 'sha512'	PBKDF2-SHA-512	password hash	derive-key		primitive=password-hash;hash=SHA-512	symbol
+hashlib	table hashlib-hash-names: 'sha512-224'	PBKDF2-SHA-512-224	password hash	derive-key		primitive=password-hash;hash=SHA-512-224	symbol
+hashlib	table hashlib-hash-names: 'sha512-256'	PBKDF2-SHA-512-256	password hash	derive-key		primitive=password-hash;hash=SHA-512-256	symbol
+hashlib	table hashlib-hash-names: 'sha512_224'	PBKDF2-SHA-512-224	password hash	derive-key		primitive=password-hash;hash=SHA-512-224	symbol
+hashlib	table hashlib-hash-names: 'sha512_256'	PBKDF2-SHA-512-256	password hash	derive-key		primitive=password-hash;hash=SHA-512-256	symbol
+hashlib	table hashlib-hash-names: 'sm3'	PBKDF2-SM3	password hash	derive-key		primitive=password-hash;hash=SM3	symbol
+hashlib	table hashlib-hash-names: 'ssl3-md5'	PBKDF2-MD5	password hash	derive-key		primitive=password-hash;hash=MD5	symbol
+hashlib	table hashlib-hash-names: 'ssl3-sha1'	PBKDF2-SHA-1	password hash	derive-key		primitive=password-hash;hash=SHA-1	symbol
+hashlib	table hashlib-hash-names: 'whirlpool'	PBKDF2-Whirlpool	password hash	derive-key		primitive=password-hash;hash=Whirlpool	symbol
 hashlib	table hashlib-names: 'blake2b'	BLAKE2b	hash	hash		primitive=hash;basis=symmetric	symbol
 hashlib	table hashlib-names: 'blake2b-512'	BLAKE2b	hash	hash		primitive=hash;basis=symmetric	symbol
 hashlib	table hashlib-names: 'blake2b512'	BLAKE2b	hash	hash		primitive=hash;basis=symmetric	symbol

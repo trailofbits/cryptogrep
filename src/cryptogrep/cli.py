@@ -5,9 +5,11 @@ import json
 import re
 import signal
 import sys
+import uuid
 from collections.abc import Callable, Generator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from types import FrameType
 from typing import Any
@@ -17,12 +19,12 @@ from click.shell_completion import CompletionItem
 from click_help_colors import HelpColorsGroup
 from loguru import logger
 
-from . import log
+from . import __version__, cbom, log
 from . import report as reports
 from .build import AmbiguousCaseError, build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
-from .languages import available_languages, load_plugin
+from .languages import available_languages, load_plugin, shared_catalogs
 from .model import Finding
 from .plugin import LanguagePlugin
 from .policy import Checker, PolicyError, Status, load_policies
@@ -47,6 +49,7 @@ from .scanner import (
 )
 
 STATUS_CHOICE = click.Choice(["violations", "unknown"])
+FORMAT = click.Choice(["json", "cbom"])
 STATUSES = {"violations": Status.VIOLATION, "unknown": Status.UNKNOWN}
 
 HELP_COLORS = {"help_headers_color": "yellow", "help_options_color": "blue"}
@@ -304,6 +307,17 @@ class ScanOptions:
             return scanner.scan(roots, cache)
 
 
+def _catalog_help() -> str:
+    """The help of `--catalog`, which names the languages that read others' catalogs."""
+    notes = [
+        f"{name.capitalize()} reads "
+        + ", ".join(f"<dir>/{catalog}/" for catalog in catalogs)
+        for name, catalogs in shared_catalogs().items()
+    ]
+    note = f" ({'; '.join(notes)})" if notes else ""
+    return f"Extra catalog directory, laid out as <dir>/<language>/*.json{note}."
+
+
 SCAN_OPTIONS = [
     click.option(
         "--language",
@@ -324,7 +338,7 @@ SCAN_OPTIONS = [
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         metavar="PATH",
         multiple=True,
-        help="Extra catalog directory, laid out as <dir>/<language>/*.json.",
+        help=_catalog_help(),
     ),
     EXCLUDE,
     IGNORE_ALGORITHMS,
@@ -430,15 +444,31 @@ def main() -> None:
 
 @main.command()
 @scan_options
-def scan(options: ScanOptions) -> None:
+@click.option(
+    "--format",
+    "output_format",
+    type=FORMAT,
+    default="json",
+    help="Output format: json (default) or cbom (CycloneDX 1.7).",
+)
+def scan(options: ScanOptions, output_format: str) -> None:
     """
-    Scan PATHS (files, directories or remote Git repositories, default '.')
-    and print findings as JSON. Symlinked directories are not followed.
+    Scan files, directories or remote Git repositories (default '.') and
+    print findings as JSON, or as a CycloneDX CBOM.
     """
     run = options.run()
     registry = default_registry()
-    findings = [run.to_dict(finding, registry) for finding in run.findings]
-    click.echo(json.dumps(findings, indent=4))
+    if output_format == "cbom":
+        output: object = cbom.document(
+            run.findings,
+            registry,
+            tool_version=__version__,
+            serial=uuid.uuid4(),
+            timestamp=datetime.now(UTC),
+        )
+    else:
+        output = [run.to_dict(finding, registry) for finding in run.findings]
+    click.echo(json.dumps(output, indent=4))
     run.exit()
 
 
@@ -590,8 +620,8 @@ def policy(options: ScanOptions) -> None:
     "constants",
     multiple=True,
     metavar="PATTERN",
-    help="Report uses of constants (C/C++ object-like macros) matching this "
-    "pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
+    help="Report uses of constants (C/C++ object-like macros and enum values) "
+    "matching this pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
 )
 @click.option(
     "--grammar",

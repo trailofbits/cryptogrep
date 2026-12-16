@@ -21,7 +21,7 @@ import (
 )
 
 func Tink() {
-	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: AES-256-GCM | key | generate-key | 256, AES-256-GCM | AEAD | | 256
+	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: AES-256-GCM | secret key | generate-key | 256, AES-256-GCM | AEAD | | 256
 	primitive, _ := aead.New(handle)  // expect: AES-256-GCM | AEAD | | 256
 	ciphertext, _ := primitive.Encrypt([]byte("plaintext"), nil)  // expect: AES-256-GCM | AEAD | encrypt | 256
 	primitive.Decrypt(ciphertext, nil)  // expect: AES-256-GCM | AEAD | decrypt | 256
@@ -41,7 +41,7 @@ func Keysets(r keyset.Reader, data []byte) {  // expect: | key | |
 	unknown.Encrypt(data, nil)  // expect: | AEAD | encrypt |
 	envelope := aead.NewKMSEnvelopeAEAD2(aead.AES128GCMKeyTemplate(), nil)  // expect: AES-128-GCM | AEAD | | 128, AES-128-GCM | AEAD | | 128
 	envelope.Encrypt(data, nil)  // expect: AES-128-GCM | AEAD | encrypt | 128
-	tokens, _ := keyset.NewHandle(jwt.HS384Template())  // expect: HMAC-SHA-384 | key | generate-key |, HMAC-SHA-384 | MAC | |
+	tokens, _ := keyset.NewHandle(jwt.HS384Template())  // expect: HMAC-SHA-384 | secret key | generate-key |, HMAC-SHA-384 | MAC | |
 	mac, _ := jwt.NewMAC(tokens)  // expect: HMAC-SHA-384 | MAC | |
 	mac.ComputeMACAndEncode(nil)  // expect: HMAC-SHA-384 | MAC | authenticate |
 }

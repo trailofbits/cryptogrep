@@ -3,7 +3,12 @@ Preprocesses each header INCLUDE_DIR/SUBDIR/*.h on its own and writes to
 OUT/SUBDIR/<name>.h only what that header itself declares, defines and
 includes, with every macro it uses expanded:
 
-    flatten_headers.py INCLUDE_DIR SUBDIR STUBS OUT -- CPPFLAGS...
+    flatten_headers.py INCLUDE_DIR SUBDIR STUBS OUT [OPTIONS] -- CPPFLAGS...
+
+SUBDIR may be `.`. Options: `--skip GLOB` leaves out the headers whose
+names match GLOB (configuration headers that stop with `#error` when
+included on their own), `--only NAME` flattens only the named headers;
+both may be repeated.
 
 The headers are run through `cc -E -undef -nostdinc -dD -dI`, finding
 system headers in STUBS, so that the output does not depend on the
@@ -16,6 +21,8 @@ preprocessor fails.
 
 from __future__ import annotations
 
+import argparse
+import fnmatch
 import re
 import subprocess
 import sys
@@ -45,14 +52,24 @@ def flatten(header: Path, stubs: Path, include: Path, flags: list[str]) -> str:
 
 
 def main(arguments: list[str]) -> None:
-    if len(arguments) < 4 or (len(arguments) > 4 and arguments[4] != "--"):
+    if "--" not in arguments:
         sys.exit(__doc__)
-    include, subdir, stubs, out = (Path(a) for a in arguments[:4])
-    flags = arguments[5:]
-    (out / subdir).mkdir(parents=True, exist_ok=True)
-    for header in sorted((include / subdir).glob("*.h")):
-        text = flatten(header, stubs, include, flags)
-        (out / subdir / header.name).write_text(text)
+    split = arguments.index("--")
+    parser = argparse.ArgumentParser(usage=__doc__)
+    for name in ("include", "subdir", "stubs", "out"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--skip", action="append", default=[])
+    parser.add_argument("--only", action="append", default=[])
+    options = parser.parse_args(arguments[:split])
+    flags = arguments[split + 1 :]
+    (options.out / options.subdir).mkdir(parents=True, exist_ok=True)
+    for header in sorted((options.include / options.subdir).glob("*.h")):
+        if any(fnmatch.fnmatchcase(header.name, glob) for glob in options.skip):
+            continue
+        if options.only and header.name not in options.only:
+            continue
+        text = flatten(header, options.stubs, options.include, flags)
+        (options.out / options.subdir / header.name).write_text(text)
 
 
 if __name__ == "__main__":

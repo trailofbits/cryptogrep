@@ -102,9 +102,9 @@ def build_catalog(
     matches one of the `fields` patterns; the others keep their type, so
     that plugins can follow them, but are not reported. A pattern that
     matches no field is logged as a warning. Constants that are object-like
-    macros (C and C++) are listed only if `<module>.<name>` matches one of
-    the `constants` patterns, as are aliases of constants; a pattern that
-    matches none is logged as a warning.
+    macros or enum values (C and C++) are listed only if `<module>.<name>`
+    matches one of the `constants` patterns, as are aliases of constants; a
+    pattern that matches none is logged as a warning.
 
     `grammar` parses every file with that grammar of the plugin instead of
     the one its extension selects. An alias (an object-like macro defined as
@@ -174,7 +174,7 @@ def build_catalog(
             unmatched_constants.pop(pattern, None)
         return bool(matching)
 
-    found = _resolve_names(plugin, _keep_aliases(found, selected))
+    found = _resolve_names(plugin, _alias_values(_keep_aliases(found, selected)))
     for pattern in unmatched_constants:
         logger.warning(f"no constant matches '{pattern}'")
     own = {definition.module for definition in found}
@@ -428,17 +428,43 @@ def _including(includes: dict[str, list[str]]) -> dict[str, list[str]]:
     return result
 
 
+def _constants(definitions: list[Definition]) -> set[str]:
+    """
+    The names of the constants among `definitions`: literals, aliases of
+    constants, and expressions whose names are all constants, resolved
+    until nothing changes. Names that only name each other are none.
+    """
+    constants = {d.name for d in definitions if d.is_constant and not d.constant_of}
+    pending = [d for d in definitions if d.alias_of is not None or d.constant_of]
+    changed = True
+    while changed:
+        changed = False
+        for d in pending:
+            if d.name in constants:
+                continue
+            names = d.constant_of or (d.alias_of,)
+            if all(name in constants for name in names):
+                constants.add(d.name)
+                changed = True
+    return constants
+
+
 def _keep_aliases(
     definitions: list[Definition], selected: Callable[[Definition], bool]
 ) -> list[Definition]:
     """
-    Drops the constants that are not `selected`, and the aliases whose name
-    does not stand for one of the library's other symbols, directly or
-    through other aliases, unless they stand for a constant and are
-    `selected` themselves.
+    Drops the constants that are not `selected` or that name a name that is
+    no constant of the library (`#define C4 (C3 | X)`), and the aliases
+    whose name does not stand for one of the library's other symbols,
+    directly or through other aliases, unless they stand for a constant and
+    are `selected` themselves.
     """
-    constants = {d.name for d in definitions if d.is_constant}
-    kept = [d for d in definitions if not d.is_constant or selected(d)]
+    constants = _constants(definitions)
+    kept = [
+        d
+        for d in definitions
+        if not d.is_constant or (d.name in constants and selected(d))
+    ]
     names = {d.name for d in kept if not d.is_field and d.alias_of is None}
     aliases = [d for d in definitions if d.alias_of is not None]
     changed = True
@@ -452,10 +478,38 @@ def _keep_aliases(
             named = alias.alias_of in constants and selected(alias)
             if alias.alias_of in names or named:
                 names.add(alias.name)
-                if alias.alias_of in constants:
-                    constants.add(alias.name)
                 changed = True
     return [d for d in kept if d.alias_of is None or d.name in names]
+
+
+def _alias_values(definitions: list[Definition]) -> list[Definition]:
+    """
+    Gives an alias of a listed constant that has a value the same value,
+    also through other aliases: `#define NCRYPT_SHA1_ALGORITHM
+    BCRYPT_SHA1_ALGORITHM` has the value `SHA1`. A name has a value only if
+    all its definitions give the same one.
+    """
+    names: dict[str, list[Definition]] = {}
+    for d in definitions:
+        if d.is_constant or d.alias_of is not None:
+            names.setdefault(d.name, []).append(d)
+    values: dict[str, str | int] = {}
+    changed = True
+    while changed:
+        changed = False
+        for name, group in names.items():
+            if name in values:
+                continue
+            found = {
+                d.value if d.alias_of is None else values.get(d.alias_of) for d in group
+            }
+            if len(found) == 1 and (value := found.pop()) is not None:
+                values[name] = value
+                changed = True
+    return [
+        dataclasses.replace(d, value=values.get(d.name)) if d.alias_of else d
+        for d in definitions
+    ]
 
 
 def _resolve_names(

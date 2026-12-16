@@ -13,7 +13,7 @@ int constants(const EVP_CIPHER *c) {  // expect: | | |
   int signature = NID_ecdsa_with_SHA256;  // expect: ECDSA-SHA-256 | signature | |
   int key = NID_rsaEncryption;  // expect: RSA | | |
   int cipher = NID_aes_256_gcm;  // expect: AES-256-GCM | AEAD | | 256
-  int pbe = NID_pbe_WithSHA1And40BitRC2_CBC;  // expect: PKCS12-KDF-SHA-1 | KDF | |, RC2-CBC | block cipher | |
+  int pbe = NID_pbe_WithSHA1And40BitRC2_CBC;  // expect: PKCS12-KDF-SHA-1 | password hash | |, RC2-CBC | block cipher | |
   int version = TLS1_VERSION;  // expect: TLS 1.0 | protocol | |
   int dtls = DTLS1_2_VERSION;  // expect: DTLS 1.2 | protocol | |
   int type = EVP_PKEY_ED25519;  // expect: Ed25519 | signature | | 128

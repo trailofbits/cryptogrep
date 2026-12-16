@@ -51,6 +51,20 @@ checkout() {
     fi
 }
 
+# checkout_submodules URL TAG DIR: checkout, with the submodules (and
+# theirs) at the commits the release records, cloned shallowly unless SRC
+# names a directory that already holds them.
+checkout_submodules() {
+    checkout "$@"
+    if [ -z "${SRC:-}" ]; then
+        git -C "$src/$3" submodule -q update --init --depth 1 --recursive
+    fi
+    if git -C "$src/$3" submodule status --recursive | grep -q '^[^ ]'; then
+        echo "'$src/$3' has submodules that are not at the commits of $2" >&2
+        exit 1
+    fi
+}
+
 # checkout_commit URL COMMIT DIR: a shallow fetch of COMMIT from URL in
 # $src/DIR, for repositories without release tags (typeshed), unless SRC
 # names a directory that already holds DIR at that commit.
@@ -146,4 +160,29 @@ npm_package() {
     src=$tmp/src
     mkdir -p "$src/$4"
     tar -xzf "$tmp/$tarball" -C "$src/$4" --strip-components 1
+}
+
+# nuget_package ID VERSION SHA512 DIR [PATH...]: the NuGet package ID at
+# VERSION unpacked in $src/DIR (only the PATH patterns, if given), with src
+# a temporary directory. The package is downloaded from nuget.org, or taken
+# from SRC if SRC names a directory that holds it, and its SHA-512 (NuGet's
+# packageHash, base64) is checked either way.
+nuget_package() {
+    id=$(echo "$1" | tr '[:upper:]' '[:lower:]')
+    package=$id.$2.nupkg
+    if [ -n "${SRC:-}" ]; then
+        cp "$SRC/$package" "$tmp/$package"
+    else
+        curl -sSfL "https://api.nuget.org/v3-flatcontainer/$id/$2/$package" -o "$tmp/$package"
+    fi
+    actual=$(openssl dgst -sha512 -binary "$tmp/$package" | openssl base64 -A)
+    if [ "$actual" != "$3" ]; then
+        echo "'$tmp/$package' does not have SHA-512 $3" >&2
+        exit 1
+    fi
+    src=$tmp/src
+    dir=$src/$4
+    mkdir -p "$dir"
+    shift 4
+    unzip -q -o "$tmp/$package" "$@" -d "$dir"
 }

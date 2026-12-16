@@ -4,6 +4,7 @@ from typing import Any
 
 import jsonschema
 import pytest
+from cyclonedx import enum
 
 from cryptogrep import vocabulary
 from cryptogrep.registry import (
@@ -11,6 +12,7 @@ from cryptogrep.registry import (
     CLASSICAL_BASES,
     DATA,
     POST_QUANTUM_BASES,
+    Curve,
     Registry,
     default_registry,
     normalise,
@@ -108,6 +110,7 @@ def registry_data(**families: Mapping[str, Any]) -> dict[str, Any]:
             }
         },
         "groups": {"ffdhe2048": {"key_bits": 2048, "source": "RFC 7919"}},
+        "used_by": {"mode": ["encrypt"], "padding": ["encrypt"], "hash": ["sign"]},
     }
 
 
@@ -123,6 +126,21 @@ def test_check_reports_schema_violations() -> None:
         "$.families.SHA1.primitives[0]: 'digest' is not one of "
         + repr(list(vocabulary.PRIMITIVES))
     ]
+
+
+def test_check_rejects_pkcs5_padding() -> None:
+    data = registry_data(
+        RSAES={
+            "primitives": ["public-key-encryption"],
+            "basis": "integer-factorization",
+            "quantum_safe": False,
+            "padding": "pkcs5",
+        }
+    )
+    assert (
+        "$.families.RSAES.padding: 'pkcs5' is not one of "
+        + repr(list(vocabulary.PADDINGS))
+    ) in check(data)
 
 
 def test_check_reports_unknown_references() -> None:
@@ -230,10 +248,92 @@ def test_parameters(id: str, parameters: set[str]) -> None:
         ("ML-KEM", "key_bits"),
         ("ML-KEM", "hash"),
         ("X-Wing", "key_bits"),
+        # Raw Diffie-Hellman: a KDF that hashes the shared secret comes
+        # after it, not inside it.
+        ("ECDH", "hash"),
+        ("X25519", "hash"),
+        ("X448", "hash"),
+        ("FFDH", "hash"),
+        # JWT "none" has no key and no padding.
+        ("none", "key_bits"),
+        ("none", "padding"),
+        # DES-crypt is built on DES, not on a hash, and its DES key comes
+        # from the password; the other crypt schemes fix their hash.
+        ("DES-crypt", "hash"),
+        ("DES-crypt", "key_bits"),
+        ("crypt", "key_bits"),
+        ("MD5-crypt", "hash"),
+        ("SHA512-crypt", "hash"),
+        # ECIES's padding belongs to its symmetric cipher.
+        ("ECIES", "padding"),
+        # Hashes and XOFs of SHA-3 take no key; KMAC does.
+        ("SHA-3", "key_bits"),
     ],
 )
 def test_parameters_an_algorithm_does_not_take(id: str, fact: str) -> None:
     assert fact not in default_registry().algorithm(id).parameters
+
+
+@pytest.mark.parametrize(
+    ("parameter", "operation", "used"),
+    [
+        # A signature, encryption or MAC uses its hash; generating a key,
+        # or reading or writing one, does not.
+        ("hash", "sign", True),
+        ("hash", "verify", True),
+        ("hash", "encrypt", True),
+        ("hash", "authenticate", True),
+        ("hash", "derive-key", True),
+        ("hash", "generate-random", True),
+        ("hash", "generate-key", False),
+        ("hash", "parse", False),
+        ("hash", "serialize", False),
+        ("hash", "inspect", False),
+        ("mode", "encrypt", True),
+        ("mode", "generate-key", False),
+        ("padding", "sign", True),
+        ("padding", "decrypt", True),
+        ("padding", "generate-key", False),
+        ("padding", "derive-key", False),
+    ],
+)
+def test_operations_that_use_a_parameter(
+    parameter: str, operation: str, used: bool
+) -> None:
+    operations = default_registry().used_by(parameter)
+    assert operations is not None
+    assert (operation in operations) == used
+
+
+def test_every_use_uses_the_key_parameters() -> None:
+    for parameter in ("key_bits", "curve", "group"):
+        assert default_registry().used_by(parameter) is None
+
+
+def test_check_reports_used_by_outside_the_vocabulary() -> None:
+    data = registry_data(
+        X={"primitives": ["hash"], "basis": "symmetric", "quantum_safe": True}
+    )
+    data["used_by"]["hash"] = ["hash-it"]
+    assert check(data) != []
+    data["used_by"] = {"key_bits": ["sign"]}
+    assert check(data) != []
+
+
+def test_kmac_takes_a_key_length() -> None:
+    for id in ("KMAC128", "KMAC256", "KMACXOF128", "KMACXOF256"):
+        assert default_registry().algorithm(id).parameters == {"key_bits"}
+
+
+def test_only_ecb_and_cbc_take_a_padding() -> None:
+    # Stream modes (CTR, OFB, CFB), XTS, ciphertext stealing, AEAD and key
+    # wrap modes encrypt messages of any length without padding.
+    pads = {
+        a.id
+        for a in default_registry().algorithms()
+        if a.mode is not None and "padding" in a.parameters
+    }
+    assert {default_registry().algorithm(id).mode for id in pads} <= {"ecb", "cbc"}
 
 
 def test_kems_take_no_hash_or_key_length() -> None:
@@ -300,6 +400,8 @@ def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
         ("AES", 128, None, 128),
         ("AES-256", None, None, 256),
         ("DES", None, None, 56),
+        # A 40-bit DES key (the Cylink MEK) has 40 bits.
+        ("DES", 40, None, 40),
         # DESX: 184-bit keys with 80 bits of security, as two-key TDEA.
         ("DESX", None, None, 80),
         ("AES", 512, None, None),
@@ -479,6 +581,7 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("AES-256", 256, True),
         ("AES-256", 128, False),
         ("DES", 56, True),
+        ("DES", 40, True),
         ("DES", 64, False),
         ("3DES", 112, True),
         ("3DES", 168, True),
@@ -490,6 +593,10 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("CAST5", 44, False),
         ("ZUC", 256, True),
         ("ChaCha20", 128, False),
+        ("Salsa20", 128, True),
+        ("Salsa20", 256, True),
+        ("Salsa20", 192, False),
+        ("XSalsa20", 128, False),
         ("AES-128-CBC-HMAC-SHA-256", 256, False),
         ("RSA", 1000, True),
         ("ECDSA", 256, True),
@@ -587,6 +694,7 @@ def test_schema_enums_match_vocabulary() -> None:
     assert defs["mode"]["enum"] == list(vocabulary.MODES)
     assert defs["padding"]["enum"] == list(vocabulary.PADDINGS)
     assert defs["basis"]["enum"] == list(vocabulary.BASES)
+    assert defs["operation"]["enum"] == list(vocabulary.OPERATIONS)
 
 
 def test_curve_sources() -> None:
@@ -596,18 +704,20 @@ def test_curve_sources() -> None:
     assert "prime256v1" in registry.curve("P-256").aliases
 
 
-def test_password_hashes() -> None:
-    registry = default_registry()
-    for id in (
-        "Argon2",
-        "Argon2id",
-        "bcrypt",
-        "scrypt",
-        "yescrypt",
-        "PBKDF1",
-        "PBKDF2",
-    ):
-        assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id
+@pytest.mark.parametrize(
+    ("id", "hash"),
+    [("MD5-crypt", "MD5"), ("SHA256-crypt", "SHA-256"), ("SHA512-crypt", "SHA-512")],
+)
+def test_crypt_schemes_fix_their_hash(id: str, hash: str) -> None:
+    assert default_registry().algorithm(id).hash == hash
+
+
+def test_nacl_box_is_public_key_encryption() -> None:
+    # crypto_box encrypts to a public key; its symmetric AEAD is
+    # XSalsa20-Poly1305.
+    assert default_registry().algorithm("NaCl-box").primitives == {
+        "public-key-encryption"
+    }
 
 
 def test_families_cryptogrep_adds() -> None:
@@ -616,10 +726,40 @@ def test_families_cryptogrep_adds() -> None:
         "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
         "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
         "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
-        "HOTP", "TOTP", "none",
+        "HOTP", "TOTP", "none", "CRC-32", "CRC-64", "Adler-32", "FNV",
     )  # fmt: skip
     for id in added:
         assert registry.algorithm(id).is_family, id
+
+
+@pytest.mark.parametrize(
+    ("id", "family"),
+    [
+        ("CRC-32", "CRC-32"),
+        ("CRC-32C", "CRC-32"),
+        ("CRC-32K", "CRC-32"),
+        ("CRC-64", "CRC-64"),
+        ("CRC-64-ISO", "CRC-64"),
+        ("CRC-64-ECMA", "CRC-64"),
+        ("Adler-32", "Adler-32"),
+        ("FNV", "FNV"),
+        ("FNV-1-32", "FNV"),
+        ("FNV-1a-32", "FNV"),
+        ("FNV-1-64", "FNV"),
+        ("FNV-1a-64", "FNV"),
+        ("FNV-1-128", "FNV"),
+        ("FNV-1a-128", "FNV"),
+    ],
+)
+def test_non_cryptographic_hashes(id: str, family: str) -> None:
+    # The checksums behind Go's hash.Hash32 and hash.Hash64.
+    algorithm = default_registry().algorithm(id)
+    assert algorithm.family == family
+    assert (algorithm.primitives, algorithm.basis) == (
+        {"non-cryptographic-hash"},
+        {"symmetric"},
+    )
+    assert algorithm.quantum_safe
 
 
 def test_one_time_passwords() -> None:
@@ -630,9 +770,9 @@ def test_one_time_passwords() -> None:
         assert algorithm.quantum_safe
 
 
-def test_bcrypt_pbkdf_is_a_kdf_of_the_bcrypt_family() -> None:
+def test_bcrypt_pbkdf_is_a_password_hash_of_the_bcrypt_family() -> None:
     algorithm = default_registry().algorithm("bcrypt-pbkdf")
-    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"kdf"})
+    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"password-hash"})
 
 
 def test_find_curve_resolves_aliases() -> None:
@@ -900,9 +1040,11 @@ KEY_LENGTHS = {
     "CAMELLIA": ((128, 192, 256), None),
     "Twofish": ((128, 192, 256), None),
     "Serpent": ((128, 192, 256), None),
+    "Salsa20": ((128, 256), None),
     "ZUC": ((128, 256), None),
     "CAST5": ((40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128), None),
     "CAST6": ((128, 160, 192, 224, 256), None),
+    "DES": ((40, 56), None),
     "Blowfish": ((), 448),
     "RC5": ((), 2040),
 }
@@ -1000,6 +1142,45 @@ KEY_LENGTHS |= {
     "SHACAL-2": ((), 512),
     "Threefish": ((256, 512, 1024), None),
     "Rijndael": ((128, 160, 192, 224, 256), None),
+}
+# libsodium (phase 7b): AEGIS, IP address encryption, reduced-round Salsa20
+# and crypto_box with XChaCha20-Poly1305.
+QUANTUM_VULNERABLE |= {"curve25519xchacha20poly1305"}
+CURVE_BASED |= {"curve25519xchacha20poly1305"}
+FAMILY_STRENGTHS["symmetric"] |= {"AEGIS", "ipcrypt"}
+STRENGTH_FACTS |= {
+    "AEGIS": ("symmetric", None, None, None),
+    "AEGIS-128L": ("symmetric", None, 128, None),
+    "AEGIS-256": ("symmetric", None, 256, None),
+    "ipcrypt": ("symmetric", None, None, None),
+    "ipcrypt-deterministic": ("symmetric", None, 128, None),
+    "ipcrypt-nd": ("symmetric", None, 128, None),
+    "ipcrypt-ndx": ("double-length", None, 256, None),
+    "ipcrypt-pfx": ("double-length", None, 256, None),
+    "Salsa20-12": ("symmetric", None, None, None),
+    "Salsa20-8": ("symmetric", None, None, None),
+    "curve25519xchacha20poly1305": ("curve", "Curve25519", None, None),
+}
+KEY_LENGTHS |= {"AEGIS": ((128, 256), None)}
+# Windows (phase 7b): KEA, CBC-MAC, CAPI-KDF, FIPS186-RNG, Composite-ML-KEM
+# and the curves that CNG names.
+QUANTUM_VULNERABLE |= {"KEA"}
+CURVE_BASED |= {"Composite-ML-KEM"}
+FAMILY_STRENGTHS["modulus"] |= {"KEA"}
+STRENGTH_FACTS |= {"KEA": ("modulus", None, 1024, None)}
+CURVE_STRENGTHS |= {
+    "secp160k1": 80,
+    "secp160r2": 80,
+    "prime192v2": 80,
+    "prime192v3": 80,
+    "prime239v1": 112,
+    "prime239v2": 112,
+    "prime239v3": 112,
+    "wtls9": 80,
+    "numsP256t1": 128,
+    "numsP384t1": 192,
+    "numsP512t1": 256,
+    "ec192wapi": 80,
 }
 
 
@@ -1144,7 +1325,7 @@ def test_java_registry_additions() -> None:
         "Owl": {"key-agreement"},
         "MGF1": {"kdf"},
         "ISO18033-KDF1": {"kdf"},
-        "EVP_BytesToKey": {"kdf", "password-hash"},
+        "EVP_BytesToKey": {"password-hash"},
         "BSI-KDF": {"kdf"},
         "Dual_EC_DRBG": {"rng"},
         "ANSI-X9.31-RNG": {"rng"},
@@ -1178,10 +1359,10 @@ def test_java_registry_additions() -> None:
     }
     for id, family in variants.items():
         assert registry.algorithm(id).family == family, id
-    for id in ("CAMELLIA", "SEED", "3DES", "RC2"):
+    for id in ("ARIA", "CAMELLIA", "SEED", "3DES", "RC2"):
         assert "key-wrap" in registry.algorithm(id).primitives, id
-    assert "key-wrap" not in registry.algorithm("ARIA").primitives
-    assert {"mac", "xof"} <= registry.algorithm("BLAKE3").primitives
+    # A longer BLAKE3 output is hashing all the same, not a separate use.
+    assert registry.algorithm("BLAKE3").primitives == {"hash", "mac"}
     assert "xof" in registry.algorithm("BLAKE2").primitives
     assert not registry.algorithm("Dual_EC_DRBG").quantum_safe
     for curve, bits in (("secp192k1", 80), ("secp224k1", 112), ("FRP256v1", 128)):
@@ -1195,3 +1376,264 @@ def test_swift_registry_additions() -> None:
     assert registry.algorithm("OPRF").primitives == {"oprf"}
     assert registry.algorithm("ARC").primitives == {"anonymous-credential"}
     assert registry.algorithm("RSABSSA").family == "RSA"
+
+
+def test_cyclonedx_family_names_are_in_the_schema() -> None:
+    families = enum("algorithmFamiliesEnum")
+    for algorithm in default_registry().algorithms():
+        if algorithm.cyclonedx is not None:
+            assert algorithm.cyclonedx in families, algorithm.id
+
+
+def test_every_cyclonedx_family_the_registry_knows_is_named() -> None:
+    # A CycloneDX family whose name is a registry name, compared normalised
+    # (A5/1 is A5-1), is the CycloneDX name of that algorithm's family.
+    registry = default_registry()
+    names = registry.names()
+    for family in enum("algorithmFamiliesEnum"):
+        id = names.get(normalise(family))
+        if id is not None:
+            assert registry.algorithm(id).cyclonedx == family, family
+
+
+def test_cyclonedx_family_names() -> None:
+    registry = default_registry()
+    assert registry.algorithm("AES").cyclonedx == "AES"
+    assert registry.algorithm("AES-GCM").cyclonedx == "AES"
+    assert registry.algorithm("A5-1").cyclonedx == "A5/1"
+    assert registry.algorithm("Falcon").cyclonedx is None
+    assert registry.algorithm("X-Wing").cyclonedx is None
+
+
+PASSWORD_BASED = (
+    "Argon2",
+    "PBKDF1",
+    "PBKDF2",
+    "PKCS12-KDF",
+    "bcrypt",
+    "scrypt",
+    "yescrypt",
+    "crypt",
+    "EVP_BytesToKey",
+)
+
+
+@pytest.mark.parametrize("id", PASSWORD_BASED)
+def test_password_based_kdfs_are_password_hashes(id: str) -> None:
+    # Deriving a key from a password and hashing a password are one use,
+    # so these are never KDFs.
+    registry = default_registry()
+    for algorithm in registry.members(id):
+        assert algorithm.primitives == {"password-hash"}, algorithm.id
+
+
+@pytest.mark.parametrize("id", ["PBES1", "PBES2"])
+def test_password_based_encryption_is_encryption(id: str) -> None:
+    # A PBES use always encrypts; the password hash runs inside it.
+    assert default_registry().algorithm(id).primitives == {"block-cipher"}
+
+
+def test_no_algorithm_is_both_a_kdf_and_a_password_hash() -> None:
+    both = [
+        a.id
+        for a in default_registry().algorithms()
+        if {"kdf", "password-hash"} <= a.primitives
+    ]
+    assert both == []
+
+
+@pytest.mark.parametrize("id", ["X-Wing", "ECDH-MLKEM"])
+def test_hybrid_kems_are_kems(id: str) -> None:
+    for algorithm in default_registry().members(id):
+        assert algorithm.primitives == {"kem"}, algorithm.id
+
+
+def test_every_primitive_is_an_algorithms_primitive() -> None:
+    # A primitive no algorithm has is a second name for one that some have.
+    used = {p for a in default_registry().algorithms() for p in a.primitives}
+    assert set(vocabulary.PRIMITIVES) - used == set()
+
+
+@pytest.mark.parametrize("id", ["Keccak-224", "Keccak-256", "Keccak-384", "Keccak-512"])
+def test_keccak_sizes_are_hashes(id: str) -> None:
+    # Fixed-length hashes; only the bare Keccak sponge is also an XOF.
+    assert default_registry().algorithm(id).primitives == {"hash"}
+
+
+def test_a_variant_may_have_several_primitives() -> None:
+    family = {
+        "primitives": ["hash", "mac", "xof"],
+        "basis": "symmetric",
+        "quantum_safe": True,
+        "variants": {"B": {"primitive": ["hash", "mac"]}, "X": {"primitive": "xof"}},
+    }
+    data = registry_data(A=family)
+    assert check(data) == []
+    registry = Registry.from_data(data)
+    assert registry.algorithm("B").primitives == {"hash", "mac"}
+    assert registry.algorithm("X").primitives == {"xof"}
+
+
+@pytest.mark.parametrize("id", ["BLAKE2b", "BLAKE2s"])
+def test_blake2b_and_blake2s_are_hashes_and_macs(id: str) -> None:
+    # Only BLAKE2X is an XOF.
+    assert default_registry().algorithm(id).primitives == {"hash", "mac"}
+
+
+@pytest.mark.parametrize("id", ["BLAKE2Xb", "BLAKE2Xs"])
+def test_blake2x_is_an_xof(id: str) -> None:
+    # BLAKE2X builds an XOF on BLAKE2b or BLAKE2s.
+    algorithm = default_registry().algorithm(id)
+    assert algorithm.family == "BLAKE2"
+    assert algorithm.primitives == {"xof"}
+
+
+def test_no_single_algorithm_is_both_a_hash_and_an_xof() -> None:
+    # A fixed-length hash and an XOF are different algorithms, so only a
+    # family whose variants differ (SHA-3, the bare Keccak sponge) has both.
+    registry = default_registry()
+    both = [
+        a.id
+        for a in registry.algorithms()
+        if {"hash", "xof"} <= a.primitives
+        and not (a.is_family and len(registry.members(a.id)) > 1)
+    ]
+    assert both == []
+
+
+@pytest.mark.parametrize(
+    ("id", "mode", "expected"),
+    [
+        ("AES", "gcm", "AES-GCM"),
+        ("AES-256", "gcm", "AES-GCM"),
+        # The plain mode, not a composite that uses it.
+        ("AES", "cbc", "AES-CBC"),
+        ("AES", "ctr", "AES-CTR"),
+        # An algorithm that fixes a mode, or a family without that variant.
+        ("AES-GCM", "gcm", None),
+        ("AES-GCM", "cbc", None),
+        ("CAMELLIA", "gcm", None),
+    ],
+)
+def test_mode_variant(id: str, mode: str, expected: str | None) -> None:
+    variant = default_registry().mode_variant(id, mode)
+    assert (variant.id if variant else None) == expected
+
+
+@pytest.mark.parametrize(
+    ("id", "curve", "expected"),
+    [
+        ("ECDH", "Curve25519", "X25519"),
+        ("ECDH", "Curve448", "X448"),
+        ("EdDSA", "Edwards25519", "Ed25519"),
+        ("DHKEM", "P-256", "DHKEM-P-256"),
+        # A curve that no variant fixes, or an algorithm that fixes a curve.
+        ("ECDH", "P-256", None),
+        ("ECDSA", "Curve25519", None),
+        ("X25519", "Curve25519", None),
+        ("X25519", "Curve448", None),
+        # A family with a variant for no particular curve: BIP-340 is more
+        # than Schnorr on secp256k1, and EC-SDSA on it is not BIP-340.
+        ("Schnorr", "secp256k1", None),
+        ("EC-SDSA", "secp256k1", None),
+    ],
+)
+def test_curve_variant(id: str, curve: str, expected: str | None) -> None:
+    variant = default_registry().curve_variant(id, curve)
+    assert (variant.id if variant else None) == expected
+
+
+def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    for id, family in data["families"].items():
+        assert not ("addition" in family and "cyclonedx" in family), id
+
+
+# Families in CycloneDX's registry that its algorithmFamiliesEnum lacks:
+# in the 1.7.2 schema, or only on CycloneDX's master branch.
+NOT_IN_THE_ENUM = {
+    "RSA-X931",
+    "ANSI-KDF",
+    # A variant of CycloneDX's ANSI-KDF.
+    "X9.42-KDF",
+    "SSH-KDF",
+    "TLS-PRF",
+    "SP800-56C",
+    "Falcon",
+    "HQC",
+    "FrodoKEM",
+    "Classic-McEliece",
+    "BIKE",
+    "Composite-ML-DSA",
+}
+
+
+def test_a_family_without_a_cyclonedx_name_is_an_addition() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    unnamed = {
+        id
+        for id, family in data["families"].items()
+        if "cyclonedx" not in family and "addition" not in family
+    }
+    assert unnamed == NOT_IN_THE_ENUM
+
+
+def _cyclonedx_curves(curve: Curve) -> set[str]:
+    """
+    The CycloneDX curves whose name, without its group, is one of `curve`'s,
+    also behind the WAP prefix: WTLS curve 9 is wtls/wap-wsg-idm-ecid-wtls9.
+    """
+    names = {normalise(name) for name in (curve.id, *curve.aliases)}
+    return {
+        value
+        for value in enum("ellipticCurvesEnum")
+        if normalise(value.split("/", 1)[1].removeprefix("wap-wsg-idm-ecid-")) in names
+    }
+
+
+def test_cyclonedx_curve_names_are_curves_of_the_same_name() -> None:
+    for curve in default_registry().curves():
+        matching = _cyclonedx_curves(curve)
+        if matching:
+            assert curve.cyclonedx in matching, curve.id
+        else:
+            assert curve.cyclonedx is None, curve.id
+
+
+@pytest.mark.parametrize(
+    ("id", "cyclonedx"),
+    [
+        # The group that names the curve by its registry ID.
+        ("P-256", "nist/P-256"),
+        ("K-163", "nist/K-163"),
+        ("B-571", "nist/B-571"),
+        ("secp256k1", "secg/secp256k1"),
+        ("brainpoolP256r1", "brainpool/brainpoolP256r1"),
+        ("Curve25519", "other/Curve25519"),
+        ("BN254", "bn/bn254"),
+        # Otherwise the one name CycloneDX has for it.
+        ("Edwards25519", "other/Ed25519"),
+        ("SM2-P256", "oscaa/SM2"),
+        ("CryptoPro-A", "gost/id-GostR3410-2001-CryptoPro-A-ParamSet"),
+        # RFC 8032 calls the curve edwards448.
+        ("Edwards448", "other/Ed448"),
+        # CycloneDX spells the WTLS curves with OpenSSL's prefix.
+        ("wtls9", "wtls/wap-wsg-idm-ecid-wtls9"),
+        ("ristretto255", None),
+        ("decaf448", None),
+        ("BN256-NNS", None),
+        ("SM9-BN256", None),
+    ],
+)
+def test_cyclonedx_curve_names(id: str, cyclonedx: str | None) -> None:
+    assert default_registry().curve(id).cyclonedx == cyclonedx
+
+
+def test_libsodium_registry_additions() -> None:
+    registry = default_registry()
+    assert registry.algorithm("AEGIS-256").family == "AEGIS"
+    assert registry.algorithm("ipcrypt-ndx").family == "ipcrypt"
+    assert registry.algorithm("Salsa20-8").family == "Salsa20"
+    box = registry.algorithm("curve25519xchacha20poly1305")
+    assert box.family == "NaCl-box"
+    assert box.components == ("X25519", "XChaCha20-Poly1305")

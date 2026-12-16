@@ -10,4 +10,4 @@ def check(password: bytes, hashed: bytes) -> bool:
 
 
 def derive(password: bytes, salt: bytes) -> bytes:
-    return bcrypt.kdf(password, salt, desired_key_bytes=32, rounds=100)  # expect: bcrypt-pbkdf | KDF | derive-key |
+    return bcrypt.kdf(password, salt, desired_key_bytes=32, rounds=100)  # expect: bcrypt-pbkdf | password hash | derive-key |

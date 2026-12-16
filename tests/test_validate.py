@@ -123,11 +123,24 @@ def test_any_of_uses_its_x_error() -> None:
     )
 
 
+def test_pkcs5_padding_is_rejected() -> None:
+    # PKCS #5 padding is PKCS #7 padding on 8-byte blocks: catalogs write pkcs7.
+    assert "pkcs5" not in vocabulary.PADDINGS
+    assert message("classification", classification(padding="pkcs5")) == (
+        "'f.json': modules.m.default.padding: must be one of: "
+        + ", ".join(vocabulary.PADDINGS)
+        + ", or an unknown"
+    )
+
+
 @pytest.mark.parametrize(
     "unknown",
     [
         {"unknown": "selected-by-argument"},
         {"unknown": "runtime-value", "argument": 2},
+        # Only cryptogrep gives these reasons.
+        {"unknown": "not-stated"},
+        {"unknown": "unclassified"},
     ],
 )
 def test_malformed_unknowns(unknown: dict[str, Any]) -> None:

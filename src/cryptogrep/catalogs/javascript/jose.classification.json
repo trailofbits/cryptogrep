@@ -130,10 +130,20 @@
                     "algorithm": "AES-GCM",
                     "key_bits": 256
                 },
-                "ECDH-ES": {
-                    "primitive": "key-agreement",
-                    "algorithm": "ECDH"
-                },
+                "ECDH-ES": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "configure"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "SP800-56C",
+                        "operation": "configure",
+                        "hash": "SHA-256",
+                        "note": "the Concat KDF of RFC 7518, section 4.6.2"
+                    }
+                ],
                 "RSA-OAEP": {
                     "primitive": "public-key-encryption",
                     "algorithm": "RSAES-OAEP",
@@ -159,17 +169,108 @@
                     "hash": "SHA-512"
                 },
                 "PBES2-HS256": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-256"
                 },
                 "PBES2-HS384": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-384"
                 },
                 "PBES2-HS512": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-512"
+                }
+            }
+        },
+        "jwe-decrypt-algorithms": {
+            "split": {
+                "separator": "+",
+                "join": "list"
+            },
+            "strings": {
+                "A128KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 128
+                },
+                "A192KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 192
+                },
+                "A256KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 256
+                },
+                "A128GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A192GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A256GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "ECDH-ES": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "operation": "decrypt"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "SP800-56C",
+                        "operation": "decrypt",
+                        "hash": "SHA-256",
+                        "note": "the Concat KDF of RFC 7518, section 4.6.2"
+                    }
+                ],
+                "RSA-OAEP": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-1"
+                },
+                "RSA-OAEP-256": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-256"
+                },
+                "RSA-OAEP-384": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-384"
+                },
+                "RSA-OAEP-512": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-512"
+                },
+                "PBES2-HS256": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-256"
+                },
+                "PBES2-HS384": {
+                    "primitive": "password-hash",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-384"
+                },
+                "PBES2-HS512": {
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": "SHA-512"
                 }
@@ -614,7 +715,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -662,7 +763,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {
@@ -835,7 +936,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "decrypt",
                     "algorithm": {
@@ -857,7 +958,7 @@
                     "arguments": {
                         "1": {
                             "items": {
-                                "table": "jwe-algorithms"
+                                "table": "jwe-decrypt-algorithms"
                             }
                         }
                     }
@@ -941,7 +1042,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1050,7 +1151,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1258,7 +1359,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1463,7 +1564,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {
@@ -1661,7 +1762,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "decrypt",
                     "algorithm": {
@@ -1683,7 +1784,7 @@
                     "arguments": {
                         "1": {
                             "items": {
-                                "table": "jwe-algorithms"
+                                "table": "jwe-decrypt-algorithms"
                             }
                         }
                     }
@@ -1805,7 +1906,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1827,7 +1928,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1862,7 +1963,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -1885,7 +1986,7 @@
                         "key-wrap",
                         "aead",
                         "public-key-encryption",
-                        "kdf"
+                        "password-hash"
                     ],
                     "operation": "configure",
                     "algorithm": {

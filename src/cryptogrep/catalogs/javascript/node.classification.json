@@ -2835,37 +2835,37 @@
                     "note": "the cost parameters of scrypt"
                 },
                 "ScryptOptions.N": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the CPU and memory cost"
                 },
                 "ScryptOptions.blockSize": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the block size"
                 },
                 "ScryptOptions.cost": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the CPU and memory cost"
                 },
                 "ScryptOptions.p": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the parallelization"
                 },
                 "ScryptOptions.parallelization": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the parallelization"
                 },
                 "ScryptOptions.r": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "configure",
                     "note": "the block size"
@@ -3657,7 +3657,7 @@
                     "note": "the options of the X509Certificate name checks"
                 },
                 "argon2": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -3671,7 +3671,7 @@
                     }
                 },
                 "argon2Sync": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -4277,7 +4277,7 @@
                     }
                 },
                 "pbkdf2": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4291,7 +4291,7 @@
                     }
                 },
                 "pbkdf2Sync": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -4448,12 +4448,12 @@
                     "note": "OpenSSL's random generator"
                 },
                 "scrypt": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },
                 "scryptSync": {
-                    "primitive": "kdf",
+                    "primitive": "password-hash",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },
@@ -7279,7 +7279,7 @@
                 },
                 "DES3-WRAP": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "DESX": {
                     "algorithm": "DESX",
@@ -7353,7 +7353,7 @@
                 },
                 "id-smime-alg-CMS3DESwrap": {
                     "algorithm": "3DES-3KEY",
-                    "primitive": "block-cipher"
+                    "primitive": "key-wrap"
                 },
                 "IDEA": {
                     "algorithm": "IDEA",

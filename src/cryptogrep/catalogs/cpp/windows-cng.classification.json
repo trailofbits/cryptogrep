@@ -354,7 +354,7 @@
                     {
                         "asset_type": "related-crypto-material",
                         "related_material": "shared-secret",
-                        "note": "TRUNCATE derives nothing: it returns the raw shared secret (review decision 2)"
+                        "note": "TRUNCATE (BCRYPT_KDF_RAW_SECRET) derives nothing: it returns the raw shared secret, as Microsoft's BCryptDeriveKey page describes"
                     }
                 ]
             }
@@ -493,7 +493,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "algorithm provider handle; the algorithm shows where it is opened (page A item 11)"
+                    "note": "algorithm provider handle; the algorithm shows where it is opened"
                 },
                 "BCRYPT_ALG_HANDLE_HMAC_FLAG": {
                     "primitive": "mac",
@@ -501,7 +501,7 @@
                     "hash": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "flag that turns a hash provider into HMAC (page A item 21)"
+                    "note": "flag that turns a hash provider into HMAC"
                 },
                 "BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO": {
                     "asset_type": "related-crypto-material",
@@ -515,7 +515,7 @@
                     "note": "tag sizes a provider supports; BCRYPT names the library"
                 },
                 "BCRYPT_BLOCK_PADDING": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PKCS #7 block padding"
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #7 block padding"
                 },
                 "BCRYPT_CAPI_KDF_ALGORITHM": {
                     "primitive": "kdf",
@@ -770,7 +770,7 @@
                     "curve": {
                         "unknown": "runtime-value"
                     },
-                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve (page D item 17)"
+                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve"
                 },
                 "BCRYPT_ECC_CURVE_25519": {
                     "asset_type": "related-crypto-material",
@@ -1108,7 +1108,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "basis": "symmetric",
-                    "note": "hash or HMAC state (page A item 12)"
+                    "note": "hash or HMAC state"
                 },
                 "BCRYPT_HASH_OPERATION_TYPE": {
                     "note": "hash data or finish hash, in BCRYPT_MULTI_HASH_OPERATION; BCRYPT names the library"
@@ -1185,7 +1185,7 @@
                         "unknown": "library-default"
                     },
                     "basis": "symmetric",
-                    "note": "CNG's hash of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default (page A item 8, review decision 2)"
+                    "note": "CNG's hash of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default"
                 },
                 "BCRYPT_KDF_HKDF": {
                     "primitive": "kdf",
@@ -1197,12 +1197,12 @@
                         "unknown": "library-default"
                     },
                     "basis": "symmetric",
-                    "note": "CNG's HMAC of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default (page A item 8, review decision 2)"
+                    "note": "CNG's HMAC of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default"
                 },
                 "BCRYPT_KDF_RAW_SECRET": {
                     "asset_type": "related-crypto-material",
                     "related_material": "shared-secret",
-                    "note": "TRUNCATE derives nothing: it returns the raw shared secret (review decision 2)"
+                    "note": "TRUNCATE (BCRYPT_KDF_RAW_SECRET) derives nothing: it returns the raw shared secret, as Microsoft's BCryptDeriveKey page describes"
                 },
                 "BCRYPT_KDF_SP80056A_CONCAT": {
                     "primitive": "kdf",
@@ -1240,7 +1240,7 @@
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "key handle; the algorithm shows where its provider is opened (page A item 11)"
+                    "note": "key handle; the algorithm shows where its provider is opened"
                 },
                 "BCRYPT_KEY_LENGTHS_STRUCT": {
                     "note": "key sizes a provider supports; BCRYPT names the library"
@@ -1371,22 +1371,22 @@
                     "note": "object identifiers of a hash, read as a property; BCRYPT names the library"
                 },
                 "BCRYPT_PAD_NONE": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): no padding"
+                    "note": "padding flag; the call that takes it shows the padding: no padding"
                 },
                 "BCRYPT_PAD_OAEP": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): OAEP"
+                    "note": "padding flag; the call that takes it shows the padding: OAEP"
                 },
                 "BCRYPT_PAD_PKCS1": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PKCS #1 v1.5"
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5"
                 },
                 "BCRYPT_PAD_PKCS1_OPTIONAL_HASH_OID": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PKCS #1 v1.5 without the hash OID"
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5 without the hash OID"
                 },
                 "BCRYPT_PAD_PQDSA": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): post-quantum signature padding info"
+                    "note": "padding flag; the call that takes it shows the padding: post-quantum signature padding info"
                 },
                 "BCRYPT_PAD_PSS": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PSS"
+                    "note": "padding flag; the call that takes it shows the padding: PSS"
                 },
                 "BCRYPT_PARAMETER_SET_KEY_BLOB": {
                     "asset_type": "related-crypto-material",
@@ -1415,7 +1415,7 @@
                         "RSAES-OAEP"
                     ],
                     "operation": "unwrap-key",
-                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP) (page D item 3)"
+                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP)"
                 },
                 "BCRYPT_PKCS1_PADDING_INFO": {
                     "primitive": "signature",
@@ -1424,7 +1424,7 @@
                     "hash": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "its pszAlgId names the hash (page D item 18)"
+                    "note": "its pszAlgId names the hash"
                 },
                 "BCRYPT_PQDSA_KEY_BLOB": {
                     "asset_type": "related-crypto-material",
@@ -1509,7 +1509,7 @@
                     "key_bits": {
                         "unknown": "runtime-value"
                     },
-                    "note": "RSA key blob (page D item 17)"
+                    "note": "RSA key blob"
                 },
                 "BCRYPT_RSA_ALGORITHM": {
                     "primitive": [
@@ -1712,7 +1712,7 @@
                         "unknown": "library-default"
                     },
                     "basis": "symmetric",
-                    "note": "flag for the system's preferred random generator (page A item 21)"
+                    "note": "flag for the system's preferred random generator"
                 },
                 "BCRYPT_XMSS_ALGORITHM": {
                     "primitive": "signature",
@@ -1757,7 +1757,7 @@
                     },
                     "operation": "hash",
                     "basis": "symmetric",
-                    "note": "a secret makes it HMAC (page A item 12)"
+                    "note": "a secret makes it HMAC"
                 },
                 "BCryptCreateMultiHash": {
                     "primitive": [
@@ -1769,7 +1769,7 @@
                     },
                     "operation": "hash",
                     "basis": "symmetric",
-                    "note": "several parallel hash or HMAC states (page A item 12)"
+                    "note": "several parallel hash or HMAC states"
                 },
                 "BCryptDecapsulate": {
                     "primitive": "kem",
@@ -1798,7 +1798,7 @@
                             "table": "cng-paddings"
                         }
                     },
-                    "note": "one call for symmetric and asymmetric keys (page D item 19)"
+                    "note": "one call for symmetric and asymmetric keys"
                 },
                 "BCryptDeleteContext": {
                     "note": "manages CNG configuration contexts; bcrypt names the library"
@@ -1822,7 +1822,7 @@
                             "table": "cng-kdfs"
                         }
                     },
-                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name (page A item 8), and TRUNCATE returns the raw shared secret"
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name, and TRUNCATE returns the raw shared secret"
                 },
                 "BCryptDeriveKeyCapi": {
                     "primitive": "kdf",
@@ -1834,7 +1834,7 @@
                     "key_bits": {
                         "unknown": "runtime-value"
                     },
-                    "note": "CryptoAPI's CryptDeriveKey construction (page A item 4)"
+                    "note": "CryptoAPI's CryptDeriveKey construction"
                 },
                 "BCryptDeriveKeyPBKDF2": {
                     "primitive": "password-hash",
@@ -1846,16 +1846,16 @@
                     "key_bits": {
                         "unknown": "runtime-value"
                     },
-                    "note": "the hash comes from the HMAC handle in argument 1 (page D item 14, password-hash)"
+                    "note": "the hash comes from the HMAC handle in argument 1; PBKDF2 is classified as a password hash"
                 },
                 "BCryptDestroyHash": {
                     "note": "frees a hash handle; bcrypt names the library"
                 },
                 "BCryptDestroyKey": {
-                    "note": "frees a key handle, which Microsoft does not document as zeroizing (page D item 23); bcrypt names the library"
+                    "note": "frees a key handle, which Microsoft does not document as zeroizing; bcrypt names the library"
                 },
                 "BCryptDestroySecret": {
-                    "note": "frees a secret handle, which Microsoft does not document as zeroizing (page D item 23); bcrypt names the library"
+                    "note": "frees a secret handle, which Microsoft does not document as zeroizing; bcrypt names the library"
                 },
                 "BCryptDuplicateHash": {
                     "note": "copies a hash state; bcrypt names the library"
@@ -1890,7 +1890,7 @@
                             "table": "cng-paddings"
                         }
                     },
-                    "note": "one call for symmetric and asymmetric keys (page D item 19)"
+                    "note": "one call for symmetric and asymmetric keys"
                 },
                 "BCryptEnumAlgorithms": {
                     "note": "lists the algorithms of the installed providers; bcrypt names the library"
@@ -1931,7 +1931,7 @@
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "finishes the key pair that BCryptGenerateKeyPair started (page D item 21)"
+                    "note": "finishes the key pair that BCryptGenerateKeyPair started"
                 },
                 "BCryptFinishHash": {
                     "primitive": [
@@ -1943,7 +1943,7 @@
                     },
                     "operation": "hash",
                     "basis": "symmetric",
-                    "note": "the hash or HMAC object was made elsewhere (page A item 12)"
+                    "note": "the hash or HMAC object was made elsewhere"
                 },
                 "BCryptFreeBuffer": {
                     "note": "frees memory CNG allocated; bcrypt names the library"
@@ -1954,7 +1954,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "generate-random",
-                    "note": "the provider handle or BCRYPT_USE_SYSTEM_PREFERRED_RNG picks the generator (page A item 13)"
+                    "note": "the provider handle or BCRYPT_USE_SYSTEM_PREFERRED_RNG picks the generator"
                 },
                 "BCryptGenerateKeyPair": {
                     "asset_type": "related-crypto-material",
@@ -1975,7 +1975,7 @@
                             }
                         }
                     },
-                    "note": "UNSURE: argument 3 is the key size; ML-KEM, ML-DSA and SLH-DSA pass 0, which stays unknown (page D item 1)"
+                    "note": "UNSURE: argument 3 is the key size; ML-KEM, ML-DSA and SLH-DSA pass 0, which stays unknown"
                 },
                 "BCryptGenerateSymmetricKey": {
                     "asset_type": "related-crypto-material",
@@ -1987,7 +1987,7 @@
                     "key_bits": {
                         "unknown": "runtime-value"
                     },
-                    "note": "UNSURE: makes a key from the caller's bytes, so it reads a key (page D item 2)"
+                    "note": "UNSURE: makes a key from the caller's bytes, so it reads a key"
                 },
                 "BCryptGetFipsAlgorithmMode": {
                     "note": "reports whether FIPS mode is on; bcrypt names the library"
@@ -2000,7 +2000,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "inspect",
-                    "note": "reads a property of a CNG object (page D item 24)"
+                    "note": "reads a property of a CNG object"
                 },
                 "BCryptHash": {
                     "primitive": [
@@ -2012,7 +2012,7 @@
                     },
                     "operation": "hash",
                     "basis": "symmetric",
-                    "note": "one-shot hash or HMAC; argument 1 is a provider handle opened elsewhere (page A item 17)"
+                    "note": "one-shot hash or HMAC; argument 1 is a provider handle opened elsewhere"
                 },
                 "BCryptHashData": {
                     "primitive": [
@@ -2024,7 +2024,7 @@
                     },
                     "operation": "hash",
                     "basis": "symmetric",
-                    "note": "the hash or HMAC object was made elsewhere (page A item 12)"
+                    "note": "the hash or HMAC object was made elsewhere"
                 },
                 "BCryptImportKey": {
                     "asset_type": "related-crypto-material",
@@ -2126,7 +2126,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "derive-key",
-                    "note": "the shared secret only; BCryptDeriveKey derives the key (page D item 20)"
+                    "note": "the shared secret only; BCryptDeriveKey derives the key"
                 },
                 "BCryptSetContextFunctionProperty": {
                     "note": "manages CNG configuration contexts; bcrypt names the library"
@@ -2148,7 +2148,7 @@
                             "table": "cng-modes"
                         }
                     },
-                    "note": "only chaining-mode string constants are read from argument 3 (page D items 9 and 10)"
+                    "note": "only chaining-mode string constants are read from argument 3"
                 },
                 "BCryptSignHash": {
                     "primitive": "signature",
@@ -2248,10 +2248,10 @@
                     "note": "hash of a FIPS 186-3 DSA key blob; its values are not in the catalog"
                 },
                 "MS_PLATFORM_CRYPTO_PROVIDER": {
-                    "note": "names the Microsoft Platform Crypto Provider (TPM) (page A item 15)"
+                    "note": "names the Microsoft Platform Crypto Provider (TPM)"
                 },
                 "MS_PRIMITIVE_PROVIDER": {
-                    "note": "names the Microsoft Primitive Provider, the default CNG provider (page A item 15)"
+                    "note": "names the Microsoft Primitive Provider, the default CNG provider"
                 },
                 "PBCRYPT_AUTHENTICATED_CIPHER_MODE_INFO": {
                     "asset_type": "related-crypto-material",
@@ -2308,7 +2308,7 @@
                     "curve": {
                         "unknown": "runtime-value"
                     },
-                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve (page D item 17)"
+                    "note": "EC key blob; its magic names ECDSA or ECDH and the curve"
                 },
                 "PBCRYPT_INTERFACE_VERSION": {
                     "note": "provider interface version; BCRYPT names the library"
@@ -2349,7 +2349,7 @@
                         "RSAES-OAEP"
                     ],
                     "operation": "unwrap-key",
-                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP) (page D item 3)"
+                    "note": "UNSURE: a key wrapped with AES key wrap inside RSA-OAEP (CKM_RSA_AES_KEY_WRAP)"
                 },
                 "PBCRYPT_PQDSA_KEY_BLOB": {
                     "asset_type": "related-crypto-material",
@@ -2460,7 +2460,7 @@
             "version": "10.0.28000.0",
             "prefixes": {
                 "MS_": {
-                    "note": "names a key storage provider (page A item 15)"
+                    "note": "names a key storage provider"
                 },
                 "NCRYPT_VBS_": {
                     "note": "TPM or VBS attestation data"
@@ -2477,19 +2477,19 @@
             },
             "symbols": {
                 "MS_KEY_STORAGE_PROVIDER": {
-                    "note": "names the Microsoft Software Key Storage Provider (page A item 15)"
+                    "note": "names the Microsoft Software Key Storage Provider"
                 },
                 "MS_NGC_KEY_STORAGE_PROVIDER": {
-                    "note": "names the Microsoft Passport Key Storage Provider (page A item 15)"
+                    "note": "names the Microsoft Passport Key Storage Provider"
                 },
                 "MS_PLATFORM_KEY_STORAGE_PROVIDER": {
-                    "note": "names the Microsoft Platform Crypto Provider (TPM) (page A item 15)"
+                    "note": "names the Microsoft Platform Crypto Provider (TPM)"
                 },
                 "MS_PLUTON_CRYPTO_PROVIDER": {
-                    "note": "names the Microsoft Pluton Cryptographic Provider (page A item 15)"
+                    "note": "names the Microsoft Pluton Cryptographic Provider"
                 },
                 "MS_SMART_CARD_KEY_STORAGE_PROVIDER": {
-                    "note": "names the Microsoft Smart Card Key Storage Provider (page A item 15)"
+                    "note": "names the Microsoft Smart Card Key Storage Provider"
                 },
                 "NCRYPT_3DES_112_ALGORITHM": {
                     "primitive": "block-cipher",
@@ -2664,7 +2664,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "basis": "symmetric",
-                    "note": "hash or HMAC state (page A item 12)"
+                    "note": "hash or HMAC state"
                 },
                 "NCRYPT_HMAC_SHA256_ALGORITHM": {
                     "primitive": "mac",
@@ -2701,7 +2701,7 @@
                 },
                 "NCRYPT_KEY_STORAGE_ALGORITHM": {
                     "asset_type": "key-storage",
-                    "note": "UNSURE: a TPM storage key, which names no algorithm (page D item 4)"
+                    "note": "UNSURE: a TPM storage key, which names no algorithm"
                 },
                 "NCRYPT_LMS_ALGORITHM": {
                     "primitive": "signature",
@@ -2740,22 +2740,22 @@
                     "algorithm": "ML-KEM"
                 },
                 "NCRYPT_NO_PADDING_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): no padding"
+                    "note": "padding flag; the call that takes it shows the padding: no padding"
                 },
                 "NCRYPT_PAD_CIPHER_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): symmetric padding info"
+                    "note": "padding flag; the call that takes it shows the padding: symmetric padding info"
                 },
                 "NCRYPT_PAD_OAEP_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): OAEP"
+                    "note": "padding flag; the call that takes it shows the padding: OAEP"
                 },
                 "NCRYPT_PAD_PKCS1_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PKCS #1 v1.5"
+                    "note": "padding flag; the call that takes it shows the padding: PKCS #1 v1.5"
                 },
                 "NCRYPT_PAD_PQDSA_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): post-quantum signature padding info"
+                    "note": "padding flag; the call that takes it shows the padding: post-quantum signature padding info"
                 },
                 "NCRYPT_PAD_PSS_FLAG": {
-                    "note": "padding flag; the call that takes it shows the padding (page D item 22): PSS"
+                    "note": "padding flag; the call that takes it shows the padding: PSS"
                 },
                 "NCRYPT_PBKDF2_ALGORITHM": {
                     "primitive": "password-hash",
@@ -2894,7 +2894,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "sign",
-                    "note": "UNSURE: a TPM or VBS key attestation claim, signed by the authority key (page D item 5)"
+                    "note": "UNSURE: a TPM or VBS key attestation claim, signed by the authority key"
                 },
                 "NCryptCreatePersistedKey": {
                     "primitive": {
@@ -2919,7 +2919,7 @@
                             "table": "cng-algorithms"
                         }
                     },
-                    "note": "argument 3 is an algorithm ID string constant (page D item 15); NCryptFinalizeKey makes the key"
+                    "note": "argument 3 is an algorithm ID string constant; NCryptFinalizeKey makes the key"
                 },
                 "NCryptDecapsulate": {
                     "primitive": "kem",
@@ -2948,7 +2948,7 @@
                             "table": "cng-paddings"
                         }
                     },
-                    "note": "one call for symmetric and asymmetric keys (page D item 19)"
+                    "note": "one call for symmetric and asymmetric keys"
                 },
                 "NCryptDeleteKey": {
                     "asset_type": "key-storage",
@@ -2973,7 +2973,7 @@
                             "table": "cng-kdfs"
                         }
                     },
-                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name (page A item 8), and TRUNCATE returns the raw shared secret"
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name, and TRUNCATE returns the raw shared secret"
                 },
                 "NCryptEncapsulate": {
                     "primitive": "kem",
@@ -3002,7 +3002,7 @@
                             "table": "cng-paddings"
                         }
                     },
-                    "note": "one call for symmetric and asymmetric keys (page D item 19)"
+                    "note": "one call for symmetric and asymmetric keys"
                 },
                 "NCryptEnumAlgorithms": {
                     "note": "lists the algorithms of a key storage provider; crypt names the library"
@@ -3042,7 +3042,7 @@
                     "note": "frees memory CNG allocated; crypt names the library"
                 },
                 "NCryptFreeObject": {
-                    "note": "frees a CNG key storage handle, which Microsoft does not document as zeroizing (page D item 23); crypt names the library"
+                    "note": "frees a CNG key storage handle, which Microsoft does not document as zeroizing; crypt names the library"
                 },
                 "NCryptGetProperty": {
                     "primitive": {
@@ -3052,7 +3052,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "inspect",
-                    "note": "reads a property of a CNG object (page D item 24)"
+                    "note": "reads a property of a CNG object"
                 },
                 "NCryptImportKey": {
                     "asset_type": "related-crypto-material",
@@ -3129,7 +3129,7 @@
                 },
                 "NCryptOpenStorageProvider": {
                     "asset_type": "key-storage",
-                    "note": "opens a key storage provider (page A item 14)"
+                    "note": "opens a key storage provider"
                 },
                 "NCryptProviderName": {
                     "note": "entry of the list NCryptEnumStorageProviders returns; crypt names the library"
@@ -3140,7 +3140,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "derive-key",
-                    "note": "the shared secret only; NCryptDeriveKey derives the key (page D item 20)"
+                    "note": "the shared secret only; NCryptDeriveKey derives the key"
                 },
                 "NCryptSetProperty": {
                     "primitive": {
@@ -3159,7 +3159,7 @@
                             "table": "cng-modes"
                         }
                     },
-                    "note": "only chaining-mode string constants are read from argument 3 (page D items 9 and 10)"
+                    "note": "only chaining-mode string constants are read from argument 3"
                 },
                 "NCryptSignHash": {
                     "primitive": "signature",
@@ -3198,7 +3198,7 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "verify",
-                    "note": "UNSURE: checks a TPM or VBS key attestation claim (page D item 5)"
+                    "note": "UNSURE: checks a TPM or VBS key attestation claim"
                 },
                 "NCryptVerifySignature": {
                     "primitive": "signature",

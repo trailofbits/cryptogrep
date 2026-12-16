@@ -19,7 +19,7 @@ from click.shell_completion import CompletionItem
 from click_help_colors import HelpColorsGroup
 from loguru import logger
 
-from . import __version__, cbom, log
+from . import __version__, cbom, log, sarif
 from . import report as reports
 from .build import AmbiguousCaseError, build_catalog
 from .cache import Cache, CacheError
@@ -49,7 +49,7 @@ from .scanner import (
 )
 
 STATUS_CHOICE = click.Choice(["violations", "unknown"])
-FORMAT = click.Choice(["json", "cbom"])
+FORMAT = click.Choice(["json", "cbom", "sarif"])
 STATUSES = {"violations": Status.VIOLATION, "unknown": Status.UNKNOWN}
 
 HELP_COLORS = {"help_headers_color": "yellow", "help_options_color": "blue"}
@@ -449,12 +449,14 @@ def main() -> None:
     "output_format",
     type=FORMAT,
     default="json",
-    help="Output format: json (default) or cbom (CycloneDX 1.7).",
+    help=(
+        "Output format: json (default), cbom (CycloneDX 1.7) or sarif (SARIF 2.1.0)."
+    ),
 )
 def scan(options: ScanOptions, output_format: str) -> None:
     """
     Scan files, directories or remote Git repositories (default '.') and
-    print findings as JSON, or as a CycloneDX CBOM.
+    print findings as JSON, as a CycloneDX CBOM, or as SARIF.
     """
     run = options.run()
     registry = default_registry()
@@ -465,6 +467,14 @@ def scan(options: ScanOptions, output_format: str) -> None:
             tool_version=__version__,
             serial=uuid.uuid4(),
             timestamp=datetime.now(UTC),
+        )
+    elif output_format == "sarif":
+        output = sarif.document(
+            run.findings,
+            run.checker,
+            run.shown,
+            tool_version=__version__,
+            working_directory=Path.cwd(),
         )
     else:
         output = [run.to_dict(finding, registry) for finding in run.findings]

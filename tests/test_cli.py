@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 from click.testing import CliRunner
 from cyclonedx import validate_cbom
+from sarif import validate_sarif
 from test_languages import make_plugin_package
 
 from cryptogrep import __version__, cbom
@@ -1585,7 +1586,7 @@ def test_json_is_the_default_format() -> None:
 def test_an_unknown_format_is_a_usage_error() -> None:
     result = CliRunner().invoke(main, ["scan", "--format", "xml", str(FIXTURE)])
     assert result.exit_code == 2
-    assert "'xml' is not one of 'json', 'cbom'" in result.stderr
+    assert "'xml' is not one of 'json', 'cbom', 'sarif'" in result.stderr
 
 
 def test_only_filters_the_cbom() -> None:
@@ -1617,15 +1618,121 @@ def test_a_cbom_of_a_remote_repository_has_permalinks(github: Path) -> None:
     }
 
 
+# SARIF
+
+
+def scan_sarif(*arguments: str) -> tuple[int, dict[str, Any], str]:
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", "--format", "sarif", *arguments]
+    )
+    log = json.loads(result.stdout)
+    validate_sarif(log)
+    return result.exit_code, log, result.stderr
+
+
+def sarif_results(log: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """Each result's rule, level and file URI with its first line."""
+    found: list[tuple[str, str, str]] = []
+    for result in log["runs"][0]["results"]:
+        physical = result["locations"][0]["physicalLocation"]
+        uri = physical["artifactLocation"]["uri"]
+        line = physical["region"]["startLine"]
+        found.append((result["ruleId"], result["level"], f"{uri}#L{line}"))
+    return found
+
+
+@pytest.fixture
+def in_fixtures(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Runs in the fixtures' directory, which GitHub needs SARIF files under."""
+    monkeypatch.chdir(FIXTURES)
+
+
+def test_scan_prints_sarif(in_fixtures: None) -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", "--format", "sarif", str(POLICIES_GO)]
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stdout.startswith('{\n    "$schema": ')
+    log = json.loads(result.stdout)
+    validate_sarif(log)
+    (run,) = log["runs"]
+    assert run["tool"]["driver"]["semanticVersion"] == __version__
+    assert run["invocations"][0]["workingDirectory"]["uri"] == FIXTURES.as_uri() + "/"
+    _, findings, _ = scan_json(str(POLICIES_GO))
+    assert sarif_results(log) == [
+        ("crypto-use", "note", re.sub(r"-L[0-9]+$", "", f["uri"])) for f in findings
+    ]
+
+
+def test_sarif_with_policies(in_fixtures: None) -> None:
+    code, log, _ = scan_sarif(
+        "--policy", str(LEGACY), "--policy", str(QUANTUM), str(POLICIES_GO)
+    )
+    assert code == 0
+    rules = [rule["id"] for rule in log["runs"][0]["tool"]["driver"]["rules"]]
+    assert rules[0] == "legacy/LOW-STRENGTH"
+    assert rules[-2:] == [
+        "quantum-vulnerable/QUANTUM-VULNERABLE",
+        "quantum-vulnerable/unknown",
+    ]
+    _, findings, _ = scan_json(
+        "--policy", str(LEGACY), "--policy", str(QUANTUM), str(POLICIES_GO)
+    )
+    expected = []
+    for f in findings:
+        for policy in f["policies"]:
+            name, status = policy["policy"], policy["status"]
+            at = re.sub(r"-L[0-9]+$", "", f["uri"])
+            if status == "violation":
+                expected += [
+                    (f"{name}/{r['id']}", "error", at) for r in policy["rules"]
+                ]
+            elif status == "unknown":
+                expected.append((f"{name}/unknown", "note", at))
+    assert sarif_results(log) == expected
+    assert {level for _, level, _ in expected} == {"error", "note"}
+
+
+def test_only_violations_leaves_out_unknown_sarif_results(in_fixtures: None) -> None:
+    _, everything, _ = scan_sarif("--policy", str(LEGACY), str(POLICIES_GO))
+    _, violations, _ = scan_sarif(
+        "--policy", str(LEGACY), "--only", "violations", str(POLICIES_GO)
+    )
+    assert sarif_results(violations) == [
+        r for r in sarif_results(everything) if r[0] != "legacy/unknown"
+    ]
+    assert len(sarif_results(violations)) < len(sarif_results(everything))
+
+
+def test_fail_on_prints_the_whole_sarif_log(in_fixtures: None) -> None:
+    code, log, stderr = scan_sarif(
+        "--policy", str(LEGACY), "--fail-on", "violations", str(POLICIES_GO)
+    )
+    _, complete, _ = scan_sarif("--policy", str(LEGACY), str(POLICIES_GO))
+    assert code == 3
+    assert log["runs"][0]["results"] == complete["runs"][0]["results"]
+    assert "violate policies" in stderr
+
+
+def test_sarif_of_a_remote_repository(github: Path) -> None:
+    code, log, _ = scan_sarif("https://github.com/o/r")
+    assert code == 0
+    (run,) = log["runs"]
+    assert sarif_results(log) == [("crypto-use", "note", "pkg/main.go#L3")]
+    assert run["originalUriBaseIds"] == {
+        "REPO1": {"uri": f"https://github.com/o/r/blob/{commit(github)}/"}
+    }
+
+
 def test_scan_help() -> None:
     result = CliRunner().invoke(main, ["scan", "--help"])
     assert result.exit_code == 0, result.output
     text = " ".join(result.output.split())
     assert (
         "Scan files, directories or remote Git repositories (default '.') and "
-        "print findings as JSON, or as a CycloneDX CBOM." in text
+        "print findings as JSON, as a CycloneDX CBOM, or as SARIF." in text
     )
     assert (
-        "--format [json|cbom] Output format: json (default) or cbom "
-        "(CycloneDX 1.7)." in text
+        "--format [json|cbom|sarif] Output format: json (default), cbom "
+        "(CycloneDX 1.7) or sarif (SARIF 2.1.0)." in text
     )

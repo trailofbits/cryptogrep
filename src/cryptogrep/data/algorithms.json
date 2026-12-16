@@ -3652,6 +3652,15 @@
             ],
             "addition": "composite ML-KEM, in Windows CNG (BCRYPT_COMPOSITE_MLKEM_ALGORITHM)",
             "source": "draft-ietf-lamps-pq-composite-kem"
+        },
+        "HAVEGE": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "a random generator from processor timing, in Mbed TLS 2.28 (mbedtls_havege_*), removed in 3.0",
+            "source": "Seznec and Sendrier, HAVEGE: a user-level software heuristic for generating empirically strong random numbers, ACM TOMACS 13(4), 2003"
         }
     },
     "curves": {

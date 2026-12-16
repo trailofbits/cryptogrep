@@ -561,6 +561,25 @@ def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
     }
 
 
+def test_edit_drop_leaves_out_a_module_without_names(tmp_path: Path) -> None:
+    catalog = tmp_path / "lib.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "L",
+                "version": 3,
+                "modules": {
+                    "compat.h": {"version": "1", "symbols": ["old"]},
+                    "new.h": {"version": "1", "symbols": ["new"]},
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "drop", str(catalog), "compat.h.*")
+    assert result.returncode == 0, result.stderr
+    assert list(json.loads(result.stdout)["modules"]) == ["new.h"]
+
+
 def test_edit_keep_leaves_out_the_other_modules(tmp_path: Path) -> None:
     handle = {"module": "bcrypt.h", "name": "HANDLE"}
     catalog = tmp_path / "windows.json"
@@ -599,6 +618,43 @@ def test_edit_keep_leaves_out_the_other_modules(tmp_path: Path) -> None:
         "bcrypt.h",
         "wincrypt.h",
     ]
+
+
+def test_edit_once_keeps_a_name_in_the_header_that_is_included(
+    tmp_path: Path,
+) -> None:
+    # psa/crypto.h includes psa/crypto_struct.h, and both declare
+    # psa_set_key_type (in different releases): one use gave two findings.
+    catalog = tmp_path / "lib.json"
+    catalog.write_text(
+        json.dumps(
+            {
+                "library": "L",
+                "version": 3,
+                "modules": {
+                    "psa/crypto.h": {
+                        "version": "1",
+                        "symbols": ["psa_import_key", "psa_set_key_type"],
+                    },
+                    "psa/crypto_struct.h": {
+                        "version": "1",
+                        "paths": ["psa/crypto.h", "psa/crypto_struct.h"],
+                        "symbols": ["psa_set_key_type"],
+                    },
+                    "mbedtls/compat.h": {"version": "1", "symbols": ["sha"]},
+                    "mbedtls/sha.h": {"version": "1", "symbols": ["sha"]},
+                },
+            }
+        )
+    )
+    result = run_script("edit.py", "once", str(catalog))
+    assert result.returncode == 0, result.stderr
+    modules = json.loads(result.stdout)["modules"]
+    assert modules["psa/crypto.h"]["symbols"] == ["psa_import_key"]
+    assert modules["psa/crypto_struct.h"]["symbols"] == ["psa_set_key_type"]
+    # Neither header includes the other: both keep the name.
+    assert modules["mbedtls/compat.h"]["symbols"] == ["sha"]
+    assert modules["mbedtls/sha.h"]["symbols"] == ["sha"]
 
 
 def test_edit_paths_sets_the_paths_of_a_module(tmp_path: Path) -> None:

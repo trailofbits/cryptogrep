@@ -482,6 +482,9 @@ MBEDTLS_VIOLATIONS: dict[str, list[tuple[int, str, tuple[str, str, str]]]] = {
         (47, "mbedtls_rsa_init", (OK, OK, QV)),
         (47, "mbedtls_rsa_init", (OK, OK, QV)),
         (48, "mbedtls_rsa_init", (OK, OK, QV)),
+        (54, "mbedtls_rsa_context", (OK, OK, QV)),
+        # The hash is argument 2; argument 5 is the MGF1 hash (SHA-1 here).
+        (55, "mbedtls_rsa_rsassa_pss_verify_ext", (OK, OK, QV)),
     ],
     "E": [
         (20, "psa_sign_hash", (OK, OK, QV)),

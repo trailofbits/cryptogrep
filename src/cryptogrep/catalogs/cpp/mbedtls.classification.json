@@ -6547,13 +6547,10 @@
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
-                        "argument": [
-                            2,
-                            5
-                        ]
+                        "argument": 2
                     },
                     "operation": "verify",
-                    "note": "the hash is argument 2 (argument 5 in 2.28)"
+                    "note": "the hash is argument 2; in 2.28 argument 2 is the random generator, and argument 5, the hash there, is the MGF1 hash in 3.x"
                 },
                 "mbedtls_rsa_private": {
                     "primitive": [

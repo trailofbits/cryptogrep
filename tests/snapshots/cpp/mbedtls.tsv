@@ -1041,7 +1041,7 @@ mbedtls/rsa.h	mbedtls_rsa_rsassa_pkcs1_v15_verify	RSASSA-PKCS1	signature	verify	
 mbedtls/rsa.h	mbedtls_rsa_rsassa_pss_sign	RSASSA-PSS	signature	sign		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:4,5	symbol
 mbedtls/rsa.h	mbedtls_rsa_rsassa_pss_sign_ext	RSASSA-PSS	signature	sign		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:4	symbol
 mbedtls/rsa.h	mbedtls_rsa_rsassa_pss_verify	RSASSA-PSS	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:2,5	symbol
-mbedtls/rsa.h	mbedtls_rsa_rsassa_pss_verify_ext	RSASSA-PSS	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:2,5	symbol
+mbedtls/rsa.h	mbedtls_rsa_rsassa_pss_verify_ext	RSASSA-PSS	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
 mbedtls/rsa.h	mbedtls_rsa_self_test		library				symbol
 mbedtls/rsa.h	mbedtls_rsa_set_padding			configure		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/sha1.h	mbedtls_internal_sha1_process	SHA-1	hash	hash		primitive=hash	symbol

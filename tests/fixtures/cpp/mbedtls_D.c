@@ -50,3 +50,7 @@ void round2(mbedtls_rsa_context *rsa, mbedtls_havege_state *hs, unsigned char *o
   mbedtls_havege_poll(hs, out, 32, len);  // expect: HAVEGE | RNG | generate-random |
   mbedtls_rsa_free(rsa);  // expect:  | utility | zeroize |
 }
+
+void review(mbedtls_rsa_context *rsa, const unsigned char *h, const unsigned char *sig) {  // expect: RSA | key |  |
+  mbedtls_rsa_rsassa_pss_verify_ext(rsa, MBEDTLS_MD_SHA256, 32, h, MBEDTLS_MD_SHA1, 32, sig);  // expect: RSASSA-PSS-SHA-256 | signature | verify |, SHA-256 | hash |  |, SHA-1 | hash |  |
+}

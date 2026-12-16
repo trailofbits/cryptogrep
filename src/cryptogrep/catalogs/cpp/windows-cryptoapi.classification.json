@@ -1899,7 +1899,7 @@
                 "CALG_CYLINK_MEK": {
                     "primitive": "block-cipher",
                     "algorithm": "DES",
-                    "note": "UNSURE: the Cylink MEK, a DES key with 16 of its bits fixed; no Microsoft provider implements it"
+                    "note": "the Cylink MEK: a 40-bit DES key, padded with parity bits and zeroed key bits to 64 bits; the Microsoft Base Cryptographic Provider supports it (Microsoft's ALG_ID page)"
                 },
                 "CALG_DES": {
                     "primitive": "block-cipher",

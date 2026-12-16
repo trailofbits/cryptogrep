@@ -1573,14 +1573,13 @@ def test_a_family_without_a_cyclonedx_name_is_an_addition() -> None:
 def _cyclonedx_curves(curve: Curve) -> set[str]:
     """
     The CycloneDX curves whose name, without its group, is one of `curve`'s,
-    also behind a prefix: WTLS curve 9 is wtls/wap-wsg-idm-ecid-wtls9.
+    also behind the WAP prefix: WTLS curve 9 is wtls/wap-wsg-idm-ecid-wtls9.
     """
     names = {normalise(name) for name in (curve.id, *curve.aliases)}
     return {
         value
         for value in enum("ellipticCurvesEnum")
-        for name in names
-        if normalise(value.split("/", 1)[1]).endswith(name)
+        if normalise(value.split("/", 1)[1].removeprefix("wap-wsg-idm-ecid-")) in names
     }
 
 

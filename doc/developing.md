@@ -477,6 +477,8 @@ C++ name lookup and re-parsing macro bodies.
 - Windows header names are matched as the Windows SDK and lower case spell
   them (`<Windows.h>`, `<windows.h>`). Other spellings, such as
   `<WINDOWS.H>`, are not matched.
+- A handle type declared in two Windows headers is found only through
+  `<wincrypt.h>`.
 - Mbed TLS 4's private headers (`mbedtls/private/aes.h`) are not covered.
 - C handles do not carry their algorithm (`BCRYPT_KEY_HANDLE`,
   `mbedtls_cipher_context_t`). Calls on them show the algorithm as set

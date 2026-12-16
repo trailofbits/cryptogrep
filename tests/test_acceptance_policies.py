@@ -136,6 +136,12 @@ ARGUMENT_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (56, "crypto.SHA256"): (OK, OK, OK),
     (57, "sha256.New"): (OK, OK, OK),
     (58, "s.Sum"): (OK, OK, OK),
+    (63, "ecdh.X25519().GenerateKey"): (OK, "ECC-128", QV),
+    (63, "ecdh.X25519"): (OK, "ECC-128", QV),
+    (63, "rand.Reader"): (OK, OK, OK),
+    # The key's later uses keep the curve that X25519 fixes.
+    (64, "k.PublicKey"): (OK, "ECC-128", QV),
+    (65, "k.Bytes"): (OK, "ECC-128", QV),
 }
 
 

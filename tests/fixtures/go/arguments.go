@@ -57,3 +57,10 @@ func Ciphers(key, nonce, msg []byte) {
 	s := sha256.New()  // expect: SHA-256 | hash | hash |
 	s.Sum(nil)  // expect: SHA-256 | hash | hash |
 }
+
+// The key's algorithm fixes its curve, which the key's later uses keep.
+func X25519Key() {
+	k, _ := ecdh.X25519().GenerateKey(rand.Reader)  // expect: X25519 | private key | generate-key | 128, X25519 | domain parameters | | 128, OS-RNG | RNG | generate-random |
+	k.PublicKey()  // expect: X25519 | public key | inspect | 128
+	k.Bytes()  // expect: X25519 | private key | serialize | 128
+}

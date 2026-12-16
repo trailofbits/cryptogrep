@@ -294,16 +294,18 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/HPKE@84ad7396",
-            "name": "HPKE",
+            "bom-ref": "algorithm/HPKE-Curve25519@019b6f7a",
+            "name": "HPKE-Curve25519",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "pke",
                     "algorithmFamily": "HPKE",
+                    "ellipticCurve": "other/Curve25519",
                     "cryptoFunctions": [
                         "encrypt"
                     ],
+                    "classicalSecurityLevel": 128,
                     "nistQuantumSecurityLevel": 0
                 }
             },
@@ -764,7 +766,7 @@
                 "algorithm/DHKEM-X25519@36b8b529",
                 "algorithm/ECDSA-SHA-256@44a6fd9b",
                 "algorithm/HKDF-SHA-256@f32c26a1",
-                "algorithm/HPKE@84ad7396",
+                "algorithm/HPKE-Curve25519@019b6f7a",
                 "algorithm/PBKDF2-SHA-1@87ea854f",
                 "algorithm/RSAES-PKCS1@48ec8f81",
                 "algorithm/RSASSA-PKCS1-SHA-1@e7078016",

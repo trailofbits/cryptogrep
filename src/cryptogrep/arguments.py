@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 from .catalog import Catalog, Hit
 from .classification import (
+    FIXED,
     PARAMETERS,
     Classification,
     Columns,
@@ -471,6 +472,12 @@ class _Resolver:
             changes = {name: given[name] for name in names if name in given}
             if not changes:
                 return [c]
+            # A fact that the use's algorithm fixes is not stated again
+            # (Ed25519's hash).
+            algorithm = changes.get("algorithm", c.algorithm)
+            for name in FIXED:
+                if name in changes and changes[name] == self.fixed(algorithm, name):
+                    changes[name] = None
             # Selected facts the sources do not give, which their algorithm
             # cannot have, do not apply.
             known = {n: v for n, v in changes.items() if n in _FIELDS}
@@ -522,13 +529,16 @@ class _Resolver:
     def agreed(self, sources: list[Classification], name: str) -> object | None:
         """
         The value of fact `name` that every source gives, None if one does
-        not or they disagree. `hash` is a source's hash, or its algorithm if
-        that is a hash function. A source's fact that is itself still
-        selected by an argument or receiver is no value.
+        not or they disagree. A fact the source does not state is the one
+        its algorithm fixes (X25519's curve), and `hash` is else its
+        algorithm if that is a hash function. A source's fact that is itself
+        still selected by an argument or receiver is no value.
         """
         values = []
         for source in sources:
             value = getattr(source, name)
+            if value is None and name in FIXED:
+                value = self.fixed(source.algorithm, name)
             if name == "hash" and value is None:
                 value = self.hash_algorithm(source)
             if value is None or (
@@ -539,6 +549,12 @@ class _Resolver:
         if not values or any(value != values[0] for value in values):
             return None
         return values[0]
+
+    def fixed(self, algorithm: object, name: str) -> object | None:
+        """The value of fact `name` that `algorithm` fixes, if it is known."""
+        if not isinstance(algorithm, str) or algorithm not in self.registry:
+            return None
+        return getattr(self.registry.algorithm(algorithm), name)
 
     def hash_algorithm(self, source: Classification) -> str | None:
         """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""

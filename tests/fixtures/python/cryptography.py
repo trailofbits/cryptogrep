@@ -56,5 +56,5 @@ def one_time_password(key: bytes, now: int) -> bytes:
 
 
 def seal(public_key: object, data: bytes) -> bytes:
-    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE | public-key encryption | |, DHKEM-X25519 | KEM | | 128, HKDF-SHA-256 | KDF | |, AES-128-GCM | AEAD | | 128
-    return suite.encrypt(data, public_key)  # expect: HPKE | public-key encryption | encrypt |
+    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE-Curve25519 | public-key encryption | | 128, DHKEM-X25519 | KEM | | 128, HKDF-SHA-256 | KDF | |, AES-128-GCM | AEAD | | 128
+    return suite.encrypt(data, public_key)  # expect: HPKE-Curve25519 | public-key encryption | encrypt | 128

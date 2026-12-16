@@ -2989,7 +2989,7 @@
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
-                        "argument": 2
+                        "argument": 6
                     },
                     "operation": "sign",
                     "note": "the hash argument is an MBEDTLS_MD_* value, which carries the hash"

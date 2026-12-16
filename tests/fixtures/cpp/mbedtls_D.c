@@ -54,3 +54,7 @@ void round2(mbedtls_rsa_context *rsa, mbedtls_havege_state *hs, unsigned char *o
 void review(mbedtls_rsa_context *rsa, const unsigned char *h, const unsigned char *sig) {  // expect: RSA | key |  |
   mbedtls_rsa_rsassa_pss_verify_ext(rsa, MBEDTLS_MD_SHA256, 32, h, MBEDTLS_MD_SHA1, 32, sig);  // expect: RSASSA-PSS-SHA-256 | signature | verify |, SHA-256 | hash |  |, SHA-1 | hash |  |
 }
+
+void review_det(mbedtls_ecdsa_context *ec, const unsigned char *h, unsigned char *sig, size_t *len) {  // expect: ECDSA | signature |  |
+  mbedtls_ecdsa_write_signature_det(ec, h, 32, sig, len, MBEDTLS_MD_SHA256);  // expect: ECDSA-deterministic-SHA-256 | signature | sign |, SHA-256 | hash |  |
+}

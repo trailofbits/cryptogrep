@@ -500,7 +500,7 @@ mbedtls/ecdsa.h	mbedtls_ecdsa_sign_restartable	ECDSA	signature	sign		primitive=s
 mbedtls/ecdsa.h	mbedtls_ecdsa_verify	ECDSA	signature	verify		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
 mbedtls/ecdsa.h	mbedtls_ecdsa_verify_restartable	ECDSA	signature	verify		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
 mbedtls/ecdsa.h	mbedtls_ecdsa_write_signature	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=selected-by-argument:2	symbol
-mbedtls/ecdsa.h	mbedtls_ecdsa_write_signature_det	ECDSA-deterministic	signature	sign		primitive=signature;curve=set-elsewhere;hash=selected-by-argument:2	symbol
+mbedtls/ecdsa.h	mbedtls_ecdsa_write_signature_det	ECDSA-deterministic	signature	sign		primitive=signature;curve=set-elsewhere;hash=selected-by-argument:6	symbol
 mbedtls/ecdsa.h	mbedtls_ecdsa_write_signature_restartable	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=selected-by-argument:2	symbol
 mbedtls/ecjpake.h	mbedtls_ecjpake_check	J-PAKE	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere;hash=set-elsewhere	symbol
 mbedtls/ecjpake.h	mbedtls_ecjpake_context	J-PAKE	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=set-elsewhere	default

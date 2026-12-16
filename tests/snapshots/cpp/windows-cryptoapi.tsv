@@ -144,10 +144,10 @@ dpapi.h	CRYPT_OBJID_BLOB		library				symbol
 dpapi.h	CRYPT_UINT_BLOB		library				symbol
 dpapi.h	CryptProtectData		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
 dpapi.h	CryptProtectDataNoUI		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
-dpapi.h	CryptProtectMemory		AEAD	encrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptProtectMemory		block cipher	encrypt		primitive=block-cipher;algorithm=library-default;basis=symmetric	symbol
 dpapi.h	CryptUnprotectData		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
 dpapi.h	CryptUnprotectDataNoUI		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
-dpapi.h	CryptUnprotectMemory		AEAD	decrypt		primitive=aead;algorithm=library-default;basis=symmetric	symbol
+dpapi.h	CryptUnprotectMemory		block cipher	decrypt		primitive=block-cipher;algorithm=library-default;basis=symmetric	symbol
 dpapi.h	CryptUpdateProtectedState		library				symbol
 dpapi.h	DATA_BLOB		library				default
 dpapi.h	PCERT_BLOB		library				prefix:PCERT_

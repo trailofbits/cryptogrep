@@ -582,7 +582,7 @@
                     "note": "DPAPI: Windows chooses the algorithm (Decision 18)"
                 },
                 "CryptProtectMemory": {
-                    "primitive": "aead",
+                    "primitive": "block-cipher",
                     "basis": "symmetric",
                     "algorithm": {
                         "unknown": "library-default"
@@ -609,7 +609,7 @@
                     "note": "DPAPI: Windows chooses the algorithm (Decision 18)"
                 },
                 "CryptUnprotectMemory": {
-                    "primitive": "aead",
+                    "primitive": "block-cipher",
                     "basis": "symmetric",
                     "algorithm": {
                         "unknown": "library-default"

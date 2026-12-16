@@ -67,3 +67,8 @@ void masters(void) {
 void flag_sets(unsigned long p, unsigned long k) {
   CryptGenKey(p, CALG_RSA_KEYX, RSA1024BIT_KEY | CRYPT_EXPORTABLE, &k);  // expect: RSA-1024 | public-key encryption | generate-key | 80, RSA | public-key encryption |  |,  | library |  |
 }
+
+void memory(BYTE *buf, DWORD n) {
+  CryptProtectMemory(buf, n, 0);  // expect:  | block cipher | encrypt |
+  CryptUnprotectMemory(buf, n, 0);  // expect:  | block cipher | decrypt |
+}

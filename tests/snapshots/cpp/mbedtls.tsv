@@ -1542,7 +1542,7 @@ psa/crypto.h	psa_cipher_set_iv		IV	configure		algorithm=set-elsewhere;related_ma
 psa/crypto.h	psa_cipher_update					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere;basis=symmetric	symbol
 psa/crypto.h	psa_copy_key		key			algorithm=set-elsewhere;related_material=key	symbol
 psa/crypto.h	psa_crypto_init		library				symbol
-psa/crypto.h	psa_destroy_key		library				symbol
+psa/crypto.h	psa_destroy_key		utility	zeroize			symbol
 psa/crypto.h	psa_export_key		key	serialize		algorithm=set-elsewhere;related_material=key	symbol
 psa/crypto.h	psa_export_public_key		public key	serialize		algorithm=set-elsewhere;related_material=public-key	symbol
 psa/crypto.h	psa_export_public_key_iop_abort		library				symbol

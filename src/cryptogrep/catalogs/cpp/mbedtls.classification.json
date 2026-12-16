@@ -9260,7 +9260,9 @@
                     "note": "library initialisation"
                 },
                 "psa_destroy_key": {
-                    "note": "destroys or closes a key"
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "wipes the key material (mbedtls_platform_zeroize on the slot); the key cannot be recovered"
                 },
                 "psa_export_key": {
                     "asset_type": "related-crypto-material",

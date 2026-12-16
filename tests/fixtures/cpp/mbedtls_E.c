@@ -22,7 +22,7 @@ void psa(mbedtls_svc_key_id_t key, const uint8_t *in, size_t n, uint8_t *out, si
   psa_asymmetric_encrypt(key, PSA_ALG_RSA_OAEP(PSA_ALG_SHA_256), in, n, NULL, 0, out, 256, len);  // expect: RSAES-OAEP-SHA-256 | public-key encryption |  | , RSAES-OAEP-SHA-256 | public-key encryption | encrypt | , SHA-256 | hash |  |
   psa_raw_key_agreement(PSA_ALG_ECDH, key, in, 65, out, 32, len);  // expect: ECDH | key agreement |  | , ECDH | key agreement | derive-key |
   psa_generate_random(out, 32);  // expect:  | RNG | generate-random |
-  psa_destroy_key(key);  // expect:  | library |  |
+  psa_destroy_key(key);  // expect:  | utility | zeroize |
   mbedtls_psa_crypto_free();  // expect:  | utility | zeroize |
 }
 

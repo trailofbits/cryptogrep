@@ -171,6 +171,8 @@ Options for every language:
 - String and integer constants keep their value in the catalog
   (`"values": {"BCRYPT_AES_ALGORITHM": "AES"}`), so a rule that reads
   strings also reads the constant.
+- A macro that names another listed constant has that constant's value
+  (`NCRYPT_SHA1_ALGORITHM` is `SHA1`).
 - Headers generated at build time, or that declare functions through
   macros, must be generated and preprocessed first.
   `scripts/catalogs/cpp-openssl.sh` shows how. It needs perl, make and a C

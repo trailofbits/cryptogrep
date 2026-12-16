@@ -183,6 +183,10 @@ Options for every language:
   installed SDK of the same version instead, set `WINDOWS_SDK` to its
   directory. It needs curl, unzip, jq and a C compiler, and runs on any
   system.
+- `scripts/catalogs/cpp-mbedtls.sh` builds one Mbed TLS catalog from three
+  releases: 4.3.0 (with TF-PSA-Crypto 1.3.0), 3.6.8 and 2.28.10. Mbed TLS 4
+  made the classic API private (`mbedtls_aes_crypt_ecb`), and 3.0 removed
+  ARC4, Blowfish, MD2, MD4 and XTEA; code still calls all of them.
 - `scripts/catalogs/merge.py --union` joins several releases of one
   library: a header in several releases gets every name they declare, and
   its `version` lists the releases, newest first (`4.3.0, 3.6.8, 2.28.10`).

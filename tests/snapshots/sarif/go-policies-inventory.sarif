@@ -1,0 +1,864 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "tool": {
+                "driver": {
+                    "name": "cryptogrep",
+                    "semanticVersion": "VERSION",
+                    "informationUri": "https://github.com/trailofbits/cryptogrep",
+                    "rules": [
+                        {
+                            "id": "crypto-use",
+                            "shortDescription": {
+                                "text": "A use of a cryptographic library."
+                            },
+                            "fullDescription": {
+                                "text": "A call, type, constant or other name of a cryptographic library that cryptogrep found."
+                            },
+                            "help": {
+                                "text": "A call, type, constant or other name of a cryptographic library that cryptogrep found."
+                            },
+                            "defaultConfiguration": {
+                                "level": "note"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "invocations": [
+                {
+                    "executionSuccessful": true,
+                    "workingDirectory": {
+                        "uri": "file:///CWD/"
+                    }
+                }
+            ],
+            "columnKind": "unicodeCodePoints",
+            "results": [
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "DES (block cipher)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 27,
+                                    "startColumn": 2,
+                                    "endLine": 27,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "3DES (block cipher)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 28,
+                                    "startColumn": 2,
+                                    "endLine": 28,
+                                    "endColumn": 24
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RC4 (stream cipher)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 29,
+                                    "startColumn": 2,
+                                    "endLine": 29,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "AES (block cipher)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 30,
+                                    "startColumn": 14,
+                                    "endLine": 30,
+                                    "endColumn": 27
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "AES-GCM (AEAD)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 31,
+                                    "startColumn": 2,
+                                    "endLine": 31,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "argument 1"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 30,
+                                    "startColumn": 14,
+                                    "endLine": 30,
+                                    "endColumn": 27
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "MD5 (hash, hash)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 35,
+                                    "startColumn": 2,
+                                    "endLine": 35,
+                                    "endColumn": 9
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "SHA-1 (hash, hash)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 36,
+                                    "startColumn": 2,
+                                    "endLine": 36,
+                                    "endColumn": 10
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSA (public key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 21,
+                                    "endLine": 39,
+                                    "endColumn": 34
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSA (private key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 42,
+                                    "endLine": 39,
+                                    "endColumn": 56
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "DSA (private key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 67,
+                                    "endLine": 39,
+                                    "endColumn": 81
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "ECDSA (private key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 91,
+                                    "endLine": 39,
+                                    "endColumn": 107
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "Ed25519 (private key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 116,
+                                    "endLine": 39,
+                                    "endColumn": 134
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSAES-PKCS1 (public-key encryption, encrypt)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 40,
+                                    "startColumn": 2,
+                                    "endLine": 40,
+                                    "endColumn": 21
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "OS-RNG (RNG, generate-random)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 40,
+                                    "startColumn": 22,
+                                    "endLine": 40,
+                                    "endColumn": 33
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSASSA-PSS-SHA-256 (signature, sign)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 2,
+                                    "endLine": 41,
+                                    "endColumn": 13
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "argument 3"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 33,
+                                    "endLine": 41,
+                                    "endColumn": 46
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "OS-RNG (RNG, generate-random)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 14,
+                                    "endLine": 41,
+                                    "endColumn": 25
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "SHA-256 (hash)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 33,
+                                    "endLine": 41,
+                                    "endColumn": 46
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "DSA (signature, sign)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 2,
+                                    "endLine": 42,
+                                    "endColumn": 10
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "OS-RNG (RNG, generate-random)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 11,
+                                    "endLine": 42,
+                                    "endColumn": 22
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "Ed25519 (signature, sign)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 43,
+                                    "startColumn": 2,
+                                    "endLine": 43,
+                                    "endColumn": 14
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "ECDSA (signature, sign)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 44,
+                                    "startColumn": 2,
+                                    "endLine": 44,
+                                    "endColumn": 12
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "OS-RNG (RNG, generate-random)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 44,
+                                    "startColumn": 13,
+                                    "endLine": 44,
+                                    "endColumn": 24
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "P-224 (domain parameters)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 45,
+                                    "startColumn": 2,
+                                    "endLine": 45,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "P-256 (domain parameters)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 46,
+                                    "startColumn": 2,
+                                    "endLine": 46,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSA (private key, parse)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 47,
+                                    "startColumn": 2,
+                                    "endLine": 47,
+                                    "endColumn": 27
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "OS-RNG (RNG, generate-random)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 48,
+                                    "startColumn": 2,
+                                    "endLine": 48,
+                                    "endColumn": 11
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "ChaCha20-Poly1305 (secret key, generate-key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 52,
+                                    "startColumn": 2,
+                                    "endLine": 52,
+                                    "endColumn": 18
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "argument 1"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 52,
+                                    "startColumn": 19,
+                                    "endLine": 52,
+                                    "endColumn": 51
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "ChaCha20-Poly1305 (AEAD)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 52,
+                                    "startColumn": 19,
+                                    "endLine": 52,
+                                    "endColumn": 51
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "AES-256-CMAC (MAC)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 53,
+                                    "startColumn": 2,
+                                    "endLine": 53,
+                                    "endColumn": 30
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "ECDSA-P-384-SHA-512 (signature)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 54,
+                                    "startColumn": 2,
+                                    "endLine": 54,
+                                    "endColumn": 45
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "RSASSA-PSS-3072-SHA-256 (signature)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 55,
+                                    "startColumn": 2,
+                                    "endLine": 55,
+                                    "endColumn": 54
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "HPKE-Curve25519-SHA-256 (public-key encryption)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 56,
+                                    "startColumn": 2,
+                                    "endLine": 56,
+                                    "endColumn": 70
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "crypto-use",
+                    "ruleIndex": 0,
+                    "level": "note",
+                    "message": {
+                        "text": "key (generate-key)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "file:///FIXTURES/go/policies.go"
+                                },
+                                "region": {
+                                    "startLine": 57,
+                                    "startColumn": 2,
+                                    "endLine": 57,
+                                    "endColumn": 18
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

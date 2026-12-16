@@ -1,0 +1,1184 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "tool": {
+                "driver": {
+                    "name": "cryptogrep",
+                    "semanticVersion": "VERSION",
+                    "informationUri": "https://github.com/trailofbits/cryptogrep",
+                    "rules": [
+                        {
+                            "id": "legacy/LOW-STRENGTH",
+                            "shortDescription": {
+                                "text": "Less than 112 bits of security strength, e.g. RSA or DH below 2048 bits or curves below 224 bits."
+                            },
+                            "fullDescription": {
+                                "text": "Less than 112 bits of security strength, e.g. RSA or DH below 2048 bits or curves below 224 bits."
+                            },
+                            "help": {
+                                "text": "Less than 112 bits of security strength, e.g. RSA or DH below 2048 bits or curves below 224 bits.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-131A Rev. 2, Tables 2, 4, 5 and 9; SP 800-57 Part 1 Rev. 5, Table 2; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/TDEA",
+                            "shortDescription": {
+                                "text": "Triple DES (TDEA) is disallowed for encryption and allowed only to decrypt legacy data."
+                            },
+                            "fullDescription": {
+                                "text": "Triple DES (TDEA) is disallowed for encryption and allowed only to decrypt legacy data."
+                            },
+                            "help": {
+                                "text": "Triple DES (TDEA) is disallowed for encryption and allowed only to decrypt legacy data.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-131A Rev. 2, Table 1; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/SKIPJACK",
+                            "shortDescription": {
+                                "text": "SKIPJACK is disallowed for encryption and allowed only to decrypt legacy data."
+                            },
+                            "fullDescription": {
+                                "text": "SKIPJACK is disallowed for encryption and allowed only to decrypt legacy data."
+                            },
+                            "help": {
+                                "text": "SKIPJACK is disallowed for encryption and allowed only to decrypt legacy data.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-131A Rev. 2, Table 1; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/DSA",
+                            "shortDescription": {
+                                "text": "DSA is no longer approved for signature generation, and verification is legacy use."
+                            },
+                            "fullDescription": {
+                                "text": "DSA is no longer approved for signature generation, and verification is legacy use."
+                            },
+                            "help": {
+                                "text": "DSA is no longer approved for signature generation, and verification is legacy use.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: FIPS 186-5, Section 1; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/RSA-X931",
+                            "shortDescription": {
+                                "text": "RSA signatures with ANSI X9.31 padding are no longer approved for signature generation, and verification is legacy use."
+                            },
+                            "fullDescription": {
+                                "text": "RSA signatures with ANSI X9.31 padding are no longer approved for signature generation, and verification is legacy use."
+                            },
+                            "help": {
+                                "text": "RSA signatures with ANSI X9.31 padding are no longer approved for signature generation, and verification is legacy use.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: FIPS 186-5; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/SHA1-SIGNATURE",
+                            "shortDescription": {
+                                "text": "SHA-1 is disallowed for signature generation, and verification is legacy use."
+                            },
+                            "fullDescription": {
+                                "text": "SHA-1 is disallowed for signature generation, and verification is legacy use."
+                            },
+                            "help": {
+                                "text": "SHA-1 is disallowed for signature generation, and verification is legacy use.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-131A Rev. 2, Table 8; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/RSA-PKCS1V15-ENCRYPTION",
+                            "shortDescription": {
+                                "text": "RSA key transport with PKCS #1 v1.5 padding is disallowed."
+                            },
+                            "fullDescription": {
+                                "text": "RSA key transport with PKCS #1 v1.5 padding is disallowed."
+                            },
+                            "help": {
+                                "text": "RSA key transport with PKCS #1 v1.5 padding is disallowed.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-131A Rev. 2, Table 5; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/BROKEN-HASH",
+                            "shortDescription": {
+                                "text": "Broken hash function, never approved by NIST."
+                            },
+                            "fullDescription": {
+                                "text": "Broken hash function, never approved by NIST."
+                            },
+                            "help": {
+                                "text": "Broken hash function, never approved by NIST.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: RFC 6149 (MD2), RFC 6150 (MD4), RFC 6151 (MD5); https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/BROKEN-CIPHER",
+                            "shortDescription": {
+                                "text": "Broken or withdrawn cipher."
+                            },
+                            "fullDescription": {
+                                "text": "Broken or withdrawn cipher."
+                            },
+                            "help": {
+                                "text": "Broken or withdrawn cipher.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: FIPS 46-3 (DES) was withdrawn in 2005; RFC 7465 prohibits RC4 in TLS; Barkan, Biham and Keller, Instant Ciphertext-Only Cryptanalysis of GSM Encrypted Communication (CRYPTO 2003) for A5/1 and A5/2; Wagner, Schneier and Kelsey, Cryptanalysis of the Cellular Message Encryption Algorithm (CRYPTO 1997) for CMEA; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/WITHDRAWN-RNG",
+                            "shortDescription": {
+                                "text": "Random number generator withdrawn by NIST; use one from SP 800-90A Rev. 1."
+                            },
+                            "fullDescription": {
+                                "text": "Random number generator withdrawn by NIST; use one from SP 800-90A Rev. 1."
+                            },
+                            "help": {
+                                "text": "Random number generator withdrawn by NIST; use one from SP 800-90A Rev. 1.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-90A Rev. 1 (Dual_EC_DRBG); SP 800-131A Rev. 2, Table 3 (ANSI X9.31); https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/SMALL-BLOCK",
+                            "shortDescription": {
+                                "text": "Birthday attacks (like Sweet32) make 64-bit block ciphers unsafe to use for large amounts of data."
+                            },
+                            "fullDescription": {
+                                "text": "Birthday attacks (like Sweet32) make 64-bit block ciphers unsafe to use for large amounts of data."
+                            },
+                            "help": {
+                                "text": "Birthday attacks (like Sweet32) make 64-bit block ciphers unsafe to use for large amounts of data.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: Bhargavan and Leurent, On the Practical (In-)Security of 64-bit Block Ciphers (CCS 2016); SP 800-67 Rev. 2 (limits on the data encrypted under one TDEA key); https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/OLD-TLS",
+                            "shortDescription": {
+                                "text": "TLS 1.1 and earlier, and SSL, are deprecated."
+                            },
+                            "fullDescription": {
+                                "text": "TLS 1.1 and earlier, and SSL, are deprecated."
+                            },
+                            "help": {
+                                "text": "TLS 1.1 and earlier, and SSL, are deprecated.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: SP 800-52 Rev. 2, Section 3.1; RFC 8996; RFC 6176 (SSL 2.0); RFC 7568 (SSL 3.0); https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/UNSIGNED-JWT",
+                            "shortDescription": {
+                                "text": "JSON Web Tokens with algorithm 'none' have no signature, so anyone can forge them."
+                            },
+                            "fullDescription": {
+                                "text": "JSON Web Tokens with algorithm 'none' have no signature, so anyone can forge them."
+                            },
+                            "help": {
+                                "text": "JSON Web Tokens with algorithm 'none' have no signature, so anyone can forge them.\n\nPolicy 'legacy': Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers\nSource: RFC 7518, section 3.6; RFC 8725, section 3.1; https://doi.org/10.6028/NIST.SP.800-131Ar2"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "legacy/unknown",
+                            "shortDescription": {
+                                "text": "A use whose status under policy 'legacy' is unknown."
+                            },
+                            "fullDescription": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'legacy' (Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers), because a fact that the rule names is not known."
+                            },
+                            "help": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'legacy' (Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers), because a fact that the rule names is not known."
+                            },
+                            "defaultConfiguration": {
+                                "level": "note"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "legacy"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "ecc-128/ECC-128",
+                            "shortDescription": {
+                                "text": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                            },
+                            "fullDescription": {
+                                "text": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                            },
+                            "help": {
+                                "text": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521\n\nPolicy 'ecc-128': Elliptic-curve and pairing-based cryptography with at most 128-bit security\nSource: SP 800-186, Table 1; SP 800-57 Part 1 Rev. 5, Table 2; https://doi.org/10.6028/NIST.SP.800-186"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "ecc-128"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "ecc-128/unknown",
+                            "shortDescription": {
+                                "text": "A use whose status under policy 'ecc-128' is unknown."
+                            },
+                            "fullDescription": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'ecc-128' (Elliptic-curve and pairing-based cryptography with at most 128-bit security), because a fact that the rule names is not known."
+                            },
+                            "help": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'ecc-128' (Elliptic-curve and pairing-based cryptography with at most 128-bit security), because a fact that the rule names is not known."
+                            },
+                            "defaultConfiguration": {
+                                "level": "note"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "ecc-128"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                            "shortDescription": {
+                                "text": "Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                            },
+                            "fullDescription": {
+                                "text": "Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                            },
+                            "help": {
+                                "text": "Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA.\n\nPolicy 'quantum-vulnerable': Public-key algorithms that are not post-quantum\nSource: NIST IR 8547, Tables 2 and 4; https://csrc.nist.gov/pubs/ir/8547/final"
+                            },
+                            "defaultConfiguration": {
+                                "level": "error"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "quantum-vulnerable"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "quantum-vulnerable/unknown",
+                            "shortDescription": {
+                                "text": "A use whose status under policy 'quantum-vulnerable' is unknown."
+                            },
+                            "fullDescription": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'quantum-vulnerable' (Public-key algorithms that are not post-quantum), because a fact that the rule names is not known."
+                            },
+                            "help": {
+                                "text": "cryptogrep cannot tell whether the use violates a rule of policy 'quantum-vulnerable' (Public-key algorithms that are not post-quantum), because a fact that the rule names is not known."
+                            },
+                            "defaultConfiguration": {
+                                "level": "note"
+                            },
+                            "properties": {
+                                "tags": [
+                                    "cryptography",
+                                    "quantum-vulnerable"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "invocations": [
+                {
+                    "executionSuccessful": true,
+                    "workingDirectory": {
+                        "uri": "file:///CWD/"
+                    }
+                }
+            ],
+            "originalUriBaseIds": {
+                "REPO1": {
+                    "uri": "https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/"
+                }
+            },
+            "versionControlProvenance": [
+                {
+                    "repositoryUri": "https://github.com/o/r",
+                    "revisionId": "0123456789abcdef0123456789abcdef01234567",
+                    "mappedTo": {
+                        "uriBaseId": "REPO1"
+                    }
+                }
+            ],
+            "columnKind": "unicodeCodePoints",
+            "results": [
+                {
+                    "ruleId": "legacy/LOW-STRENGTH",
+                    "ruleIndex": 0,
+                    "level": "error",
+                    "message": {
+                        "text": "DES: Less than 112 bits of security strength, e.g. RSA or DH below 2048 bits or curves below 224 bits."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 27,
+                                    "startColumn": 2,
+                                    "endLine": 27,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/BROKEN-CIPHER",
+                    "ruleIndex": 8,
+                    "level": "error",
+                    "message": {
+                        "text": "DES: Broken or withdrawn cipher."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 27,
+                                    "startColumn": 2,
+                                    "endLine": 27,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/TDEA",
+                    "ruleIndex": 1,
+                    "level": "error",
+                    "message": {
+                        "text": "3DES: Triple DES (TDEA) is disallowed for encryption and allowed only to decrypt legacy data."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 28,
+                                    "startColumn": 2,
+                                    "endLine": 28,
+                                    "endColumn": 24
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/BROKEN-CIPHER",
+                    "ruleIndex": 8,
+                    "level": "error",
+                    "message": {
+                        "text": "RC4: Broken or withdrawn cipher."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 29,
+                                    "startColumn": 2,
+                                    "endLine": 29,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/BROKEN-HASH",
+                    "ruleIndex": 7,
+                    "level": "error",
+                    "message": {
+                        "text": "MD5: Broken hash function, never approved by NIST."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 35,
+                                    "startColumn": 2,
+                                    "endLine": 35,
+                                    "endColumn": 9
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 21,
+                                    "endLine": 39,
+                                    "endColumn": 34
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 42,
+                                    "endLine": 39,
+                                    "endColumn": 56
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/DSA",
+                    "ruleIndex": 3,
+                    "level": "error",
+                    "message": {
+                        "text": "DSA: DSA is no longer approved for signature generation, and verification is legacy use."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 67,
+                                    "endLine": 39,
+                                    "endColumn": 81
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "DSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 67,
+                                    "endLine": 39,
+                                    "endColumn": 81
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "ECDSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 91,
+                                    "endLine": 39,
+                                    "endColumn": 107
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "ecc-128/ECC-128",
+                    "ruleIndex": 14,
+                    "level": "error",
+                    "message": {
+                        "text": "Ed25519: Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 116,
+                                    "endLine": 39,
+                                    "endColumn": 134
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "Ed25519: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 39,
+                                    "startColumn": 116,
+                                    "endLine": 39,
+                                    "endColumn": 134
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/RSA-PKCS1V15-ENCRYPTION",
+                    "ruleIndex": 6,
+                    "level": "error",
+                    "message": {
+                        "text": "RSAES-PKCS1: RSA key transport with PKCS #1 v1.5 padding is disallowed."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 40,
+                                    "startColumn": 2,
+                                    "endLine": 40,
+                                    "endColumn": 21
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSAES-PKCS1: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 40,
+                                    "startColumn": 2,
+                                    "endLine": 40,
+                                    "endColumn": 21
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSASSA-PSS-SHA-256: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 2,
+                                    "endLine": 41,
+                                    "endColumn": 13
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "argument 3"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 41,
+                                    "startColumn": 33,
+                                    "endLine": 41,
+                                    "endColumn": 46
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/DSA",
+                    "ruleIndex": 3,
+                    "level": "error",
+                    "message": {
+                        "text": "DSA: DSA is no longer approved for signature generation, and verification is legacy use."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 2,
+                                    "endLine": 42,
+                                    "endColumn": 10
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "DSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 2,
+                                    "endLine": 42,
+                                    "endColumn": 10
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "ecc-128/ECC-128",
+                    "ruleIndex": 14,
+                    "level": "error",
+                    "message": {
+                        "text": "Ed25519: Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 43,
+                                    "startColumn": 2,
+                                    "endLine": 43,
+                                    "endColumn": 14
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "Ed25519: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 43,
+                                    "startColumn": 2,
+                                    "endLine": 43,
+                                    "endColumn": 14
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "ECDSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 44,
+                                    "startColumn": 2,
+                                    "endLine": 44,
+                                    "endColumn": 12
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "ecc-128/ECC-128",
+                    "ruleIndex": 14,
+                    "level": "error",
+                    "message": {
+                        "text": "P-224: Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 45,
+                                    "startColumn": 2,
+                                    "endLine": 45,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "P-224: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 45,
+                                    "startColumn": 2,
+                                    "endLine": 45,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "ecc-128/ECC-128",
+                    "ruleIndex": 14,
+                    "level": "error",
+                    "message": {
+                        "text": "P-256: Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 46,
+                                    "startColumn": 2,
+                                    "endLine": 46,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "P-256: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 46,
+                                    "startColumn": 2,
+                                    "endLine": 46,
+                                    "endColumn": 15
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSA: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 47,
+                                    "startColumn": 2,
+                                    "endLine": 47,
+                                    "endColumn": 27
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "ECDSA-P-384-SHA-512: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 54,
+                                    "startColumn": 2,
+                                    "endLine": 54,
+                                    "endColumn": 45
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "RSASSA-PSS-3072-SHA-256: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 55,
+                                    "startColumn": 2,
+                                    "endLine": 55,
+                                    "endColumn": 54
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "ecc-128/ECC-128",
+                    "ruleIndex": 14,
+                    "level": "error",
+                    "message": {
+                        "text": "HPKE-Curve25519-SHA-256: Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 56,
+                                    "startColumn": 2,
+                                    "endLine": 56,
+                                    "endColumn": 70
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/QUANTUM-VULNERABLE",
+                    "ruleIndex": 16,
+                    "level": "error",
+                    "message": {
+                        "text": "HPKE-Curve25519-SHA-256: Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 56,
+                                    "startColumn": 2,
+                                    "endLine": 56,
+                                    "endColumn": 70
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "legacy/unknown",
+                    "ruleIndex": 13,
+                    "level": "note",
+                    "message": {
+                        "text": "key: cannot tell whether this use violates policy 'legacy', because its algorithm and family are not known."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 57,
+                                    "startColumn": 2,
+                                    "endLine": 57,
+                                    "endColumn": 18
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "ruleId": "quantum-vulnerable/unknown",
+                    "ruleIndex": 17,
+                    "level": "note",
+                    "message": {
+                        "text": "key: cannot tell whether this use violates policy 'quantum-vulnerable', because its quantum_safe is not known."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "go/policies.go",
+                                    "uriBaseId": "REPO1"
+                                },
+                                "region": {
+                                    "startLine": 57,
+                                    "startColumn": 2,
+                                    "endLine": 57,
+                                    "endColumn": 18
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -2273,9 +2273,9 @@ mbedtls/ssl.h	mbedtls_ssl_conf_authmode #2 MBEDTLS_SSL_VERIFY_OPTIONAL	TLS	proto
 mbedtls/ssl.h	mbedtls_ssl_conf_authmode #2 MBEDTLS_SSL_VERIFY_REQUIRED	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 mbedtls/ssl.h	mbedtls_ssl_conf_authmode #2 MBEDTLS_SSL_VERIFY_UNSET	TLS	protocol			protocol=tls;version=negotiated	symbol
 mbedtls/ssl.h	mbedtls_ssl_conf_ciphersuites_for_version #4 table mbedtls-tls-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:4	symbol
-mbedtls/ssl.h	mbedtls_ssl_conf_max_tls_version #2 table mbedtls-tls-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:2	symbol
+mbedtls/ssl.h	mbedtls_ssl_conf_max_tls_version #2 table mbedtls-tls-protocol-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:2	symbol
 mbedtls/ssl.h	mbedtls_ssl_conf_max_version #3 table mbedtls-tls-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:3	symbol
-mbedtls/ssl.h	mbedtls_ssl_conf_min_tls_version #2 table mbedtls-tls-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:2	symbol
+mbedtls/ssl.h	mbedtls_ssl_conf_min_tls_version #2 table mbedtls-tls-protocol-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:2	symbol
 mbedtls/ssl.h	mbedtls_ssl_conf_min_version #3 table mbedtls-tls-versions	TLS	protocol	configure		protocol=tls;version=selected-by-argument:3	symbol
 mbedtls/ssl.h	mbedtls_ssl_set_hs_authmode #2 MBEDTLS_SSL_VERIFY_NONE	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 mbedtls/ssl.h	mbedtls_ssl_set_hs_authmode #2 MBEDTLS_SSL_VERIFY_OPTIONAL	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
@@ -2599,6 +2599,10 @@ mbedtls/sha3.h	table mbedtls-sha3-ids: MBEDTLS_SHA3_224	SHA3-224	hash	hash		prim
 mbedtls/sha3.h	table mbedtls-sha3-ids: MBEDTLS_SHA3_256	SHA3-256	hash	hash		primitive=hash	symbol
 mbedtls/sha3.h	table mbedtls-sha3-ids: MBEDTLS_SHA3_384	SHA3-384	hash	hash		primitive=hash	symbol
 mbedtls/sha3.h	table mbedtls-sha3-ids: MBEDTLS_SHA3_512	SHA3-512	hash	hash		primitive=hash	symbol
+mbedtls/ssl.h	table mbedtls-tls-protocol-versions: 771	TLS 1.2	protocol	configure		protocol=tls;version=1.2	symbol
+mbedtls/ssl.h	table mbedtls-tls-protocol-versions: 772	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
+mbedtls/ssl.h	table mbedtls-tls-protocol-versions: MBEDTLS_SSL_VERSION_TLS1_2	TLS 1.2	protocol	configure		protocol=tls;version=1.2	symbol
+mbedtls/ssl.h	table mbedtls-tls-protocol-versions: MBEDTLS_SSL_VERSION_TLS1_3	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
 mbedtls/ssl.h	table mbedtls-tls-versions: 0	SSL 3.0	protocol	configure		protocol=tls;version=ssl3	symbol
 mbedtls/ssl.h	table mbedtls-tls-versions: 1	TLS 1.0	protocol	configure		protocol=tls;version=1.0	symbol
 mbedtls/ssl.h	table mbedtls-tls-versions: 2	TLS 1.1	protocol	configure		protocol=tls;version=1.1	symbol
@@ -2609,8 +2613,6 @@ mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_MINOR_VERSION_1	TLS 1.0	pr
 mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_MINOR_VERSION_2	TLS 1.1	protocol	configure		protocol=tls;version=1.1	symbol
 mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_MINOR_VERSION_3	TLS 1.2	protocol	configure		protocol=tls;version=1.2	symbol
 mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_MINOR_VERSION_4	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
-mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_VERSION_TLS1_2	TLS 1.2	protocol	configure		protocol=tls;version=1.2	symbol
-mbedtls/ssl.h	table mbedtls-tls-versions: MBEDTLS_SSL_VERSION_TLS1_3	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_ANY_HASH		hash	configure		primitive=hash;algorithm=runtime-value;mode=selected-by-argument:2;padding=selected-by-argument:2;hash=selected-by-argument:2	symbol
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_CBC_MAC	CBC-MAC	MAC	configure		primitive=mac	symbol
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_CBC_NO_PADDING		block cipher	configure		primitive=block-cipher;algorithm=set-elsewhere;mode=cbc;padding=none;hash=selected-by-argument:2	symbol

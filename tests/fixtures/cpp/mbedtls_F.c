@@ -45,3 +45,9 @@ void x509(mbedtls_x509_crt *crt, mbedtls_x509write_csr *req, mbedtls_pkcs7 *p7, 
   mbedtls_platform_zeroize(out, n);  // expect:  | utility | zeroize |
   mbedtls_x509_crt_free(crt);  // expect:  | utility | zeroize |
 }
+
+void versions(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
+  mbedtls_ssl_conf_min_tls_version(conf, 0x0303);  // expect: TLS 1.2 | protocol | configure |
+  mbedtls_ssl_conf_max_tls_version(conf, 772);  // expect: TLS 1.3 | protocol | configure |
+  mbedtls_ssl_conf_max_tls_version(conf, 3);  // expect: TLS | protocol | configure |
+}

@@ -187,9 +187,10 @@ def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
     symbols = {
         "One": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}},
         "Two": {"primitive": "signature", "algorithm": "BLS", "curve": "BLS12-381"},
+        # EdDSA on Edwards448 is written as the variant, which fixes it.
         "Three": {
             "primitive": "signature",
-            "algorithm": "EdDSA",
+            "algorithm": "Ed448",
             "curve": "Edwards448",
         },
         "Four": {
@@ -218,6 +219,76 @@ def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
         "Nine": {"asset_type": "certificate"},
     }
     assert check_rules_of(catalogs, symbols) == (0, "")
+
+
+def test_check_reports_an_algorithm_and_curve_that_a_variant_fixes(
+    catalogs: Path,
+) -> None:
+    # Facts known before a scan name the variant; a value that gives the
+    # curve alone (NewAES) leaves the rename to the scan.
+    classification = {
+        "library": "x",
+        "version": 3,
+        "tables": {
+            "kems": {
+                "integers": {
+                    "16": {"algorithm": "DHKEM", "curve": "P-256"},
+                    "32": {"algorithm": "DHKEM-X25519"},
+                }
+            }
+        },
+        "modules": {
+            "x/cipher": {
+                "version": "1.0",
+                "symbols": {
+                    "Helper": {
+                        "primitive": "kem",
+                        "algorithm": {"unknown": "selected-by-argument", "argument": 1},
+                        "curve": {"unknown": "selected-by-argument", "argument": 1},
+                        "arguments": {"1": {"table": "kems"}},
+                    },
+                    "NewAES": {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": {"unknown": "selected-by-argument", "argument": 1},
+                        "arguments": {
+                            "1": {
+                                "integers": {
+                                    "1": {"curve": "Curve25519"},
+                                    "2": [
+                                        {
+                                            "primitive": "key-agreement",
+                                            "algorithm": "ECDH",
+                                            "curve": "Curve448",
+                                        }
+                                    ],
+                                }
+                            }
+                        },
+                    },
+                    "NewDES": {
+                        "primitive": "signature",
+                        "algorithm": "EdDSA",
+                        "curve": "Edwards25519",
+                    },
+                    "Open": {"primitive": "kem", "algorithm": "DHKEM"},
+                },
+            },
+            "x/hash": {
+                "version": "1.0",
+                "default": {"primitive": "hash", "algorithm": "SHA-256"},
+            },
+        },
+    }
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(classification))
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 1
+    assert result.stdout == (
+        "lint: x/cipher symbol NewDES: EdDSA on curve Edwards25519 is Ed25519\n"
+        "lint: x/cipher symbol NewAES argument 1 2: ECDH on curve Curve448 is "
+        "X448\n"
+        "lint: table kems 16: DHKEM on curve P-256 is DHKEM-P-256\n"
+    )
 
 
 def test_check_reports_load_errors_of_a_draft(catalogs: Path, tmp_path: Path) -> None:

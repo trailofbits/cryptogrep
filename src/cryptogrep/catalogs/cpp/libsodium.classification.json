@@ -2881,26 +2881,23 @@
                 "crypto_sign_edwards25519sha512batch": {
                     "primitive": "signature",
                     "algorithm": "EdDSA",
-                    "curve": "Edwards25519",
                     "hash": "SHA-512",
                     "operation": "sign",
-                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it, and its curve is not stated, since EdDSA on Edwards25519 is Ed25519"
                 },
                 "crypto_sign_edwards25519sha512batch_keypair": {
                     "primitive": "signature",
                     "algorithm": "EdDSA",
-                    "curve": "Edwards25519",
                     "hash": "SHA-512",
                     "operation": "generate-key",
-                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it, and its curve is not stated, since EdDSA on Edwards25519 is Ed25519"
                 },
                 "crypto_sign_edwards25519sha512batch_open": {
                     "primitive": "signature",
                     "algorithm": "EdDSA",
-                    "curve": "Edwards25519",
                     "hash": "SHA-512",
                     "operation": "verify",
-                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it"
+                    "note": "UNSURE: a deprecated prototype of Ed25519 from NaCl, not compatible with Ed25519; the registry has no ID for it, and its curve is not stated, since EdDSA on Edwards25519 is Ed25519"
                 }
             }
         },

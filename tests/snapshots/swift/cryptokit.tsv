@@ -147,10 +147,10 @@ CryptoKit	HPKE.KDF.allCases		library				symbol
 CryptoKit	HPKE.KDF.hash		library				symbol
 CryptoKit	HPKE.KDF.hashValue		library				symbol
 CryptoKit	HPKE.KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.KEM.Curve25519_HKDF_SHA256	DHKEM-Curve25519-SHA-256	KEM		128	primitive=kem;curve=Curve25519;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	primitive=kem;curve=P-256;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	primitive=kem;curve=P-384;hash=SHA-384	symbol
-CryptoKit	HPKE.KEM.P521_HKDF_SHA512	DHKEM-P-521-SHA-512	KEM		256	primitive=kem;curve=P-521;hash=SHA-512	symbol
+CryptoKit	HPKE.KEM.Curve25519_HKDF_SHA256	DHKEM-X25519-SHA-256	KEM		128	primitive=kem;hash=SHA-256	symbol
+CryptoKit	HPKE.KEM.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	primitive=kem;hash=SHA-256	symbol
+CryptoKit	HPKE.KEM.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	primitive=kem;hash=SHA-384	symbol
+CryptoKit	HPKE.KEM.P521_HKDF_SHA512	DHKEM-P-521-SHA-512	KEM		256	primitive=kem;hash=SHA-512	symbol
 CryptoKit	HPKE.KEM.XWingMLKEM768X25519	X-Wing	KEM			primitive=kem	symbol
 CryptoKit	HPKE.KEM.allCases		library				symbol
 CryptoKit	HPKE.KEM.hash		library				symbol

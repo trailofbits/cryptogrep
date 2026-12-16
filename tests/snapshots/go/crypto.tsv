@@ -231,7 +231,7 @@ crypto/hpke	NewDHKEMPublicKey	DHKEM	public key	parse		curve=selected-by-argument
 crypto/hpke	NewHybridPrivateKey	ECDH-MLKEM	private key	parse		related_material=private-key	symbol
 crypto/hpke	NewHybridPublicKey	ECDH-MLKEM	public key	parse		related_material=public-key	symbol
 crypto/hpke	NewKDF		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
-crypto/hpke	NewKEM		KEM			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
+crypto/hpke	NewKEM		KEM			primitive=kem;algorithm=selected-by-argument:1	symbol
 crypto/hpke	NewMLKEMPrivateKey	ML-KEM	private key	parse		related_material=private-key	symbol
 crypto/hpke	NewMLKEMPublicKey	ML-KEM	public key	parse		related_material=public-key	symbol
 crypto/hpke	NewRecipient	HPKE	public-key encryption	decapsulate		primitive=public-key-encryption;curve=selected-by-argument:2	symbol
@@ -934,10 +934,10 @@ crypto/hpke	NewAEAD #1 3	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 crypto/hpke	NewKDF #1 1	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256;basis=symmetric	symbol
 crypto/hpke	NewKDF #1 2	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384;basis=symmetric	symbol
 crypto/hpke	NewKDF #1 3	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512;basis=symmetric	symbol
-crypto/hpke	NewKEM #1 16	DHKEM-P-256	KEM		128	primitive=kem;curve=P-256	symbol
-crypto/hpke	NewKEM #1 17	DHKEM-P-384	KEM		192	primitive=kem;curve=P-384	symbol
-crypto/hpke	NewKEM #1 18	DHKEM-P-521	KEM		256	primitive=kem;curve=P-521	symbol
-crypto/hpke	NewKEM #1 32	DHKEM-Curve25519	KEM		128	primitive=kem;curve=Curve25519	symbol
+crypto/hpke	NewKEM #1 16	DHKEM-P-256	KEM		128	primitive=kem	symbol
+crypto/hpke	NewKEM #1 17	DHKEM-P-384	KEM		192	primitive=kem	symbol
+crypto/hpke	NewKEM #1 18	DHKEM-P-521	KEM		256	primitive=kem	symbol
+crypto/hpke	NewKEM #1 32	DHKEM-X25519	KEM		128	primitive=kem	symbol
 crypto/hpke	NewKEM #1 65	ML-KEM-768	KEM		192	primitive=kem	symbol
 crypto/hpke	NewKEM #1 66	ML-KEM-1024	KEM		256	primitive=kem	symbol
 crypto/hpke	NewKEM #1 80	SecP256r1MLKEM768	KEM			primitive=kem	symbol

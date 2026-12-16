@@ -631,9 +631,9 @@ sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_init	Ed25519	signature	sign	1
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_state	Ed25519	signature		128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_statebytes	Ed25519	signature	inspect	128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_update	Ed25519	signature	sign	128	primitive=signature	symbol
-sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch	EdDSA-Edwards25519-SHA-512	signature	sign	128	primitive=signature;curve=Edwards25519;hash=SHA-512	symbol
-sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_keypair	EdDSA-Edwards25519-SHA-512	signature	generate-key	128	primitive=signature;curve=Edwards25519;hash=SHA-512	symbol
-sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_open	EdDSA-Edwards25519-SHA-512	signature	verify	128	primitive=signature;curve=Edwards25519;hash=SHA-512	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch	EdDSA-SHA-512	signature	sign		primitive=signature;hash=SHA-512	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_keypair	EdDSA-SHA-512	signature	generate-key		primitive=signature;hash=SHA-512	symbol
+sodium/crypto_sign_edwards25519sha512batch.h	crypto_sign_edwards25519sha512batch_open	EdDSA-SHA-512	signature	verify		primitive=signature;hash=SHA-512	symbol
 sodium/crypto_stream.h	crypto_stream	XSalsa20	stream cipher	decrypt or encrypt	256	primitive=stream-cipher	symbol
 sodium/crypto_stream.h	crypto_stream_keybytes	XSalsa20	stream cipher	inspect	256	primitive=stream-cipher	default
 sodium/crypto_stream.h	crypto_stream_keygen	XSalsa20	stream cipher	generate-key	256	primitive=stream-cipher	symbol

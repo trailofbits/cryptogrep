@@ -2112,15 +2112,15 @@ psa/crypto_values.h	PSA_KEY_TYPE_DERIVE		key			related_material=key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_DES	3DES or DES	block cipher			primitive=block-cipher	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_DH_GET_FAMILY		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_DH_GROUP_MASK		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_DH_KEY_PAIR	FFDH	key agreement			primitive=key-agreement;key_bits=set-elsewhere;group=selected-by-argument:1	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_DH_KEY_PAIR	FFDH	key pair			key_bits=set-elsewhere;group=selected-by-argument:1;related_material=key-pair	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_DH_KEY_PAIR_BASE		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_DH_PUBLIC_KEY	FFDH	key agreement			primitive=key-agreement;key_bits=set-elsewhere;group=selected-by-argument:1	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_DH_PUBLIC_KEY	FFDH	public key			key_bits=set-elsewhere;group=selected-by-argument:1;related_material=public-key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_DH_PUBLIC_KEY_BASE		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_ECC_CURVE_MASK		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_ECC_GET_FAMILY		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_ECC_KEY_PAIR					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=set-elsewhere	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_ECC_KEY_PAIR		key pair			algorithm=selected-by-argument:1;curve=set-elsewhere;related_material=key-pair	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_ECC_KEY_PAIR_BASE		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_ECC_PUBLIC_KEY					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=set-elsewhere	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_ECC_PUBLIC_KEY		public key			algorithm=selected-by-argument:1;curve=set-elsewhere;related_material=public-key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_ECC_PUBLIC_KEY_BASE		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_HAS_ECC_FAMILY		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_HMAC	HMAC	MAC			primitive=mac;hash=set-elsewhere	symbol
@@ -2136,15 +2136,15 @@ psa/crypto_values.h	PSA_KEY_TYPE_IS_PUBLIC_KEY		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_IS_RSA		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_IS_UNSTRUCTURED		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_IS_VENDOR_DEFINED		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_KEY_PAIR_OF_PUBLIC_KEY					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_KEY_PAIR_OF_PUBLIC_KEY		key pair			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=key-pair	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_NONE		library				symbol
 psa/crypto_values.h	PSA_KEY_TYPE_PASSWORD		password			related_material=password	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_PASSWORD_HASH		key			related_material=key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_PEPPER		key			related_material=key	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR		public key			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=public-key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_RAW_DATA		library				symbol
-psa/crypto_values.h	PSA_KEY_TYPE_RSA_KEY_PAIR	RSA				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_RSA_PUBLIC_KEY	RSA				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_RSA_KEY_PAIR	RSA	key pair			key_bits=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_RSA_PUBLIC_KEY	RSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
 psa/crypto_values.h	PSA_KEY_TYPE_VENDOR_FLAG		library				symbol
 psa/crypto_values.h	PSA_MAC_TRUNCATED_LENGTH		MAC	inspect		primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 psa/crypto_values.h	mbedtls_svc_key_id_equal		library				prefix:mbedtls_svc_
@@ -2294,10 +2294,10 @@ psa/crypto_sizes.h	PSA_KEY_EXPORT_RSA_PUBLIC_KEY_MAX_SIZE #1 integer → key_bit
 psa/crypto_struct.h	psa_set_key_algorithm #2 table psa-algorithms			configure		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;hash=selected-by-argument:2	symbol
 psa/crypto_struct.h	psa_set_key_bits #2 integer → key_bits			configure		algorithm=set-elsewhere;key_bits=selected-by-argument:2	symbol
 psa/crypto_struct.h	psa_set_key_type #2 table psa-key-types			configure		primitive=selected-by-argument:2;algorithm=selected-by-argument:2	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_DH_KEY_PAIR #1 table psa-dh-families	FFDH	key agreement			primitive=key-agreement;key_bits=set-elsewhere;group=selected-by-argument:1	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_DH_PUBLIC_KEY #1 table psa-dh-families	FFDH	key agreement			primitive=key-agreement;key_bits=set-elsewhere;group=selected-by-argument:1	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_ECC_KEY_PAIR #1 table psa-ecc-families					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=set-elsewhere	symbol
-psa/crypto_values.h	PSA_KEY_TYPE_ECC_PUBLIC_KEY #1 table psa-ecc-families					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;curve=set-elsewhere	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_DH_KEY_PAIR #1 table psa-dh-families	FFDH	key pair			key_bits=set-elsewhere;group=selected-by-argument:1;related_material=key-pair	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_DH_PUBLIC_KEY #1 table psa-dh-families	FFDH	public key			key_bits=set-elsewhere;group=selected-by-argument:1;related_material=public-key	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_ECC_KEY_PAIR #1 table psa-ecc-families		key pair			algorithm=selected-by-argument:1;curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	PSA_KEY_TYPE_ECC_PUBLIC_KEY #1 table psa-ecc-families		public key			algorithm=selected-by-argument:1;curve=set-elsewhere;related_material=public-key	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_3DES	3DES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_AES	AES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_ARC4	RC4	stream cipher			primitive=stream-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
@@ -2678,16 +2678,16 @@ psa/crypto_extra.h	table psa-algorithms: PSA_ALG_TLS12_ECJPAKE_TO_PMS	SHA-256	ha
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_TLS12_PRF_BASE	TLS-PRF	KDF	configure		primitive=kdf;hash=set-elsewhere	symbol
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_TLS12_PSK_TO_MS_BASE	TLS-PRF	KDF	configure		primitive=kdf;hash=set-elsewhere	symbol
 psa/crypto_extra.h	table psa-algorithms: PSA_ALG_XTS		block cipher	configure		primitive=block-cipher;algorithm=set-elsewhere;mode=xts;padding=selected-by-argument:2;hash=selected-by-argument:2	symbol
-psa/crypto_values.h	table psa-dh-families: PSA_DH_FAMILY_RFC7919	FFDH	key agreement			primitive=key-agreement;key_bits=set-elsewhere;group=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_BRAINPOOL_P_R1	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_MONTGOMERY	X25519 or X448	key agreement		128 or 224	primitive=key-agreement;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_K1	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_R1	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_R2	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_K1	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_R1	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_R2	EC				primitive=key-agreement,signature;curve=set-elsewhere	symbol
-psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_TWISTED_EDWARDS	Ed25519 or Ed448	signature		128 or 224	primitive=signature;curve=set-elsewhere	symbol
+psa/crypto_values.h	table psa-dh-families: PSA_DH_FAMILY_RFC7919	FFDH	key pair			key_bits=set-elsewhere;group=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_BRAINPOOL_P_R1	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_MONTGOMERY	X25519 or X448	key pair		128 or 224	curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_K1	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_R1	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECP_R2	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_K1	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_R1	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_SECT_R2	EC	key pair			curve=set-elsewhere;related_material=key-pair	symbol
+psa/crypto_values.h	table psa-ecc-families: PSA_ECC_FAMILY_TWISTED_EDWARDS	Ed25519 or Ed448	key pair		128 or 224	curve=set-elsewhere;related_material=key-pair	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_AES	AES		configure		primitive=aead,block-cipher,mac	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_ARC4	RC4	stream cipher	configure		primitive=stream-cipher	symbol
 psa/crypto_struct.h	table psa-key-types: PSA_KEY_TYPE_ARIA	ARIA		configure		primitive=aead,block-cipher	symbol

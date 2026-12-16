@@ -27,12 +27,20 @@ void psa(mbedtls_svc_key_id_t key, const uint8_t *in, size_t n, uint8_t *out, si
 }
 
 void keys(psa_key_attributes_t *attr, psa_key_derivation_operation_t *kdf, uint8_t *out) {  // expect:  |  |  | ,  | key storage |  |
-  psa_set_key_type(attr, PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_SECP_R1));  // expect:  | domain parameters |  | , EC |  |  | , EC |  | configure |
-  psa_set_key_type(attr, PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_MONTGOMERY));  // expect:  | domain parameters |  | , X25519 or X448 | key agreement |  | 128 or 224, X25519 or X448 | key agreement | configure | 128 or 224
-  psa_set_key_type(attr, PSA_KEY_TYPE_RSA_KEY_PAIR);  // expect: RSA |  |  | , RSA |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_SECP_R1));  // expect:  | domain parameters |  | , EC | key pair |  | , EC |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_MONTGOMERY));  // expect:  | domain parameters |  | , X25519 or X448 | key pair |  | 128 or 224, X25519 or X448 |  | configure | 128 or 224
+  psa_set_key_type(attr, PSA_KEY_TYPE_RSA_KEY_PAIR);  // expect: RSA | key pair |  | , RSA |  | configure |
   psa_set_key_bits(attr, 1024);  // expect:  |  | configure |
   psa_key_derivation_setup(kdf, PSA_ALG_HKDF(PSA_ALG_SHA_256));  // expect: HKDF-SHA-256 | KDF |  | , HKDF-SHA-256 | KDF | derive-key | , SHA-256 | hash |  |
   psa_key_derivation_setup(kdf, PSA_ALG_PBKDF2_HMAC(PSA_ALG_SHA_1));  // expect: PBKDF2-SHA-1 | password hash |  | , PBKDF2-SHA-1 | password hash | derive-key | , SHA-1 | hash |  |
   psa_key_derivation_output_bytes(kdf, out, 32);  // expect:  |  | derive-key |
   PSA_HASH_LENGTH(PSA_ALG_SHA_512);  // expect: SHA-512 | hash |  | , SHA-512 | hash | inspect |
+}
+
+void key_types(psa_key_attributes_t *attr) {  // expect:  | key storage |  |
+  psa_set_key_type(attr, PSA_KEY_TYPE_ECC_PUBLIC_KEY(PSA_ECC_FAMILY_SECP_R1));  // expect:  | domain parameters |  | , EC | public key |  | , EC |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_RSA_PUBLIC_KEY);  // expect: RSA | public key |  | , RSA |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_DH_KEY_PAIR(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | key pair |  | , FFDH |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_DH_PUBLIC_KEY(PSA_DH_FAMILY_RFC7919));  // expect: FFDH | domain parameters |  | , FFDH | public key |  | , FFDH |  | configure |
+  psa_set_key_type(attr, PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR(PSA_KEY_TYPE_RSA_KEY_PAIR));  // expect: RSA | public key |  | , RSA | key pair |  | , RSA |  | configure |
 }

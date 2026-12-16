@@ -12571,7 +12571,8 @@
                     "note": "identifier bits and masks; not a use (names FFDH)"
                 },
                 "PSA_KEY_TYPE_DH_KEY_PAIR": {
-                    "primitive": "key-agreement",
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
                     "algorithm": "FFDH",
                     "group": {
                         "unknown": "selected-by-argument",
@@ -12591,7 +12592,8 @@
                     "note": "identifier bits and masks; not a use (names FFDH)"
                 },
                 "PSA_KEY_TYPE_DH_PUBLIC_KEY": {
-                    "primitive": "key-agreement",
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": "FFDH",
                     "group": {
                         "unknown": "selected-by-argument",
@@ -12617,10 +12619,8 @@
                     "note": "reads a part of an identifier; not a use"
                 },
                 "PSA_KEY_TYPE_ECC_KEY_PAIR": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12633,16 +12633,14 @@
                             "table": "psa-ecc-families"
                         }
                     },
-                    "note": "UNSURE: argument 1 is a curve family; the key size picks the curve"
+                    "note": "argument 1 is a curve family; the key size picks the curve"
                 },
                 "PSA_KEY_TYPE_ECC_KEY_PAIR_BASE": {
                     "note": "identifier bits and masks; not a use"
                 },
                 "PSA_KEY_TYPE_ECC_PUBLIC_KEY": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12655,7 +12653,7 @@
                             "table": "psa-ecc-families"
                         }
                     },
-                    "note": "UNSURE: argument 1 is a curve family; the key size picks the curve"
+                    "note": "argument 1 is a curve family; the key size picks the curve"
                 },
                 "PSA_KEY_TYPE_ECC_PUBLIC_KEY_BASE": {
                     "note": "identifier bits and masks; not a use"
@@ -12708,10 +12706,8 @@
                     "note": "tests an identifier; not a use"
                 },
                 "PSA_KEY_TYPE_KEY_PAIR_OF_PUBLIC_KEY": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12741,10 +12737,8 @@
                     "note": "UNSURE: identifies the key type: a secret added to a password hash"
                 },
                 "PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -12759,10 +12753,8 @@
                     "note": "identifies raw, non-secret data (not a key of an algorithm)"
                 },
                 "PSA_KEY_TYPE_RSA_KEY_PAIR": {
-                    "primitive": [
-                        "public-key-encryption",
-                        "signature"
-                    ],
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -12770,10 +12762,8 @@
                     "note": "identifies the key type"
                 },
                 "PSA_KEY_TYPE_RSA_PUBLIC_KEY": {
-                    "primitive": [
-                        "public-key-encryption",
-                        "signature"
-                    ],
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -14731,63 +14721,33 @@
         "psa-ecc-families": {
             "constants": {
                 "PSA_ECC_FAMILY_BRAINPOOL_P_R1": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_MONTGOMERY": {
-                    "primitive": "key-agreement",
                     "algorithm": [
                         "X25519",
                         "X448"
                     ]
                 },
                 "PSA_ECC_FAMILY_SECP_K1": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_SECP_R1": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_SECP_R2": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_SECT_K1": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_SECT_R1": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_SECT_R2": {
-                    "primitive": [
-                        "key-agreement",
-                        "signature"
-                    ],
                     "algorithm": "EC"
                 },
                 "PSA_ECC_FAMILY_TWISTED_EDWARDS": {
-                    "primitive": "signature",
                     "algorithm": [
                         "Ed25519",
                         "Ed448"

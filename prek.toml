@@ -1,14 +1,14 @@
 #:schema https://www.schemastore.org/prek.json
 
-# The CycloneDX schemas in tests/data/cyclonedx/ are kept byte for byte as
-# published.
+# The CycloneDX and SARIF schemas in tests/data/cyclonedx/ and
+# tests/data/sarif/ are kept byte for byte as published.
 [[repos]]
 repo = "builtin"
 hooks = [
     { id = "check-toml" },
     { id = "check-yaml" },
-    { id = "end-of-file-fixer", exclude = "^tests/data/cyclonedx/" },
-    { id = "trailing-whitespace", exclude = "^tests/data/cyclonedx/" },
+    { id = "end-of-file-fixer", exclude = "^tests/data/(cyclonedx|sarif)/" },
+    { id = "trailing-whitespace", exclude = "^tests/data/(cyclonedx|sarif)/" },
 ]
 
 # Run the tools from the project environment so that hooks and CI use the

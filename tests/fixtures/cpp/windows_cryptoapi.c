@@ -72,3 +72,7 @@ void memory(BYTE *buf, DWORD n) {
   CryptProtectMemory(buf, n, 0);  // expect:  | block cipher | encrypt |
   CryptUnprotectMemory(buf, n, 0);  // expect:  | block cipher | decrypt |
 }
+
+void placeholders(void) {
+  ALG_ID none = CALG_NO_SIGN;  // expect:  | library |  |,  | library |  |
+}

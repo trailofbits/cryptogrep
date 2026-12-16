@@ -466,7 +466,7 @@ wincrypt.h	CALG_MAC	CBC-MAC	MAC			primitive=mac	symbol
 wincrypt.h	CALG_MD2	MD2	hash			primitive=hash	symbol
 wincrypt.h	CALG_MD4	MD4	hash			primitive=hash	symbol
 wincrypt.h	CALG_MD5	MD5	hash			primitive=hash	symbol
-wincrypt.h	CALG_NO_SIGN	none	signature			primitive=signature	symbol
+wincrypt.h	CALG_NO_SIGN		library				symbol
 wincrypt.h	CALG_NULLCIPHER		library				symbol
 wincrypt.h	CALG_OID_INFO_CNG_ONLY		library				prefix:CALG_OID_INFO_
 wincrypt.h	CALG_OID_INFO_PARAMETERS		library				prefix:CALG_OID_INFO_

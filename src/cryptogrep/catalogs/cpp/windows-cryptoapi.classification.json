@@ -1982,9 +1982,7 @@
                     "algorithm": "MD5"
                 },
                 "CALG_NO_SIGN": {
-                    "primitive": "signature",
-                    "algorithm": "none",
-                    "note": "no signature (unsigned content)"
+                    "note": "an ALG_ID that names no signature algorithm (a placeholder, as in OID information for hash-only entries); not an unsigned token"
                 },
                 "CALG_NULLCIPHER": {
                     "note": "UNSURE: the null cipher, which does not encrypt; not cryptography for cryptogrep"

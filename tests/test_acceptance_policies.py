@@ -397,6 +397,16 @@ def test_windows_flag_sets_keep_the_padding() -> None:
     assert paddings == [(19, "pss"), (53, "pss")]
 
 
+def test_windows_no_sign_placeholder_is_ok() -> None:
+    # CALG_NO_SIGN names no signature algorithm; it is not an unsigned JWT.
+    _, findings, _ = scan(fixture=CRYPTOAPI_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert [s for s in statuses if s[0] == 77] == [
+        (77, "ALG_ID", (OK, OK, OK)),
+        (77, "CALG_NO_SIGN", (OK, OK, OK)),
+    ]
+
+
 def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:
     # A SHA-1 hash alone is no signature: the legacy policy does not flag it.
     _, findings, _ = scan(fixture=CNG_FIXTURE)

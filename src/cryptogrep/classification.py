@@ -1211,7 +1211,8 @@ def _check_parameters(
 ) -> None:
     """
     Checks that a fact given or selected for known algorithms is a parameter
-    one of them takes, or the value one of them fixes (X25519's curve). Of
+    one of them takes, or the value one of them fixes (X25519's curve), or a
+    key length one of them lists besides its own (DES's 40 bits). Of
     an argument value merged with its classification, only the facts the
     `value` gives are checked: the algorithm the value picks may leave out
     a fact of the classification (a key size is not a fact of EC keys).
@@ -1225,6 +1226,7 @@ def _check_parameters(
         if any(
             fact in registry.algorithm(id).parameters
             or getattr(registry.algorithm(id), fact, None) == given
+            or (fact == "key_bits" and given in registry.algorithm(id).key_sizes)
             for id in algorithms
         ):
             continue

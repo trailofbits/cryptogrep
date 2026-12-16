@@ -448,7 +448,7 @@ wincrypt.h	CALG_AES_128	AES-128	block cipher		128	primitive=block-cipher	symbol
 wincrypt.h	CALG_AES_192	AES-192	block cipher		192	primitive=block-cipher	symbol
 wincrypt.h	CALG_AES_256	AES-256	block cipher		256	primitive=block-cipher	symbol
 wincrypt.h	CALG_AGREEDKEY_ANY		secret key			algorithm=set-elsewhere;related_material=secret-key	symbol
-wincrypt.h	CALG_CYLINK_MEK	DES	block cipher		56	primitive=block-cipher	symbol
+wincrypt.h	CALG_CYLINK_MEK	DES	block cipher		40	primitive=block-cipher;key_bits=40	symbol
 wincrypt.h	CALG_DES	DES	block cipher		56	primitive=block-cipher	symbol
 wincrypt.h	CALG_DESX	DESX	block cipher		80	primitive=block-cipher	symbol
 wincrypt.h	CALG_DH_EPHEM	FFDH	key agreement			primitive=key-agreement	symbol
@@ -996,7 +996,7 @@ wincrypt.h	CryptDecrypt			decrypt		primitive=block-cipher,public-key-encryption,
 wincrypt.h	CryptDecryptAndVerifyMessageSignature	CMS	protocol	decrypt or verify		protocol=cms	symbol
 wincrypt.h	CryptDecryptMessage	CMS	protocol	decrypt		protocol=cms	symbol
 wincrypt.h	CryptDeriveKey	CAPI-KDF	KDF	derive-key		primitive=kdf;hash=set-elsewhere	symbol
-wincrypt.h	CryptDeriveKey			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
+wincrypt.h	CryptDeriveKey			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,4	symbol
 wincrypt.h	CryptDestroyHash		library				symbol
 wincrypt.h	CryptDestroyKey		library				symbol
 wincrypt.h	CryptDuplicateHash		library				symbol
@@ -1026,7 +1026,7 @@ wincrypt.h	CryptFindOIDInfo		library				symbol
 wincrypt.h	CryptFlushTimeValidObject		library				symbol
 wincrypt.h	CryptFormatObject		library				symbol
 wincrypt.h	CryptFreeOIDFunctionAddress		library				symbol
-wincrypt.h	CryptGenKey			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
+wincrypt.h	CryptGenKey			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,3	symbol
 wincrypt.h	CryptGenRandom		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
 wincrypt.h	CryptGetAsyncParam		library				symbol
 wincrypt.h	CryptGetDefaultOIDDllList		library				symbol
@@ -1647,10 +1647,10 @@ schannel.h	SslGenerateKeyPair #4 integer → key_bits		key pair	generate-key		al
 wincrypt.h	CertIsStrongHashToSign #2 table cng-hashes		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
 wincrypt.h	CertIsWeakHash #2 table cng-hashes		hash	inspect		primitive=hash;algorithm=selected-by-argument:2	symbol
 wincrypt.h	CryptCreateHash #2 table capi-hash-objects			hash		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;hash=selected-by-argument:2	symbol
-wincrypt.h	CryptDeriveKey #2 table capi-algorithms			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
-wincrypt.h	CryptDeriveKey #4 table capi-key-lengths			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:4	symbol
-wincrypt.h	CryptGenKey #2 table capi-algorithms			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
-wincrypt.h	CryptGenKey #3 table capi-key-lengths			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
+wincrypt.h	CryptDeriveKey #2 table capi-algorithms			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	CryptDeriveKey #4 table capi-key-lengths			derive-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	CryptGenKey #2 table capi-algorithms			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,3	symbol
+wincrypt.h	CryptGenKey #3 table capi-key-lengths			generate-key		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2,3	symbol
 wincrypt.h	CryptHashCertificate #2 table capi-hashes-sha1-default		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
 wincrypt.h	CryptHashCertificate2 #1 table cng-hashes		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
 wincrypt.h	CryptHashPublicKeyInfo #2 table capi-hashes-md5-default		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
@@ -1674,32 +1674,32 @@ wincrypt.h	CryptMsgControl #3 CMSG_CTRL_MAIL_LIST_DECRYPT	CMS	protocol	decrypt		
 wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_HASH	CMS	protocol	verify		protocol=cms	symbol
 wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_SIGNATURE	CMS	protocol	verify		protocol=cms	symbol
 wincrypt.h	CryptMsgControl #3 CMSG_CTRL_VERIFY_SIGNATURE_EX	CMS	protocol	verify		protocol=cms	symbol
-wincrypt.h	table capi-algorithms: AT_KEYEXCHANGE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: AT_SIGNATURE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_3DES	3DES-3KEY	block cipher	derive-key	112	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_3DES_112	3DES-2KEY	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_AES	AES	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_AES_128	AES-128	block cipher	derive-key	128	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_AES_192	AES-192	block cipher	derive-key	192	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_AES_256	AES-256	block cipher	derive-key	256	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_CYLINK_MEK	DES	block cipher	derive-key	56	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key	56	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_DESX	DESX	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_DH_EPHEM	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_DH_SF	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_DSS_SIGN	DSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_ECDH	ECDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_ECDH_EPHEM	ECDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_ECDSA	ECDSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_ECMQV	ECMQV	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_KEA_KEYX	KEA	key agreement	derive-key	80	primitive=key-agreement;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_RC2	RC2	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_RC4	RC4	stream cipher	derive-key		primitive=stream-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_RC5	RC5	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_RSA_KEYX	RSA	public-key encryption	derive-key		primitive=public-key-encryption;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_RSA_SIGN	RSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_SKIPJACK	Skipjack	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
-wincrypt.h	table capi-algorithms: CALG_TEK	Skipjack	block cipher	derive-key	80	primitive=block-cipher;key_bits=selected-by-argument:4	symbol
+wincrypt.h	table capi-algorithms: AT_KEYEXCHANGE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: AT_SIGNATURE			derive-key		primitive=selected-by-argument:2;algorithm=set-elsewhere;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_3DES	3DES-3KEY	block cipher	derive-key	112	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_3DES_112	3DES-2KEY	block cipher	derive-key	80	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_AES	AES	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_128	AES-128	block cipher	derive-key	128	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_192	AES-192	block cipher	derive-key	192	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_AES_256	AES-256	block cipher	derive-key	256	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_CYLINK_MEK	DES	block cipher	derive-key	40	primitive=block-cipher;key_bits=40	symbol
+wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key	56	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_DESX	DESX	block cipher	derive-key	80	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_DH_EPHEM	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_DH_SF	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_DSS_SIGN	DSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDH	ECDH	key agreement	derive-key		primitive=key-agreement	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDH_EPHEM	ECDH	key agreement	derive-key		primitive=key-agreement	symbol
+wincrypt.h	table capi-algorithms: CALG_ECDSA	ECDSA	signature	derive-key		primitive=signature	symbol
+wincrypt.h	table capi-algorithms: CALG_ECMQV	ECMQV	key agreement	derive-key		primitive=key-agreement	symbol
+wincrypt.h	table capi-algorithms: CALG_KEA_KEYX	KEA	key agreement	derive-key	80	primitive=key-agreement	symbol
+wincrypt.h	table capi-algorithms: CALG_RC2	RC2	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_RC4	RC4	stream cipher	derive-key		primitive=stream-cipher;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_RC5	RC5	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_RSA_KEYX	RSA	public-key encryption	derive-key		primitive=public-key-encryption;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_RSA_SIGN	RSA	signature	derive-key		primitive=signature;key_bits=selected-by-argument:2,4	symbol
+wincrypt.h	table capi-algorithms: CALG_SKIPJACK	Skipjack	block cipher	derive-key	80	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_TEK	Skipjack	block cipher	derive-key	80	primitive=block-cipher	symbol
 wincrypt.h	table capi-hash-objects: CALG_HMAC	HMAC	MAC	hash		primitive=mac;hash=set-elsewhere	symbol
 wincrypt.h	table capi-hash-objects: CALG_HUGHES_MD5	MD5	hash	hash		primitive=hash	symbol
 wincrypt.h	table capi-hash-objects: CALG_MAC	CBC-MAC	MAC	hash		primitive=mac	symbol

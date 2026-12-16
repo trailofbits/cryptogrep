@@ -1736,6 +1736,32 @@ def test_a_fact_selected_by_several_arguments() -> None:
     }
 
 
+def test_a_key_length_the_algorithm_lists_besides_its_own_applies() -> None:
+    # DES's own key is 56 bits; a value may name a 40-bit DES key.
+    rule = {
+        "primitive": "block-cipher",
+        "algorithm": unknown(1),
+        "key_bits": {"unknown": "selected-by-argument", "argument": [1, 2]},
+        "arguments": {
+            "1": {
+                "strings": {
+                    "mek": {"algorithm": "DES", "key_bits": 40},
+                    "des": {"algorithm": "DES"},
+                }
+            }
+        },
+    }
+    catalog = catalog_with({"Generate": rule})
+    mek, des = (
+        resolve(catalog, [call("Generate", Literal(name))])[0]
+        for name in ("mek", "des")
+    )
+    assert cells(mek) == [("DES", "", "40")]
+    # A DES key otherwise has DES's own length, without waiting for argument 2.
+    assert cells(des) == [("DES", "", "56")]
+    assert [r.classification and r.classification.key_bits for r in des] == [None]
+
+
 def test_argument_lists_are_checked() -> None:
     assert error({"Generate": {"algorithm": unknown([])}}) == (
         "'f.json': modules.m.symbols.Generate.algorithm: must be a registry "

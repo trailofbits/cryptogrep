@@ -317,20 +317,20 @@ class Registry:
 
     def is_key_length(self, id: str, key_bits: int) -> bool:
         """
-        Whether `key_bits` is an effective key length of algorithm `id`: its
-        own key length if it fixes one, else one its strength rule accepts.
-        A variant that lists its own key lengths (AES-SIV) accepts those.
+        Whether `key_bits` is an effective key length of algorithm `id`: one
+        it lists (AES-SIV's, or DES's 40 besides its own 56), else its own key
+        length if it fixes one, else one its strength rule accepts.
         Algorithms whose strength depends on something else (a curve) or that
         list no key lengths accept any; a family with `max_key_bits` accepts
         any up to it.
         """
         algorithm = self._algorithms[id]
+        if algorithm.key_sizes:
+            return key_bits in algorithm.key_sizes
         if algorithm.key_bits is not None:
             return key_bits == algorithm.key_bits
         if algorithm.strength == "tdea":
             return key_bits in TDEA_STRENGTHS
-        if algorithm.key_sizes:
-            return key_bits in algorithm.key_sizes
         if algorithm.strength == "symmetric":
             family = self._algorithms[algorithm.family]
             if family.max_key_bits is not None:

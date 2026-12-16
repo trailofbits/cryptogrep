@@ -952,6 +952,10 @@
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 56,
+            "key_sizes": [
+                40,
+                56
+            ],
             "source": "FIPS 46-3 (withdrawn 2005)",
             "basis": "symmetric",
             "cyclonedx": "DES",

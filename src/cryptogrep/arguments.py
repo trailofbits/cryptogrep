@@ -206,6 +206,8 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
+        A key length the algorithm lists besides its own applies (a 40-bit
+        DES key).
         A cipher and a mode, or an algorithm and a curve, that its family
         has a variant for name that variant (see `_named_by_mode` and
         `_named_by_curve`), and a key of symmetric algorithms is a secret
@@ -228,6 +230,7 @@ class _Resolver:
                 and not isinstance(value, Unknown)
                 and value != getattr(given, name)
                 and _cannot_have(self.registry, c, name)
+                and not (name == "key_bits" and _listed_key_length(self.registry, c))
             ):
                 c = dataclasses.replace(c, **{name: None})
         return c
@@ -832,6 +835,16 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     if not isinstance(algorithm, str) or algorithm not in registry:
         return False
     return fact in PARAMETERS and fact not in registry.algorithm(algorithm).parameters
+
+
+def _listed_key_length(registry: Registry, c: Classification) -> bool:
+    """Whether the key length of `c` is one its algorithm lists (DES's 40)."""
+    algorithm = c.algorithm
+    return (
+        isinstance(algorithm, str)
+        and algorithm in registry
+        and c.key_bits in registry.algorithm(algorithm).key_sizes
+    )
 
 
 _FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))

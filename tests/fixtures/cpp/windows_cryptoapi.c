@@ -90,10 +90,15 @@ void redraft(void *h, unsigned long p, unsigned long hash, unsigned long k, LPCW
   CRYPT_AES_256_KEY_STATE s;  // expect: AES-256 | secret key |  | 256
   KEAPUBKEY kea;  // expect: KEA | public key |  | 80
   CRYPT_PKCS12_PBE_PARAMS pbe;  // expect: PKCS12-KDF | password hash |  |
-  ALG_ID mek = CALG_CYLINK_MEK;  // expect:  | library |  |, DES | block cipher |  | 56
+  ALG_ID mek = CALG_CYLINK_MEK;  // expect:  | library |  |, DES | block cipher |  | 40
   ALG_ID third = CALG_THIRDPARTY_HASH;  // expect:  | library |  |,  | hash |  |
   SCHANNEL_ALG sa;  // expect:  |  | configure |
   TEKPUBKEY t;  // expect: Skipjack | secret key |  | 80
   CryptRetrieveTimeStamp(url, 0, 0, NULL, data, n, NULL, NULL, NULL, &ctx, NULL, NULL);  // expect: CMS | protocol | verify |
   WintrustSetRegPolicyFlags(WTPF_IGNOREREVOKATION);  // expect:  | signature | configure |
+}
+
+void cylink_mek(void *p, void *k, void *h) {
+  CryptGenKey(p, CALG_CYLINK_MEK, 0, &k);  // expect: DES | block cipher | generate-key | 40, DES | block cipher |  | 40
+  CryptDeriveKey(p, CALG_CYLINK_MEK, h, 0, &k);  // expect: CAPI-KDF | KDF | derive-key |, DES | block cipher | derive-key | 40, DES | block cipher |  | 40
 }

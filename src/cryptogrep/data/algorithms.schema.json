@@ -104,7 +104,7 @@
             "properties": {
                 "primitives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}},
                 "key_sizes": {
-                    "description": "The effective key lengths of a family that has several. A family with one fixes it in key_bits.",
+                    "description": "The effective key lengths of a family that has several. A family with one fixes it in key_bits; a family with both uses key_bits unless a use states another of key_sizes (DES: 56, or 40 for a 40-bit key).",
                     "type": "array",
                     "minItems": 2,
                     "uniqueItems": true,

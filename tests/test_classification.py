@@ -988,6 +988,14 @@ def test_check_primitives_of_several_algorithms(
             },
             "hash: 'Ed25519' takes no hash",
         ),
+        (
+            {
+                "primitive": "block-cipher",
+                "algorithm": "DES",
+                "key_bits": unknown("selected-by-argument", 1),
+            },
+            "key_bits: 'DES' takes no key_bits",
+        ),
     ],
 )
 def test_check_parameter_the_algorithm_does_not_take(
@@ -1013,6 +1021,8 @@ def test_check_parameter_the_algorithm_does_not_take(
             "algorithm": "J-PAKE",
             "curve": unknown("selected-by-argument", 1),
         },
+        # A key length the algorithm lists besides its own.
+        {"primitive": "block-cipher", "algorithm": "DES", "key_bits": 40},
     ],
 )
 def test_check_accepts_parameters_the_algorithm_takes(facts: dict[str, Any]) -> None:

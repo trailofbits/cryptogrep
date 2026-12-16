@@ -361,6 +361,11 @@ CRYPTOAPI_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (91, "KEAPUBKEY", ("LOW-STRENGTH", OK, QV)),
     (93, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
     (96, "TEKPUBKEY", ("LOW-STRENGTH, SKIPJACK", OK, OK)),
+    # The Cylink MEK is a 40-bit DES key.
+    (102, "CryptGenKey", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (102, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (103, "CryptDeriveKey", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (103, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
 ]
 CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (21, "NCRYPT_ECDSA_ALGORITHM_GROUP", (OK, OK, QV)),

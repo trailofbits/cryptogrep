@@ -400,6 +400,8 @@ def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
         ("AES", 128, None, 128),
         ("AES-256", None, None, 256),
         ("DES", None, None, 56),
+        # A 40-bit DES key (the Cylink MEK) has 40 bits.
+        ("DES", 40, None, 40),
         # DESX: 184-bit keys with 80 bits of security, as two-key TDEA.
         ("DESX", None, None, 80),
         ("AES", 512, None, None),
@@ -579,6 +581,7 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("AES-256", 256, True),
         ("AES-256", 128, False),
         ("DES", 56, True),
+        ("DES", 40, True),
         ("DES", 64, False),
         ("3DES", 112, True),
         ("3DES", 168, True),
@@ -1041,6 +1044,7 @@ KEY_LENGTHS = {
     "ZUC": ((128, 256), None),
     "CAST5": ((40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128), None),
     "CAST6": ((128, 160, 192, 224, 256), None),
+    "DES": ((40, 56), None),
     "Blowfish": ((), 448),
     "RC5": ((), 2040),
 }

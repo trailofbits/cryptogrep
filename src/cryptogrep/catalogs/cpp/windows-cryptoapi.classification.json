@@ -58,7 +58,8 @@
                 },
                 "CALG_CYLINK_MEK": {
                     "primitive": "block-cipher",
-                    "algorithm": "DES"
+                    "algorithm": "DES",
+                    "key_bits": 40
                 },
                 "CALG_RSA_KEYX": {
                     "primitive": "public-key-encryption",
@@ -1899,6 +1900,7 @@
                 "CALG_CYLINK_MEK": {
                     "primitive": "block-cipher",
                     "algorithm": "DES",
+                    "key_bits": 40,
                     "note": "the Cylink MEK: a 40-bit DES key, padded with parity bits and zeroed key bits to 64 bits; the Microsoft Base Cryptographic Provider supports it (Microsoft's ALG_ID page)"
                 },
                 "CALG_DES": {
@@ -3536,7 +3538,10 @@
                         "operation": "derive-key",
                         "key_bits": {
                             "unknown": "selected-by-argument",
-                            "argument": 4
+                            "argument": [
+                                2,
+                                4
+                            ]
                         },
                         "arguments": {
                             "2": {
@@ -3710,7 +3715,10 @@
                     "operation": "generate-key",
                     "key_bits": {
                         "unknown": "selected-by-argument",
-                        "argument": 3
+                        "argument": [
+                            2,
+                            3
+                        ]
                     },
                     "arguments": {
                         "2": {

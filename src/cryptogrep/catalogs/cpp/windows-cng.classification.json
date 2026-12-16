@@ -1108,7 +1108,7 @@
                         "unknown": "library-default"
                     },
                     "basis": "symmetric",
-                    "note": "UNSURE: CNG's hash of the secret, which has no registry name (page A item 8)"
+                    "note": "CNG's hash of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default (page A item 8, review decision 2)"
                 },
                 "BCRYPT_KDF_HKDF": {
                     "primitive": "kdf",
@@ -1120,15 +1120,12 @@
                         "unknown": "library-default"
                     },
                     "basis": "symmetric",
-                    "note": "UNSURE: CNG's HMAC of the secret, which has no registry name (page A item 8)"
+                    "note": "CNG's HMAC of the secret; the caller names it, but the registry has no name for it, so the algorithm is library-default (page A item 8, review decision 2)"
                 },
                 "BCRYPT_KDF_RAW_SECRET": {
-                    "primitive": "kdf",
-                    "algorithm": {
-                        "unknown": "library-default"
-                    },
-                    "basis": "symmetric",
-                    "note": "UNSURE: CNG's truncated raw secret (TRUNCATE), which has no registry name (page A item 8)"
+                    "asset_type": "related-crypto-material",
+                    "related_material": "shared-secret",
+                    "note": "TRUNCATE derives nothing: it returns the raw shared secret (review decision 2)"
                 },
                 "BCRYPT_KDF_SP80056A_CONCAT": {
                     "primitive": "kdf",
@@ -1746,7 +1743,7 @@
                             "table": "cng-kdfs"
                         }
                     },
-                    "note": "the KDF name is a string constant; HASH, HMAC and TRUNCATE have no registry name (page A item 8)"
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name (page A item 8), and TRUNCATE returns the raw shared secret"
                 },
                 "BCryptDeriveKeyCapi": {
                     "primitive": "kdf",
@@ -2886,7 +2883,7 @@
                             "table": "cng-kdfs"
                         }
                     },
-                    "note": "the KDF name is a string constant; HASH, HMAC and TRUNCATE have no registry name (page A item 8)"
+                    "note": "the KDF name is a string constant; HASH and HMAC have no registry name (page A item 8), and TRUNCATE returns the raw shared secret"
                 },
                 "NCryptEncapsulate": {
                     "primitive": "kem",

@@ -52,3 +52,8 @@ void pages(void *alg, void *a, void *h, void *key, void *priv, void *pub, void *
 void flag_sets(void *nkey, PUCHAR in, PUCHAR sig, ULONG n, ULONG len) {
   NCryptSignHash(nkey, NULL, in, 32, sig, n, &len, NCRYPT_PAD_PSS_FLAG | NCRYPT_SILENT_FLAG);  // expect:  | library |  |,  | signature | sign |
 }
+
+void kdf_names(void *secret, PUCHAR out, ULONG len) {
+  BCryptDeriveKey(secret, BCRYPT_KDF_RAW_SECRET, NULL, out, 32, &len, 0);  // expect:  | shared secret |  |,  | KDF | derive-key |
+  BCryptDeriveKey(secret, BCRYPT_KDF_HMAC, NULL, out, 32, &len, 0);  // expect:  | KDF |  |,  | KDF | derive-key |
+}

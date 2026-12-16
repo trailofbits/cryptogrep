@@ -154,7 +154,7 @@ bcrypt.h	BCRYPT_IS_INTERFACE_VERSION_COMPATIBLE		library				symbol
 bcrypt.h	BCRYPT_KDF_HASH		KDF			primitive=kdf;algorithm=library-default;basis=symmetric	symbol
 bcrypt.h	BCRYPT_KDF_HKDF	HKDF	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_KDF_HMAC		KDF			primitive=kdf;algorithm=library-default;basis=symmetric	symbol
-bcrypt.h	BCRYPT_KDF_RAW_SECRET		KDF			primitive=kdf;algorithm=library-default;basis=symmetric	symbol
+bcrypt.h	BCRYPT_KDF_RAW_SECRET		shared secret			related_material=shared-secret	symbol
 bcrypt.h	BCRYPT_KDF_SP80056A_CONCAT	SP800-56C	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_KDF_TLS_PRF	TLS-PRF	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_KEY_BLOB		key			algorithm=runtime-value;related_material=key	symbol

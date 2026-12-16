@@ -64,3 +64,7 @@ void wtls_curves(void) {
   LPCWSTR w9 = BCRYPT_ECC_CURVE_WTLS9;  // expect: wtls9 | domain parameters |  | 80
   LPCWSTR w12 = BCRYPT_ECC_CURVE_WTLS12;  // expect: P-224 | domain parameters |  | 112
 }
+
+void no_padding(void *nkey, PUCHAR in, PUCHAR out, ULONG n, ULONG len) {
+  NCryptEncrypt(nkey, in, n, NULL, out, n, &len, NCRYPT_NO_PADDING_FLAG);  // expect:  |  | encrypt |,  | library |  |
+}

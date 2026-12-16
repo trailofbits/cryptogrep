@@ -399,6 +399,10 @@ def test_windows_flag_sets_keep_the_padding() -> None:
         if f["text"] == "NCryptSignHash"
     ]
     assert paddings == [(19, "pss"), (53, "pss")]
+    # NCrypt's "no padding" flag, as BCRYPT_PAD_NONE for BCrypt.
+    [encrypt] = [f for f in findings if f["text"] == "NCryptEncrypt"]
+    assert key(encrypt)[0] == 69
+    assert encrypt["classification"]["padding"] == "none"
 
 
 def test_windows_no_sign_placeholder_is_ok() -> None:

@@ -371,6 +371,9 @@
                     },
                     "NCRYPT_PAD_OAEP_FLAG": {
                         "padding": "oaep"
+                    },
+                    "NCRYPT_NO_PADDING_FLAG": {
+                        "padding": "none"
                     }
                 }
             }
@@ -2718,6 +2721,9 @@
                 "NCRYPT_MLKEM_ALGORITHM_GROUP": {
                     "primitive": "kem",
                     "algorithm": "ML-KEM"
+                },
+                "NCRYPT_NO_PADDING_FLAG": {
+                    "note": "padding flag; the call that takes it shows the padding (page D item 22): no padding"
                 },
                 "NCRYPT_PAD_CIPHER_FLAG": {
                     "note": "padding flag; the call that takes it shows the padding (page D item 22): symmetric padding info"

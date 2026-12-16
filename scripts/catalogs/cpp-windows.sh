@@ -74,6 +74,7 @@ build() {
         --constant '*.h.BCRYPT_KDF_*' --constant '*.h.BCRYPT_*_ALG_HANDLE' \
         --constant '*.h.BCRYPT_*_PARAMETER_SET_*' --constant '*.h.NCRYPT_*_ALGORITHM_GROUP' \
         --constant '*.h.BCRYPT_BLOCK_PADDING' --constant '*.h.NCRYPT_PAD_*_FLAG' \
+        --constant '*.h.NCRYPT_NO_PADDING_FLAG' \
         --constant '*.h.BCRYPT_ALG_HANDLE_HMAC_FLAG' \
         --constant '*.h.BCRYPT_USE_SYSTEM_PREFERRED_RNG' \
         --constant '*.h.CRYPT_OAEP' --constant '*.h.AT_KEYEXCHANGE' \

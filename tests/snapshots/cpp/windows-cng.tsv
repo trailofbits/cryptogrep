@@ -433,6 +433,7 @@ ncrypt.h	NCRYPT_MLDSA_ALGORITHM	ML-DSA	signature			primitive=signature	symbol
 ncrypt.h	NCRYPT_MLDSA_ALGORITHM_GROUP	ML-DSA	signature			primitive=signature	symbol
 ncrypt.h	NCRYPT_MLKEM_ALGORITHM	ML-KEM	KEM			primitive=kem	symbol
 ncrypt.h	NCRYPT_MLKEM_ALGORITHM_GROUP	ML-KEM	KEM			primitive=kem	symbol
+ncrypt.h	NCRYPT_NO_PADDING_FLAG		library				symbol
 ncrypt.h	NCRYPT_PAD_CIPHER_FLAG		library				symbol
 ncrypt.h	NCRYPT_PAD_OAEP_FLAG		library				symbol
 ncrypt.h	NCRYPT_PAD_PKCS1_FLAG		library				symbol

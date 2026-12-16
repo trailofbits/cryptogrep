@@ -407,7 +407,8 @@ The rules:
 - `"strings"`, `"integers"` and `"constants"`: map a string literal, an
   integer literal, or a constant of the same library to the facts it
   selects. If the value names several algorithms that are each used, map it
-  to a list of classifications.
+  to a list of classifications. A list replaces the classification: a later
+  argument fills only the facts that the listed uses select.
 - `"case": "insensitive"`: compare strings without regard to case.
 - `"split"`: read a string part by part.
   - `{"separator": ":", "join": "list"}` reads a list such as

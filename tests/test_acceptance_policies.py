@@ -351,6 +351,9 @@ CRYPTOAPI_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (55, "SP_PROT_TLS1_1PLUS", ("OLD-TLS", OK, OK)),
     (62, "CALG_SSL3_MASTER", ("OLD-TLS", OK, OK)),
     (63, "CALG_SSL2_MASTER", ("OLD-TLS", OK, OK)),
+    # A set of flags keeps the key size it names.
+    (68, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
+    (68, "CALG_RSA_KEYX", (OK, OK, QV)),
 ]
 CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (21, "NCRYPT_ECDSA_ALGORITHM_GROUP", (OK, OK, QV)),
@@ -380,6 +383,18 @@ def test_windows_violations_under_each_policy(
     assert [
         s for s in statuses if any(v not in (OK, UNKNOWN) for v in s[2])
     ] == violations
+
+
+def test_windows_flag_sets_keep_the_padding() -> None:
+    # `NCRYPT_PAD_PSS_FLAG | NCRYPT_SILENT_FLAG` selects PSS padding, as the
+    # flag alone does.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    paddings = [
+        (key(f)[0], f["classification"]["padding"])
+        for f in findings
+        if f["text"] == "NCryptSignHash"
+    ]
+    assert paddings == [(19, "pss"), (53, "pss")]
 
 
 def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:

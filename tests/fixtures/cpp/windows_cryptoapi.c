@@ -63,3 +63,7 @@ void masters(void) {
   ALG_ID ssl2 = CALG_SSL2_MASTER;  // expect:  | library |  |, SSL 2.0 | protocol |  |
   PKCS12_PBES2_EXPORT_PARAMS pbes2;  // expect: PBES2 | block cipher |  |
 }
+
+void flag_sets(unsigned long p, unsigned long k) {
+  CryptGenKey(p, CALG_RSA_KEYX, RSA1024BIT_KEY | CRYPT_EXPORTABLE, &k);  // expect: RSA-1024 | public-key encryption | generate-key | 80, RSA | public-key encryption |  |,  | library |  |
+}

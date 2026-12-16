@@ -9,6 +9,7 @@ from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     Argument,
+    ArrayValue,
     Literal,
     LocalOrigin,
     SiteValue,
@@ -215,6 +216,47 @@ def test_reassigned_locals_are_not_known(tmp_path: Path, change: str) -> None:
 def test_casts_keep_the_value(tmp_path: Path) -> None:
     text = in_function("EVP_DigestInit_ex(ctx, (const EVP_MD *)EVP_sha256(), NULL);")
     assert arguments_of(tmp_path, text, "EVP_DigestInit_ex") == (None, "@EVP_sha256")
+
+
+FLAGS_CATALOG = catalog_of(["gen", "FLAG_A", "FLAG_B", "FLAG_C"])
+
+
+@pytest.mark.parametrize(
+    ("expression", "items"),
+    [
+        ("FLAG_A | FLAG_B", ("@FLAG_A", "@FLAG_B")),
+        ("FLAG_A | other", ("@FLAG_A", None)),
+        ("(FLAG_A | FLAG_B) | (FLAG_C)", ("@FLAG_A", "@FLAG_B", "@FLAG_C")),
+        ("(int)(FLAG_A | 4)", ("@FLAG_A", 4)),
+    ],
+)
+def test_a_set_of_library_flags_is_an_array(
+    tmp_path: Path, expression: str, items: tuple[object, ...]
+) -> None:
+    sites = scan(
+        tmp_path, f"void f(int other) {{ gen({expression}); }}\n", FLAGS_CATALOG
+    )
+    [value] = next(s for s in sites if s.text == "gen").arguments
+    assert isinstance(value, ArrayValue)
+    assert (
+        tuple(
+            f"@{sites[i.site].text}"
+            if isinstance(i, SiteValue)
+            else (i.value if isinstance(i, Literal) else i)
+            for i in value.items
+        )
+        == items
+    )
+
+
+@pytest.mark.parametrize(
+    "expression", ["1 | 2", "other | 2", "FLAG_A + FLAG_B", "FLAG_A & FLAG_B"]
+)
+def test_other_operations_on_flags_are_not_known(
+    tmp_path: Path, expression: str
+) -> None:
+    text = f"void f(int other) {{ gen({expression}); }}\n"
+    assert arguments_of(tmp_path, text, "gen", FLAGS_CATALOG) == ()
 
 
 def test_cpp_receivers_and_constructions(tmp_path: Path) -> None:

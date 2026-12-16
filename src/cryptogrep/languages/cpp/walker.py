@@ -12,8 +12,10 @@ import tree_sitter
 
 from ...catalog import Catalog
 from ...model import (
+    MAX_ITEMS,
     MAX_LITERAL,
     Argument,
+    ArrayValue,
     Literal,
     Location,
     SiteValue,
@@ -1578,8 +1580,9 @@ class Walker:
     def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
         """
         The value of the expression `node`, already walked, if it is known:
-        a literal, a site's value, or a name bound to a known value, also in
-        parentheses or behind `&` or `*`, and a site's value cast.
+        a literal, a site's value, a set of flags, or a name bound to a known
+        value, also in parentheses or behind `&` or `*`, and a site's value or
+        a set of flags cast.
         """
         while True:
             if (site := self.produced.get(_key(node))) is not None:
@@ -1598,7 +1601,7 @@ class Walker:
                 if value is None:
                     return None
                 known = self.known(value, scope)
-                return known if isinstance(known, SiteValue) else None
+                return known if isinstance(known, SiteValue | ArrayValue) else None
             else:
                 break
         if kind == "number_literal":
@@ -1613,7 +1616,30 @@ class Walker:
             binding = scope.lookup(self.text(node))
             if isinstance(binding, Value):
                 return binding.known
+        if kind == "binary_expression":
+            return self.flags(node, scope)
         return None
+
+    def flags(self, node: tree_sitter.Node, scope: Scope) -> ArrayValue | None:
+        """
+        The set of flags `a | b | …` that `node` is, if one of them is a
+        library constant: the known value of each, None where not known.
+        Other operations, and sets of numbers alone (`1 | 2`), are not known.
+        """
+        operator = node.child_by_field_name("operator")
+        if operator is None or operator.type != "|":
+            return None
+        items: list[Argument | None] = []
+        for field in ("left", "right"):
+            operand = node.child_by_field_name(field)
+            known = None if operand is None else self.known(operand, scope)
+            if isinstance(known, ArrayValue):
+                items.extend(known.items)
+            else:
+                items.append(known)
+        if len(items) > MAX_ITEMS or not any(isinstance(i, SiteValue) for i in items):
+            return None
+        return ArrayValue(tuple(items))
 
 
 # Statements that hold other statements and expressions in one scope.

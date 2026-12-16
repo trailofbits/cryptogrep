@@ -14,7 +14,7 @@
 - (NSData *)encrypt:(NSData *)data key:(NSData *)key {
     size_t moved = 0;
     NSMutableData *out = [NSMutableData dataWithLength:data.length + kCCBlockSize3DES];  // expect:  | library |  |
-    CCCrypt(kCCEncrypt, kCCAlgorithm3DES, kCCOptionPKCS7Padding | kCCOptionECBMode,  // expect: 3DES-3KEY | block cipher | encrypt | 112,  | library |  |, 3DES-3KEY | block cipher |  | 112,  | library |  |,  | library |  |
+    CCCrypt(kCCEncrypt, kCCAlgorithm3DES, kCCOptionPKCS7Padding | kCCOptionECBMode,  // expect: 3DES-3KEY-ECB | block cipher | encrypt | 112,  | library |  |, 3DES-3KEY | block cipher |  | 112,  | library |  |,  | library |  |
             key.bytes, kCCKeySize3DES, NULL, data.bytes, data.length,  // expect:  | library |  |
             out.mutableBytes, out.length, &moved);
     return out;

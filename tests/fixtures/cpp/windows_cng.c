@@ -48,3 +48,7 @@ void pages(void *alg, void *a, void *h, void *key, void *priv, void *pub, void *
   BCryptOpenAlgorithmProvider(&alg, L"RC4", NULL, 0);  // expect: RC4 | stream cipher |  |
   BCryptOpenAlgorithmProvider(&alg, BCRYPT_MLKEM_ALGORITHM, NULL, 0);  // expect: ML-KEM | KEM |  |, ML-KEM | KEM |  |
 }
+
+void flag_sets(void *nkey, PUCHAR in, PUCHAR sig, ULONG n, ULONG len) {
+  NCryptSignHash(nkey, NULL, in, 32, sig, n, &len, NCRYPT_PAD_PSS_FLAG | NCRYPT_SILENT_FLAG);  // expect:  | library |  |,  | signature | sign |
+}

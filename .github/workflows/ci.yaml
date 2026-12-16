@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# uv.lock records a global one-week exclude-newer cutoff, which developer
+# machines set in /etc/uv/uv.toml. CI sets the same, or `uv sync --locked`
+# sees the cutoff as removed and fails.
+env:
+  UV_EXCLUDE_NEWER: "1 week"
+
 jobs:
   lint:
     runs-on: ubuntu-latest

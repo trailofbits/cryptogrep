@@ -181,8 +181,8 @@ Options for every language:
   catalogs from the Windows SDK headers of the NuGet package
   `Microsoft.Windows.SDK.CPP`, whose SHA-512 it checks. To use an
   installed SDK of the same version instead, set `WINDOWS_SDK` to its
-  directory. It needs curl, unzip, jq and a C compiler, and runs on any
-  system.
+  directory. It needs curl, unzip, jq, openssl, uv and a C compiler, and
+  runs on any system.
 - `scripts/catalogs/cpp-mbedtls.sh` builds one Mbed TLS catalog from three
   releases: 4.3.0 (with TF-PSA-Crypto 1.3.0), 3.6.8 and 2.28.10. Mbed TLS 4
   made the classic API private (`mbedtls_aes_crypt_ecb`), and 3.0 removed

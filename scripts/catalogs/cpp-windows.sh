@@ -3,7 +3,7 @@
 # windows-cng.json from the Windows SDK headers of the NuGet package
 # Microsoft.Windows.SDK.CPP. Run from the repository root:
 #   sh scripts/catalogs/cpp-windows.sh
-# Needs curl, unzip, jq and a C compiler, on any system. Set SRC to a
+# Needs curl, unzip, jq, openssl, uv and a C compiler, on any system. Set SRC to a
 # directory holding the package file to use it instead of downloading it;
 # its SHA-512 is checked either way. Set WINDOWS_SDK to an installed SDK
 # (the directory holding Include/<version>) of the same version to use its

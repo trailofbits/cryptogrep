@@ -29,10 +29,12 @@ class Group:
     branches: tuple[tuple[int, int], ...]
 
 
-def groups(data: bytes) -> list[Group] | None:
+def groups(data: bytes, root: tree_sitter.Node | None = None) -> list[Group] | None:
     """
     The `#if` groups of `data`, nested ones too, or None if the directives
-    do not pair up (an `#endif` without `#if`, or an unclosed `#if`).
+    do not pair up (an `#endif` without `#if`, or an unclosed `#if`). With
+    the syntax tree `root`, a line in a comment or a raw string literal is
+    no directive.
     """
     found: list[Group] = []
     # Of each open group: its start, and the spans of its directives.
@@ -42,7 +44,9 @@ def groups(data: bytes) -> list[Group] | None:
         end = data.find(b"\n", offset)
         end = len(data) if end < 0 else end + 1
         match = DIRECTIVE.match(data, offset, end)
-        if match is None:
+        if match is None or (
+            root is not None and _quoted(root, data.index(b"#", offset))
+        ):
             offset = end
             continue
         # A directive continues on the next line after a backslash.
@@ -115,7 +119,7 @@ def variants(data: bytes, root: tree_sitter.Node) -> list[bytes]:
     spans = [(node.start_byte, node.end_byte) for node in errors(root)]
     if not spans:
         return []
-    found = groups(data)
+    found = groups(data, root)
     if found is None:
         return []
     split = [
@@ -194,3 +198,17 @@ def variants(data: bytes, root: tree_sitter.Node) -> list[bytes]:
 def _spaces(part: bytes) -> bytes:
     """`part` with every byte but line ends replaced by a space."""
     return bytes(b if b in b"\r\n" else 0x20 for b in part)
+
+
+# The nodes whose text is not code: a directive in them is none.
+QUOTED = frozenset({"comment", "raw_string_literal"})
+
+
+def _quoted(root: tree_sitter.Node, offset: int) -> bool:
+    """Whether the byte at `offset` is in a comment or a raw string literal."""
+    node: tree_sitter.Node | None = root.descendant_for_byte_range(offset, offset + 1)
+    while node is not None:
+        if node.type in QUOTED:
+            return True
+        node = node.parent
+    return False

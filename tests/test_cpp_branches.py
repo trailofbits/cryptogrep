@@ -17,6 +17,13 @@ def test_groups_that_do_not_pair_up() -> None:
     assert groups(b"#if A\n") is None
 
 
+def test_directives_in_comments_are_not_directives() -> None:
+    data = b"/*\n#if 0\n*/\n// #endif\n#ifdef A\na\n#endif\n"
+    assert groups(data) is None
+    [group] = groups(data, C.parse(data).root_node) or []
+    assert data[slice(*group.directives[0])] == b"#ifdef A\n"
+
+
 def test_no_copies_of_a_file_that_parses() -> None:
     data = b"int x =\n#ifdef A\n1;\n#else\n2;\n#endif\n"
     assert variants(data, C.parse(data).root_node) == []

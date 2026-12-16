@@ -62,3 +62,17 @@ void nested(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
     ;
   (void)v;
 }
+
+/* A directive in a comment is no directive:
+#if 0
+*/
+int commented(void) {
+  mbedtls_ssl_protocol_version v =  // expect: TLS | protocol |  |
+#ifdef A
+    MBEDTLS_SSL_VERSION_TLS1_2  // expect: TLS 1.2 | protocol |  |
+#else
+    MBEDTLS_SSL_VERSION_TLS1_3  // expect: TLS 1.3 | protocol |  |
+#endif
+    ;
+  return v;
+}

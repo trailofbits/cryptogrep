@@ -1532,6 +1532,10 @@ def test_mode_variant(id: str, mode: str, expected: str | None) -> None:
         ("ECDSA", "Curve25519", None),
         ("X25519", "Curve25519", None),
         ("X25519", "Curve448", None),
+        # A family with a variant for no particular curve: BIP-340 is more
+        # than Schnorr on secp256k1, and EC-SDSA on it is not BIP-340.
+        ("Schnorr", "secp256k1", None),
+        ("EC-SDSA", "secp256k1", None),
     ],
 )
 def test_curve_variant(id: str, curve: str, expected: str | None) -> None:

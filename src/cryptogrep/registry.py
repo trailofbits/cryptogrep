@@ -266,15 +266,17 @@ class Registry:
         The variant of algorithm `id`'s family that fixes `curve` and is not
         built from other algorithms (ECDH with Curve25519 is X25519), or
         None if `id` fixes a curve itself or the family has no such variant.
+        Only a family whose variants each fix a curve has one: Schnorr also
+        has EC-SDSA, for any curve, so its BIP-340 variant is more than
+        Schnorr on secp256k1.
         """
         if self._algorithms[id].curve is not None:
             return None
         family = self._algorithms[id].family
-        found = [
-            a
-            for a in self.members(family)
-            if a.curve == curve and not a.is_family and not a.components
-        ]
+        variants = [a for a in self.members(family) if not a.is_family]
+        if any(a.curve is None for a in variants):
+            return None
+        found = [a for a in variants if a.curve == curve and not a.components]
         return found[0] if len(found) == 1 else None
 
     def security_bits(

@@ -1112,9 +1112,9 @@ mbedtls/ssl.h	MBEDTLS_SSL_MINOR_VERSION_1	TLS 1.0	protocol			protocol=tls;versio
 mbedtls/ssl.h	MBEDTLS_SSL_MINOR_VERSION_2	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
 mbedtls/ssl.h	MBEDTLS_SSL_MINOR_VERSION_3	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
 mbedtls/ssl.h	MBEDTLS_SSL_MINOR_VERSION_4	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
-mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_NONE	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
-mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_OPTIONAL	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
-mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_REQUIRED	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_NONE		library				symbol
+mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_OPTIONAL		library				symbol
+mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_REQUIRED		library				symbol
 mbedtls/ssl.h	MBEDTLS_SSL_VERIFY_UNSET		library				symbol
 mbedtls/ssl.h	MBEDTLS_SSL_VERSION_TLS1_2	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
 mbedtls/ssl.h	MBEDTLS_SSL_VERSION_TLS1_3	TLS 1.3	protocol			protocol=tls;version=1.3	symbol

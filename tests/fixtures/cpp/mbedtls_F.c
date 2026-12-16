@@ -15,9 +15,9 @@ void tls(mbedtls_ssl_context *ssl, mbedtls_ssl_config *conf, mbedtls_x509_crt *c
   mbedtls_ssl_conf_min_version(conf, MBEDTLS_SSL_MAJOR_VERSION_3, MBEDTLS_SSL_MINOR_VERSION_1);  // expect: TLS 1.0 | protocol |  | , TLS 1.0 | protocol | configure | , TLS | protocol |  |
   mbedtls_ssl_conf_max_version(conf, 3, 3);  // expect: TLS 1.2 | protocol | configure |
   mbedtls_ssl_conf_min_tls_version(conf, MBEDTLS_SSL_VERSION_TLS1_2);  // expect: TLS 1.2 | protocol |  | , TLS 1.2 | protocol | configure |
-  mbedtls_ssl_conf_authmode(conf, MBEDTLS_SSL_VERIFY_NONE);  // expect: TLS | protocol | validate | , TLS | protocol | validate |
-  mbedtls_ssl_conf_authmode(conf, MBEDTLS_SSL_VERIFY_OPTIONAL);  // expect: TLS | protocol | validate | , TLS | protocol | validate |
-  mbedtls_ssl_set_hs_authmode(ssl, MBEDTLS_SSL_VERIFY_REQUIRED);  // expect: TLS | protocol | validate | , TLS | protocol | validate |
+  mbedtls_ssl_conf_authmode(conf, MBEDTLS_SSL_VERIFY_NONE);  // expect:  | library |  | , TLS | protocol | validate |
+  mbedtls_ssl_conf_authmode(conf, MBEDTLS_SSL_VERIFY_OPTIONAL);  // expect:  | library |  | , TLS | protocol | validate |
+  mbedtls_ssl_set_hs_authmode(ssl, MBEDTLS_SSL_VERIFY_REQUIRED);  // expect:  | library |  | , TLS | protocol | validate |
   mbedtls_ssl_set_hs_authmode(ssl, MBEDTLS_SSL_VERIFY_UNSET);  // expect:  | library |  | , TLS | protocol |  |
   mbedtls_ssl_conf_arc4_support(conf, 1);  // expect: RC4 | stream cipher | configure |
   mbedtls_ssl_conf_ca_chain(conf, ca, NULL);  // expect:  | certificate | configure |

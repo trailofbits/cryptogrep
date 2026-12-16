@@ -7109,31 +7109,13 @@
                     "note": "value: no TLS version (a sentinel)"
                 },
                 "MBEDTLS_SSL_VERIFY_NONE": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "operation": "validate",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "note": "turns certificate checks off, as Schannel's SCH_CRED_MANUAL_CRED_VALIDATION"
+                    "note": "selects how the peer's certificate is checked; the call's rule reads it"
                 },
                 "MBEDTLS_SSL_VERIFY_OPTIONAL": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "operation": "validate",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "note": "checks the peer's certificate, but a failed check does not stop the handshake"
+                    "note": "selects how the peer's certificate is checked; the call's rule reads it"
                 },
                 "MBEDTLS_SSL_VERIFY_REQUIRED": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "operation": "validate",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "note": "checks the peer's certificate; a failed check stops the handshake"
+                    "note": "selects how the peer's certificate is checked; the call's rule reads it"
                 },
                 "MBEDTLS_SSL_VERIFY_UNSET": {
                     "note": "value: no authmode set for the handshake (the configuration's is used)"

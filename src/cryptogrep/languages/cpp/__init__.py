@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple
@@ -8,14 +9,20 @@ from loguru import logger
 
 from ...catalog import Catalog
 from ...model import (
+    Argument,
+    ArrayValue,
     Definition,
     FileScan,
+    Location,
+    ObjectValue,
+    SiteValue,
     SourceFile,
     TypeRef,
     UsageSite,
 )
-from ...plugin import LanguagePlugin
+from ...plugin import LanguagePlugin, Parsed
 from ...treesitter import Captures, matches, node_text
+from .branches import error_regions, variants
 from .definitions import Definitions
 from .walker import Walker
 
@@ -76,6 +83,21 @@ class Plugin(LanguagePlugin):
             walker = Walker(file, parsed, catalog, modules, parser, declared)
             walker.translation_unit(parsed.tree.root_node, captures)
             sites = walker.sites
+            copies: list[list[UsageSite]] = []
+            for data in variants(parsed.data, parsed.tree.root_node):
+                copy = Parsed(data, parser.parse(data), parsed.grammar)
+                copy_captures = matches(
+                    self.queries[parsed.grammar], copy.tree.root_node
+                )
+                walker = Walker(file, copy, catalog, modules, parser, declared)
+                walker.translation_unit(copy.tree.root_node, copy_captures)
+                copies.append(walker.sites)
+            if copies:
+                regions = [
+                    _span(Location.from_node(file, parsed.data, node))
+                    for node in error_regions(parsed.tree.root_node)
+                ]
+                sites = _merge(sites, regions, copies)
         return FileScan(sites, {file.path: digest, **headers})
 
     def definitions(
@@ -214,3 +236,103 @@ class Plugin(LanguagePlugin):
                 headers[header], header_includes = read
                 pending.append((header.parent, header_includes))
         return frozenset(names), headers
+
+
+Point = tuple[int, int]
+
+
+def _span(location: Location) -> tuple[Point, Point]:
+    """The lines and columns where `location` starts and ends."""
+    return (
+        (location.start_line, location.start_column),
+        (location.end_line, location.end_column),
+    )
+
+
+def _merge(
+    original: list[UsageSite],
+    regions: list[tuple[Point, Point]],
+    copies: list[list[UsageSite]],
+) -> list[UsageSite]:
+    """
+    The sites of a file whose `regions` tree-sitter could not parse because
+    `#if` branches split statements: outside them, the sites of the file as
+    parsed (`original`); inside them, those of the copies that keep one
+    branch of each `#if` (see `variants`), each site once, and the original
+    sites that no copy has at that place, which keeps code in every branch.
+    """
+
+    def inside(site: UsageSite) -> bool:
+        location = site.location
+        point = (location.start_line, location.start_column)
+        return any(start <= point < end for start, end in regions)
+
+    def place(site: UsageSite) -> tuple[Location, str]:
+        return site.location, site.target.name
+
+    merged: list[UsageSite] = []
+    index: dict[UsageSite, int] = {}
+    # The merged site of each original site outside the regions, by place.
+    outside: dict[tuple[Location, str], int] = {}
+
+    def add(
+        sites: list[UsageSite], number: int, done: dict[int, int | None]
+    ) -> int | None:
+        """
+        Adds site `number` of `sites`, and the sites it refers to, unless
+        the same site is there already; returns its merged number, or None
+        for a site that refers back to itself.
+        """
+        if number in done:
+            return done[number]
+        site = sites[number]
+        if sites is not original and not inside(site) and place(site) in outside:
+            done[number] = outside[place(site)]
+            return done[number]
+        done[number] = None
+
+        def value(argument: Argument | None) -> Argument | None:
+            if isinstance(argument, SiteValue):
+                found = add(sites, argument.site, done)
+                return None if found is None else SiteValue(found)
+            if isinstance(argument, ObjectValue):
+                return ObjectValue(
+                    tuple((name, value(inner)) for name, inner in argument.properties)
+                )
+            if isinstance(argument, ArrayValue):
+                return ArrayValue(tuple(value(item) for item in argument.items))
+            return argument
+
+        def site_value(argument: SiteValue | None) -> SiteValue | None:
+            found = value(argument)
+            return found if isinstance(found, SiteValue) else None
+
+        renumbered = dataclasses.replace(
+            site,
+            arguments=tuple(value(a) for a in site.arguments),
+            receiver=site_value(site.receiver),
+            type_arguments=tuple(site_value(t) for t in site.type_arguments),
+        )
+        if renumbered not in index:
+            index[renumbered] = len(merged)
+            merged.append(renumbered)
+        done[number] = index[renumbered]
+        return done[number]
+
+    from_original: dict[int, int | None] = {}
+    for number, site in enumerate(original):
+        if not inside(site):
+            found = add(original, number, from_original)
+            if found is not None:
+                outside[place(site)] = found
+    covered: set[tuple[Location, str]] = set()
+    for copy in copies:
+        done: dict[int, int | None] = {}
+        for number, site in enumerate(copy):
+            if inside(site):
+                add(copy, number, done)
+                covered.add(place(site))
+    for number, site in enumerate(original):
+        if inside(site) and place(site) not in covered:
+            add(original, number, from_original)
+    return merged

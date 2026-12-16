@@ -62,6 +62,43 @@ def test_uri_is_a_permalink_with_lines(host: Host, web_url: str, expected: str) 
 
 
 @pytest.mark.parametrize(
+    ("host", "web_url", "base"),
+    [
+        (Host.GITHUB, "https://github.com/o/r", f"https://github.com/o/r/blob/{SHA}/"),
+        (
+            Host.GITLAB,
+            "https://gitlab.com/g/s/r",
+            f"https://gitlab.com/g/s/r/-/blob/{SHA}/",
+        ),
+        (
+            Host.BITBUCKET,
+            "https://bitbucket.org/o/r",
+            f"https://bitbucket.org/o/r/src/{SHA}/",
+        ),
+        (
+            Host.FORGEJO,
+            "https://codeberg.org/o/r",
+            f"https://codeberg.org/o/r/src/commit/{SHA}/",
+        ),
+    ],
+)
+def test_base_uri_is_the_permalink_before_the_path(
+    host: Host, web_url: str, base: str
+) -> None:
+    git = origin(host, web_url)
+    path = ROOT / "my dir" / "a#b.go"
+    assert git.base_uri == base
+    assert git.relative_uri(path) == "my%20dir/a%23b.go"
+    assert git.uri(path, 3, 4).startswith(git.base_uri + git.relative_uri(path) + "#")
+
+
+@pytest.mark.parametrize("path", [Path("/elsewhere/a.go"), ROOT, ROOT / "a/../b.go"])
+def test_relative_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
+    with pytest.raises(ValueError):
+        origin(Host.GITHUB, "https://github.com/o/r").relative_uri(path)
+
+
+@pytest.mark.parametrize(
     ("host", "fragment"),
     [
         (Host.GITHUB, "#L7"),

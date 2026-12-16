@@ -174,7 +174,7 @@ def build_catalog(
             unmatched_constants.pop(pattern, None)
         return bool(matching)
 
-    found = _resolve_names(plugin, _keep_aliases(found, selected))
+    found = _resolve_names(plugin, _alias_values(_keep_aliases(found, selected)))
     for pattern in unmatched_constants:
         logger.warning(f"no constant matches '{pattern}'")
     own = {definition.module for definition in found}
@@ -480,6 +480,36 @@ def _keep_aliases(
                 names.add(alias.name)
                 changed = True
     return [d for d in kept if d.alias_of is None or d.name in names]
+
+
+def _alias_values(definitions: list[Definition]) -> list[Definition]:
+    """
+    Gives an alias of a listed constant that has a value the same value,
+    also through other aliases: `#define NCRYPT_SHA1_ALGORITHM
+    BCRYPT_SHA1_ALGORITHM` has the value `SHA1`. A name has a value only if
+    all its definitions give the same one.
+    """
+    names: dict[str, list[Definition]] = {}
+    for d in definitions:
+        if d.is_constant or d.alias_of is not None:
+            names.setdefault(d.name, []).append(d)
+    values: dict[str, str | int] = {}
+    changed = True
+    while changed:
+        changed = False
+        for name, group in names.items():
+            if name in values:
+                continue
+            found = {
+                d.value if d.alias_of is None else values.get(d.alias_of) for d in group
+            }
+            if len(found) == 1 and (value := found.pop()) is not None:
+                values[name] = value
+                changed = True
+    return [
+        dataclasses.replace(d, value=values.get(d.alias_of)) if d.alias_of else d
+        for d in definitions
+    ]
 
 
 def _resolve_names(

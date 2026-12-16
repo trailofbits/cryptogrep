@@ -78,3 +78,8 @@ void redraft(void *alg, void *key, void *info, PUCHAR h, PUCHAR sig, PUCHAR out,
   BCryptGenRandom(alg, out, n, 0);  // expect:  | RNG | generate-random |
   BCryptSignHash(key, &info, h, 32, sig, n, &len, BCRYPT_PAD_PSS);  // expect:  | signature | sign |,  | library |  |
 }
+
+void ncrypt_names(void *p, void *k, void *h) {
+  NCryptCreatePersistedKey(p, &k, NCRYPT_RSA_ALGORITHM, NULL, 0, 0);  // expect: RSA |  |  |, RSA |  | generate-key |
+  BCryptOpenAlgorithmProvider(&h, NCRYPT_SHA256_ALGORITHM, NULL, 0);  // expect: SHA-256 | hash |  |, SHA-256 | hash |  |
+}

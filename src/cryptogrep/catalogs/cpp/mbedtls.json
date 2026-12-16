@@ -5887,6 +5887,9 @@
                         "name": "psa_status_t"
                     }
                 ]
+            },
+            "values": {
+                "PSA_ALG_JPAKE_BETA": 167772416
             }
         },
         "psa/crypto_driver_common.h": {
@@ -6449,6 +6452,7 @@
                 "PSA_ALG_CATEGORY_PAKE": 167772160,
                 "PSA_ALG_DETERMINISTIC_DSA_BASE": 100664576,
                 "PSA_ALG_DSA_BASE": 100664320,
+                "PSA_ALG_DSA_DETERMINISTIC_FLAG": 256,
                 "PSA_ALG_JPAKE_BASE": 167772416,
                 "PSA_ALG_SPAKE2P_CMAC_BASE": 167773440,
                 "PSA_ALG_SPAKE2P_HMAC_BASE": 167773184,
@@ -7453,6 +7457,7 @@
                 "PSA_ALG_DETERMINISTIC_ECDSA_BASE": 100665088,
                 "PSA_ALG_ECB_NO_PADDING": 71320576,
                 "PSA_ALG_ECDH": 151126016,
+                "PSA_ALG_ECDSA_ANY": 100664832,
                 "PSA_ALG_ECDSA_BASE": 100664832,
                 "PSA_ALG_ECDSA_DETERMINISTIC_FLAG": 256,
                 "PSA_ALG_FFDH": 151060480,
@@ -7481,6 +7486,7 @@
                 "PSA_ALG_RSA_OAEP_BASE": 117441280,
                 "PSA_ALG_RSA_PKCS1V15_CRYPT": 117441024,
                 "PSA_ALG_RSA_PKCS1V15_SIGN_BASE": 100663808,
+                "PSA_ALG_RSA_PKCS1V15_SIGN_RAW": 100663808,
                 "PSA_ALG_RSA_PSS_ANY_SALT_BASE": 100668160,
                 "PSA_ALG_RSA_PSS_BASE": 100664064,
                 "PSA_ALG_SHA3_224": 33554448,

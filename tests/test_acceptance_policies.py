@@ -381,6 +381,8 @@ CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     # The redraft page's items 4 and 13.
     (73, "BCRYPT_3DES_CBC_ALG_HANDLE", ("TDEA", OK, OK)),
     (75, "BCRYPT_HMAC_MD5_ALG_HANDLE", ("BROKEN-HASH", OK, OK)),
+    (83, "NCryptCreatePersistedKey", (OK, OK, QV)),
+    (83, "NCRYPT_RSA_ALGORITHM", (OK, OK, QV)),
 ]
 
 
@@ -438,6 +440,24 @@ def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:
     _, findings, _ = scan(fixture=CNG_FIXTURE)
     statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
     assert [s[2] for s in statuses if s[0] in (47, 49)] == [(OK, OK, OK)] * 3
+
+
+def test_windows_ncrypt_names_read_the_algorithm_table() -> None:
+    # NCRYPT_RSA_ALGORITHM names BCRYPT_RSA_ALGORITHM, so it has its value
+    # and reads the table: the hash is chosen when signing, and a hash
+    # algorithm is not its own hash.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    hashes = [
+        (*key(f), f["classification"].get("hash"))
+        for f in findings
+        if key(f)[0] in (83, 84)
+    ]
+    assert hashes == [
+        (83, "NCryptCreatePersistedKey", {"unknown": "set-elsewhere"}),
+        (83, "NCRYPT_RSA_ALGORITHM", None),
+        (84, "BCryptOpenAlgorithmProvider", None),
+        (84, "NCRYPT_SHA256_ALGORITHM", None),
+    ]
 
 
 MBEDTLS_FIXTURES = ROOT / "tests" / "fixtures" / "cpp"

@@ -801,7 +801,44 @@ def test_build_lists_expressions_of_constants(tmp_path: Path) -> None:
     # X is no constant of the library, and C5 and C6 only name each other.
     assert module["symbols"] == ["C1", "C2", "C3", "C7", "CB", "CS"]
     # Expressions are not computed: they have no value.
-    assert module["values"] == {"C1": 16, "C2": 2, "CS": "AES"}
+    assert module["values"] == {"C1": 16, "C2": 2, "CB": 16, "CS": "AES"}
+
+
+def test_build_gives_an_alias_of_a_listed_constant_its_value(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        '#define BC_SHA1 L"SHA1"\n#define OTHER 5\n',
+    )
+    write(
+        tmp_path / "include" / "lib" / "b.h",
+        '#include "a.h"\n#define NC_SHA1 BC_SHA1\n#define NC_SHA1_TOO NC_SHA1\n'
+        "#define NC_OTHER OTHER\n#if A\n#define NC_MAX 0\n#else\n"
+        "#define NC_MAX NC_EXPR\n#endif\n#define NC_EXPR (NC_ONE | 2)\n"
+        "#define NC_ONE 1\n",
+    )
+    result = build_catalog(
+        load_plugin("cpp"),
+        tmp_path,
+        "lib",
+        "1.0",
+        constants=["lib/a.h.BC_*", "lib/b.h.NC_*"],
+    )
+    module = json.loads(result.catalog)["modules"]["lib/b.h"]
+    assert module["symbols"] == [
+        "NC_EXPR",
+        "NC_MAX",
+        "NC_ONE",
+        "NC_OTHER",
+        "NC_SHA1",
+        "NC_SHA1_TOO",
+    ]
+    # OTHER is not listed, so NC_OTHER has no value, and NC_MAX is 0 in one
+    # branch only.
+    assert module["values"] == {
+        "NC_ONE": 1,
+        "NC_SHA1": "SHA1",
+        "NC_SHA1_TOO": "SHA1",
+    }
 
 
 def test_build_lists_no_constants_by_default(tmp_path: Path) -> None:

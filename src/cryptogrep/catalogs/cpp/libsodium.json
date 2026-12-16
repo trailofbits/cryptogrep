@@ -963,7 +963,12 @@
                 "crypto_pwhash_str_verify",
                 "crypto_pwhash_strbytes",
                 "crypto_pwhash_strprefix"
-            ]
+            ],
+            "values": {
+                "crypto_pwhash_ALG_ARGON2I13": 1,
+                "crypto_pwhash_ALG_ARGON2ID13": 2,
+                "crypto_pwhash_ALG_DEFAULT": 2
+            }
         },
         "sodium/crypto_pwhash_argon2i.h": {
             "version": "1.0.22",

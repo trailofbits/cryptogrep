@@ -460,6 +460,32 @@ def test_windows_ncrypt_names_read_the_algorithm_table() -> None:
     ]
 
 
+def test_windows_kdf_names_do_not_wait_for_the_argument() -> None:
+    # TRUNCATE derives nothing: the call gives the raw shared secret. HASH
+    # and HMAC have no registry name: the KDF is the library's.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    found = [
+        (*key(f), f["classification"].get("related_material"))
+        if f["classification"]["asset_type"] != "algorithm"
+        else (*key(f), f["classification"]["algorithm"])
+        for f in findings
+        if key(f)[0] in (11, 57, 58, 88, 89, 90, 91)
+    ]
+    default = {"unknown": "library-default"}
+    assert found == [
+        (11, "BCryptDeriveKey", default),
+        (11, "BCRYPT_KDF_HASH", default),
+        (57, "BCryptDeriveKey", "shared-secret"),
+        (57, "BCRYPT_KDF_RAW_SECRET", "shared-secret"),
+        (58, "BCryptDeriveKey", default),
+        (58, "BCRYPT_KDF_HMAC", default),
+        (88, "BCryptDeriveKey", "shared-secret"),
+        (89, "NCryptDeriveKey", "shared-secret"),
+        (90, "BCryptDeriveKey", default),
+        (91, "NCryptDeriveKey", default),
+    ]
+
+
 MBEDTLS_FIXTURES = ROOT / "tests" / "fixtures" / "cpp"
 # The findings of the Mbed TLS fixtures (one per review group) that violate a
 # policy; every other finding is ok or unknown.

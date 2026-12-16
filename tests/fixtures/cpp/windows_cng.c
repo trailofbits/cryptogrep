@@ -54,7 +54,7 @@ void flag_sets(void *nkey, PUCHAR in, PUCHAR sig, ULONG n, ULONG len) {
 }
 
 void kdf_names(void *secret, PUCHAR out, ULONG len) {
-  BCryptDeriveKey(secret, BCRYPT_KDF_RAW_SECRET, NULL, out, 32, &len, 0);  // expect:  | shared secret |  |,  | KDF | derive-key |
+  BCryptDeriveKey(secret, BCRYPT_KDF_RAW_SECRET, NULL, out, 32, &len, 0);  // expect:  | shared secret |  |,  | shared secret |  |
   BCryptDeriveKey(secret, BCRYPT_KDF_HMAC, NULL, out, 32, &len, 0);  // expect:  | KDF |  |,  | KDF | derive-key |
   BCryptOpenAlgorithmProvider(&secret, BCRYPT_TLS1_1_KDF_ALGORITHM, NULL, 0);  // expect: TLS-PRF-MD5-SHA1 | KDF |  |, TLS-PRF-MD5-SHA1 | KDF |  |
 }
@@ -82,4 +82,11 @@ void redraft(void *alg, void *key, void *info, PUCHAR h, PUCHAR sig, PUCHAR out,
 void ncrypt_names(void *p, void *k, void *h) {
   NCryptCreatePersistedKey(p, &k, NCRYPT_RSA_ALGORITHM, NULL, 0, 0);  // expect: RSA |  |  |, RSA |  | generate-key |
   BCryptOpenAlgorithmProvider(&h, NCRYPT_SHA256_ALGORITHM, NULL, 0);  // expect: SHA-256 | hash |  |, SHA-256 | hash |  |
+}
+
+void kdf_literals(void *secret, PUCHAR out, ULONG len) {
+  BCryptDeriveKey(secret, L"TRUNCATE", NULL, out, 32, &len, 0);  // expect:  | shared secret |  |
+  NCryptDeriveKey(secret, L"TRUNCATE", NULL, out, 32, &len, 0);  // expect:  | shared secret |  |
+  BCryptDeriveKey(secret, L"HASH", NULL, out, 32, &len, 0);  // expect:  | KDF | derive-key |
+  NCryptDeriveKey(secret, L"HMAC", NULL, out, 32, &len, 0);  // expect:  | KDF | derive-key |
 }

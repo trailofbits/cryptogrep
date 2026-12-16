@@ -604,9 +604,12 @@ bcrypt.h	table cng-algorithms: 'TLS1_1_KDF'	TLS-PRF-MD5-SHA1	KDF			primitive=kdf
 bcrypt.h	table cng-algorithms: 'TLS1_2_KDF'	TLS-PRF	KDF			primitive=kdf;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'XMSS'	XMSS	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'XTS-AES'	AES-XTS	block cipher			primitive=block-cipher	symbol
+bcrypt.h	table cng-kdfs: 'HASH'		KDF	derive-key		primitive=kdf;algorithm=library-default;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
 bcrypt.h	table cng-kdfs: 'HKDF'	HKDF	KDF	derive-key		primitive=kdf;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
+bcrypt.h	table cng-kdfs: 'HMAC'		KDF	derive-key		primitive=kdf;algorithm=library-default;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
 bcrypt.h	table cng-kdfs: 'SP800_56A_CONCAT'	SP800-56C	KDF	derive-key		primitive=kdf;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
 bcrypt.h	table cng-kdfs: 'TLS_PRF'	TLS-PRF	KDF	derive-key		primitive=kdf;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
+bcrypt.h	table cng-kdfs: 'TRUNCATE'		shared secret			related_material=shared-secret	symbol
 bcrypt.h	table cng-modes: 'ChainingModeCBC'			configure		primitive=set-elsewhere;algorithm=set-elsewhere;mode=cbc	symbol
 bcrypt.h	table cng-modes: 'ChainingModeCCM'			configure		primitive=set-elsewhere;algorithm=set-elsewhere;mode=ccm	symbol
 bcrypt.h	table cng-modes: 'ChainingModeCFB'			configure		primitive=set-elsewhere;algorithm=set-elsewhere;mode=cfb	symbol

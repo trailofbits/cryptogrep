@@ -339,7 +339,24 @@
                 },
                 "SP800_56A_CONCAT": {
                     "algorithm": "SP800-56C"
-                }
+                },
+                "HASH": {
+                    "algorithm": {
+                        "unknown": "library-default"
+                    }
+                },
+                "HMAC": {
+                    "algorithm": {
+                        "unknown": "library-default"
+                    }
+                },
+                "TRUNCATE": [
+                    {
+                        "asset_type": "related-crypto-material",
+                        "related_material": "shared-secret",
+                        "note": "TRUNCATE derives nothing: it returns the raw shared secret (review decision 2)"
+                    }
+                ]
             }
         },
         "cng-paddings": {

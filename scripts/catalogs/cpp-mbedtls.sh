@@ -4,9 +4,9 @@
 # classic crypto API (mbedtls/aes.h, mbedtls/sha256.h, ...) private, and
 # 3.0 removed ARC4, Blowfish, MD2, MD4 and XTEA, which code still calls.
 # Run from the repository root: sh scripts/catalogs/cpp-mbedtls.sh
-# Needs git, python3, jq and a C compiler. Set SRC to a directory holding
-# 'mbedtls-4', 'mbedtls-3' and 'mbedtls-2' checkouts at the tags (with
-# submodules) to use them instead of cloning.
+# Needs git, python3, jq, uv and a C compiler. Set SRC to a directory
+# holding 'mbedtls-4', 'mbedtls-3' and 'mbedtls-2' checkouts at the tags
+# (with submodules) to use them instead of cloning.
 set -eu
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -21,7 +21,8 @@ SKIP="--skip *config*.h --skip check_config.h --skip build_info.h \
 
 # Constants listed: cipher, hash, curve and key types, modes and paddings,
 # the selectors of encryption or decryption, of RSA's padding, of SHA-3's
-# size and of key wrapping, TLS versions and certificate checks, and PSA's algorithms, key types and curve and group families.
+# size and of key wrapping, TLS versions and certificate checks, and PSA's
+# algorithms, key types and curve and group families.
 # Each release lists those its public headers have: 4.x made cipher.h,
 # ecp.h and rsa.h private and dropped the major/minor TLS version
 # selectors, which 2.28 has instead of MBEDTLS_SSL_VERSION_*.
@@ -29,8 +30,10 @@ COMMON="--constant mbedtls/md.h.MBEDTLS_MD_* --constant mbedtls/pk.h.MBEDTLS_PK_
 --constant psa/crypto_values.h.PSA_ALG_* --constant psa/crypto_values.h.PSA_KEY_TYPE_*
 --constant psa/crypto_values.h.PSA_ECC_FAMILY_* --constant psa/crypto_values.h.PSA_DH_FAMILY_*
 --constant psa/crypto_extra.h.PSA_ALG_*
---constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_NONE --constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_OPTIONAL
---constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_REQUIRED --constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_UNSET"
+--constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_NONE
+--constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_OPTIONAL
+--constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_REQUIRED
+--constant mbedtls/ssl.h.MBEDTLS_SSL_VERIFY_UNSET"
 CLASSIC="--constant mbedtls/cipher.h.MBEDTLS_CIPHER_* --constant mbedtls/cipher.h.MBEDTLS_MODE_*
 --constant mbedtls/cipher.h.MBEDTLS_PADDING_* --constant mbedtls/ecp.h.MBEDTLS_ECP_DP_*
 --constant mbedtls/*.h.MBEDTLS_*_ENCRYPT --constant mbedtls/*.h.MBEDTLS_*_DECRYPT

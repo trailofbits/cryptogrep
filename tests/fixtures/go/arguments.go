@@ -35,7 +35,7 @@ func Keys(r io.Reader, n int, digest []byte) {
 	crypto.Hash(5)  // expect: SHA-256 | hash | |
 	x, _ := ecdh.P256().GenerateKey(rand.Reader)  // expect: ECDH-P-256 | private key | generate-key | 128, ECDH-P-256 | domain parameters | | 128, OS-RNG | RNG | generate-random |
 	x.Bytes()  // expect: ECDH-P-256 | private key | serialize | 128
-	hpke.NewKEM(0x0020)  // expect: DHKEM-Curve25519 | KEM | | 128
+	hpke.NewKEM(0x0020)  // expect: DHKEM-X25519 | KEM | | 128
 	hpke.NewAEAD(1)  // expect: AES-128-GCM | AEAD | | 128
 	hpke.NewKDF(3)  // expect: HKDF-SHA-512 | KDF | |
 }

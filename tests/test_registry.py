@@ -1516,6 +1516,25 @@ def test_mode_variant(id: str, mode: str, expected: str | None) -> None:
     assert (variant.id if variant else None) == expected
 
 
+@pytest.mark.parametrize(
+    ("id", "curve", "expected"),
+    [
+        ("ECDH", "Curve25519", "X25519"),
+        ("ECDH", "Curve448", "X448"),
+        ("EdDSA", "Edwards25519", "Ed25519"),
+        ("DHKEM", "P-256", "DHKEM-P-256"),
+        # A curve that no variant fixes, or an algorithm that fixes a curve.
+        ("ECDH", "P-256", None),
+        ("ECDSA", "Curve25519", None),
+        ("X25519", "Curve25519", None),
+        ("X25519", "Curve448", None),
+    ],
+)
+def test_curve_variant(id: str, curve: str, expected: str | None) -> None:
+    variant = default_registry().curve_variant(id, curve)
+    assert (variant.id if variant else None) == expected
+
+
 def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():

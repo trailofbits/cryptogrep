@@ -28,7 +28,7 @@ void keys(mbedtls_rsa_context *rsa, mbedtls_ecp_group *grp, mbedtls_ecdsa_contex
 }
 
 void agree(mbedtls_ecdh_context *ecdh, unsigned char *out, size_t *len) {  // expect: ECDH | key agreement |  |
-  mbedtls_ecdh_setup(ecdh, MBEDTLS_ECP_DP_CURVE25519);  // expect: Curve25519 | domain parameters |  | 128, ECDH-Curve25519 | key agreement | configure | 128
+  mbedtls_ecdh_setup(ecdh, MBEDTLS_ECP_DP_CURVE25519);  // expect: Curve25519 | domain parameters |  | 128, X25519 | key agreement | configure | 128
   mbedtls_ecdh_calc_secret(ecdh, len, out, 32, NULL, NULL);  // expect: ECDH | key agreement | derive-key |
 }
 

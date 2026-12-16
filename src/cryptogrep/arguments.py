@@ -206,11 +206,13 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
-        A cipher and a mode that its family has a variant for name that
-        variant (see `_named_by_mode`), and a key of symmetric algorithms
-        is a secret key (see `_secret_key`).
+        A cipher and a mode, or an algorithm and a curve, that its family
+        has a variant for name that variant (see `_named_by_mode` and
+        `_named_by_curve`), and a key of symmetric algorithms is a secret
+        key (see `_secret_key`).
         """
-        c = _secret_key(self.registry, _named_by_mode(self.registry, c))
+        c = _named_by_curve(self.registry, _named_by_mode(self.registry, c))
+        c = _secret_key(self.registry, c)
         dropped = {
             name: None
             for name, value in _facts(c).items()
@@ -748,6 +750,35 @@ def _named_by_mode(registry: Registry, c: Classification) -> Classification:
         key_bits=key_bits,
         padding=padding,
     )
+
+
+def _named_by_curve(registry: Registry, c: Classification) -> Classification:
+    """
+    `c` naming the variant that its curve selects, when values gave the
+    algorithm and the curve separately: ECDH from `mbedtls_ecdh_setup` and
+    Curve25519 from its argument is X25519, as PSA's Montgomery keys name
+    it. The variant fixes the curve, and the use keeps only the primitives
+    it has. A use none of whose primitives the variant has, or whose hash
+    differs from the one the variant fixes, stays as it is.
+    """
+    algorithm, curve = c.algorithm, c.curve
+    if not (isinstance(algorithm, str) and algorithm in registry):
+        return c
+    if not isinstance(curve, str):
+        return c
+    variant = registry.curve_variant(algorithm, curve)
+    if variant is None:
+        return c
+    if variant.hash is not None and isinstance(c.hash, str) and c.hash != variant.hash:
+        return c
+    primitives = _as_set(c.primitive) & variant.primitives
+    if c.primitive is not None and not isinstance(c.primitive, Unknown):
+        if not primitives:
+            return c
+        primitive = next(iter(primitives)) if len(primitives) == 1 else primitives
+    else:
+        primitive = c.primitive
+    return dataclasses.replace(c, algorithm=variant.id, curve=None, primitive=primitive)
 
 
 def _secret_key(registry: Registry, c: Classification) -> Classification:

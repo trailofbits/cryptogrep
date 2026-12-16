@@ -15,7 +15,7 @@
 void keys(mbedtls_rsa_context *rsa, mbedtls_ecp_group *grp, mbedtls_ecdsa_context *ecdsa,  // expect: EC | domain parameters |  |, ECDSA | signature |  |, RSA | key |  |
           mbedtls_pk_context *pk, const unsigned char *in, unsigned char *out, size_t *len) {  // expect:  | key |  |
   mbedtls_rsa_gen_key(rsa, NULL, NULL, 1024, 65537);  // expect: RSA-1024 |  | generate-key | 80
-  mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSAES-OAEP-SHA-256 | public-key encryption |  |, RSASSA-PSS-SHA-256 | signature |  |, SHA-256 | hash |  |
+  mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSAES-OAEP-SHA-256 | public-key encryption | configure |, RSASSA-PSS-SHA-256 | signature | configure |, SHA-256 | hash |  |
   mbedtls_rsa_rsassa_pss_sign(rsa, NULL, NULL, MBEDTLS_MD_SHA256, 32, in, out);  // expect: RSASSA-PSS-SHA-256 | signature | sign |, SHA-256 | hash |  |
   mbedtls_rsa_pkcs1_encrypt(rsa, NULL, NULL, 16, in, out);  // expect: RSA | public-key encryption | encrypt |
   mbedtls_ecp_group_load(grp, MBEDTLS_ECP_DP_SECP192R1);  // expect: P-192 | domain parameters |  | 80, P-192 | domain parameters |  | 80
@@ -57,4 +57,9 @@ void review(mbedtls_rsa_context *rsa, const unsigned char *h, const unsigned cha
 
 void review_det(mbedtls_ecdsa_context *ec, const unsigned char *h, unsigned char *sig, size_t *len) {  // expect: ECDSA | signature |  |
   mbedtls_ecdsa_write_signature_det(ec, h, 32, sig, len, MBEDTLS_MD_SHA256);  // expect: ECDSA-deterministic-SHA-256 | signature | sign |, SHA-256 | hash |  |
+}
+
+void pkcs1_encryption_hash(mbedtls_rsa_context *rsa) {  // expect: RSA | key |  |
+  mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V15, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSAES-PKCS1 | public-key encryption | configure |, RSASSA-PKCS1-SHA-256 | signature | configure |, SHA-256 | hash |  |
+  mbedtls_rsa_init(rsa, MBEDTLS_RSA_PKCS_V15, MBEDTLS_MD_SHA256);  // expect:  | library |  |, RSAES-PKCS1 | public-key encryption | configure |, RSASSA-PKCS1-SHA-256 | signature | configure |, SHA-256 | hash |  |
 }

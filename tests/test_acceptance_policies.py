@@ -540,6 +540,12 @@ MBEDTLS_VIOLATIONS: dict[str, list[tuple[int, str, tuple[str, str, str]]]] = {
         (55, "mbedtls_rsa_rsassa_pss_verify_ext", (OK, OK, QV)),
         (58, "mbedtls_ecdsa_context", (OK, OK, QV)),
         (59, "mbedtls_ecdsa_write_signature_det", (OK, OK, QV)),
+        (62, "mbedtls_rsa_context", (OK, OK, QV)),
+        # PKCS #1 v1.5 encryption takes no hash; the signature takes SHA-256.
+        (63, "mbedtls_rsa_set_padding", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
+        (63, "mbedtls_rsa_set_padding", (OK, OK, QV)),
+        (64, "mbedtls_rsa_init", ("RSA-PKCS1V15-ENCRYPTION", OK, QV)),
+        (64, "mbedtls_rsa_init", (OK, OK, QV)),
     ],
     "E": [
         (20, "psa_sign_hash", (OK, OK, QV)),

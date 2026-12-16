@@ -172,7 +172,9 @@ class _Resolver:
             key_lengths += found.key_lengths
             evidence += found.evidence
         if by_receiver and site.receiver is not None:
-            effect = self.transfer(by_receiver, site.receiver.site)
+            effect = self.transfer(
+                by_receiver, site.receiver.site, "selected-by-receiver", None
+            )
             if effect is not None:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
@@ -183,7 +185,9 @@ class _Resolver:
             if type_argument is None:
                 continue
             selected = _selected(c, "selected-by-type-argument", position)
-            effect = self.transfer(selected, type_argument.site)
+            effect = self.transfer(
+                selected, type_argument.site, "selected-by-type-argument", position
+            )
             if effect is not None:
                 effects.append(effect)
                 evidence.append(
@@ -264,7 +268,9 @@ class _Resolver:
                     outcome = self.constant_value(table, value)
             effect = None
             if outcome is None:
-                effect = self.transfer(selected, value.site)
+                effect = self.transfer(
+                    selected, value.site, "selected-by-argument", position
+                )
                 # An argument that gives the key length or curve is the key:
                 # its algorithm narrows a set of algorithms.
                 if {"key_bits", "curve"} & set(selected):
@@ -431,32 +437,29 @@ class _Resolver:
 
         return effect
 
-    def transfer(self, selected: list[str], index: int) -> Effect | None:
+    def transfer(
+        self, selected: list[str], index: int, reason: str, position: int | None
+    ) -> Effect | None:
         """
-        Takes the `selected` facts from the resolved classifications of site
-        `index`, where they agree on them, and narrows the sets of
-        primitives and operations to theirs. None if they give none.
+        Takes the facts that a classification selects for `reason` (and
+        `position`) from the resolved classifications of site `index`, where
+        they agree on them, and narrows the sets of primitives and
+        operations to theirs. A classification that an earlier argument
+        replaced takes only the facts it selects itself: PKCS #1 v1.5
+        encryption does not read the hash of OAEP and the signatures. None
+        if the sources give none of the `selected` facts of the
+        classification before its arguments.
         """
         sources = [
             r.classification for r in self.site(index) if r.classification is not None
         ]
-        changes: dict[str, object] = {}
-        for name in selected:
-            if name in TRANSFERRED:
-                value = self.agreed(sources, name)
-                if value is not None:
-                    changes[name] = value
-        if not changes:
+        given: dict[str, object] = {}
+        for name in TRANSFERRED:
+            value = self.agreed(sources, name)
+            if value is not None:
+                given[name] = value
+        if given.keys().isdisjoint(selected):
             return None
-        # Selected facts the sources do not give, which their algorithm
-        # cannot have, do not apply.
-        for name in selected:
-            if name not in changes:
-                given = {n: v for n, v in changes.items() if n in _FIELDS}
-                if _cannot_have(
-                    self.registry, dataclasses.replace(Classification(), **given), name
-                ):
-                    changes[name] = None
         narrowed = {
             name: value
             for name in ("primitive", "operation")
@@ -464,6 +467,18 @@ class _Resolver:
         }
 
         def effect(c: Classification) -> list[Classification]:
+            names = _selected(c, reason, position)
+            changes = {name: given[name] for name in names if name in given}
+            if not changes:
+                return [c]
+            # Selected facts the sources do not give, which their algorithm
+            # cannot have, do not apply.
+            known = {n: v for n, v in changes.items() if n in _FIELDS}
+            for name in names:
+                if name not in changes and _cannot_have(
+                    self.registry, dataclasses.replace(Classification(), **known), name
+                ):
+                    changes[name] = None
             more = {
                 name: value
                 for name, value in narrowed.items()

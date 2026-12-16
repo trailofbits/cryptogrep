@@ -562,6 +562,33 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "algorithm": unknown(1),
         "key_bits": unknown(1),
     },
+    # A padding that replaces the use: the hash of argument 3 reaches only
+    # the uses that read it (PKCS #1 v1.5 encryption takes none).
+    "SetPadding": {
+        "primitive": ["public-key-encryption", "signature"],
+        "algorithm": unknown(2),
+        "operation": "configure",
+        "hash": unknown(3),
+        "arguments": {
+            "2": {
+                "constants": {
+                    "PAD_PKCS1": [
+                        {
+                            "primitive": "public-key-encryption",
+                            "algorithm": "RSAES-PKCS1",
+                            "operation": "configure",
+                        },
+                        {
+                            "primitive": "signature",
+                            "algorithm": "RSASSA-PKCS1",
+                            "operation": "configure",
+                            "hash": unknown(3),
+                        },
+                    ]
+                }
+            }
+        },
+    },
     "ChaCha": {"primitive": "aead", "algorithm": "ChaCha20-Poly1305"},
     "AeadEncrypt": {
         "primitive": "aead",
@@ -754,6 +781,18 @@ def test_a_constant_name_that_two_modules_declare_selects_nothing() -> None:
 def test_a_hash_function_argument_fills_the_hash() -> None:
     assert last(call("Sha256"), call("Hmac", SiteValue(0))) == [
         ("HMAC-SHA-256", "authenticate", "")
+    ]
+
+
+def test_a_later_argument_fills_only_what_a_replacing_value_reads() -> None:
+    sites = [
+        call("PAD_PKCS1"),
+        call("Sha256"),
+        call("SetPadding", None, SiteValue(0), SiteValue(1)),
+    ]
+    assert last(*sites) == [
+        ("RSAES-PKCS1", "configure", ""),
+        ("RSASSA-PKCS1-SHA-256", "configure", ""),
     ]
 
 

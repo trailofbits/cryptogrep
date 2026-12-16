@@ -1066,7 +1066,13 @@ class _Arguments:
                 if name not in selected and name not in ("arguments", "note")
             }
             facts |= {name: fact for name, fact in value.items() if name != "note"}
-            _check_facts(facts, self.registry, f"{source}: {path}", value.keys())
+            # The hash of the classification, stated or read from another
+            # argument, stays on the algorithm that the value names: PKCS #1
+            # v1.5 encryption with a hash is a mistake.
+            checked = set(value.keys())
+            if "algorithm" in value and "hash" in facts:
+                checked.add("hash")
+            _check_facts(facts, self.registry, f"{source}: {path}", checked)
 
 
 # The value keys that cannot stand beside `flags`, in the order errors name

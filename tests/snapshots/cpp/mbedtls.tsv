@@ -2247,9 +2247,9 @@ mbedtls/pkcs5.h	mbedtls_pkcs5_pbes2_ext #2 MBEDTLS_PKCS5_DECRYPT	PBES2-CBC	block
 mbedtls/pkcs5.h	mbedtls_pkcs5_pbes2_ext #2 MBEDTLS_PKCS5_ENCRYPT	PBES2-CBC	block cipher	encrypt		primitive=block-cipher;mode=cbc;padding=pkcs7;key_bits=runtime-value;hash=runtime-value	symbol
 mbedtls/rsa.h	mbedtls_rsa_gen_key #4 integer → key_bits	RSA		generate-key		primitive=public-key-encryption,signature;key_bits=selected-by-argument:4	symbol
 mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSAES-PKCS1	public-key encryption	configure		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSASSA-PKCS1	signature	configure		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere	symbol
-mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSASSA-PSS	signature	configure		primitive=signature;padding=pss;key_bits=set-elsewhere	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V15	RSASSA-PKCS1	signature	configure		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	mbedtls_rsa_init #2 MBEDTLS_RSA_PKCS_V21	RSASSA-PSS	signature	configure		primitive=signature;padding=pss;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/rsa.h	mbedtls_rsa_set_padding #2 table mbedtls-rsa-paddings			configure		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/sha256.h	mbedtls_sha256 #4 0	SHA-256	hash	hash		primitive=hash	symbol
 mbedtls/sha256.h	mbedtls_sha256 #4 1	SHA-224	hash	hash		primitive=hash	symbol
@@ -2588,10 +2588,10 @@ mbedtls/pk.h	table mbedtls-pk-sigalgs: MBEDTLS_PK_RSASSA_PSS	RSASSA-PSS	signatur
 mbedtls/pk.h	table mbedtls-pk-sigalgs: MBEDTLS_PK_SIGALG_ECDSA	ECDSA	signature	sign		primitive=signature;hash=selected-by-argument:3	symbol
 mbedtls/pk.h	table mbedtls-pk-sigalgs: MBEDTLS_PK_SIGALG_RSA_PKCS1V15	RSASSA-PKCS1	signature	sign		primitive=signature;hash=selected-by-argument:3	symbol
 mbedtls/pk.h	table mbedtls-pk-sigalgs: MBEDTLS_PK_SIGALG_RSA_PSS	RSASSA-PSS	signature	sign		primitive=signature;hash=selected-by-argument:3	symbol
-mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V15	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;padding=pkcs1v15	symbol
-mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V15	RSASSA-PKCS1	signature			primitive=signature;padding=pkcs1v15	symbol
-mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V21	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep	symbol
-mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V21	RSASSA-PSS	signature			primitive=signature;padding=pss	symbol
+mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V15	RSAES-PKCS1	public-key encryption	configure		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V15	RSASSA-PKCS1	signature	configure		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V21	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+mbedtls/rsa.h	table mbedtls-rsa-paddings: MBEDTLS_RSA_PKCS_V21	RSASSA-PSS	signature	configure		primitive=signature;padding=pss;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 mbedtls/sha3.h	table mbedtls-sha3-ids: 1	SHA3-224	hash	hash		primitive=hash	symbol
 mbedtls/sha3.h	table mbedtls-sha3-ids: 2	SHA3-256	hash	hash		primitive=hash	symbol
 mbedtls/sha3.h	table mbedtls-sha3-ids: 3	SHA3-384	hash	hash		primitive=hash	symbol

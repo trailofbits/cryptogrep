@@ -1029,6 +1029,77 @@ def test_check_accepts_parameters_the_algorithm_takes(facts: dict[str, Any]) -> 
     check_rules({"default": facts}, DECLARED, default_registry(), "'f.json'", "m")
 
 
+# An encryption padding argument; the classification's hash, read from
+# argument 2 or stated, reaches the use that each value names.
+PADDING = {"PKCS1": {"algorithm": "RSAES-PKCS1"}, "OAEP": {"algorithm": "RSAES-OAEP"}}
+PKCS1 = {"primitive": "public-key-encryption", "algorithm": "RSAES-PKCS1"}
+
+
+@pytest.mark.parametrize("hash", [unknown("selected-by-argument", 2), "SHA-256"])
+@pytest.mark.parametrize("in_table", [False, True])
+def test_check_hash_from_the_classification_on_a_value(
+    hash: object, in_table: bool
+) -> None:
+    # PKCS #1 v1.5 encryption takes no hash, wherever the hash comes from.
+    rule = {"table": "paddings"} if in_table else {"strings": PADDING}
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "hash": hash,
+            "arguments": {"1": rule},
+        }
+    }
+    with pytest.raises(CatalogError) as error:
+        check_rules(
+            entry,
+            DECLARED,
+            default_registry(),
+            "'f.json'",
+            "m",
+            tables={"paddings": {"strings": PADDING}},
+        )
+    where = "tables.paddings" if in_table else "modules.m.default.arguments.1"
+    assert str(error.value) == (
+        f"'f.json': {where}.strings.PKCS1.hash: 'RSAES-PKCS1' takes no hash"
+    )
+
+
+def test_check_hash_on_a_replacing_value() -> None:
+    value = [{**PKCS1, "hash": unknown("selected-by-argument", 2)}]
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "arguments": {"1": {"strings": {"PKCS1": value}}},
+        }
+    }
+    assert check(entry) == (
+        "'f.json': modules.m.default.arguments.1.strings.PKCS1.0.hash: "
+        "'RSAES-PKCS1' takes no hash"
+    )
+
+
+def test_check_accepts_a_hash_that_a_replacing_value_leaves_out() -> None:
+    # A value that replaces the classification has only its own facts.
+    entry = {
+        "default": {
+            "primitive": "public-key-encryption",
+            "algorithm": unknown("selected-by-argument", 1),
+            "hash": unknown("selected-by-argument", 2),
+            "arguments": {
+                "1": {
+                    "strings": {
+                        "PKCS1": [PKCS1],
+                        "OAEP": PADDING["OAEP"],
+                    }
+                }
+            },
+        }
+    }
+    check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
+
+
 def test_check_protocol_version() -> None:
     entry = {"default": {"asset_type": "protocol", "protocol": "ssh", "version": "3"}}
     assert check(entry) == (

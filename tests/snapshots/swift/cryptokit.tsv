@@ -767,7 +767,7 @@ CryptoKit	table hpke-kem-suite: HPKE.KEM.Curve25519_HKDF_SHA256	HPKE-Curve25519	
 CryptoKit	table hpke-kem-suite: HPKE.KEM.P256_HKDF_SHA256	HPKE-P-256	public-key encryption		128	primitive=public-key-encryption;curve=P-256;hash=selected-by-argument:2	symbol
 CryptoKit	table hpke-kem-suite: HPKE.KEM.P384_HKDF_SHA384	HPKE-P-384	public-key encryption		192	primitive=public-key-encryption;curve=P-384;hash=selected-by-argument:2	symbol
 CryptoKit	table hpke-kem-suite: HPKE.KEM.P521_HKDF_SHA512	HPKE-P-521	public-key encryption		256	primitive=public-key-encryption;curve=P-521;hash=selected-by-argument:2	symbol
-CryptoKit	table hpke-kem-suite: HPKE.KEM.XWingMLKEM768X25519	X-Wing	KEM			primitive=kem;hash=selected-by-argument:2	symbol
+CryptoKit	table hpke-kem-suite: HPKE.KEM.XWingMLKEM768X25519	X-Wing	KEM			primitive=kem	symbol
 CryptoKit	table symmetric-key-sizes: SymmetricKeySize.bits128		secret key	generate-key	128	key_bits=128;related_material=secret-key	symbol
 CryptoKit	table symmetric-key-sizes: SymmetricKeySize.bits192		secret key	generate-key	192	key_bits=192;related_material=secret-key	symbol
 CryptoKit	table symmetric-key-sizes: SymmetricKeySize.bits256		secret key	generate-key	256	key_bits=256;related_material=secret-key	symbol

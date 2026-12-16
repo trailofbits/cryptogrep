@@ -6224,7 +6224,11 @@
                                             "unknown": "set-elsewhere"
                                         },
                                         "operation": "configure",
-                                        "padding": "pkcs1v15"
+                                        "padding": "pkcs1v15",
+                                        "hash": {
+                                            "unknown": "selected-by-argument",
+                                            "argument": 3
+                                        }
                                     }
                                 ],
                                 "MBEDTLS_RSA_PKCS_V21": [
@@ -6235,7 +6239,11 @@
                                             "unknown": "set-elsewhere"
                                         },
                                         "operation": "configure",
-                                        "padding": "oaep"
+                                        "padding": "oaep",
+                                        "hash": {
+                                            "unknown": "selected-by-argument",
+                                            "argument": 3
+                                        }
                                     },
                                     {
                                         "primitive": "signature",
@@ -6244,7 +6252,11 @@
                                             "unknown": "set-elsewhere"
                                         },
                                         "operation": "configure",
-                                        "padding": "pss"
+                                        "padding": "pss",
+                                        "hash": {
+                                            "unknown": "selected-by-argument",
+                                            "argument": 3
+                                        }
                                     }
                                 ]
                             }
@@ -14213,24 +14225,52 @@
                     {
                         "primitive": "public-key-encryption",
                         "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "operation": "configure",
                         "padding": "pkcs1v15"
                     },
                     {
                         "primitive": "signature",
                         "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15"
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "operation": "configure",
+                        "padding": "pkcs1v15",
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        }
                     }
                 ],
                 "MBEDTLS_RSA_PKCS_V21": [
                     {
                         "primitive": "public-key-encryption",
                         "algorithm": "RSAES-OAEP",
-                        "padding": "oaep"
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "operation": "configure",
+                        "padding": "oaep",
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        }
                     },
                     {
                         "primitive": "signature",
                         "algorithm": "RSASSA-PSS",
-                        "padding": "pss"
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "operation": "configure",
+                        "padding": "pss",
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        }
                     }
                 ]
             }

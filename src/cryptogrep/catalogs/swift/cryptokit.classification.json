@@ -72,10 +72,12 @@
                     "algorithm": "HPKE",
                     "curve": "Curve25519"
                 },
-                "HPKE.KEM.XWingMLKEM768X25519": {
-                    "primitive": "kem",
-                    "algorithm": "X-Wing"
-                }
+                "HPKE.KEM.XWingMLKEM768X25519": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "X-Wing"
+                    }
+                ]
             }
         },
         "hpke-kdf-suite": {

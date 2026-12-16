@@ -469,6 +469,7 @@ def test_algorithm_report_filters_algorithms() -> None:
     assert result.exit_code == 0, result.output
     assert "MD5 (Matches by location)" in result.stdout
     # MD5-SHA1 (Windows' SSL 3.0 hash) matches too; SHA-1 and SHA-256 do not.
+    assert "MD5-SHA1 (Matches by location)" in result.stdout
     assert "\n  SHA" not in result.stdout
 
 

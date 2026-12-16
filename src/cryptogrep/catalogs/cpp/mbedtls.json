@@ -725,6 +725,8 @@
                 "MBEDTLS_CIPHER_NULL",
                 "MBEDTLS_CIPHER_VARIABLE_IV_LEN",
                 "MBEDTLS_CIPHER_VARIABLE_KEY_LEN",
+                "MBEDTLS_DECRYPT",
+                "MBEDTLS_ENCRYPT",
                 "MBEDTLS_MODE_CBC",
                 "MBEDTLS_MODE_CCM",
                 "MBEDTLS_MODE_CCM_STAR_NO_TAG",
@@ -929,34 +931,6 @@
                 "mbedtls_cipher_cmac_starts",
                 "mbedtls_cipher_cmac_update",
                 "mbedtls_cmac_self_test"
-            ]
-        },
-        "mbedtls/compat-2.x.h": {
-            "version": "3.6.8",
-            "commit": "82e69999f91126589a28b70dd75b69fbcabe2711",
-            "symbols": [
-                "mbedtls_ctr_drbg_update_ret",
-                "mbedtls_hmac_drbg_update_ret",
-                "mbedtls_md5_finish_ret",
-                "mbedtls_md5_ret",
-                "mbedtls_md5_starts_ret",
-                "mbedtls_md5_update_ret",
-                "mbedtls_ripemd160_finish_ret",
-                "mbedtls_ripemd160_ret",
-                "mbedtls_ripemd160_starts_ret",
-                "mbedtls_ripemd160_update_ret",
-                "mbedtls_sha1_finish_ret",
-                "mbedtls_sha1_ret",
-                "mbedtls_sha1_starts_ret",
-                "mbedtls_sha1_update_ret",
-                "mbedtls_sha256_finish_ret",
-                "mbedtls_sha256_ret",
-                "mbedtls_sha256_starts_ret",
-                "mbedtls_sha256_update_ret",
-                "mbedtls_sha512_finish_ret",
-                "mbedtls_sha512_ret",
-                "mbedtls_sha512_starts_ret",
-                "mbedtls_sha512_update_ret"
             ]
         },
         "mbedtls/constant_time.h": {
@@ -2395,6 +2369,8 @@
         "mbedtls/nist_kw.h": {
             "version": "4.3.0, 3.6.8, 2.28.10",
             "symbols": [
+                "MBEDTLS_KW_MODE_KW",
+                "MBEDTLS_KW_MODE_KWP",
                 "mbedtls_nist_kw_context",
                 "mbedtls_nist_kw_free",
                 "mbedtls_nist_kw_init",
@@ -3096,10 +3072,8 @@
                 "MBEDTLS_ECDSA_DER_MAX_SIG_LEN",
                 "MBEDTLS_PSA_RANDOM_STATE",
                 "mbedtls_ecc_group_from_psa",
-                "mbedtls_ecc_group_to_psa",
                 "mbedtls_ecdsa_der_to_raw",
                 "mbedtls_ecdsa_raw_to_der",
-                "mbedtls_f_rng_t",
                 "mbedtls_md_psa_alg_from_type",
                 "mbedtls_md_type_from_psa_alg",
                 "mbedtls_psa_drbg_context_t",
@@ -3116,7 +3090,6 @@
                 "mbedtls_psa_translate_md"
             ],
             "types": {
-                "mbedtls_f_rng_t": [],
                 "mbedtls_psa_drbg_context_t": [
                     {
                         "module": "mbedtls/ctr_drbg.h",
@@ -3129,12 +3102,6 @@
                     {
                         "module": "mbedtls/ecp.h",
                         "name": "mbedtls_ecp_group_id"
-                    }
-                ],
-                "mbedtls_ecc_group_to_psa": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_ecc_family_t"
                     }
                 ],
                 "mbedtls_md_psa_alg_from_type": [
@@ -3543,6 +3510,11 @@
                 "psa/crypto_struct.h"
             ],
             "symbols": [
+                "MBEDTLS_SHA3_224",
+                "MBEDTLS_SHA3_256",
+                "MBEDTLS_SHA3_384",
+                "MBEDTLS_SHA3_512",
+                "MBEDTLS_SHA3_NONE",
                 "mbedtls_sha3",
                 "mbedtls_sha3_clone",
                 "mbedtls_sha3_context",
@@ -3625,6 +3597,10 @@
                 "MBEDTLS_SSL_MINOR_VERSION_2",
                 "MBEDTLS_SSL_MINOR_VERSION_3",
                 "MBEDTLS_SSL_MINOR_VERSION_4",
+                "MBEDTLS_SSL_VERIFY_NONE",
+                "MBEDTLS_SSL_VERIFY_OPTIONAL",
+                "MBEDTLS_SSL_VERIFY_REQUIRED",
+                "MBEDTLS_SSL_VERIFY_UNSET",
                 "MBEDTLS_SSL_VERSION_TLS1_2",
                 "MBEDTLS_SSL_VERSION_TLS1_3",
                 "MBEDTLS_SSL_VERSION_UNKNOWN",
@@ -3901,7 +3877,11 @@
                 "MBEDTLS_SSL_MINOR_VERSION_1": 1,
                 "MBEDTLS_SSL_MINOR_VERSION_2": 2,
                 "MBEDTLS_SSL_MINOR_VERSION_3": 3,
-                "MBEDTLS_SSL_MINOR_VERSION_4": 4
+                "MBEDTLS_SSL_MINOR_VERSION_4": 4,
+                "MBEDTLS_SSL_VERIFY_NONE": 0,
+                "MBEDTLS_SSL_VERIFY_OPTIONAL": 1,
+                "MBEDTLS_SSL_VERIFY_REQUIRED": 2,
+                "MBEDTLS_SSL_VERIFY_UNSET": 3
             }
         },
         "mbedtls/ssl_cache.h": {
@@ -4468,9 +4448,6 @@
                 "mbedtls_x509_crt_verify_restartable",
                 "mbedtls_x509_crt_verify_with_ca_cb",
                 "mbedtls_x509_crt_verify_with_profile",
-                "mbedtls_x509_parse_subject_alt_name",
-                "mbedtls_x509_san_other_name",
-                "mbedtls_x509_subject_alternative_name",
                 "mbedtls_x509write_cert",
                 "mbedtls_x509write_crt_der",
                 "mbedtls_x509write_crt_free",
@@ -4502,8 +4479,6 @@
                 "mbedtls_x509_crt_restart_ctx": [],
                 "mbedtls_x509_crt_verify_chain": [],
                 "mbedtls_x509_crt_verify_chain_item": [],
-                "mbedtls_x509_san_other_name": [],
-                "mbedtls_x509_subject_alternative_name": [],
                 "mbedtls_x509write_cert": []
             },
             "fields": {
@@ -4885,7 +4860,6 @@
                 "psa_aead_encrypt_setup",
                 "psa_aead_finish",
                 "psa_aead_generate_nonce",
-                "psa_aead_operation_init",
                 "psa_aead_operation_t",
                 "psa_aead_set_lengths",
                 "psa_aead_set_nonce",
@@ -4901,7 +4875,6 @@
                 "psa_cipher_encrypt_setup",
                 "psa_cipher_finish",
                 "psa_cipher_generate_iv",
-                "psa_cipher_operation_init",
                 "psa_cipher_operation_t",
                 "psa_cipher_set_iv",
                 "psa_cipher_update",
@@ -4924,19 +4897,12 @@
                 "psa_generate_key_iop_setup",
                 "psa_generate_key_iop_t",
                 "psa_generate_random",
-                "psa_get_key_algorithm",
                 "psa_get_key_attributes",
-                "psa_get_key_bits",
-                "psa_get_key_id",
-                "psa_get_key_lifetime",
-                "psa_get_key_type",
-                "psa_get_key_usage_flags",
                 "psa_hash_abort",
                 "psa_hash_clone",
                 "psa_hash_compare",
                 "psa_hash_compute",
                 "psa_hash_finish",
-                "psa_hash_operation_init",
                 "psa_hash_operation_t",
                 "psa_hash_setup",
                 "psa_hash_update",
@@ -4950,14 +4916,12 @@
                 "psa_key_agreement_iop_get_num_ops",
                 "psa_key_agreement_iop_setup",
                 "psa_key_agreement_iop_t",
-                "psa_key_attributes_init",
                 "psa_key_derivation_abort",
                 "psa_key_derivation_get_capacity",
                 "psa_key_derivation_input_bytes",
                 "psa_key_derivation_input_integer",
                 "psa_key_derivation_input_key",
                 "psa_key_derivation_key_agreement",
-                "psa_key_derivation_operation_init",
                 "psa_key_derivation_operation_t",
                 "psa_key_derivation_output_bytes",
                 "psa_key_derivation_output_key",
@@ -4969,7 +4933,6 @@
                 "psa_key_derivation_verify_key",
                 "psa_mac_abort",
                 "psa_mac_compute",
-                "psa_mac_operation_init",
                 "psa_mac_operation_t",
                 "psa_mac_sign_finish",
                 "psa_mac_sign_setup",
@@ -4980,12 +4943,6 @@
                 "psa_purge_key",
                 "psa_raw_key_agreement",
                 "psa_reset_key_attributes",
-                "psa_set_key_algorithm",
-                "psa_set_key_bits",
-                "psa_set_key_id",
-                "psa_set_key_lifetime",
-                "psa_set_key_type",
-                "psa_set_key_usage_flags",
                 "psa_sign_hash",
                 "psa_sign_hash_abort",
                 "psa_sign_hash_complete",
@@ -4993,7 +4950,6 @@
                 "psa_sign_hash_interruptible_operation_t",
                 "psa_sign_hash_start",
                 "psa_sign_message",
-                "psa_sign_operation_init",
                 "psa_sign_operation_t",
                 "psa_verify_hash",
                 "psa_verify_hash_abort",
@@ -5002,10 +4958,8 @@
                 "psa_verify_hash_interruptible_operation_t",
                 "psa_verify_hash_start",
                 "psa_verify_message",
-                "psa_verify_operation_init",
                 "psa_verify_operation_t",
                 "psa_xof_abort",
-                "psa_xof_operation_init",
                 "psa_xof_operation_t",
                 "psa_xof_output",
                 "psa_xof_set_context",
@@ -5068,12 +5022,6 @@
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_aead_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_aead_operation_t"
                     }
                 ],
                 "psa_aead_set_lengths": [
@@ -5158,12 +5106,6 @@
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_cipher_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_cipher_operation_t"
                     }
                 ],
                 "psa_cipher_set_iv": [
@@ -5268,40 +5210,10 @@
                         "name": "psa_status_t"
                     }
                 ],
-                "psa_get_key_algorithm": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_algorithm_t"
-                    }
-                ],
                 "psa_get_key_attributes": [
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_get_key_id": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "mbedtls_svc_key_id_t"
-                    }
-                ],
-                "psa_get_key_lifetime": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_key_lifetime_t"
-                    }
-                ],
-                "psa_get_key_type": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_key_type_t"
-                    }
-                ],
-                "psa_get_key_usage_flags": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_key_usage_t"
                     }
                 ],
                 "psa_hash_abort": [
@@ -5332,12 +5244,6 @@
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_hash_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_hash_operation_t"
                     }
                 ],
                 "psa_hash_setup": [
@@ -5388,12 +5294,6 @@
                         "name": "psa_status_t"
                     }
                 ],
-                "psa_key_attributes_init": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_key_attributes_t"
-                    }
-                ],
                 "psa_key_derivation_abort": [
                     {
                         "module": "psa/crypto_types.h",
@@ -5428,12 +5328,6 @@
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_key_derivation_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_key_derivation_operation_t"
                     }
                 ],
                 "psa_key_derivation_output_bytes": [
@@ -5494,12 +5388,6 @@
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_mac_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_mac_operation_t"
                     }
                 ],
                 "psa_mac_sign_finish": [
@@ -5580,12 +5468,6 @@
                         "name": "psa_status_t"
                     }
                 ],
-                "psa_sign_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_sign_operation_t"
-                    }
-                ],
                 "psa_verify_hash": [
                     {
                         "module": "psa/crypto_types.h",
@@ -5616,22 +5498,10 @@
                         "name": "psa_status_t"
                     }
                 ],
-                "psa_verify_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_verify_operation_t"
-                    }
-                ],
                 "psa_xof_abort": [
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
-                    }
-                ],
-                "psa_xof_operation_init": [
-                    {
-                        "module": "psa/crypto.h",
-                        "name": "psa_xof_operation_t"
                     }
                 ],
                 "psa_xof_output": [
@@ -6265,7 +6135,6 @@
                 "PSA_ALG_IS_SPAKE2P",
                 "PSA_ALG_IS_SPAKE2P_CMAC",
                 "PSA_ALG_IS_SPAKE2P_HMAC",
-                "PSA_ALG_IS_VENDOR_HASH_AND_SIGN",
                 "PSA_ALG_JPAKE",
                 "PSA_ALG_JPAKE_BASE",
                 "PSA_ALG_SPAKE2P_CMAC",
@@ -6277,7 +6146,6 @@
                 "PSA_DSA_KEY_DOMAIN_PARAMETERS_SIZE",
                 "PSA_JPAKE_EXPECTED_INPUTS",
                 "PSA_JPAKE_EXPECTED_OUTPUTS",
-                "PSA_KEY_DOMAIN_PARAMETERS_SIZE",
                 "PSA_KEY_TYPE_IS_DSA",
                 "PSA_KEY_TYPE_IS_SPAKE2P",
                 "PSA_KEY_TYPE_IS_SPAKE2P_KEY_PAIR",
@@ -6296,7 +6164,6 @@
                 "mbedtls_psa_register_se_key",
                 "mbedtls_psa_stats_t",
                 "psa_can_do_cipher",
-                "psa_can_do_hash",
                 "psa_clear_key_slot_number",
                 "psa_crypto_driver_pake_get_cipher_suite",
                 "psa_crypto_driver_pake_get_password",
@@ -6308,7 +6175,6 @@
                 "psa_crypto_driver_pake_inputs_t",
                 "psa_crypto_driver_pake_step_t",
                 "psa_drv_slot_number_t",
-                "psa_get_key_domain_parameters",
                 "psa_get_key_enrollment_algorithm",
                 "psa_get_key_slot_number",
                 "psa_jpake_computation_stage_t",
@@ -6348,7 +6214,6 @@
                 "psa_random_deplete",
                 "psa_random_reseed",
                 "psa_random_set_prediction_resistance",
-                "psa_set_key_domain_parameters",
                 "psa_set_key_enrollment_algorithm",
                 "psa_set_key_slot_number"
             ],
@@ -6436,12 +6301,6 @@
                     }
                 ],
                 "psa_crypto_driver_pake_get_user_len": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_status_t"
-                    }
-                ],
-                "psa_get_key_domain_parameters": [
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
@@ -6562,12 +6421,6 @@
                     }
                 ],
                 "psa_random_set_prediction_resistance": [
-                    {
-                        "module": "psa/crypto_types.h",
-                        "name": "psa_status_t"
-                    }
-                ],
-                "psa_set_key_domain_parameters": [
                     {
                         "module": "psa/crypto_types.h",
                         "name": "psa_status_t"
@@ -7108,7 +6961,6 @@
                 "psa_get_key_type",
                 "psa_get_key_usage_flags",
                 "psa_hash_operation_init",
-                "psa_hkdf_key_derivation_t",
                 "psa_key_agreement_iop_init",
                 "psa_key_attributes_flag_t",
                 "psa_key_attributes_init",
@@ -7126,20 +6978,15 @@
                 "psa_set_key_usage_flags",
                 "psa_sign_hash_interruptible_operation_init",
                 "psa_sign_operation_init",
-                "psa_tls12_prf_key_derivation_state_t",
-                "psa_tls12_prf_key_derivation_t",
                 "psa_verify_hash_interruptible_operation_init",
                 "psa_verify_operation_init",
                 "psa_xof_operation_init"
             ],
             "types": {
                 "psa_core_key_attributes_t": [],
-                "psa_hkdf_key_derivation_t": [],
                 "psa_key_attributes_flag_t": [],
                 "psa_key_bits_t": [],
-                "psa_key_policy_t": [],
-                "psa_tls12_prf_key_derivation_state_t": [],
-                "psa_tls12_prf_key_derivation_t": []
+                "psa_key_policy_t": []
             },
             "returns": {
                 "psa_get_key_algorithm": [
@@ -7203,10 +7050,6 @@
                 "psa_core_key_attributes_t::type": {
                     "module": "psa/crypto_types.h",
                     "name": "psa_key_type_t"
-                },
-                "psa_tls12_prf_key_derivation_t::state": {
-                    "module": "psa/crypto_struct.h",
-                    "name": "psa_tls12_prf_key_derivation_state_t"
                 }
             }
         },

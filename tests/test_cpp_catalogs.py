@@ -286,3 +286,25 @@ def test_mbedtls_modules_of_one_release_keep_its_commit() -> None:
         "2fc8413bfcb51354c8e679141b17b3f1a5942561"
     )
     assert "commit" not in MBED_MODULES["mbedtls/ssl.h"]
+
+
+def test_mbedtls_lists_a_moved_name_once() -> None:
+    # psa/crypto.h includes psa/crypto_struct.h, and compat-2.x.h repeats
+    # 2.x names: one use gives one finding.
+    modules = [m for m, e in MBED_MODULES.items() if "psa_set_key_type" in e["symbols"]]
+    assert modules == ["psa/crypto_struct.h"]
+    # Every name of 3.6's compat-2.x.h is a 2.x name that a 2.x header declares.
+    assert "mbedtls/compat-2.x.h" not in MBED_MODULES
+
+
+@pytest.mark.parametrize(
+    ("name", "header"),
+    [
+        ("MBEDTLS_ENCRYPT", "mbedtls/cipher.h"),
+        ("MBEDTLS_SHA3_256", "mbedtls/sha3.h"),
+        ("MBEDTLS_KW_MODE_KW", "mbedtls/nist_kw.h"),
+        ("MBEDTLS_SSL_VERIFY_NONE", "mbedtls/ssl.h"),
+    ],
+)
+def test_mbedtls_selector_constants(name: str, header: str) -> None:
+    assert MBED.declares(symbol(name, header))

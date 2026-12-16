@@ -22,7 +22,7 @@ from ...model import (
 )
 from ...plugin import LanguagePlugin, Parsed
 from ...treesitter import Captures, matches, node_text
-from .branches import error_regions, variants
+from .branches import Spans, changed, variants
 from .definitions import Definitions
 from .walker import Walker
 
@@ -80,24 +80,40 @@ class Plugin(LanguagePlugin):
             if self._declared is None or self._declared[0] is not catalog:
                 self._declared = catalog, {}
             declared = self._declared[1].setdefault(modules, {})
-            walker = Walker(file, parsed, catalog, modules, parser, declared)
-            walker.translation_unit(parsed.tree.root_node, captures)
+            root = parsed.tree.root_node
+            copies = [
+                Parsed(data, parser.parse(data), parsed.grammar)
+                for data in variants(parsed.data, root)
+            ]
+            # The parts that a copy parses differently: the copies walk only
+            # those, and the file walks the rest.
+            parts = {
+                (part.start_byte, part.end_byte): part
+                for copy in copies
+                for part in changed(root, copy.tree.root_node)
+            }
+            spans = Spans(list(parts)) if parts else None
+            walker = Walker(
+                file, parsed, catalog, modules, parser, declared, skip=spans
+            )
+            walker.translation_unit(root, captures)
             sites = walker.sites
-            copies: list[list[UsageSite]] = []
-            for data in variants(parsed.data, parsed.tree.root_node):
-                copy = Parsed(data, parser.parse(data), parsed.grammar)
-                copy_captures = matches(
-                    self.queries[parsed.grammar], copy.tree.root_node
-                )
-                walker = Walker(file, copy, catalog, modules, parser, declared)
-                walker.translation_unit(copy.tree.root_node, copy_captures)
-                copies.append(walker.sites)
-            if copies:
+            if spans is not None:
+                copy_sites: list[list[UsageSite]] = []
+                for copy in copies:
+                    copy_captures = matches(
+                        self.queries[parsed.grammar], copy.tree.root_node
+                    )
+                    walker = Walker(
+                        file, copy, catalog, modules, parser, declared, only=spans
+                    )
+                    walker.translation_unit(copy.tree.root_node, copy_captures)
+                    copy_sites.append(walker.sites)
                 regions = [
-                    _span(Location.from_node(file, parsed.data, node))
-                    for node in error_regions(parsed.tree.root_node)
+                    _span(Location.from_node(file, parsed.data, part))
+                    for part in parts.values()
                 ]
-                sites = _merge(sites, regions, copies)
+                sites = _merge(sites, regions, copy_sites)
         return FileScan(sites, {file.path: digest, **headers})
 
     def definitions(
@@ -255,11 +271,11 @@ def _merge(
     copies: list[list[UsageSite]],
 ) -> list[UsageSite]:
     """
-    The sites of a file whose `regions` tree-sitter could not parse because
-    `#if` branches split statements: outside them, the sites of the file as
-    parsed (`original`); inside them, those of the copies that keep one
-    branch of each `#if` (see `variants`), each site once, and the original
-    sites that no copy has at that place, which keeps code in every branch.
+    The sites of a file whose `regions` copies that keep one branch of each
+    `#if` (see `variants`) parse differently, because `#if` branches split
+    statements: outside them, the sites of the file as parsed (`original`);
+    inside them, those of the copies, each site once, and the original sites
+    that no copy has at that place, which keeps code in every branch.
     """
 
     def inside(site: UsageSite) -> bool:

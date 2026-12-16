@@ -1,11 +1,13 @@
 """
 Copies of a file with one branch of each `#if` kept, for the parts of the
 file that tree-sitter cannot parse because `#if` branches split a statement
-(`x =` followed by `#ifdef A` / `a` / `#else` / `b` / `#endif` / `;`).
+(`x =` followed by `#ifdef A` / `a` / `#else` / `b` / `#endif` / `;`), and
+the parts of a copy that parse differently from the file.
 """
 
 from __future__ import annotations
 
+import bisect
 import re
 from dataclasses import dataclass
 
@@ -72,52 +74,18 @@ def groups(data: bytes, root: tree_sitter.Node | None = None) -> list[Group] | N
     return None if stack else found
 
 
-def errors(root: tree_sitter.Node) -> list[tree_sitter.Node]:
-    """The outermost `ERROR` and missing nodes under `root`."""
-    found: list[tree_sitter.Node] = []
-    pending = [root]
-    while pending:
-        node = pending.pop()
-        if not node.has_error:
-            continue
-        if node.type == "ERROR" or node.is_missing:
-            found.append(node)
-            continue
-        pending.extend(node.children)
-    return found
-
-
-def error_regions(root: tree_sitter.Node) -> list[tree_sitter.Node]:
-    """
-    The parts that tree-sitter could not parse: for each error, the
-    function it is in, or else the node at the top level that holds it.
-    """
-    regions: list[tree_sitter.Node] = []
-    for error in errors(root):
-        region = error
-        while (
-            region.parent is not None
-            and region.parent.type != "translation_unit"
-            and region.type != "function_definition"
-        ):
-            region = region.parent
-        regions.append(region)
-    return regions
-
-
 def variants(data: bytes, root: tree_sitter.Node) -> list[bytes]:
     """
     Copies of `data` in which each `#if` group that splits a statement
     keeps one branch, until every branch of those groups has been kept in a
     copy, also a branch of a group inside another group's branch. A group
     splits a statement when tree-sitter could not parse one of its
-    directives in place (the directive is inside an `ERROR` node) or when
-    it holds a group that does. The other
+    directives as part of the group (it is in an `ERROR` node, or read as
+    some other directive) or when it holds a group that does. The other
     branches and the directives become spaces, so every byte keeps its line
     and column. No copies if no such group has two branches.
     """
-    spans = [(node.start_byte, node.end_byte) for node in errors(root)]
-    if not spans:
+    if not root.has_error:
         return []
     found = groups(data, root)
     if found is None:
@@ -125,11 +93,7 @@ def variants(data: bytes, root: tree_sitter.Node) -> list[bytes]:
     split = [
         group
         for group in found
-        if any(
-            start <= directive < end
-            for directive, _ in group.directives
-            for start, end in spans
-        )
+        if any(not _in_place(root, data, start) for start, _ in group.directives)
     ]
     # A group that holds one that splits a statement splits it too.
     chosen = sorted(
@@ -212,3 +176,103 @@ def _quoted(root: tree_sitter.Node, offset: int) -> bool:
             return True
         node = node.parent
     return False
+
+
+# The nodes of an `#if` group's directives that tree-sitter parsed as one.
+CONDITIONALS = frozenset(
+    {"preproc_if", "preproc_ifdef", "preproc_elif", "preproc_elifdef", "preproc_else"}
+)
+
+
+def _in_place(root: tree_sitter.Node, data: bytes, start: int) -> bool:
+    """Whether tree-sitter parsed the directive at `start` as part of its group."""
+    offset = data.index(b"#", start)
+    sign = root.descendant_for_byte_range(offset, offset)
+    return (
+        sign is not None
+        and sign.parent is not None
+        and sign.parent.type in CONDITIONALS
+    )
+
+
+# The nodes whose children are the parts of a file (see `changed`), and the
+# nodes whose body holds parts.
+HOLDERS = frozenset(
+    {"translation_unit", "declaration_list", "field_declaration_list", "ERROR"}
+    | CONDITIONALS
+)
+BODIES = frozenset(
+    {
+        "namespace_definition",
+        "linkage_specification",
+        "class_specifier",
+        "struct_specifier",
+        "union_specifier",
+    }
+)
+
+
+def changed(
+    original: tree_sitter.Node, copy: tree_sitter.Node
+) -> list[tree_sitter.Node]:
+    """
+    The parts of the syntax tree of a copy (see `variants`) that the file's
+    tree `original` does not have as they are: its definitions and other
+    declarations, also those in namespaces, `extern "C"` blocks and class
+    bodies, that the original has with another span or type, or with a
+    parse error in them.
+    """
+    same = {
+        (part.type, part.start_byte, part.end_byte)
+        for part in _parts(original)
+        if not part.has_error
+    }
+    return [
+        part
+        for part in _parts(copy)
+        if (part.type, part.start_byte, part.end_byte) not in same
+    ]
+
+
+def _parts(root: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """
+    The definitions and declarations in `root`, and the other nodes there,
+    also inside namespaces, `extern "C"` blocks, class bodies, `#if`
+    branches and parse errors.
+    """
+    found: list[tree_sitter.Node] = []
+    pending = [root]
+    while pending:
+        node = pending.pop()
+        for child in reversed(node.named_children):
+            if child.type in HOLDERS:
+                pending.append(child)
+            elif child.type in BODIES and child.child_by_field_name("body"):
+                pending.append(child)
+            elif child.type != "comment":
+                found.append(child)
+    return found
+
+
+class Spans:
+    """Byte spans of a file, merged where they overlap."""
+
+    def __init__(self, spans: list[tuple[int, int]]) -> None:
+        merged: list[tuple[int, int]] = []
+        for start, end in sorted(spans):
+            if merged and start <= merged[-1][1]:
+                merged[-1] = merged[-1][0], max(merged[-1][1], end)
+            else:
+                merged.append((start, end))
+        self.starts = [start for start, _ in merged]
+        self.ends = [end for _, end in merged]
+
+    def holds(self, start: int, end: int) -> bool:
+        """Whether one span holds all of `start` to `end`."""
+        index = bisect.bisect_right(self.starts, start) - 1
+        return index >= 0 and end <= self.ends[index]
+
+    def meets(self, start: int, end: int) -> bool:
+        """Whether a span and `start` to `end` overlap."""
+        index = bisect.bisect_left(self.ends, start + 1)
+        return index < len(self.starts) and self.starts[index] < end

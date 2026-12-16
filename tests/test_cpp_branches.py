@@ -2,7 +2,7 @@ import dataclasses
 from pathlib import Path
 
 from cryptogrep.languages.cpp import _merge
-from cryptogrep.languages.cpp.branches import groups, variants
+from cryptogrep.languages.cpp.branches import Spans, changed, groups, variants
 from cryptogrep.model import (
     LocalOrigin,
     Location,
@@ -39,6 +39,35 @@ def test_directives_in_comments_are_not_directives() -> None:
 def test_no_copies_of_a_file_that_parses() -> None:
     data = b"int x =\n#ifdef A\n1;\n#else\n2;\n#endif\n"
     assert variants(data, C.parse(data).root_node) == []
+
+
+def test_changed_parts_of_a_copy() -> None:
+    # Only the function that the split statement is in parses differently;
+    # the copies are walked there alone.
+    data = (
+        b"int g(void) { return h(1); }\n"
+        b"int f(void) {\n  mbedtls_ssl_protocol_version ver_min =\n"
+        b"#ifdef A\n    MBEDTLS_SSL_VERSION_TLS1_2\n"
+        b"#else\n    MBEDTLS_SSL_VERSION_TLS1_3\n#endif\n    ;\n"
+        b"  return ver_min;\n}\n"
+        b"int k(void) { return h(2); }\n"
+    )
+    root = C.parse(data).root_node
+    copies = variants(data, root)
+    assert len(copies) == 2
+    for copy in copies:
+        parts = changed(root, C.parse(copy).root_node)
+        assert [copy[p.start_byte : p.end_byte].split(b"(")[0] for p in parts] == [
+            b"int f"
+        ]
+
+
+def test_spans() -> None:
+    spans = Spans([(10, 20), (15, 30), (40, 50)])
+    assert spans.holds(10, 30) and spans.holds(42, 50)
+    assert not spans.holds(25, 41) and not spans.holds(5, 12)
+    assert spans.meets(29, 35) and spans.meets(0, 11) and spans.meets(45, 46)
+    assert not spans.meets(30, 40) and not spans.meets(50, 60)
 
 
 def test_no_copies_for_a_parse_error_beside_an_if() -> None:

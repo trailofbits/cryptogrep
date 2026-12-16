@@ -34,6 +34,7 @@ from ...scopes import (
     find_member,
 )
 from ...treesitter import Captures, Grammar, node_text
+from .branches import Spans
 from .literals import c_int, c_string
 from .names import (
     POINTER_FACTORIES,
@@ -165,8 +166,17 @@ class Walker:
         modules: frozenset[str],
         parser: Grammar,
         declared: dict[str, bool] | None = None,
+        only: Spans | None = None,
+        skip: Spans | None = None,
     ) -> None:
         self.file = file
+        # The parts of the file that copies with one branch of each `#if`
+        # parse differently (see `branches.changed`): a copy walks only the
+        # bodies of the functions there, `only`, and the file itself does
+        # not walk them, `skip`, so that what it misparsed there does not
+        # change the rest.
+        self.only = only
+        self.skip = skip
         self.data = parsed.data
         self.grammar = parsed.grammar
         self.parser = parser
@@ -463,6 +473,8 @@ class Walker:
         kind = node.type
         if kind in SKIPPED:
             return []
+        if self.skip is not None and self.skip.holds(node.start_byte, node.end_byte):
+            return []
         if kind == "function_definition":
             self.function(node, scope)
         elif kind == "declaration":
@@ -711,6 +723,8 @@ class Walker:
         The body of a method, also one defined outside its class
         (`void S::run() {...}`), sees the class's members and `this`.
         """
+        if self.skip is not None and self.skip.holds(node.start_byte, node.end_byte):
+            return
         declarator = node.child_by_field_name("declarator")
         result = node.child_by_field_name("type")
         if result is not None:
@@ -725,6 +739,12 @@ class Walker:
         if name is not None and name.type == "identifier" and owner is None:
             results = self.results(result, declarator, scope)
             self.declare_function(self.text(name), scope, results)
+        if (
+            body is not None
+            and self.only is not None
+            and not self.only.meets(node.start_byte, node.end_byte)
+        ):
+            return
         outer = self.enter(body) if body is not None else None
         for child in node.named_children:
             if child.type == "declaration":

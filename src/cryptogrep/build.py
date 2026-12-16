@@ -507,7 +507,7 @@ def _alias_values(definitions: list[Definition]) -> list[Definition]:
                 values[name] = value
                 changed = True
     return [
-        dataclasses.replace(d, value=values.get(d.alias_of)) if d.alias_of else d
+        dataclasses.replace(d, value=values.get(d.name)) if d.alias_of else d
         for d in definitions
     ]
 

@@ -7,7 +7,12 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.build import AmbiguousCaseError, _merge_parameters, build_catalog
+from cryptogrep.build import (
+    AmbiguousCaseError,
+    _alias_values,
+    _merge_parameters,
+    build_catalog,
+)
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
 from cryptogrep.model import Definition, TypeRef
@@ -1722,3 +1727,14 @@ def test_build_writes_varargs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
         "symbols": ["join", "other", "pick"],
         "varargs": {"join": 2},
     }
+
+
+def test_an_alias_of_a_name_whose_definitions_disagree_has_no_value() -> None:
+    # `#if A / #define K 0 / #else / #define K K1 / #endif / #define K1 1`:
+    # K has no value, also not on the definition that names K1.
+    definitions = [
+        Definition("m.h", "K", is_constant=True, value=0),
+        Definition("m.h", "K", alias_of="K1"),
+        Definition("m.h", "K1", is_constant=True, value=1),
+    ]
+    assert [d.value for d in _alias_values(definitions)] == [0, None, 1]

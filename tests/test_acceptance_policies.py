@@ -354,6 +354,13 @@ CRYPTOAPI_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     # A set of flags keeps the key size it names.
     (68, "CryptGenKey", ("LOW-STRENGTH", OK, QV)),
     (68, "CALG_RSA_KEYX", (OK, OK, QV)),
+    # The redraft page's items. Item 6: turning TLS 1.0 off is flagged as if
+    # it were used, the accepted false positive.
+    (84, "SP_PROT_TLS1_0", ("OLD-TLS", OK, OK)),
+    (88, "CALG_RC4", ("BROKEN-CIPHER", OK, OK)),
+    (91, "KEAPUBKEY", ("LOW-STRENGTH", OK, QV)),
+    (93, "CALG_CYLINK_MEK", ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK)),
+    (96, "TEKPUBKEY", ("LOW-STRENGTH, SKIPJACK", OK, OK)),
 ]
 CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (21, "NCRYPT_ECDSA_ALGORITHM_GROUP", (OK, OK, QV)),
@@ -371,6 +378,9 @@ CNG_VIOLATIONS: list[tuple[int, str, tuple[str, str, str]]] = [
     (63, "BCRYPT_ECC_CURVE_WTLS7", ("LOW-STRENGTH", "ECC-128", QV)),
     (64, "BCRYPT_ECC_CURVE_WTLS9", ("LOW-STRENGTH", "ECC-128", QV)),
     (65, "BCRYPT_ECC_CURVE_WTLS12", (OK, "ECC-128", QV)),
+    # The redraft page's items 4 and 13.
+    (73, "BCRYPT_3DES_CBC_ALG_HANDLE", ("TDEA", OK, OK)),
+    (75, "BCRYPT_HMAC_MD5_ALG_HANDLE", ("BROKEN-HASH", OK, OK)),
 ]
 
 
@@ -413,6 +423,14 @@ def test_windows_no_sign_placeholder_is_ok() -> None:
         (77, "ALG_ID", (OK, OK, OK)),
         (77, "CALG_NO_SIGN", (OK, OK, OK)),
     ]
+
+
+def test_windows_bcrypt_gen_random_is_unknown_to_quantum_vulnerable() -> None:
+    # The redraft page's item 21: the handle may be the elliptic-curve
+    # DUALECRNG, so BCryptGenRandom has no basis.
+    _, findings, _ = scan(fixture=CNG_FIXTURE)
+    statuses = [(*key(f), tuple(status(r) for r in f["policies"])) for f in findings]
+    assert (78, "BCryptGenRandom", (UNKNOWN, OK, UNKNOWN)) in statuses
 
 
 def test_windows_sha1_hash_and_ml_kem_are_ok() -> None:

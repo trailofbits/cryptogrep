@@ -68,3 +68,13 @@ void wtls_curves(void) {
 void no_padding(void *nkey, PUCHAR in, PUCHAR out, ULONG n, ULONG len) {
   NCryptEncrypt(nkey, in, n, NULL, out, n, &len, NCRYPT_NO_PADDING_FLAG);  // expect:  |  | encrypt |,  | library |  |
 }
+
+void redraft(void *alg, void *key, void *info, PUCHAR h, PUCHAR sig, PUCHAR out, ULONG n, ULONG len, void *params) {
+  void *des3 = BCRYPT_3DES_CBC_ALG_HANDLE;  // expect: 3DES-3KEY-CBC | block cipher |  | 112
+  LPCWSTR composite = BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_44_ECDSA_P256_SHA256;  // expect: Composite-ML-DSA-SHA-256 | signature |  |
+  void *md5 = BCRYPT_HMAC_MD5_ALG_HANDLE;  // expect: HMAC-MD5 | MAC |  |
+  LPCWSTR des = NCRYPT_DES_ALGORITHM_GROUP;  // expect: 3DES or DES | block cipher |  |
+  BCryptKeyDerivation(key, &params, out, 32, &len, 0);  // expect:  |  | derive-key |
+  BCryptGenRandom(alg, out, n, 0);  // expect:  | RNG | generate-random |
+  BCryptSignHash(key, &info, h, 32, sig, n, &len, BCRYPT_PAD_PSS);  // expect:  | signature | sign |,  | library |  |
+}

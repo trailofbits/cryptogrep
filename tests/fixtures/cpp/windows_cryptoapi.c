@@ -76,3 +76,24 @@ void memory(BYTE *buf, DWORD n) {
 void placeholders(void) {
   ALG_ID none = CALG_NO_SIGN;  // expect:  | library |  |,  | library |  |
 }
+
+void redraft(void *h, unsigned long p, unsigned long hash, unsigned long k, LPCWSTR url, BYTE *data, DWORD n, void *ctx) {
+  CertCloseServerOcspResponse(h, 0);  // expect:  | library |  |
+  CryptDeriveKey(p, CALG_AES_128, hash, 0, &k);  // expect: CAPI-KDF | KDF | derive-key |, AES-128 | block cipher | derive-key | 128, AES-128 | block cipher |  | 128
+  TLS_PARAMETERS tp;  // expect: TLS | protocol | configure |
+  tp.grbitDisabledProtocols = SP_PROT_TLS1_0;  // expect: TLS | protocol | configure |, TLS 1.0 | protocol |  |
+  SCHANNEL_CRED cred;  // expect: TLS | protocol | configure |
+  cred.dwFlags = SCH_CRED_REVOCATION_CHECK_CHAIN;  // expect: TLS | protocol | configure |,  | library |  |
+  SSL_EXTRA_CERT_CHAIN_POLICY_PARA x;  // expect:  | certificate | validate |, TLS | protocol | validate |
+  ALG_ID rc4 = CALG_RC4;  // expect:  | library |  |, RC4 | stream cipher |  |
+  CRYPT_ALGORITHM_IDENTIFIER alg;  // expect:  |  |  |
+  CRYPT_AES_256_KEY_STATE s;  // expect: AES-256 | secret key |  | 256
+  KEAPUBKEY kea;  // expect: KEA | public key |  | 80
+  CRYPT_PKCS12_PBE_PARAMS pbe;  // expect: PKCS12-KDF | password hash |  |
+  ALG_ID mek = CALG_CYLINK_MEK;  // expect:  | library |  |, DES | block cipher |  | 56
+  ALG_ID third = CALG_THIRDPARTY_HASH;  // expect:  | library |  |,  | hash |  |
+  SCHANNEL_ALG sa;  // expect:  |  | configure |
+  TEKPUBKEY t;  // expect: Skipjack | secret key |  | 80
+  CryptRetrieveTimeStamp(url, 0, 0, NULL, data, n, NULL, NULL, NULL, &ctx, NULL, NULL);  // expect: CMS | protocol | verify |
+  WintrustSetRegPolicyFlags(WTPF_IGNOREREVOKATION);  // expect:  | signature | configure |
+}

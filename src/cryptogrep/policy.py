@@ -542,6 +542,10 @@ class Checker:
             tuple[PolicyResult, ...],
         ] = {}
 
+    @property
+    def policies(self) -> tuple[Policy, ...]:
+        return self._policies
+
     def results(self, finding: Finding) -> tuple[PolicyResult, ...]:
         """The result of each policy, in order. Results do not depend on location."""
         key = (

@@ -19,8 +19,11 @@ from cryptogrep.policy import (
     Rule,
     Status,
     Text,
+    load_policies,
 )
 from cryptogrep.registry import default_registry
+from cryptogrep.remote import GitOrigin, Host
+from cryptogrep.scanner import create_scanner
 
 MINIMAL: dict[str, Any] = {
     "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
@@ -375,3 +378,224 @@ def test_related_locations_come_from_evidence() -> None:
         (at[2], "type argument 1"),
         (at[3], "receiver"),
     ]
+
+
+SHA = "0123456789abcdef0123456789abcdef01234567"
+VERSION = "1.2.3"
+
+
+def document(
+    findings: list[Finding],
+    policies: tuple[Policy, ...] = (P, Q),
+    shown: frozenset[Status] = ALL,
+    working_directory: Path = ROOT,
+) -> dict[str, Any]:
+    checker = Checker(policies, REGISTRY) if policies else None
+    log = sarif.document(
+        findings,
+        checker,
+        shown,
+        tool_version=VERSION,
+        working_directory=working_directory,
+    )
+    validate_sarif(log)
+    return log
+
+
+def remote(name: str) -> SourceFile:
+    root = Path(f"/tmp/{name}")
+    origin = GitOrigin(f"https://github.com/o/{name}", SHA, root, Host.GITHUB)
+    return SourceFile(root / "dir name" / "a.go", origin)
+
+
+def test_the_log() -> None:
+    log = document([finding(DES)])
+    (run,) = log["runs"]
+    assert log["$schema"] == sarif.SCHEMA_URI
+    assert log["version"] == "2.1.0"
+    assert list(log) == ["$schema", "version", "runs"]
+    assert run["tool"] == {
+        "driver": {
+            "name": "cryptogrep",
+            "semanticVersion": VERSION,
+            "informationUri": "https://github.com/trailofbits/cryptogrep",
+            "rules": sarif.rules((P, Q)),
+        }
+    }
+    assert run["invocations"] == [
+        {"executionSuccessful": True, "workingDirectory": {"uri": "file:///src/"}}
+    ]
+    assert run["columnKind"] == "unicodeCodePoints"
+    assert "originalUriBaseIds" not in run
+    assert "versionControlProvenance" not in run
+    assert run["results"][0] == {
+        "ruleId": "p/DES",
+        "ruleIndex": 0,
+        "level": "error",
+        "message": {"text": "DES: No DES."},
+        "locations": [
+            {
+                "physicalLocation": {
+                    "artifactLocation": {"uri": "file:///src/a.go"},
+                    "region": {
+                        "startLine": 3,
+                        "startColumn": 2,
+                        "endLine": 3,
+                        "endColumn": 15,
+                    },
+                }
+            }
+        ],
+    }
+    assert [(r["ruleId"], r["ruleIndex"]) for r in run["results"]] == [
+        ("p/DES", 0),
+        ("p/WEAK", 1),
+    ]
+
+
+def test_the_root_directory_as_working_directory() -> None:
+    log = document([finding(DES)], working_directory=Path("/"))
+    (invocation,) = log["runs"][0]["invocations"]
+    assert invocation["workingDirectory"] == {"uri": "file:///"}
+
+
+def test_an_inventory_log() -> None:
+    (run,) = document([finding(DES), finding(AEAD)], ())["runs"]
+    assert run["tool"]["driver"]["rules"] == sarif.rules(())
+    assert [(r["ruleId"], r["ruleIndex"], r["level"]) for r in run["results"]] == [
+        ("crypto-use", 0, "note"),
+        ("crypto-use", 0, "note"),
+    ]
+
+
+def test_results_follow_findings_then_policies() -> None:
+    (run,) = document([finding(AEAD), finding(DES)])["runs"]
+    assert [r["ruleId"] for r in run["results"]] == [
+        "p/unknown",
+        "q/unknown",
+        "p/DES",
+        "p/WEAK",
+    ]
+    assert [r["ruleIndex"] for r in run["results"]] == [3, 5, 0, 1]
+
+
+def test_a_log_without_results_lists_every_rule() -> None:
+    (run,) = document([finding(AES_GCM)], (P,))["runs"]
+    assert run["results"] == []
+    assert len(run["tool"]["driver"]["rules"]) == 4
+
+
+def test_a_remote_file_is_relative_to_its_commit() -> None:
+    (run,) = document([finding(DES, file=remote("r"))])["runs"]
+    physical = run["results"][0]["locations"][0]["physicalLocation"]
+    assert physical["artifactLocation"] == {
+        "uri": "dir%20name/a.go",
+        "uriBaseId": "REPO1",
+    }
+    assert run["originalUriBaseIds"] == {
+        "REPO1": {"uri": f"https://github.com/o/r/blob/{SHA}/"}
+    }
+    assert run["versionControlProvenance"] == [
+        {
+            "repositoryUri": "https://github.com/o/r",
+            "revisionId": SHA,
+            "mappedTo": {"uriBaseId": "REPO1"},
+        }
+    ]
+
+
+def test_local_and_remote_files() -> None:
+    findings = [
+        finding(DES, file=remote("r")),
+        finding(DES),
+        finding(DES, file=remote("s")),
+        finding(AEAD, file=remote("r")),
+    ]
+    (run,) = document(findings, (P,))["runs"]
+    artifacts = [
+        r["locations"][0]["physicalLocation"]["artifactLocation"]
+        for r in run["results"]
+    ]
+    assert artifacts == [
+        {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
+        {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
+        {"uri": "file:///src/a.go"},
+        {"uri": "file:///src/a.go"},
+        {"uri": "dir%20name/a.go", "uriBaseId": "REPO2"},
+        {"uri": "dir%20name/a.go", "uriBaseId": "REPO2"},
+        {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
+    ]
+    assert run["originalUriBaseIds"] == {
+        "REPO1": {"uri": f"https://github.com/o/r/blob/{SHA}/"},
+        "REPO2": {"uri": f"https://github.com/o/s/blob/{SHA}/"},
+    }
+    assert [p["repositoryUri"] for p in run["versionControlProvenance"]] == [
+        "https://github.com/o/r",
+        "https://github.com/o/s",
+    ]
+
+
+def test_related_locations() -> None:
+    file = SourceFile(ROOT / "b.go", LocalOrigin())
+    evidence = (
+        Evidence(1, None, Location(file, 1, 5, 1, 21), "aes.NewCipher(k)"),
+        Evidence(None, None, Location(file, 2, 1, 2, 6), "block"),
+    )
+    (run,) = document([finding(DES, evidence=evidence)], (P,))["runs"]
+    result = run["results"][0]
+    assert result["relatedLocations"] == [
+        {
+            "id": 1,
+            "message": {"text": "argument 1"},
+            "physicalLocation": {
+                "artifactLocation": {"uri": "file:///src/b.go"},
+                "region": {
+                    "startLine": 1,
+                    "startColumn": 5,
+                    "endLine": 1,
+                    "endColumn": 21,
+                },
+            },
+        },
+        {
+            "id": 2,
+            "message": {"text": "receiver"},
+            "physicalLocation": {
+                "artifactLocation": {"uri": "file:///src/b.go"},
+                "region": {
+                    "startLine": 2,
+                    "startColumn": 1,
+                    "endLine": 2,
+                    "endColumn": 6,
+                },
+            },
+        },
+    ]
+    assert (
+        "relatedLocations"
+        not in document([finding(DES)], (P,))["runs"][0]["results"][0]
+    )
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+POLICY_FILES = [
+    Path(__file__).parents[1] / "policies" / f"{name}.json"
+    for name in ("legacy", "ecc-128", "quantum-vulnerable")
+]
+
+
+def test_the_fixtures() -> None:
+    findings = create_scanner().scan([FIXTURES]).findings
+    policies = load_policies(POLICY_FILES, REGISTRY)
+    log = document(findings, policies, working_directory=FIXTURES.parent)
+    assert log["runs"][0]["results"]
+    document(findings, (), working_directory=FIXTURES.parent)
+    lines: dict[Path, list[str]] = {}
+    for f in findings:
+        at = f.location
+        if at.start_line != at.end_line:
+            continue
+        if at.path not in lines:
+            lines[at.path] = at.path.read_text(encoding="utf-8").splitlines()
+        line = lines[at.path][at.start_line - 1]
+        assert line[at.start_column - 1 : at.end_column - 1] == f.text, at

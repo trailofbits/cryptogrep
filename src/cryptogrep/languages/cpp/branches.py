@@ -68,51 +68,71 @@ def groups(data: bytes) -> list[Group] | None:
     return None if stack else found
 
 
-def error_regions(root: tree_sitter.Node) -> list[tree_sitter.Node]:
-    """
-    The parts that tree-sitter could not parse: for each error, the
-    function it is in, or else the node at the top level that holds it.
-    """
-    regions: list[tree_sitter.Node] = []
+def errors(root: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """The outermost `ERROR` and missing nodes under `root`."""
+    found: list[tree_sitter.Node] = []
     pending = [root]
     while pending:
         node = pending.pop()
         if not node.has_error:
             continue
         if node.type == "ERROR" or node.is_missing:
-            region = node
-            while (
-                region.parent is not None
-                and region.parent.type != "translation_unit"
-                and region.type != "function_definition"
-            ):
-                region = region.parent
-            regions.append(region)
+            found.append(node)
             continue
         pending.extend(node.children)
+    return found
+
+
+def error_regions(root: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """
+    The parts that tree-sitter could not parse: for each error, the
+    function it is in, or else the node at the top level that holds it.
+    """
+    regions: list[tree_sitter.Node] = []
+    for error in errors(root):
+        region = error
+        while (
+            region.parent is not None
+            and region.parent.type != "translation_unit"
+            and region.type != "function_definition"
+        ):
+            region = region.parent
+        regions.append(region)
     return regions
 
 
 def variants(data: bytes, root: tree_sitter.Node) -> list[bytes]:
     """
-    Copies of `data` in which each `#if` group that overlaps a part that
-    tree-sitter could not parse keeps one branch, until every branch of
-    those groups has been kept in a copy, also a branch of a group inside
-    another group's branch. The other branches and the directives become
-    spaces, so every byte keeps its line and column. No copies if no such
-    group has two branches.
+    Copies of `data` in which each `#if` group that splits a statement
+    keeps one branch, until every branch of those groups has been kept in a
+    copy, also a branch of a group inside another group's branch. A group
+    splits a statement when tree-sitter could not parse one of its
+    directives in place (the directive is inside an `ERROR` node) or when
+    it holds a group that does. The other
+    branches and the directives become spaces, so every byte keeps its line
+    and column. No copies if no such group has two branches.
     """
-    regions = [(node.start_byte, node.end_byte) for node in error_regions(root)]
-    if not regions:
+    spans = [(node.start_byte, node.end_byte) for node in errors(root)]
+    if not spans:
         return []
     found = groups(data)
     if found is None:
         return []
+    split = [
+        group
+        for group in found
+        if any(
+            start <= directive < end
+            for directive, _ in group.directives
+            for start, end in spans
+        )
+    ]
+    # A group that holds one that splits a statement splits it too.
     chosen = sorted(
         (
             group
             for group in found
-            if any(group.start < end and start < group.end for start, end in regions)
+            if any(group.start <= s.start and s.end <= group.end for s in split)
         ),
         key=lambda group: group.start,
     )

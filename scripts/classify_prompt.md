@@ -368,3 +368,35 @@ You classify the symbols of the library below for cryptogrep. Write
   name their versions, one use per version (`SP_PROT_TLS1_1PLUS`: 1.1, 1.2,
   1.3); the flags that turn certificate checks off are `tls` `validate`
   with a note.
+
+## C libraries: Mbed TLS
+
+- Contexts name their algorithm with no operation (`mbedtls_aes_context`
+  is AES); generic contexts (`mbedtls_cipher_context_t`,
+  `mbedtls_md_context_t`, `mbedtls_pk_context`) and the calls on them take
+  the algorithm `set-elsewhere`, which shows where it is chosen
+  (`mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_GCM)`, through
+  the `mbedtls-ciphers` table: one row per enum value, as the registry's
+  variant with mode and key bits).
+- Direct functions name their algorithm and read what their arguments
+  select: key bits (`mbedtls_aes_setkey_enc(ctx, key, 128)`), the block
+  cipher of GCM and CCM (`MBEDTLS_CIPHER_ID_AES`), the direction
+  (`MBEDTLS_AES_ENCRYPT`, 1 or 0), the curve (`MBEDTLS_ECP_DP_*`), the
+  hash (`MBEDTLS_MD_*`), RSA's padding (`MBEDTLS_RSA_PKCS_V21`); the
+  selector constants themselves are `{}`.
+- Setup and init calls are `{}`; free calls that clear memory with
+  `mbedtls_platform_zeroize` (directly or through another call) are
+  `utility` `zeroize`, the others `{}`.
+- PSA calls take the algorithm from the constant or function-like macro
+  they are given (`PSA_ALG_HMAC(PSA_ALG_SHA_256)`); a mode constant alone
+  (`PSA_ALG_GCM`) names no block cipher; key types name their algorithm
+  and every use of it; key attributes, lifetimes and usage flags are
+  `key-storage`.
+- TLS: version setters read `MBEDTLS_SSL_VERSION_*` and the minor
+  version (Decision 7: minor 1 is TLS 1.0, minor 0 SSL 3.0);
+  `mbedtls_ssl_conf_authmode` reads `MBEDTLS_SSL_VERIFY_*`
+  (`VERIFY_NONE` is `validate` with a note that checks are off); TLS I/O
+  and the handshake have no operation; certificates are certificate
+  material with the algorithm `runtime-value`.
+- Random generators the library or build picks (entropy pool,
+  `psa_generate_random`) are `rng` with the algorithm `library-default`.

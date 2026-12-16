@@ -300,3 +300,24 @@ def test_catalogs_load_quickly() -> None:
     # Java catalogs and their classifications (classifications are built
     # when a scan first looks them up); the budget is 0.15 s.
     assert time.perf_counter() - start < 0.15
+
+
+# Names of the PRF of TLS 1.0 and 1.1: CryptoAPI's CALG_TLS1PRF, CNG's
+# TLS1_1_KDF.
+OLD_TLS_PRF_NAME = re.compile(r"TLS1PRF|TLS1_[01]_KDF")
+
+
+def test_tls_1_0_and_1_1_prfs_state_their_hash() -> None:
+    # The PRF of TLS 1.0 and 1.1 always hashes with MD5 and SHA-1 together
+    # (RFC 2246, section 5), so every use that names it states MD5-SHA1.
+    wrong: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        data = json.loads(path.read_text())
+        tables = [t.get("constants", {}) for t in data.get("tables", {}).values()]
+        named = [*_named_uses(data), *(i for t in tables for i in t.items())]
+        for name, use in named:
+            if OLD_TLS_PRF_NAME.search(name) and use.get("hash") != "MD5-SHA1":
+                wrong.append(f"{language}/{path.name} {name}")
+    assert wrong == []

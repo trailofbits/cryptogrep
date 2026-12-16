@@ -28,7 +28,10 @@
                 },
                 "CAPI_KDF": {
                     "primitive": "kdf",
-                    "algorithm": "CAPI-KDF"
+                    "algorithm": "CAPI-KDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "CHACHA20_POLY1305": {
                     "primitive": "aead",
@@ -36,7 +39,10 @@
                 },
                 "Composite-ML-DSA": {
                     "primitive": "signature",
-                    "algorithm": "Composite-ML-DSA"
+                    "algorithm": "Composite-ML-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Composite-ML-KEM": {
                     "primitive": "kem",
@@ -64,7 +70,10 @@
                 },
                 "DSA": {
                     "primitive": "signature",
-                    "algorithm": "DSA"
+                    "algorithm": "DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "ECDH": {
                     "primitive": "key-agreement",
@@ -93,26 +102,41 @@
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
                     }
                 },
                 "ECDSA_P256": {
                     "primitive": "signature",
                     "algorithm": "ECDSA",
-                    "curve": "P-256"
+                    "curve": "P-256",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "ECDSA_P384": {
                     "primitive": "signature",
                     "algorithm": "ECDSA",
-                    "curve": "P-384"
+                    "curve": "P-384",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "ECDSA_P521": {
                     "primitive": "signature",
                     "algorithm": "ECDSA",
-                    "curve": "P-521"
+                    "curve": "P-521",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "HKDF": {
                     "primitive": "kdf",
-                    "algorithm": "HKDF"
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "KMAC128": {
                     "primitive": "mac",
@@ -124,7 +148,10 @@
                 },
                 "LMS": {
                     "primitive": "signature",
-                    "algorithm": "LMS"
+                    "algorithm": "LMS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "MD2": {
                     "primitive": "hash",
@@ -140,7 +167,10 @@
                 },
                 "ML-DSA": {
                     "primitive": "signature",
-                    "algorithm": "ML-DSA"
+                    "algorithm": "ML-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "ML-KEM": {
                     "primitive": "kem",
@@ -148,7 +178,10 @@
                 },
                 "PBKDF2": {
                     "primitive": "password-hash",
-                    "algorithm": "PBKDF2"
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "RC2": {
                     "primitive": "block-cipher",
@@ -176,11 +209,17 @@
                         "public-key-encryption",
                         "signature"
                     ],
-                    "algorithm": "RSA"
+                    "algorithm": "RSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "RSA_SIGN": {
                     "primitive": "signature",
-                    "algorithm": "RSA"
+                    "algorithm": "RSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "SHA1": {
                     "primitive": "hash",
@@ -220,29 +259,45 @@
                 },
                 "SLH-DSA": {
                     "primitive": "signature",
-                    "algorithm": "SLH-DSA"
+                    "algorithm": "SLH-DSA",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "SP800_108_CTR_HMAC": {
                     "primitive": "kdf",
-                    "algorithm": "SP800-108"
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "SP800_56A_CONCAT": {
                     "primitive": "kdf",
-                    "algorithm": "SP800-56C"
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "TLS1_1_KDF": {
                     "primitive": "kdf",
                     "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
                     "note": "the PRF of TLS 1.0 and 1.1"
                 },
                 "TLS1_2_KDF": {
                     "primitive": "kdf",
                     "algorithm": "TLS-PRF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
                     "note": "the PRF of TLS 1.2"
                 },
                 "XMSS": {
                     "primitive": "signature",
-                    "algorithm": "XMSS"
+                    "algorithm": "XMSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "XTS-AES": {
                     "primitive": "block-cipher",
@@ -1610,11 +1665,13 @@
                 "BCRYPT_TLS1_1_KDF_ALGORITHM": {
                     "primitive": "kdf",
                     "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
                     "note": "the PRF of TLS 1.0 and 1.1"
                 },
                 "BCRYPT_TLS1_1_KDF_ALG_HANDLE": {
                     "primitive": "kdf",
                     "algorithm": "TLS-PRF",
+                    "hash": "MD5-SHA1",
                     "note": "the PRF of TLS 1.0 and 1.1"
                 },
                 "BCRYPT_TLS1_2_KDF_ALGORITHM": {
@@ -1994,6 +2051,10 @@
                         "argument": 2
                     },
                     "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
@@ -2823,6 +2884,10 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
                     "operation": "generate-key",
                     "arguments": {
                         "3": {
@@ -2986,6 +3051,10 @@
                         "argument": 2
                     },
                     "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },

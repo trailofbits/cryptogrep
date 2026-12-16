@@ -258,8 +258,8 @@ bcrypt.h	BCRYPT_SP800108_CTR_HMAC_ALG_HANDLE	SP800-108	KDF			primitive=kdf	symbo
 bcrypt.h	BCRYPT_SP80056A_CONCAT_ALGORITHM	SP800-56C	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_SP80056A_CONCAT_ALG_HANDLE	SP800-56C	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_SUCCESS		library				symbol
-bcrypt.h	BCRYPT_TLS1_1_KDF_ALGORITHM	TLS-PRF	KDF			primitive=kdf	symbol
-bcrypt.h	BCRYPT_TLS1_1_KDF_ALG_HANDLE	TLS-PRF	KDF			primitive=kdf	symbol
+bcrypt.h	BCRYPT_TLS1_1_KDF_ALGORITHM	TLS-PRF-MD5-SHA1	KDF			primitive=kdf;hash=MD5-SHA1	symbol
+bcrypt.h	BCRYPT_TLS1_1_KDF_ALG_HANDLE	TLS-PRF-MD5-SHA1	KDF			primitive=kdf;hash=MD5-SHA1	symbol
 bcrypt.h	BCRYPT_TLS1_2_KDF_ALGORITHM	TLS-PRF	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_TLS1_2_KDF_ALG_HANDLE	TLS-PRF	KDF			primitive=kdf	symbol
 bcrypt.h	BCRYPT_USE_SYSTEM_PREFERRED_RNG		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
@@ -308,7 +308,7 @@ bcrypt.h	BCryptHashData			hash		primitive=hash,mac;algorithm=set-elsewhere;basis
 bcrypt.h	BCryptImportKey		secret key	parse		algorithm=set-elsewhere;key_bits=runtime-value;related_material=secret-key	symbol
 bcrypt.h	BCryptImportKeyPair		key	parse		algorithm=set-elsewhere;key_bits=runtime-value;related_material=key	symbol
 bcrypt.h	BCryptKeyDerivation			derive-key		primitive=kdf,password-hash;algorithm=set-elsewhere;key_bits=runtime-value;basis=symmetric	symbol
-bcrypt.h	BCryptOpenAlgorithmProvider					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2	symbol
+bcrypt.h	BCryptOpenAlgorithmProvider					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
 bcrypt.h	BCryptProcessMultiOperations			hash		primitive=hash,mac;algorithm=set-elsewhere;basis=symmetric	symbol
 bcrypt.h	BCryptQueryContextConfiguration		library				symbol
 bcrypt.h	BCryptQueryContextFunctionConfiguration		library				symbol
@@ -478,7 +478,7 @@ ncrypt.h	NCryptAlgorithmName		library				symbol
 ncrypt.h	NCryptBuffer		library				symbol
 ncrypt.h	NCryptBufferDesc		library				symbol
 ncrypt.h	NCryptCreateClaim		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-ncrypt.h	NCryptCreatePersistedKey			generate-key		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;curve=selected-by-argument:3	symbol
+ncrypt.h	NCryptCreatePersistedKey			generate-key		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 ncrypt.h	NCryptDecapsulate		KEM	decapsulate		primitive=kem;algorithm=set-elsewhere	symbol
 ncrypt.h	NCryptDecrypt			decrypt		primitive=aead,block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:8	symbol
 ncrypt.h	NCryptDeleteKey		key storage				symbol
@@ -494,7 +494,7 @@ ncrypt.h	NCryptFreeBuffer		library				symbol
 ncrypt.h	NCryptFreeObject		library				symbol
 ncrypt.h	NCryptGetProperty			inspect		primitive=set-elsewhere;algorithm=set-elsewhere	symbol
 ncrypt.h	NCryptImportKey		key	parse		algorithm=runtime-value;key_bits=runtime-value;related_material=key	symbol
-ncrypt.h	NCryptIsAlgSupported			inspect		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2	symbol
+ncrypt.h	NCryptIsAlgSupported			inspect		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
 ncrypt.h	NCryptIsKeyHandle		library				symbol
 ncrypt.h	NCryptKeyDerivation			derive-key		primitive=kdf,password-hash;algorithm=set-elsewhere;key_bits=runtime-value;basis=symmetric	symbol
 ncrypt.h	NCryptKeyName		library				symbol
@@ -534,15 +534,15 @@ bcrypt.h	BCryptDeriveKey #2 table cng-kdfs		KDF	derive-key		primitive=kdf;algori
 bcrypt.h	BCryptEncrypt #10 table cng-paddings			encrypt		primitive=aead,block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:10	symbol
 bcrypt.h	BCryptGenerateKeyPair #3 0		key pair	generate-key		algorithm=set-elsewhere;key_bits=selected-by-argument:3;related_material=key-pair	symbol
 bcrypt.h	BCryptGenerateKeyPair #3 integer → key_bits		key pair	generate-key		algorithm=set-elsewhere;key_bits=selected-by-argument:3;related_material=key-pair	symbol
-bcrypt.h	BCryptOpenAlgorithmProvider #2 table cng-algorithms					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2	symbol
+bcrypt.h	BCryptOpenAlgorithmProvider #2 table cng-algorithms					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
 bcrypt.h	BCryptSetProperty #3 table cng-modes			configure		primitive=set-elsewhere;algorithm=set-elsewhere;mode=selected-by-argument:3	symbol
 bcrypt.h	BCryptSignHash #8 table cng-paddings		signature	sign		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:8;hash=set-elsewhere	symbol
 bcrypt.h	BCryptVerifySignature #7 table cng-paddings		signature	verify		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:7;hash=set-elsewhere	symbol
-ncrypt.h	NCryptCreatePersistedKey #3 table cng-algorithms			generate-key		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;curve=selected-by-argument:3	symbol
+ncrypt.h	NCryptCreatePersistedKey #3 table cng-algorithms			generate-key		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 ncrypt.h	NCryptDecrypt #8 table cng-paddings			decrypt		primitive=aead,block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:8	symbol
 ncrypt.h	NCryptDeriveKey #2 table cng-kdfs		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:2;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
 ncrypt.h	NCryptEncrypt #8 table cng-paddings			encrypt		primitive=aead,block-cipher,public-key-encryption,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:8	symbol
-ncrypt.h	NCryptIsAlgSupported #2 table cng-algorithms			inspect		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2	symbol
+ncrypt.h	NCryptIsAlgSupported #2 table cng-algorithms			inspect		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
 ncrypt.h	NCryptSetProperty #3 table cng-modes			configure		primitive=set-elsewhere;algorithm=set-elsewhere;mode=selected-by-argument:3	symbol
 ncrypt.h	NCryptSignHash #8 table cng-paddings		signature	sign		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:8;hash=set-elsewhere	symbol
 ncrypt.h	NCryptVerifySignature #7 table cng-paddings		signature	verify		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:7;hash=set-elsewhere	symbol
@@ -551,42 +551,42 @@ bcrypt.h	table cng-algorithms: '3DES_112'	3DES-2KEY	block cipher		80	primitive=b
 bcrypt.h	table cng-algorithms: 'AES'	AES	block cipher			primitive=block-cipher	symbol
 bcrypt.h	table cng-algorithms: 'AES-CMAC'	AES-CMAC	MAC			primitive=mac	symbol
 bcrypt.h	table cng-algorithms: 'AES-GMAC'	AES-GMAC	MAC			primitive=mac	symbol
-bcrypt.h	table cng-algorithms: 'CAPI_KDF'	CAPI-KDF	KDF			primitive=kdf	symbol
+bcrypt.h	table cng-algorithms: 'CAPI_KDF'	CAPI-KDF	KDF			primitive=kdf;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'CHACHA20_POLY1305'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 bcrypt.h	table cng-algorithms: 'CSHAKE128'	cSHAKE128	XOF			primitive=xof	symbol
 bcrypt.h	table cng-algorithms: 'CSHAKE256'	cSHAKE256	XOF			primitive=xof	symbol
-bcrypt.h	table cng-algorithms: 'Composite-ML-DSA'	Composite-ML-DSA	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'Composite-ML-DSA'	Composite-ML-DSA	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'Composite-ML-KEM'	Composite-ML-KEM	KEM			primitive=kem	symbol
 bcrypt.h	table cng-algorithms: 'DES'	DES	block cipher		56	primitive=block-cipher	symbol
 bcrypt.h	table cng-algorithms: 'DESX'	DESX	block cipher		80	primitive=block-cipher	symbol
 bcrypt.h	table cng-algorithms: 'DH'	FFDH	key agreement			primitive=key-agreement	symbol
-bcrypt.h	table cng-algorithms: 'DSA'	DSA	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'DSA'	DSA	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'DUALECRNG'	Dual_EC_DRBG	RNG			primitive=rng	symbol
 bcrypt.h	table cng-algorithms: 'ECDH'	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'ECDH_P256'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
 bcrypt.h	table cng-algorithms: 'ECDH_P384'	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
 bcrypt.h	table cng-algorithms: 'ECDH_P521'	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
-bcrypt.h	table cng-algorithms: 'ECDSA'	ECDSA	signature			primitive=signature;curve=set-elsewhere	symbol
-bcrypt.h	table cng-algorithms: 'ECDSA_P256'	ECDSA-P-256	signature		128	primitive=signature;curve=P-256	symbol
-bcrypt.h	table cng-algorithms: 'ECDSA_P384'	ECDSA-P-384	signature		192	primitive=signature;curve=P-384	symbol
-bcrypt.h	table cng-algorithms: 'ECDSA_P521'	ECDSA-P-521	signature		256	primitive=signature;curve=P-521	symbol
+bcrypt.h	table cng-algorithms: 'ECDSA'	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'ECDSA_P256'	ECDSA-P-256	signature		128	primitive=signature;curve=P-256;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'ECDSA_P384'	ECDSA-P-384	signature		192	primitive=signature;curve=P-384;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'ECDSA_P521'	ECDSA-P-521	signature		256	primitive=signature;curve=P-521;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'FIPS186DSARNG'	FIPS186-RNG	RNG			primitive=rng	symbol
-bcrypt.h	table cng-algorithms: 'HKDF'	HKDF	KDF			primitive=kdf	symbol
+bcrypt.h	table cng-algorithms: 'HKDF'	HKDF	KDF			primitive=kdf;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'HMAC-SHA256'	HMAC-SHA-256	MAC			primitive=mac	symbol
 bcrypt.h	table cng-algorithms: 'KMAC128'	KMAC128	MAC			primitive=mac	symbol
 bcrypt.h	table cng-algorithms: 'KMAC256'	KMAC256	MAC			primitive=mac	symbol
-bcrypt.h	table cng-algorithms: 'LMS'	LMS	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'LMS'	LMS	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'MD2'	MD2	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'MD4'	MD4	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'MD5'	MD5	hash			primitive=hash	symbol
-bcrypt.h	table cng-algorithms: 'ML-DSA'	ML-DSA	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'ML-DSA'	ML-DSA	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'ML-KEM'	ML-KEM	KEM			primitive=kem	symbol
-bcrypt.h	table cng-algorithms: 'PBKDF2'	PBKDF2	password hash			primitive=password-hash	symbol
+bcrypt.h	table cng-algorithms: 'PBKDF2'	PBKDF2	password hash			primitive=password-hash;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'RC2'	RC2	block cipher			primitive=block-cipher	symbol
 bcrypt.h	table cng-algorithms: 'RC4'	RC4	stream cipher			primitive=stream-cipher	symbol
 bcrypt.h	table cng-algorithms: 'RNG'	OS-RNG	RNG			primitive=rng	symbol
-bcrypt.h	table cng-algorithms: 'RSA'	RSA				primitive=public-key-encryption,signature	symbol
-bcrypt.h	table cng-algorithms: 'RSA_SIGN'	RSA	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'RSA'	RSA				primitive=public-key-encryption,signature;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'RSA_SIGN'	RSA	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'SHA1'	SHA-1	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'SHA256'	SHA-256	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'SHA3-256'	SHA3-256	hash			primitive=hash	symbol
@@ -596,12 +596,12 @@ bcrypt.h	table cng-algorithms: 'SHA384'	SHA-384	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'SHA512'	SHA-512	hash			primitive=hash	symbol
 bcrypt.h	table cng-algorithms: 'SHAKE128'	SHAKE128	XOF			primitive=xof	symbol
 bcrypt.h	table cng-algorithms: 'SHAKE256'	SHAKE256	XOF			primitive=xof	symbol
-bcrypt.h	table cng-algorithms: 'SLH-DSA'	SLH-DSA	signature			primitive=signature	symbol
-bcrypt.h	table cng-algorithms: 'SP800_108_CTR_HMAC'	SP800-108	KDF			primitive=kdf	symbol
-bcrypt.h	table cng-algorithms: 'SP800_56A_CONCAT'	SP800-56C	KDF			primitive=kdf	symbol
-bcrypt.h	table cng-algorithms: 'TLS1_1_KDF'	TLS-PRF	KDF			primitive=kdf	symbol
-bcrypt.h	table cng-algorithms: 'TLS1_2_KDF'	TLS-PRF	KDF			primitive=kdf	symbol
-bcrypt.h	table cng-algorithms: 'XMSS'	XMSS	signature			primitive=signature	symbol
+bcrypt.h	table cng-algorithms: 'SLH-DSA'	SLH-DSA	signature			primitive=signature;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'SP800_108_CTR_HMAC'	SP800-108	KDF			primitive=kdf;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'SP800_56A_CONCAT'	SP800-56C	KDF			primitive=kdf;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'TLS1_1_KDF'	TLS-PRF-MD5-SHA1	KDF			primitive=kdf;hash=MD5-SHA1	symbol
+bcrypt.h	table cng-algorithms: 'TLS1_2_KDF'	TLS-PRF	KDF			primitive=kdf;hash=set-elsewhere	symbol
+bcrypt.h	table cng-algorithms: 'XMSS'	XMSS	signature			primitive=signature;hash=set-elsewhere	symbol
 bcrypt.h	table cng-algorithms: 'XTS-AES'	AES-XTS	block cipher			primitive=block-cipher	symbol
 bcrypt.h	table cng-kdfs: 'HKDF'	HKDF	KDF	derive-key		primitive=kdf;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol
 bcrypt.h	table cng-kdfs: 'SP800_56A_CONCAT'	SP800-56C	KDF	derive-key		primitive=kdf;key_bits=runtime-value;hash=set-elsewhere;basis=symmetric	symbol

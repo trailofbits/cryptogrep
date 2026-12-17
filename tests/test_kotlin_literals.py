@@ -57,6 +57,7 @@ def first_argument(
         ("2048L", 2048),
         ("0x10", 16),
         ("0b11", 3),
+        ("1 + 2", 3),
         ('"AES" + 128', "AES128"),
         ('"A" + "E" + "S"', "AES"),
         ('("AES")', "AES"),
@@ -77,7 +78,6 @@ def test_known_literals(tmp_path: Path, argument: str, value: str | int) -> None
         "'a'",
         "true",
         "null",
-        "1 + 2",
         '"x".toByteArray()',
         "String(d)",
         "-1",
@@ -173,7 +173,7 @@ def test_local_var_never_assigned_is_known(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "change", ['a = "DES"', 'a += "x"', 'run { a = "DES" }', 'fun g() { a = "x" }']
+    "change", ['a += "x"', 'run { a = "DES" }', 'fun g() { a = "x" }']
 )
 def test_local_var_reassigned_is_unknown(tmp_path: Path, change: str) -> None:
     body = f'var a = "AES"\n{change}\nCipher.getInstance(a)'

@@ -13977,7 +13977,10 @@
                     "related_material": "secret-key",
                     "algorithm": {
                         "unknown": "selected-by-argument",
-                        "argument": 2
+                        "argument": [
+                            2,
+                            4
+                        ]
                     },
                     "key_bits": {
                         "unknown": "runtime-value"
@@ -13985,9 +13988,12 @@
                     "arguments": {
                         "2": {
                             "table": "jca-secret-key-algorithms"
+                        },
+                        "4": {
+                            "table": "jca-secret-key-algorithms"
                         }
                     },
-                    "note": "argument 2 is the key algorithm (\"AES\", \"HmacSHA256\") in SecretKeySpec(key, algorithm); in SecretKeySpec(key, offset, length, algorithm) it is argument 4, which no rule reads"
+                    "note": "argument 2 is the key algorithm (\"AES\", \"HmacSHA256\") in SecretKeySpec(key, algorithm); in SecretKeySpec(key, offset, length, algorithm) it is argument 4"
                 },
                 "SecretKeySpec.getAlgorithm": {
                     "asset_type": "related-crypto-material",

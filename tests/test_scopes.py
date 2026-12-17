@@ -260,3 +260,31 @@ def test_a_nested_tracing_fork_also_records_into_the_enclosing_trace() -> None:
     inner.bind("h", Value(HASH))
     assert inner.trace() == {"h": Value(HASH)}
     assert outer.trace() == {"h": Value(HASH)}
+
+
+def test_branch_in_block() -> None:
+    scope = Scope()
+    first = Value(None, Literal(1))
+    scope.bind("x", first)
+    inner = scope.block()
+    branch = inner.fork()
+    branch.assign("x", Literal(2))
+    assert inner.lookup("x") == first
+    inner.join([inner.fork(), branch])
+    assert scope.lookup("x") == UNKNOWN
+    inner.bind("x", first)
+    inner.assign("x", Literal(3))
+    assert inner.lookup("x") == Value(None, Literal(3))
+    assert scope.lookup("x") == UNKNOWN
+
+
+def test_deep_block_fork() -> None:
+    root = Scope()
+    root.bind("x", Value(None, Literal(1)))
+    inner = root
+    for _ in range(1200):
+        inner = inner.block()
+    branch = inner.fork()
+    branch.assign("x", Literal(2))
+    inner.join([inner.fork(), branch])
+    assert root.lookup("x") == UNKNOWN

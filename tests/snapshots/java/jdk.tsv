@@ -1495,7 +1495,7 @@ javax.crypto.spec	RC5ParameterSpec.getRounds	RC5	block cipher	inspect		primitive
 javax.crypto.spec	RC5ParameterSpec.getVersion	RC5	block cipher	inspect		primitive=block-cipher	symbol
 javax.crypto.spec	RC5ParameterSpec.getWordSize	RC5	block cipher	inspect		primitive=block-cipher	symbol
 javax.crypto.spec	RC5ParameterSpec.hashCode		library				symbol
-javax.crypto.spec	SecretKeySpec		secret key			algorithm=selected-by-argument:2;key_bits=runtime-value;related_material=secret-key	symbol
+javax.crypto.spec	SecretKeySpec		secret key			algorithm=selected-by-argument:2,4;key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	SecretKeySpec.destroy		utility	zeroize			symbol
 javax.crypto.spec	SecretKeySpec.equals		secret key	compare		algorithm=selected-by-receiver;related_material=secret-key	symbol
 javax.crypto.spec	SecretKeySpec.getAlgorithm		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
@@ -1891,7 +1891,8 @@ javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories					
 javax.crypto.spec	DHGenParameterSpec #1 integer → key_bits	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 javax.crypto.spec	OAEPParameterSpec #1 table jca-digest-hashes	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;hash=selected-by-argument:1	symbol
 javax.crypto.spec	PBEKeySpec #4 integer → key_bits		password			key_bits=selected-by-argument:4;related_material=password	symbol
-javax.crypto.spec	SecretKeySpec #2 table jca-secret-key-algorithms		secret key			algorithm=selected-by-argument:2;key_bits=runtime-value;related_material=secret-key	symbol
+javax.crypto.spec	SecretKeySpec #2 table jca-secret-key-algorithms		secret key			algorithm=selected-by-argument:2,4;key_bits=runtime-value;related_material=secret-key	symbol
+javax.crypto.spec	SecretKeySpec #4 table jca-secret-key-algorithms		secret key			algorithm=selected-by-argument:2,4;key_bits=runtime-value;related_material=secret-key	symbol
 javax.net.ssl	KeyManagerFactory.getInstance #1 table jsse-managers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 javax.net.ssl	SSLContext.getInstance #1 table jsse-protocols		protocol			protocol=selected-by-argument:1;version=selected-by-argument:1	symbol
 javax.net.ssl	TrustManagerFactory.getInstance #1 table jsse-managers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol

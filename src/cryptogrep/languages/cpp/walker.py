@@ -31,6 +31,7 @@ from ...scopes import (
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
 )
 from ...treesitter import Captures, Grammar, node_text
@@ -138,6 +139,48 @@ FEATURE_TEST = re.compile(
 NOT_TYPES = frozenset({"new", "true", "false", "nullptr", "this", "NULL"})
 
 
+@dataclass(frozen=True)
+class Local(Value):
+    """The declared spelling determines how later integer assignments convert."""
+
+    spelling: str = ""
+
+
+def _direct(target: tree_sitter.Node) -> bool:
+    """Only standalone writes have an unconditional evaluation order."""
+    assignment = target.parent
+    if (
+        not assignment
+        or assignment.type != "assignment_expression"
+        or target.type != "identifier"
+    ):
+        return False
+    current = assignment.parent
+    if not current or current.type != "expression_statement":
+        return False
+    while current and current.type != "function_definition":
+        if current.type in PREPROCESSOR_TESTS or current.type in (
+            "lambda_expression",
+            "switch_statement",
+            "try_statement",
+            "case_statement",
+        ):
+            return False
+        current = current.parent
+    return True
+
+
+def _completes(node: tree_sitter.Node) -> bool:
+    while node.type in ("compound_statement", "else_clause") and node.named_children:
+        node = node.named_children[-1]
+    return node.type not in (
+        "return_statement",
+        "throw_statement",
+        "continue_statement",
+        "break_statement",
+    )
+
+
 class Walker:
     """
     Walks one C or C++ file in source order and records a usage site for
@@ -207,6 +250,7 @@ class Walker:
         # Where names are assigned in the file, by position; macros that
         # are defined more than once or undefined.
         self.assigned: list[tuple[int, str]] = []
+        self.direct: list[tuple[int, str]] = []
         self.redefined: frozenset[str] = frozenset()
         # Where names are passed to C++ calls or are their objects, by
         # position.
@@ -284,7 +328,8 @@ class Walker:
         for capture in captures:
             for node in capture.get("assigned", []):
                 if (name := self.changed_name(node)) is not None:
-                    self.assigned.append((node.start_byte, name))
+                    writes = self.direct if _direct(node) else self.assigned
+                    writes.append((node.start_byte, name))
             for node in capture.get("macro", []):
                 name = self.text(node)
                 macros[name] = macros.get(name, 0) + 1
@@ -319,6 +364,7 @@ class Walker:
                 if (name := self.changed_name(owner)) is not None:
                     object_call = dataclasses.replace(call, object=True)
                     self.calls.append((owner.start_byte, name, object_call))
+        self.direct.sort()
         self.assigned.sort()
         self.calls.sort(key=lambda call: call[:2])
         self.redefined = frozenset(redefined)
@@ -379,6 +425,11 @@ class Walker:
         if name.type == "identifier":
             return Call((self.text(name),))
         return Call()
+
+    def direct_in(self, node: tree_sitter.Node) -> frozenset[str]:
+        start = bisect.bisect_left(self.direct, (node.start_byte, ""))
+        end = bisect.bisect_left(self.direct, (node.end_byte, ""))
+        return frozenset(name for _, name in self.direct[start:end])
 
     def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
         """The names assigned anywhere in `node`, nested lambdas included."""
@@ -497,7 +548,10 @@ class Walker:
         elif kind == "alias_declaration":
             self.alias(node, scope)
         elif kind == "if_statement":
-            return self.if_statement(node, scope)
+            if self.direct_in(node):
+                self.branch(node, scope)
+            else:
+                return self.if_statement(node, scope)
         elif kind in PREPROCESSOR_TESTS:
             return [(child, scope) for child in branches(node)]
         elif kind == "expression_statement":
@@ -506,11 +560,16 @@ class Walker:
         elif kind == "lambda_expression":
             self.lambda_expression(node, scope)
         elif kind == "for_range_loop":
+            scope.invalidate(self.direct_in(node))
             return self.range_for(node, scope)
         elif kind == "catch_clause":
             return self.catch(node, scope)
         elif kind in SCOPES:
-            inner_scope = Scope(scope)
+            if kind != "compound_statement":
+                scope.invalidate(self.direct_in(node))
+            inner_scope = (
+                scope.block() if kind == "compound_statement" else Scope(scope)
+            )
             return [(child, inner_scope) for child in node.named_children]
         elif kind in ("labeled_statement", "goto_statement"):
             return [
@@ -693,6 +752,36 @@ class Walker:
             if known is not None:
                 self.file_scope.bind(self.text(name), Value(None, known))
 
+    def walk_else(self, children: list[tree_sitter.Node], scope: Scope) -> None:
+        for child in children:
+            self.walk(child, scope.block())
+
+    def branch(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """Walk paths with writes independently, including a missing else."""
+        ends = []
+        current = node
+        while True:
+            yes = scope.fork()
+            alternative = current.child_by_field_name("alternative")
+            consequence = current.child_by_field_name("consequence")
+            inner = yes.block()
+            for child in current.named_children:
+                if child != alternative:
+                    self.walk(child, inner)
+            if not consequence or _completes(consequence):
+                ends.append(yes)
+            rest = alternative.named_children if alternative else []
+            if len(rest) == 1 and rest[0].type == "if_statement":
+                current = rest[0]
+                continue
+            no = scope.fork()
+            self.walk_else(rest, no)
+            if not alternative or _completes(alternative):
+                ends.append(no)
+            break
+        if ends:
+            scope.join(ends)
+
     def if_statement(
         self, node: tree_sitter.Node, scope: Scope
     ) -> list[tuple[tree_sitter.Node, Scope]]:
@@ -743,7 +832,19 @@ class Walker:
         body = node.child_by_field_name("body")
         if name is not None and name.type == "identifier" and owner is None:
             results = self.results(result, declarator, scope)
+            previous = scope.get(self.text(name))
             self.declare_function(self.text(name), scope, results)
+            binding = scope.get(self.text(name))
+            if (
+                not previous
+                and isinstance(binding, LocalFunction)
+                and body
+                and declarator
+            ):
+                literal = self.literal_return(node, body, declarator)
+                scope.bind(
+                    self.text(name), dataclasses.replace(binding, literal=literal)
+                )
         if (
             body is not None
             and self.only is not None
@@ -760,6 +861,33 @@ class Walker:
                     self.walk(statement, body_scope)
         if outer is not None:
             self.leave(outer)
+
+    def literal_return(
+        self,
+        node: tree_sitter.Node,
+        body: tree_sitter.Node,
+        declarator: tree_sitter.Node,
+    ) -> Literal | None:
+        """A file-local function returning a pointer to a string literal."""
+        if not any(
+            c.type == "storage_class_specifier" and self.text(c) == "static"
+            for c in node.named_children
+        ):
+            return None
+        if declarator.type != "pointer_declarator" or body.named_child_count != 1:
+            return None
+        function = declarator.child_by_field_name("declarator")
+        parameters = function.child_by_field_name("parameters") if function else None
+        if not parameters or self.text(parameters) not in ("()", "(void)"):
+            return None
+        statement = body.named_children[0]
+        if statement.type != "return_statement" or statement.named_child_count != 1:
+            return None
+        value = statement.named_children[0]
+        if value.type != "string_literal":
+            return None
+        literal = self.known(value, self.file_scope)
+        return literal if isinstance(literal, Literal) else None
 
     def method_owner(self, name: tree_sitter.Node, scope: Scope) -> LocalType | None:
         """
@@ -896,21 +1024,37 @@ class Walker:
                     and type_node.type == "placeholder_type_specifier"
                 )
                 known = self.initial(value, declared, constructed, scope)
+                if isinstance(declared, LocalType) and isinstance(known, Literal):
+                    known = None
                 # `const char name[] = "..."` is constant; `const T *p` is not.
                 # An array that is not constant can be changed without naming
                 # it, `strcpy(name, ...)`, `char *p = name`.
                 constant_object = (
                     constant
                     and target is not None
-                    and (target.type in ("identifier", "array_declarator"))
+                    and (
+                        target.type in ("identifier", "array_declarator")
+                        or (
+                            target.type == "pointer_declarator"
+                            and any(
+                                c.type == "type_qualifier" and self.text(c) == "const"
+                                for c in target.named_children
+                            )
+                        )
+                    )
                 )
                 if not constant and target and target.type == "array_declarator":
                     known = None
+                if type_node is not None:
+                    known = _converted(known, self.text(type_node))
                 name_type = value_type if auto else declared
                 known = self.stable(
                     self.text(name), known, constant_object, name_type, scope
                 )
-                scope.bind(self.text(name), Value(name_type, known))
+                scope.bind(
+                    self.text(name),
+                    Local(name_type, known, self.text(type_node) if type_node else ""),
+                )
 
     def initial(
         self,
@@ -947,9 +1091,8 @@ class Walker:
     ) -> Argument | None:
         """
         The known value a name of type `name_type` declared with `known`
-        in `scope` keeps: a constant's, or a local's that its function
-        never assigns or passes to a call that can change it. Other names
-        outside functions have none.
+        in `scope` keeps. Track direct local assignments unless a call or
+        an indirect write might also change the value.
         """
         if constant:
             return known
@@ -1132,6 +1275,8 @@ class Walker:
             if star and isinstance(found, Pointer):
                 return found.pointee
             return found
+        if kind == "assignment_expression":
+            return (yield from self.assignment(node, scope))
         if kind == "conditional_expression":
             # `c ? x : y` has the type of `x` or of `y`, whichever is known.
             condition = node.child_by_field_name("condition")
@@ -1152,21 +1297,7 @@ class Walker:
                     found = child_type
             return found.pointee if isinstance(found, Pointer) else found
         if kind == "new_expression":
-            type_node = node.child_by_field_name("type")
-            for child in node.named_children:
-                yield child
-            site = self.produced.get(_key(type_node)) if type_node else None
-            if site is not None:
-                arguments = node.child_by_field_name("arguments")
-                values = [
-                    self.known(child, scope)
-                    for child in (arguments.named_children if arguments else [])
-                    if child.type != "comment"
-                ]
-                self.arguments(site.site, values)
-                self.construct(site.site)
-                self.produced[_key(node)] = site
-            return self.type_of(type_node, scope)
+            return (yield from self.new_expression(node, scope))
         if kind in ("cast_expression", "compound_literal_expression"):
             type_node = node.child_by_field_name("type")
             for child in node.named_children:
@@ -1206,6 +1337,42 @@ class Walker:
             else:
                 yield child
         return None
+
+    def new_expression(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        type_node = node.child_by_field_name("type")
+        for child in node.named_children:
+            if child.type not in SKIPPED:
+                yield child
+        site = self.produced.get(_key(type_node)) if type_node else None
+        if site is not None:
+            arguments = node.child_by_field_name("arguments")
+            values = [
+                self.known(child, scope)
+                for child in (arguments.named_children if arguments else [])
+                if child.type != "comment"
+            ]
+            self.arguments(site.site, values)
+            self.construct(site.site)
+            self.produced[_key(node)] = site
+        return self.type_of(type_node, scope)
+
+    def assignment(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        left = node.child_by_field_name("left")
+        right = node.child_by_field_name("right")
+        operator = node.child_by_field_name("operator")
+        if left:
+            yield left
+        found = (yield right) if right else None
+        if left and _direct(left):
+            name = self.text(left)
+            old = scope.lookup(name)
+            known = None
+            if isinstance(old, Local) and operator and operator.type == "=" and right:
+                value = _converted(self.known(right, scope), old.spelling)
+                if not (isinstance(old.type, LocalType) and isinstance(value, Literal)):
+                    known = self.stable(name, value, False, old.type, scope)
+            scope.assign(name, known)
+        return found
 
     def name(
         self, node: tree_sitter.Node, scope: Scope
@@ -1678,6 +1845,45 @@ class Walker:
                 return known if isinstance(known, SiteValue | ArrayValue) else None
             else:
                 break
+        if kind == "binary_expression" and node.end_byte - node.start_byte < 512:
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            operator = node.child_by_field_name("operator")
+            if left and right and operator:
+                a = self.known(left, scope)
+                b = self.known(right, scope)
+                if (
+                    isinstance(a, Literal)
+                    and isinstance(a.value, int)
+                    and isinstance(b, Literal)
+                    and isinstance(b.value, int)
+                ):
+                    # Restrict arithmetic to results shared by signed and
+                    # unsigned operands, even when a typedef hides signedness.
+                    if min(a.value, b.value) < 0 or (
+                        operator.type == "-" and a.value < b.value
+                    ):
+                        return None
+                    return arithmetic(a, operator.type, b, 32767)
+        if kind == "conditional_expression" and node.end_byte - node.start_byte < 512:
+            yes = node.child_by_field_name("consequence")
+            no = node.child_by_field_name("alternative")
+            if yes and no:
+                value = self.known(yes, scope)
+                if value == self.known(no, scope):
+                    return value
+        if kind == "call_expression":
+            function = node.child_by_field_name("function")
+            arguments = node.child_by_field_name("arguments")
+            if (
+                function
+                and function.type == "identifier"
+                and arguments
+                and not arguments.named_child_count
+            ):
+                binding = scope.lookup(self.text(function))
+                if isinstance(binding, LocalFunction):
+                    return binding.literal
         if kind == "number_literal":
             number = c_int(self.text(node))
             return None if number is None else Literal(number)
@@ -1866,6 +2072,43 @@ def _blank(match: re.Match[bytes]) -> bytes:
 
 def _position(call: tuple[int, str, Call]) -> int:
     return call[0]
+
+
+def _minimum_width(words: list[str], target: str) -> int | None:
+    if "char" in words:
+        return 8
+    if "short" in words or target in (
+        "int",
+        "unsigned",
+        "unsigned int",
+        "signed int",
+    ):
+        return 16
+    if "long" in words:
+        return 64 if words.count("long") == 2 else 32
+    return None
+
+
+def _converted(value: Argument | None, target: str) -> Argument | None:
+    """Keep only integer assignments representable on every target."""
+    if not isinstance(value, Literal) or not isinstance(value.value, int):
+        return value
+    fixed = re.fullmatch(r"(?:std::)?(u?)int(8|16|32|64)_t", target)
+    if fixed:
+        modulus = 1 << int(fixed[2])
+        if fixed[1]:
+            return Literal(value.value % modulus)
+        return value if -(modulus // 2) <= value.value < modulus // 2 else None
+    words = target.split()
+    if "bool" in words or "_Bool" in words:
+        return None
+    bits = _minimum_width(words, target)
+    if bits is None:
+        return value
+    if "unsigned" in words:
+        return value if 0 <= value.value < 1 << bits else None
+    limit = 1 << (bits - 1)
+    return value if -limit < value.value < limit else None
 
 
 def _key(node: tree_sitter.Node) -> NodeKey:

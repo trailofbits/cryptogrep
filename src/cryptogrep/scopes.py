@@ -6,11 +6,11 @@ catalogs' base types.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from dataclasses import dataclass, field
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field, replace
 
 from .catalog import Catalog
-from .model import Argument, Symbol
+from .model import MAX_LITERAL, Argument, Literal, SiteValue, Symbol, UsageSite
 
 
 @dataclass(frozen=True)
@@ -35,6 +35,35 @@ class LocalFunction:
     """A function or method declared in the scanned file, with its result types."""
 
     returns: tuple[Type | None, ...]
+    declaration: int | None = field(default=None, kw_only=True)
+    literal: Literal | None = field(default=None, kw_only=True)
+
+
+class ReturnLinks:
+    """Resolve receivers after all same-file function bodies have been walked."""
+
+    def __init__(self) -> None:
+        self.calls: dict[tuple[int, int], int] = {}
+        self.results: dict[int, SiteValue] = {}
+        self.pending: dict[int, int] = {}
+
+    def returned(self, declaration: int, values: list[Argument | None]) -> None:
+        """Keep a single source shared by every normal return."""
+        if (
+            values
+            and isinstance(values[0], SiteValue)
+            and all(v == values[0] for v in values)
+        ):
+            self.results[declaration] = values[0]
+
+    def receiver(self, site: SiteValue, owner: tuple[int, int]) -> None:
+        if owner in self.calls:
+            self.pending[site.site] = self.calls[owner]
+
+    def resolve(self, sites: list[UsageSite]) -> None:
+        for index, declaration in self.pending.items():
+            if result := self.results.get(declaration):
+                sites[index] = replace(sites[index], receiver=result)
 
 
 @dataclass(eq=False)
@@ -60,8 +89,8 @@ Type = Symbol | LocalType
 class Value:
     """
     A name bound to a variable, parameter or constant of type `type`.
-    `known` is its value when the plugin knows it exactly: a constant, or a
-    local that is initialised once and never reassigned.
+    `known` is its value when the plugin knows it exactly: a constant or the
+    value reaching this use.
     """
 
     type: Type | None
@@ -74,6 +103,30 @@ Binding = Module | Namespace | Value | LocalType | LocalFunction | Symbol
 
 
 UNKNOWN = Value(None)
+
+
+def arithmetic(
+    left: Argument | None, op: str, right: Argument | None, limit: int
+) -> Literal | None:
+    """Fold exact integer operations within the range guaranteed by the caller."""
+    if not isinstance(left, Literal) or not isinstance(right, Literal):
+        return None
+    a, b = left.value, right.value
+    if isinstance(a, str) and isinstance(b, str) and op == "+":
+        return Literal(a + b) if len(a) + len(b) <= MAX_LITERAL else None
+    if not isinstance(a, int) or not isinstance(b, int) or max(abs(a), abs(b)) > limit:
+        return None
+    if op == "+":
+        result = a + b
+    elif op == "-":
+        result = a - b
+    elif op == "*":
+        result = a * b
+    elif op == "/" and b and a % b == 0:
+        result = a // b
+    else:
+        return None
+    return Literal(result) if abs(result) <= limit else None
 
 
 def join_types(a: Type | None, b: Type | None) -> Type | None:
@@ -106,6 +159,8 @@ def join_bindings(a: Binding, b: Binding) -> Binding:
         return Module(a.paths | b.paths)
     if isinstance(a, Value) and isinstance(b, Value):
         known = a.known if a.known == b.known else None
+        if replace(a, known=None) == replace(b, known=None):
+            return replace(a, known=known)
         return Value(join_types(a.type, b.type), known)
     return UNKNOWN
 
@@ -128,9 +183,13 @@ class Scope:
         self,
         parent: Scope | None = None,
         *,
+        merge: Callable[[Binding, Binding], Binding] | None = None,
         closure: bool = False,
         local_names: frozenset[str] = frozenset(),
     ) -> None:
+        self.merge = merge or (parent.merge if parent else join_bindings)
+        self.identity = object()
+        self._block = False
         self.parent = parent
         self.closure = closure
         self.local_names = local_names
@@ -145,11 +204,40 @@ class Scope:
             not closure and not local_names and (parent is None or parent._plain)
         )
 
+    def block(self) -> Scope:
+        """Create a lexical block in the same function as this scope."""
+        child = Scope(self)
+        child._block = True
+        return child
+
+    def assign(
+        self, name: str, known: Argument | None, *, inferred: Type | None = None
+    ) -> None:
+        """Update the nearest local declaration, retaining its static type."""
+        current = self
+        while name not in current._names and current._block and current.parent:
+            current = current.parent
+        old = current.get(name)
+        if isinstance(old, Value):
+            current.bind(name, replace(old, type=inferred or old.type, known=known))
+
+    def hide_changes(self, names: frozenset[str]) -> None:
+        """A deferred body can see any later assignment of a captured name."""
+        for name in names:
+            old = self.lookup(name)
+            if isinstance(old, Value):
+                self.bind(name, replace(old, known=None))
+
+    def invalidate(self, names: frozenset[str]) -> None:
+        """Forget values that may be changed by an untracked path."""
+        for name in names:
+            self.assign(name, None)
+
     def bind(self, name: str, binding: Binding) -> None:
         self._names[name] = binding
         for record in (self._history, *self._traces):
             old = record.get(name)
-            record[name] = binding if old is None else join_bindings(old, binding)
+            record[name] = binding if old is None else self.merge(old, binding)
 
     def forget(self, name: str) -> None:
         """
@@ -199,12 +287,27 @@ class Scope:
 
     def fork(self, trace: bool = False) -> Scope:
         """
-        A copy for one path of control flow, sharing parent and history. With
+        Copy the blocks in this function, sharing history and outer functions. With
         `trace`, the fork and its forks record the join of every binding
         they give each name (see `trace`), as do the tracing forks it is a
         fork of.
         """
-        branch = Scope(self.parent, closure=self.closure, local_names=self.local_names)
+        blocks = []
+        current = self
+        while current._block and current.parent:
+            blocks.append(current)
+            current = current.parent
+        branch = current._fork(current.parent, trace)
+        for block in reversed(blocks):
+            branch = block._fork(branch, trace)
+        return branch
+
+    def _fork(self, parent: Scope | None, trace: bool) -> Scope:
+        branch = Scope(
+            parent, merge=self.merge, closure=self.closure, local_names=self.local_names
+        )
+        branch.identity = self.identity
+        branch._block = self._block
         branch._names = dict(self._names)
         branch._history = self._history
         branch._traces = (*self._traces, {}) if trace else self._traces
@@ -224,11 +327,20 @@ class Scope:
         meet. A name bound on only some paths keeps the join of those
         bindings, since using it on the other paths would fail.
         """
+        current = self
+        while True:
+            current._join(branches)
+            if not current._block or not current.parent or not branches:
+                return
+            current = current.parent
+            branches = [b.parent for b in branches if b.parent]
+
+    def _join(self, branches: Sequence[Scope]) -> None:
         names: dict[str, Binding] = {}
         for branch in branches:
             for name, binding in branch._names.items():
                 names[name] = (
-                    join_bindings(names[name], binding) if name in names else binding
+                    self.merge(names[name], binding) if name in names else binding
                 )
         self._names = names
 

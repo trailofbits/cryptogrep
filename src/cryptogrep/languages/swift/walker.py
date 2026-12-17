@@ -1,8 +1,6 @@
 """
-The Swift walker: walks one file, binding each name once per declaration in
-plain block scopes (Swift fixes the type of every variable where it is
-declared, so no paths of control flow are merged), and records a usage site
-for each expression or type that names a catalog symbol.
+The Swift walker tracks local values in lexical scopes and records a
+usage site for each expression or type that names a catalog symbol.
 
 Code nests deeper than recursion allows (closures in closures, long method
 chains), so the walk is made of generators that yield the parts they need
@@ -21,6 +19,7 @@ import tree_sitter
 from ...catalog import Catalog
 from ...model import (
     MAX_ITEMS,
+    MAX_LITERAL,
     MAX_PROPERTIES,
     Argument,
     ArrayValue,
@@ -39,6 +38,7 @@ from ...scopes import (
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
     join_types,
 )
@@ -274,7 +274,27 @@ def _statements(node: Node | None) -> list[Node]:
     return found
 
 
-def assigned_in(node: Node, text: Callable[[Node], str]) -> frozenset[str]:
+def _branches(current: Node) -> tuple[list[Node], list[Node], Node | None]:
+    branches: list[list[Node]] = [[]]
+    for child in current.named_children:
+        if child.type == "else":
+            branches.append([])
+        elif child.type == "statements":
+            branches[-1].append(child)
+    nested = next((c for c in current.named_children if c.type == "if_statement"), None)
+    first = branches[0]
+    rest = [n for branch in branches[1:] for n in branch]
+    return first, rest, nested
+
+
+def _completes(nodes: list[Node]) -> bool:
+    statements = _flat(nodes)
+    return not statements or statements[-1].type != "control_transfer_statement"
+
+
+def assigned_in(
+    node: Node, text: Callable[[Node], str], *, indirect: bool = False
+) -> frozenset[str]:
     """
     The names that code under `node` assigns to, passes as `&name`, or
     changes with a collection's mutating method (`q[k] = v`,
@@ -285,9 +305,19 @@ def assigned_in(node: Node, text: Callable[[Node], str]) -> frozenset[str]:
     while stack:
         current = stack.pop()
         kind = current.type
+        if (
+            indirect
+            and kind in ("lambda_literal", "function_declaration")
+            and current != node
+        ):
+            names.update(assigned_in(current, text))
+            continue
         if kind == "assignment":
             target = current.child_by_field_name("target")
             inner = next(iter(_named(target)), None)
+            if indirect and inner and inner.type == "simple_identifier":
+                stack.extend(current.named_children)
+                continue
             if inner is not None and inner.type == "call_expression":
                 # `q[k] = v`.
                 inner = next(iter(_named(inner)), None)
@@ -356,6 +386,7 @@ class Walker:
         # The names assigned in the function being walked: its locals with
         # these names are not known.
         self.assigned: frozenset[str] = frozenset()
+        self.changed: frozenset[str] = frozenset()
         # The result types of the functions being walked, innermost last.
         self.results: list[Type | None] = []
         # Bodies walked after the code that sets up the file's names.
@@ -650,7 +681,16 @@ class Walker:
             found = self.type_of(result, inner, False) if result is not None else None
             if isinstance(found, GenericParameter):
                 found = None
+            previous = scope.get(self.text(name))
             function = self.function(cls, scope, self.text(name), found)
+            if cls is None and not (
+                isinstance(previous, LocalFunction) and previous.declaration is not None
+            ):
+                function = dataclasses.replace(
+                    function,
+                    declaration=node.start_byte,
+                    literal=self.literal_return(node),
+                )
             if cls is not None:
                 cls.methods[self.text(name)] = function
             scope.bind(self.text(name), function)
@@ -666,6 +706,22 @@ class Walker:
                         scope.bind(self.text(identifier), Value(found))
         elif kind == "typealias_declaration" and cls is not None:
             self.alias(node, scope, record=False)
+
+    def literal_return(self, node: Node) -> Literal | None:
+        result = _result_type(node)
+        if (
+            not result
+            or self.text(result) not in ("Int", "String")
+            or any(c.type == "parameter" for c in node.named_children)
+        ):
+            return None
+        statements = _statements(node.child_by_field_name("body"))
+        if len(statements) != 1:
+            return None
+        value = statements[0]
+        if value.type == "control_transfer_statement":
+            value = value.child_by_field_name("result") or value
+        return self.literal(value)
 
     def function(
         self, cls: SwiftType | None, scope: Scope, name: str, found: Type | None
@@ -1002,7 +1058,8 @@ class Walker:
         """The body of a function whose result is of type `result`."""
         assigned = self.assigned
         if top:
-            self.assigned = assigned_in(node, self.text)
+            self.assigned = assigned_in(node, self.text, indirect=True)
+            self.changed = assigned_in(node, self.text)
         try:
             body = node.child_by_field_name("body")
             if body is not None:
@@ -1069,6 +1126,15 @@ class Walker:
         kind = node.type
         if kind in SKIPPED:
             return
+        if kind in (
+            "while_statement",
+            "repeat_while_statement",
+            "for_statement",
+            "switch_statement",
+            "do_statement",
+        ):
+            scope.invalidate(assigned_in(node, self.text))
+            scope = scope.fork()
         if kind == "property_declaration":
             yield from _nested(self.property(node, scope, None))
         elif kind in TYPE_DECLARATIONS:
@@ -1106,7 +1172,7 @@ class Walker:
                 if child.type != "statement_label":
                     yield from _nested(self.statement(child, scope))
         else:
-            yield from _nested(self.evaluate(node, Scope(scope)))
+            yield from _nested(self.evaluate(node, scope.block()))
 
     def local_type(self, node: Node, scope: Scope) -> None:
         """A type declared in a function: visible from its declaration on."""
@@ -1134,29 +1200,29 @@ class Walker:
         (`if let k = opt`, `guard let k = opt else { return }`): in the
         branch for `if` and `while`, and after the statement for `guard`.
         """
+        ends = []
         current: Node | None = node
         while current is not None:
             guard = current.type == "guard_statement"
-            tested = scope if guard else Scope(scope)
+            yes = scope.fork()
+            tested = scope if guard else yes.block()
             yield from _nested(self.conditions(current, tested))
-            branches: list[list[Node]] = [[]]
-            for child in current.named_children:
-                if child.type == "else":
-                    branches.append([])
-                elif child.type == "statements":
-                    branches[-1].append(child)
-            nested = next(
-                (c for c in current.named_children if c.type == "if_statement"), None
-            )
-            first = branches[0]
-            rest = [n for branch in branches[1:] for n in branch]
+            first, rest, nested = _branches(current)
             if guard:
                 yield from _nested(self.block(_flat(first + rest), Scope(scope)))
             else:
-                yield from _nested(self.block(_flat(first), Scope(tested)))
-                if rest:
-                    yield from _nested(self.block(_flat(rest), Scope(scope)))
+                yield from _nested(self.block(_flat(first), tested.block()))
+                if _completes(first):
+                    ends.append(yes)
+                if not nested:
+                    no = scope.fork()
+                    if rest:
+                        yield from _nested(self.block(_flat(rest), no.block()))
+                    if _completes(rest):
+                        ends.append(no)
             current = nested
+        if ends:
+            scope.join(ends)
 
     def conditions(self, node: Node, scope: Scope) -> Steps[None]:
         """
@@ -1286,6 +1352,7 @@ class Walker:
     def for_statement(self, node: Node, scope: Scope) -> Steps[None]:
         """`for x in xs`: `x` is not known."""
         inner = Scope(scope)
+        inner.hide_changes(self.changed)
         for field_name, child in _fields(node):
             if field_name == "item":
                 for identifier in self.bound_names(child):
@@ -1316,6 +1383,7 @@ class Walker:
     def closure(self, node: Node, scope: Scope) -> Steps[None]:
         """A closure: typed parameters have their types, others none."""
         inner = Scope(scope)
+        inner.hide_changes(self.changed)
         for field_name, child in _fields(node):
             if field_name == "captures":
                 for item in child.named_children:
@@ -1543,6 +1611,10 @@ class Walker:
                 written = ref.type
         if result is not None:
             yield from _nested(self.evaluate(result, scope, written))
+            if inner and inner.type == "simple_identifier":
+                name = self.text(inner)
+                simple = operator and operator.type == "=" and name not in self.assigned
+                scope.assign(name, self.known(result, scope) if simple else None)
             if site is not None and operator is not None and operator.type == "=":
                 self.arguments(site, [self.known(result, scope)])
 
@@ -1937,6 +2009,8 @@ class Walker:
             results = self.catalog.returns(symbol, [self.hint(v) for v in values])
             result = results[0] if results else None
         elif isinstance(target, LocalFunction):
+            if target.literal and not values:
+                self.values[_key(node)] = target.literal
             result = target.returns[0] if target.returns else None
         elif site is None and self.conversion(callee_node, target, suffix):
             # A conversion carries a literal or a library constant
@@ -2154,8 +2228,8 @@ class Walker:
     def known(self, node: Node, scope: Scope, depth: int = 0) -> Argument | None:
         """
         The value of the expression `node`, already walked, if it is known:
-        a literal, a site's value, a constant, a local that is not changed
-        after its declaration, a set of flags, or a dictionary keyed by
+        a literal, a site's value, a constant, a local with a known value
+        on this path, a set of flags, or a dictionary keyed by
         catalog constants.
         """
         node = self.unwrap(node)
@@ -2171,6 +2245,38 @@ class Walker:
             return ref.known if isinstance(ref, Value) else None
         if depth >= MAX_DEPTH:
             return None
+        if kind in ("multiplicative_expression", "additive_expression"):
+            left = node.child_by_field_name("lhs")
+            right = node.child_by_field_name("rhs")
+            op = next((c.type for c in node.children if not c.is_named), "")
+            if left and right:
+                return arithmetic(
+                    self.known(left, scope, depth + 1),
+                    op,
+                    self.known(right, scope, depth + 1),
+                    2147483647,
+                )
+        if kind == "ternary_expression":
+            yes = node.child_by_field_name("if_true")
+            no = node.child_by_field_name("if_false")
+            if yes and no:
+                value = self.known(yes, scope, depth + 1)
+                return value if value == self.known(no, scope, depth + 1) else None
+        if kind == "line_string_literal":
+            text = ""
+            for part in _named(node):
+                if part.type == "line_str_text":
+                    text += self.text(part)
+                elif part.type == "interpolated_expression" and (
+                    inner := part.child_by_field_name("value")
+                ):
+                    found = self.known(inner, scope, depth + 1)
+                    if not isinstance(found, Literal):
+                        return None
+                    text += str(found.value)
+                else:
+                    return None
+            return Literal(text) if len(text) <= MAX_LITERAL else None
         if kind == "bitwise_operation":
             operator = node.child_by_field_name("op")
             if operator is None or operator.type != "|":

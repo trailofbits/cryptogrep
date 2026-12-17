@@ -18,7 +18,7 @@ class JdkArguments {
     void names(char[] pw, byte[] salt, java.security.Key k) throws Exception {  // expect:  | key |  |
         String name = "AES/GCM/NoPadding";
         name = "AES";
-        Cipher.getInstance(name);  // expect:  |  |  |
+        Cipher.getInstance(name);  // expect: AES-ECB | block cipher |  |
         Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");  // expect: RSAES-OAEP-SHA-256 | public-key encryption |  |
         Cipher.getInstance("AES_256/GCM/NoPadding");  // expect: AES-256-GCM | AEAD |  | 256
         Cipher.getInstance(DESEDE);  // expect: 3DES-CBC | block cipher |  |

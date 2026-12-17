@@ -283,14 +283,12 @@ def captured_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
     """
     names: set[str] = set()
     for node in within_scope(nodes):
-        if node.type not in FUNCTIONS:
-            continue
-        body = node.child_by_field_name("body")
-        statements = [] if body is None else _statements(body)
-        own = function_names(_parameters(node), statements, data)
-        names |= assigned_names(statements, data) - own
-    for node in within_scope(nodes):
-        if node.type in CLASSES and (body := node.child_by_field_name("body")):
+        if node.type in FUNCTIONS:
+            body = node.child_by_field_name("body")
+            statements = [] if body is None else _statements(body)
+            own = function_names(_parameters(node), statements, data)
+            names |= assigned_names(statements, data) - own
+        elif node.type in CLASSES and (body := node.child_by_field_name("body")):
             names |= captured_names(body.named_children, data)
             for member in body.named_children:
                 if member.type in FUNCTIONS:
@@ -308,59 +306,91 @@ def _statements(body: tree_sitter.Node) -> list[tree_sitter.Node]:
     return body.named_children if body.type == "statement_block" else [body]
 
 
-def mutated_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
+def mutated_names(
+    nodes: list[tree_sitter.Node], data: bytes
+) -> tuple[frozenset[str], frozenset[str]]:
+    """Find mutations in this scope and in deferred code in a single walk."""
+    nested: list[tree_sitter.Node] = []
+
+    def immediate() -> Iterator[tree_sitter.Node]:
+        for node in within_scope(nodes):
+            if node.type in FUNCTIONS or node.type in CLASSES:
+                nested.append(node)
+            else:
+                yield node
+
+    direct = _mutations(immediate(), data)
+    deferred = _mutations(everything(nested), data)
+    return frozenset(direct | deferred), frozenset(deferred)
+
+
+def _mutation_target(node: tree_sitter.Node, data: bytes) -> tree_sitter.Node | None:
+    """Find the object changed by a known mutating method or Object.assign."""
+    function = node.child_by_field_name("function")
+    arguments = node.child_by_field_name("arguments")
+    if function is None or function.type != "member_expression":
+        return None
+    method = function.child_by_field_name("property")
+    owner = function.child_by_field_name("object")
+    name = node_text(data, method) if method is not None else ""
+    if name in MUTATORS:
+        return function
+    if (
+        name in ("assign", "defineProperty", "defineProperties", "setPrototypeOf")
+        and owner is not None
+        and node_text(data, owner) in ("Object", "Reflect")
+        and arguments is not None
+        and arguments.named_children
+        and arguments.named_children[0].type == "identifier"
+    ):
+        return arguments.named_children[0]
+    return None
+
+
+def _add_base(names: set[str], data: bytes, node: tree_sitter.Node | None) -> None:
+    while node is not None and node.type in (
+        "member_expression",
+        "subscript_expression",
+        "parenthesized_expression",
+        "non_null_expression",
+    ):
+        if node.type in ("member_expression", "subscript_expression"):
+            node = node.child_by_field_name("object")
+        else:
+            node = node.named_children[0] if node.named_children else None
+        if node is not None and node.type == "identifier":
+            names.add(node_text(data, node))
+            return
+
+
+def _mutations(nodes: Iterator[tree_sitter.Node], data: bytes) -> set[str]:
     """
-    The names whose objects code under `nodes` may change, nested functions
+    The names whose arrays or objects code under `nodes` may change, nested functions
     included: `o.x = …`, `o[k] = …`, `o.x += …`, `o.x++`, `delete o.x`,
     `Object.assign(o, …)`, and calls of array methods that change the array
     (`o.push(…)`).
     """
     names: set[str] = set()
 
-    def base(node: tree_sitter.Node | None) -> None:
-        while node is not None and node.type in (
-            "member_expression",
-            "subscript_expression",
-            "parenthesized_expression",
-            "non_null_expression",
-        ):
-            if node.type in ("member_expression", "subscript_expression"):
-                node = node.child_by_field_name("object")
-            else:
-                node = node.named_children[0] if node.named_children else None
-            if node is not None and node.type == "identifier":
-                names.add(node_text(data, node))
-                return
-
-    for node in everything(nodes):
+    for node in nodes:
         kind = node.type
         if kind in ("assignment_expression", "augmented_assignment_expression"):
-            base(node.child_by_field_name("left"))
+            _add_base(names, data, node.child_by_field_name("left"))
         elif kind == "update_expression":
-            base(node.child_by_field_name("argument"))
-        elif kind == "unary_expression" and node.children:
-            if node.children[0].type == "delete":
-                base(node.child_by_field_name("argument"))
+            _add_base(names, data, node.child_by_field_name("argument"))
+        elif (
+            kind == "unary_expression"
+            and node.children
+            and node.children[0].type == "delete"
+        ):
+            _add_base(names, data, node.child_by_field_name("argument"))
         elif kind == "call_expression":
-            function = node.child_by_field_name("function")
-            arguments = node.child_by_field_name("arguments")
-            if function is None or function.type != "member_expression":
-                continue
-            method = function.child_by_field_name("property")
-            owner = function.child_by_field_name("object")
-            name = node_text(data, method) if method is not None else ""
-            if name in MUTATORS:
-                base(function)
-            elif (
-                name
-                in ("assign", "defineProperty", "defineProperties", "setPrototypeOf")
-                and owner is not None
-                and node_text(data, owner) in ("Object", "Reflect")
-                and arguments is not None
-                and arguments.named_children
-                and arguments.named_children[0].type == "identifier"
-            ):
-                names.add(node_text(data, arguments.named_children[0]))
+            target = _mutation_target(node, data)
+            if target is not None:
+                if target.type == "identifier":
+                    names.add(node_text(data, target))
+                else:
+                    _add_base(names, data, target)
     return names
 
 

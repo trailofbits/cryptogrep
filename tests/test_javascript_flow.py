@@ -282,3 +282,18 @@ def test_a_name_leading_to_an_unlisted_field_is_not_a_site(tmp_path: Path) -> No
     assert sites_of(tmp_path, code, data) == [
         ("crypto.subtle.digest", "SubtleCrypto.digest", GLOBAL)
     ]
+
+
+def test_nullish_path(tmp_path: Path) -> None:
+    from javascript_catalog import scanned_sites
+
+    for missing in ("null", "undefined"):
+        for code in (
+            f'let x="md5"; if(b) x={missing};',
+            'let x; if(b) x="md5";',
+            f'let x; if(b) x={missing}; else x="md5";',
+            f'let x; if(b) x="md5"; else x={missing};',
+        ):
+            (call,) = scanned_sites(tmp_path, IMPORT + code + "createHash(x);")
+            assert call.target.name == "createHash"
+            assert call.arguments == ()

@@ -1,0 +1,506 @@
+[
+    {
+        "plugin": "cpp",
+        "file": "initial.c",
+        "case": "initial",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"sha256\";\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "cpp",
+        "file": "before.c",
+        "case": "before",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"sha256\";\n    EVP_get_digestbyname(x);\n    x = \"md5\";\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "cpp",
+        "file": "after.c",
+        "case": "after",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"md5\";\n    x = \"sha256\";\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "cpp",
+        "file": "same.c",
+        "case": "same",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"md5\";\n    if (b) { x = \"sha256\"; } else { x = \"sha256\"; }\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "cpp",
+        "file": "different.c",
+        "case": "different",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"sha256\";\n    if (b) { x = \"sha256\"; } else { x = \"md5\"; }\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "cpp",
+        "file": "skipped.c",
+        "case": "skipped",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"md5\";\n    if (b) { x = \"sha256\"; }\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "cpp",
+        "file": "exit.c",
+        "case": "exit",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"sha256\";\n    if (b) { x = \"md5\"; return; }\n    EVP_get_digestbyname(x);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "cpp",
+        "file": "snapshot.c",
+        "case": "snapshot",
+        "source": "#include <openssl/evp.h>\nvoid f(int b) {\n    const char *x = \"sha256\";\n    const char *y = x;\n    x = \"md5\";\n    EVP_get_digestbyname(y);\n}\n",
+        "target": "EVP_get_digestbyname",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "go",
+        "file": "initial.go",
+        "case": "initial",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 2048;\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "go",
+        "file": "before.go",
+        "case": "before",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 2048;\n    rsa.GenerateKey(nil, x);\n    x = 1024;\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "go",
+        "file": "after.go",
+        "case": "after",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 1024;\n    x = 2048;\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "go",
+        "file": "same.go",
+        "case": "same",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 1024;\n    if b { x = 2048; } else { x = 2048; }\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "go",
+        "file": "different.go",
+        "case": "different",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 2048;\n    if b { x = 2048; } else { x = 1024; }\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": null
+    },
+    {
+        "plugin": "go",
+        "file": "skipped.go",
+        "case": "skipped",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 1024;\n    if b { x = 2048; }\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": null
+    },
+    {
+        "plugin": "go",
+        "file": "exit.go",
+        "case": "exit",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 2048;\n    if b { x = 1024; return; }\n    rsa.GenerateKey(nil, x);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "go",
+        "file": "snapshot.go",
+        "case": "snapshot",
+        "source": "package p\nimport \"crypto/rsa\"\nfunc f(b bool) {\n    x := 2048;\n    y := x;\n    x = 1024;\n    rsa.GenerateKey(nil, y);\n}\n",
+        "target": "GenerateKey",
+        "argument_position": 2,
+        "expected": 2048
+    },
+    {
+        "plugin": "java",
+        "file": "initial.java",
+        "case": "initial",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "java",
+        "file": "before.java",
+        "case": "before",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n    x = \"MD5\";\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "java",
+        "file": "after.java",
+        "case": "after",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"MD5\";\n    x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "java",
+        "file": "same.java",
+        "case": "same",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"MD5\";\n    if (b) { x = \"SHA-256\"; } else { x = \"SHA-256\"; }\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "java",
+        "file": "different.java",
+        "case": "different",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"SHA-256\";\n    if (b) { x = \"SHA-256\"; } else { x = \"MD5\"; }\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "java",
+        "file": "skipped.java",
+        "case": "skipped",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"MD5\";\n    if (b) { x = \"SHA-256\"; }\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "java",
+        "file": "exit.java",
+        "case": "exit",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"SHA-256\";\n    if (b) { x = \"MD5\"; return; }\n    MessageDigest.getInstance(x);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "java",
+        "file": "snapshot.java",
+        "case": "snapshot",
+        "source": "import java.security.MessageDigest;\nclass Q { void f(boolean b) throws Exception {\n    String x = \"SHA-256\";\n    String y = x;\n    x = \"MD5\";\n    MessageDigest.getInstance(y);\n}}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "initial.kt",
+        "case": "initial",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "before.kt",
+        "case": "before",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n    x = \"MD5\";\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "after.kt",
+        "case": "after",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"MD5\";\n    x = \"SHA-256\";\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "same.kt",
+        "case": "same",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"MD5\";\n    if (b) { x = \"SHA-256\"; } else { x = \"SHA-256\"; }\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "different.kt",
+        "case": "different",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"SHA-256\";\n    if (b) { x = \"SHA-256\"; } else { x = \"MD5\"; }\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "kotlin",
+        "file": "skipped.kt",
+        "case": "skipped",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"MD5\";\n    if (b) { x = \"SHA-256\"; }\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "kotlin",
+        "file": "exit.kt",
+        "case": "exit",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"SHA-256\";\n    if (b) { x = \"MD5\"; return; }\n    MessageDigest.getInstance(x);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "kotlin",
+        "file": "snapshot.kt",
+        "case": "snapshot",
+        "source": "import java.security.MessageDigest\nfun f(b: Boolean) {\n    var x = \"SHA-256\";\n    var y = x;\n    x = \"MD5\";\n    MessageDigest.getInstance(y);\n}\n",
+        "target": "MessageDigest.getInstance",
+        "argument_position": 1,
+        "expected": "SHA-256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "initial.js",
+        "case": "initial",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"sha256\";\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "before.js",
+        "case": "before",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"sha256\";\n    createHash(x);\n    x = \"md5\";\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "after.js",
+        "case": "after",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"md5\";\n    x = \"sha256\";\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "same.js",
+        "case": "same",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"md5\";\n    if (b) { x = \"sha256\"; } else { x = \"sha256\"; }\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "different.js",
+        "case": "different",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"sha256\";\n    if (b) { x = \"sha256\"; } else { x = \"md5\"; }\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "javascript",
+        "file": "skipped.js",
+        "case": "skipped",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"md5\";\n    if (b) { x = \"sha256\"; }\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "javascript",
+        "file": "exit.js",
+        "case": "exit",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"sha256\";\n    if (b) { x = \"md5\"; return; }\n    createHash(x);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "javascript",
+        "file": "snapshot.js",
+        "case": "snapshot",
+        "source": "import {createHash} from \"node:crypto\";\nfunction f(b) {\n    let x = \"sha256\";\n    let y = x;\n    x = \"md5\";\n    createHash(y);\n}\n",
+        "target": "createHash",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "swift",
+        "file": "initial.swift",
+        "case": "initial",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 32;\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "swift",
+        "file": "before.swift",
+        "case": "before",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 32;\n    CCRandomGenerateBytes(p, x);\n    x = 16;\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "swift",
+        "file": "after.swift",
+        "case": "after",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 16;\n    x = 32;\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "swift",
+        "file": "same.swift",
+        "case": "same",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 16;\n    if b { x = 32; } else { x = 32; }\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "swift",
+        "file": "different.swift",
+        "case": "different",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 32;\n    if b { x = 32; } else { x = 16; }\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": null
+    },
+    {
+        "plugin": "swift",
+        "file": "skipped.swift",
+        "case": "skipped",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 16;\n    if b { x = 32; }\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": null
+    },
+    {
+        "plugin": "swift",
+        "file": "exit.swift",
+        "case": "exit",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 32;\n    if b { x = 16; return; }\n    CCRandomGenerateBytes(p, x);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "swift",
+        "file": "snapshot.swift",
+        "case": "snapshot",
+        "source": "import CommonCrypto\nfunc f(_ b: Bool, _ p: UnsafeMutableRawPointer) {\n    var x = 32;\n    var y = x;\n    x = 16;\n    CCRandomGenerateBytes(p, y);\n}\n",
+        "target": "CCRandomGenerateBytes",
+        "argument_position": 2,
+        "expected": 32
+    },
+    {
+        "plugin": "python",
+        "file": "initial.py",
+        "case": "initial",
+        "source": "import hashlib\ndef f(b):\n    x = \"sha256\"\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "python",
+        "file": "before.py",
+        "case": "before",
+        "source": "import hashlib\ndef f(b):\n    x = \"sha256\"\n    hashlib.new(x)\n    x = \"md5\"\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "python",
+        "file": "after.py",
+        "case": "after",
+        "source": "import hashlib\ndef f(b):\n    x = \"md5\"\n    x = \"sha256\"\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "python",
+        "file": "same.py",
+        "case": "same",
+        "source": "import hashlib\ndef f(b):\n    x = \"md5\"\n    if b:\n        x = \"sha256\"\n    else:\n        x = \"sha256\"\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "python",
+        "file": "different.py",
+        "case": "different",
+        "source": "import hashlib\ndef f(b):\n    x = \"sha256\"\n    if b:\n        x = \"sha256\"\n    else:\n        x = \"md5\"\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "python",
+        "file": "skipped.py",
+        "case": "skipped",
+        "source": "import hashlib\ndef f(b):\n    x = \"md5\"\n    if b:\n        x = \"sha256\"\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "python",
+        "file": "exit.py",
+        "case": "exit",
+        "source": "import hashlib\ndef f(b):\n    x = \"sha256\"\n    if b:\n        x = \"md5\"; return\n    hashlib.new(x)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    },
+    {
+        "plugin": "python",
+        "file": "snapshot.py",
+        "case": "snapshot",
+        "source": "import hashlib\ndef f(b):\n    x = \"sha256\"\n    y = x\n    x = \"md5\"\n    hashlib.new(y)\n\n",
+        "target": "new",
+        "argument_position": 1,
+        "expected": "sha256"
+    }
+]

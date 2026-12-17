@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import bisect
 import dataclasses
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Iterator
 from dataclasses import dataclass, field
 from typing import Any, Generic, TypeVar
 
@@ -24,6 +24,7 @@ import tree_sitter
 from ...catalog import Catalog
 from ...model import (
     MAX_ITEMS,
+    MAX_LITERAL,
     MAX_PROPERTIES,
     Argument,
     ArrayValue,
@@ -44,6 +45,7 @@ from ...scopes import (
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
     join_bindings,
     join_types,
@@ -120,11 +122,51 @@ class Evaluated:
 
 
 NOTHING = Evaluated()
+# A nullish argument reaches a call, but cannot be a method receiver.
+NULLISH_VALUE = Value(None)
 
 # A key of an object literal: its name, its node and the value it gives.
 _ObjectKey = tuple[str, tree_sitter.Node, Argument | None]
 
 T = TypeVar("T")
+
+
+def _too_deep(root: ObjectValue | ArrayValue) -> bool:
+    """References to earlier literals can exceed the syntactic nesting limit."""
+    pending = [(root, 1)]
+    seen: dict[int, int] = {}
+    while pending:
+        obj, depth = pending.pop()
+        if depth > MAX_DEPTH:
+            return True
+        if seen.get(id(obj), 0) >= depth:
+            continue
+        seen[id(obj)] = depth
+        children = (
+            obj.items if isinstance(obj, ArrayValue) else dict(obj.properties).values()
+        )
+        pending.extend(
+            (v, depth + 1) for v in children if isinstance(v, (ObjectValue, ArrayValue))
+        )
+    return False
+
+
+def _trim_arguments(values: list[Argument | None]) -> list[Argument | None]:
+    while values and values[-1] is None:
+        values.pop()
+    return values
+
+
+def _objects(root: ObjectValue) -> Iterator[ObjectValue]:
+    """Visit each object reachable through properties once."""
+    pending = [root]
+    seen = set()
+    while pending:
+        obj = pending.pop()
+        if id(obj) not in seen:
+            seen.add(id(obj))
+            yield obj
+            pending.extend(v for _, v in obj.properties if isinstance(v, ObjectValue))
 
 
 class _Task(Generic[T]):
@@ -157,8 +199,9 @@ class Frame:
     """
     The names that a function (`suffix` None) or a block declares, and the
     function whose scope holds them. Names that functions nested in that
-    function assign (`captured`) may change whenever those run. Names whose
-    objects code in it changes (`mutated`) have no known object value.
+    function assign (`captured`) may change whenever those run. We also
+    track possible array mutations (`mutated`) and object writes in
+    deferred bodies (`escaped`).
     """
 
     names: frozenset[str]
@@ -166,6 +209,7 @@ class Frame:
     function: int
     captured: frozenset[str] = frozenset()
     mutated: frozenset[str] = frozenset()
+    escaped: frozenset[str] = frozenset()
 
     def key(self, name: str) -> str:
         return name if self.suffix is None else f"{name}@{self.suffix}"
@@ -266,6 +310,7 @@ class Walker:
         # (the value is kept so that its identity is not reused): a key's
         # name, its node and the value it gives, None for a key that a later
         # spread or key of the same name may replace.
+        self.origins: dict[int, frozenset[int]] = {}
         self.literals: dict[int, tuple[ObjectValue, list[_ObjectKey]]] = {}
         # The object keys that are already sites of a field: a literal used
         # in several places, or as several types, gives one site per key.
@@ -323,10 +368,133 @@ class Walker:
             binding = UNKNOWN
         scope.bind(frame.key(name), binding)
 
-    def unbind(self, name: str, scope: Scope) -> None:
-        frame = self.frame_of(name)
-        if frame is not None:
-            scope.unbind(frame.key(name))
+    def merge(self, a: Binding, b: Binding) -> Binding:
+        """Keep common properties and each possible object and key location."""
+        if a is NULLISH_VALUE or b is NULLISH_VALUE:
+            # A nullish argument reaches a call, but a nullish receiver or
+            # function cannot be called. Keep the possible target and type.
+            other = b if a is NULLISH_VALUE else a
+            if other is NULLISH_VALUE or not isinstance(other, Value):
+                return other
+            if not isinstance(other.known, ObjectValue):
+                return Value(other.type)
+        if not isinstance(a, Value) or not isinstance(b, Value):
+            return join_bindings(a, b)
+        x, y = a.known, b.known
+        if x is y:
+            return join_bindings(a, b)
+        if isinstance(x, ObjectValue) or isinstance(y, ObjectValue):
+            return Value(join_types(a.type, b.type), self.merge_objects(x, y))
+        return join_bindings(a, b)
+
+    def merge_objects(
+        self, x: Argument | None, y: Argument | None
+    ) -> ObjectValue | None:
+        """A property may alias different objects even when their values agree."""
+        objects = [v for v in (x, y) if isinstance(v, ObjectValue)]
+        origins = frozenset().union(*(self.origins[id(obj)] for obj in objects))
+        if len(objects) == 1:
+            # One path supplies an unknown or missing value.
+            origins = origins | {-1}
+        left = dict(x.properties) if isinstance(x, ObjectValue) else {}
+        right = dict(y.properties) if isinstance(y, ObjectValue) else {}
+        common: dict[str, Argument | None] = {}
+        for name in left | right:
+            a, b = left.get(name), right.get(name)
+            if a is not b and (
+                isinstance(a, ObjectValue) or isinstance(b, ObjectValue)
+            ):
+                common[name] = self.merge_objects(a, b)
+            elif name in left and name in right and a == b:
+                common[name] = a
+        keys = [
+            (name, node, common[name] if value is not None else None)
+            for obj in objects
+            for name, node, value in self.literals[id(obj)][1]
+            if name in common and name in left and name in right
+        ]
+        return self.snapshot(common, list(dict.fromkeys(keys)), origins)
+
+    def snapshot(
+        self,
+        properties: dict[str, Argument | None],
+        keys: list[_ObjectKey],
+        origins: frozenset[int],
+    ) -> ObjectValue | None:
+        result = ObjectValue(tuple(properties.items()))
+        if len(properties) > MAX_PROPERTIES or _too_deep(result):
+            return None
+        self.literals[id(result)] = (result, keys)
+        self.origins[id(result)] = origins
+        return result
+
+    def change_object(
+        self, scope: Scope, owner: Argument | None, key: _ObjectKey | None = None
+    ) -> None:
+        """Replace each alias on this path, leaving earlier calls unchanged."""
+        if not isinstance(owner, ObjectValue):
+            return
+        targets = self.origins[id(owner)]
+        if key is None:
+            # Unknown code can also mutate objects reached through the argument.
+            targets = targets.union(*(self.origins[id(o)] for o in _objects(owner)))
+        updated: dict[int, ObjectValue | None] = {}
+
+        def rewrite(obj: ObjectValue) -> ObjectValue | None:
+            if id(obj) not in updated:
+                if targets.isdisjoint(self.origins[id(obj)]):
+                    updated[id(obj)] = self.rewrite_children(obj, rewrite)
+                else:
+                    updated[id(obj)] = self.write_property(obj, targets, key)
+            return updated[id(obj)]
+
+        self.rewrite_aliases(scope, rewrite)
+
+    def rewrite_aliases(
+        self, scope: Scope, rewrite: Callable[[ObjectValue], ObjectValue | None]
+    ) -> None:
+        for name in {f.key(n) for f in self.frames for n in f.names}:
+            binding = scope.lookup(name)
+            if isinstance(binding, Value) and isinstance(binding.known, ObjectValue):
+                result = rewrite(binding.known)
+                if result is not binding.known:
+                    scope.bind(name, Value(binding.type, result))
+
+    def rewrite_children(
+        self, obj: ObjectValue, rewrite: Callable[[ObjectValue], ObjectValue | None]
+    ) -> ObjectValue | None:
+        """Keep enclosing literals and their source keys in sync with nested aliases."""
+        changes = {}
+        for prop, value in obj.properties:
+            if isinstance(value, ObjectValue):
+                child = rewrite(value)
+                if child is not value:
+                    changes[prop] = child
+        if not changes:
+            return obj
+        keys = [
+            (name, node, changes.get(name, value) if value is not None else None)
+            for name, node, value in self.literals[id(obj)][1]
+        ]
+        return self.snapshot(
+            dict(obj.properties) | changes, keys, self.origins[id(obj)]
+        )
+
+    def write_property(
+        self, obj: ObjectValue, targets: frozenset[int], key: _ObjectKey | None
+    ) -> ObjectValue | None:
+        if key is None:
+            return None
+        origins = self.origins[id(obj)]
+        prop, _, value = key
+        properties = dict(obj.properties)
+        keys = [k for k in self.literals[id(obj)][1] if k[0] != prop]
+        if len(targets) == 1 and targets == origins:
+            properties[prop] = value
+            keys.append(key)
+        else:
+            properties.pop(prop, None)
+        return self.snapshot(properties, keys, origins)
 
     def frame(
         self, names: set[str], suffix: int | None, nodes: list[tree_sitter.Node]
@@ -338,11 +506,14 @@ class Walker:
                 None,
             )
             captured = current.captured if current else frozenset()
+            escaped = current.escaped if current else frozenset()
             mutated = current.mutated if current else frozenset()
         else:
             captured = frozenset(captured_names(nodes, self.data))
-            mutated = frozenset(mutated_names(nodes, self.data))
-        return Frame(frozenset(names), suffix, self.function, captured, mutated)
+            mutated, escaped = mutated_names(nodes, self.data)
+        return Frame(
+            frozenset(names), suffix, self.function, captured, mutated, escaped
+        )
 
     def type_parameters(self, node: tree_sitter.Node) -> tuple[Frame, ...]:
         """
@@ -450,7 +621,7 @@ class Walker:
             | var_names(nodes, self.data)
             | import_names(nodes, self.data)
         )
-        scope = Scope(local_names=frozenset(names))
+        scope = Scope(merge=self.merge, local_names=frozenset(names))
         self.frames = (self.frame(names, None, nodes),)
         for node in nodes:
             if node.type == "import_statement":
@@ -740,7 +911,7 @@ class Walker:
                     self.bind(self.text(target), Value(declared), scope)
                 elif target.type == "identifier":
                     # Undefined, which no library code can be used as.
-                    self.unbind(self.text(target), scope)
+                    self.bind(self.text(target), NULLISH_VALUE, scope)
                 continue
             evaluated = yield from self.evaluate_as(value, scope, declared)
             if annotation is not None:
@@ -771,15 +942,18 @@ class Walker:
         if kind in ("identifier", "shorthand_property_identifier_pattern"):
             name = self.text(target)
             if source is not None and _unwrap(source).type in ("null", "undefined"):
-                self.unbind(name, scope)
+                self.bind(name, NULLISH_VALUE, scope)
                 return
             frame = self.frame_of(name)
             if (
-                isinstance(value.known, (ObjectValue, ArrayValue))
+                isinstance(value.known, ArrayValue)
                 and frame is not None
                 and name in frame.mutated
             ):
                 # Code may change the object, so its value is not known.
+                value = dataclasses.replace(value, known=None)
+            if frame and name in frame.escaped and isinstance(value.known, ObjectValue):
+                self.change_object(scope, value.known)
                 value = dataclasses.replace(value, known=None)
             self.bind(name, self.binding(value), scope)
             return
@@ -905,6 +1079,10 @@ class Walker:
             return NOTHING
         owner = yield from self.evaluate(operand, scope)
         name = yield from self.member_name(target, scope)
+        key = _field(target, "property") or _field(target, "index")
+        self.change_object(
+            scope, owner.known, (name, key, value.known) if name and key else None
+        )
         if name is None:
             return NOTHING
         local = self.collecting
@@ -1006,6 +1184,11 @@ class Walker:
         iterations bound.
         """
         entry = scope.fork()
+        mutated, _ = mutated_names(nodes, self.data)
+        for name in mutated:
+            _, binding = self.lookup(name, entry)
+            if isinstance(binding, Value):
+                self.change_object(entry, binding.known)
         names = assigned_names(nodes, self.data) | var_names(nodes, self.data)
         for name in sorted(names):
             frame = self.frame_of(name)
@@ -1174,7 +1357,7 @@ class Walker:
         handler_entry = scope.fork()
         for name, binding in body.trace().items():
             before = scope.lookup(name)
-            joined = binding if before is None else join_bindings(before, binding)
+            joined = binding if before is None else self.merge(before, binding)
             handler_entry.narrow(name, joined)
         normal: list[Scope] = [] if body_ended else [body]
         handler = _field(node, "handler")
@@ -1268,11 +1451,38 @@ class Walker:
             def infer() -> Steps[Type | None]:
                 return self.infer(key, node, scope, frames, declared, this, current)
 
-        function = Function(returns, key, infer)
+        literal = self.literal_return(node, parameters)
+        function = Function(returns, key, infer, literal=literal)
         if self.recording:
             self.defer(node, scope, frames, declared, this, current)
         self.frames = saved
         return function
+
+    def literal_return(
+        self, node: tree_sitter.Node, parameters: tree_sitter.Node | None
+    ) -> Literal | None:
+        """A single literal returned by a synchronous function without parameters."""
+        body = _field(node, "body")
+        if (
+            node.type != "function_declaration"
+            or not parameters
+            or parameters.named_child_count
+            or not body
+            or body.named_child_count != 1
+            or any(c.type == "async" for c in node.children)
+        ):
+            return None
+        statement = body.named_children[0]
+        if statement.type != "return_statement" or statement.named_child_count != 1:
+            return None
+        value = statement.named_children[0]
+        if value.type == "string":
+            text = specifier(value, self.data)
+            return Literal(text) if text is not None else None
+        if value.type == "number":
+            number = integer_value(self.text(value))
+            return Literal(number) if number is not None else None
+        return None
 
     def parameter_types(
         self, node: tree_sitter.Node | None, scope: Scope
@@ -1709,6 +1919,34 @@ class Walker:
         value = specifier(node, self.data)
         return NOTHING if value is None else Evaluated(known=Literal(value))
 
+    def formatted(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
+        """Fold plain interpolations while still walking unsupported substitutions."""
+        text = ""
+        valid = True
+        for part in node.named_children:
+            if part.type == "string_fragment":
+                chunk = self.text(part)
+                valid = valid and "\\" not in chunk
+                text += chunk
+            elif (
+                part.type == "template_substitution"
+                and part.named_child_count == 1
+                and not any(c.type == "=" for c in part.children)
+            ):
+                value = yield from self.evaluate(part.named_children[0], scope)
+                if isinstance(value.known, Literal):
+                    text += str(value.known.value)
+                else:
+                    valid = False
+            elif part.type not in ("string_start", "string_end"):
+                yield from self.walk(part, scope)
+                valid = False
+        return (
+            Evaluated(known=Literal(text))
+            if valid and len(text) <= MAX_LITERAL
+            else NOTHING
+        )
+
     def expression(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """Walks the expression `node`; returns what it names and its type."""
         kind = node.type
@@ -1725,6 +1963,10 @@ class Walker:
                 yield from self.walk(node, scope)
                 return NOTHING
             return (yield from self.evaluate(inner, scope))
+        if kind == "template_string" and any(
+            c.type == "template_substitution" for c in node.named_children
+        ):
+            return (yield from self.formatted(node, scope))
         if kind in ("string", "template_string"):
             yield from self.walk(node, scope)
             return self.string(node)
@@ -1743,6 +1985,12 @@ class Walker:
             argument = _field(node, "argument")
             if argument is None:
                 return NOTHING
+            if _operator(node) == "delete" and _unwrap(argument).type in (
+                "member_expression",
+                "subscript_expression",
+            ):
+                yield from self.assign_member(_unwrap(argument), NOTHING, scope)
+                return NOTHING
             value = yield from self.evaluate(argument, scope)
             if _operator(node) == "-" and isinstance(value.known, Literal):
                 number = value.known.value
@@ -1758,7 +2006,7 @@ class Walker:
             if argument is not None and _unwrap(argument).type == "identifier":
                 self.bind(self.text(_unwrap(argument)), UNKNOWN, scope)
             elif argument is not None:
-                yield from self.evaluate(argument, scope)
+                yield from self.assign(argument, NOTHING, scope)
             return NOTHING
         if kind == "sequence_expression":
             result = NOTHING
@@ -1860,7 +2108,10 @@ class Walker:
                 if index >= replaced and last[name] == index
             )
         )
+        if _too_deep(result):
+            return None
         self.literals[id(result)] = (result, given)
+        self.origins[id(result)] = frozenset({node.start_byte})
         return result
 
     def literal_fields(self, owner: Symbol, value: Argument | None) -> None:
@@ -1910,7 +2161,8 @@ class Walker:
         self.depth -= 1
         if len(items) > MAX_ITEMS or self.depth >= MAX_DEPTH:
             return None
-        return ArrayValue(tuple(items))
+        result = ArrayValue(tuple(items))
+        return None if _too_deep(result) else result
 
     def assertion(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """
@@ -1956,10 +2208,12 @@ class Walker:
         `a ?? b` have one of their operands' values; `+` joins known strings.
         """
         operands: list[tree_sitter.Node] = []
+        operations = []
         operators: set[str] = set()
         left: tree_sitter.Node | None = node
         while left is not None and left.type == "binary_expression":
             operators.add(_operator(left))
+            operations.append(_operator(left))
             if (right := _field(left, "right")) is not None:
                 operands.append(right)
             left = _field(left, "left")
@@ -1981,8 +2235,11 @@ class Walker:
             for value in values[1:]:
                 joined = join_types(joined, value.type)
             return Evaluated(None, joined)
-        if operators == {"+"}:
-            return Evaluated(known=_joined([v.known for v in values]))
+        if len(operations) + 1 == len(values):
+            result = values[0].known
+            for op, operand in zip(reversed(operations), values[1:], strict=True):
+                result = _binary(result, op, operand.known)
+            return Evaluated(known=result)
         return NOTHING
 
     def assigns(self, node: tree_sitter.Node) -> bool:
@@ -1993,21 +2250,27 @@ class Walker:
     def ternary(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         if (condition := _field(node, "condition")) is not None:
             yield from self.evaluate(condition, scope)
-        types: list[Type | None] = []
+        values = []
         branches: list[Scope] = []
         for name in ("consequence", "alternative"):
             branch = _field(node, name)
             if branch is None:
                 continue
             path = scope.fork() if self.assigns(branch) else scope
-            types.append((yield from self.evaluate(branch, path)).type)
+            values.append((yield from self.evaluate(branch, path)))
             if path is not scope:
                 branches.append(path)
         if branches:
             scope.join(branches + ([scope.fork()] if len(branches) < 2 else []))
-        if len(types) != 2:
+        if len(values) != 2:
             return NOTHING
-        return Evaluated(None, join_types(types[0], types[1]))
+        a, b = values
+        result = self.merge(Value(a.type, a.known), Value(b.type, b.known))
+        return (
+            Evaluated(None, result.type, result.known)
+            if isinstance(result, Value)
+            else NOTHING
+        )
 
     def assignment(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         left = _field(node, "left")
@@ -2043,7 +2306,7 @@ class Walker:
             return NOTHING
         if target.type == "identifier":
             name = self.text(target)
-            if logical and binding is None:
+            if logical and (binding is None or binding is NULLISH_VALUE):
                 # The name held nothing a library value could be.
                 self.bind(name, self.binding(value), scope)
             elif logical:
@@ -2119,7 +2382,10 @@ class Walker:
                 result = yield from self.construction(link, result, scope)
             else:
                 name = yield from self.member_name(link, scope)
+                if index and links[index - 1].type == "call_expression":
+                    self.change_object(scope, result.known)
                 if name is None:
+                    self.change_object(scope, result.known)
                     result = NOTHING
                     continue
                 found = self.catalog_member(result, name)
@@ -2164,6 +2430,10 @@ class Walker:
             return NOTHING if found is None else self.named(found, node, receiver)
         if isinstance(owner.type, LocalType):
             return self.local_member(owner.type, name, node)
+        if isinstance(owner.known, ObjectValue):
+            child = dict(owner.known.properties).get(name)
+            if isinstance(child, ObjectValue):
+                return Evaluated(known=child)
         return NOTHING
 
     def local_member(
@@ -2221,12 +2491,17 @@ class Walker:
             if len(results) == 1:
                 return Evaluated(None, results[0], known=site)
             return Evaluated(known=site)
-        if isinstance(referent, Function) and referent.infer is not None:
-            result = yield from _nested(referent.infer())
-            return Evaluated(None, result)
         if isinstance(referent, LocalFunction):
-            results = referent.returns
-            return Evaluated(None, results[0] if len(results) == 1 else None)
+            literal = (
+                referent.literal
+                if arguments and not arguments.named_child_count
+                else None
+            )
+            if isinstance(referent, Function) and referent.infer is not None:
+                result = yield from _nested(referent.infer())
+            else:
+                result = referent.returns[0] if len(referent.returns) == 1 else None
+            return Evaluated(None, result, known=literal)
         return NOTHING
 
     def loaded(
@@ -2301,10 +2576,10 @@ class Walker:
             value = yield from self.evaluate_as(child, scope, expected)
             if isinstance(expected, Symbol):
                 self.literal_fields(expected, value.known)
+            if not isinstance(referent, Symbol):
+                self.change_object(scope, value.known)
             values.append(None if spread else value.known)
-        while values and values[-1] is None:
-            values.pop()
-        return values
+        return _trim_arguments(values)
 
     # Annotations.
 
@@ -2465,24 +2740,12 @@ def _all(root: tree_sitter.Node) -> list[tree_sitter.Node]:
     return found
 
 
-def _joined(values: list[Argument | None]) -> Literal | None:
-    """
-    Values joined with `+` as JavaScript does it, left to right: known only
-    if every value is a literal, and only once a string joins them (`1 + 2
-    + "a"` adds first).
-    """
-    if not values or not all(isinstance(v, Literal) for v in values):
-        return None
-    result: str | int | None = None
-    for value in values:
-        assert isinstance(value, Literal)
-        if result is None:
-            result = value.value
-        elif isinstance(result, str) or isinstance(value.value, str):
-            result = f"{result}{value.value}"
-        else:
-            return None
-    return Literal(result) if isinstance(result, str) else None
+def _binary(left: Argument | None, op: str, right: Argument | None) -> Literal | None:
+    if op == "+" and isinstance(left, Literal) and isinstance(right, Literal):
+        if isinstance(left.value, str) or isinstance(right.value, str):
+            text = f"{left.value}{right.value}"
+            return Literal(text) if len(text) <= MAX_LITERAL else None
+    return arithmetic(left, op, right, 2**53 - 1)
 
 
 # Statements that can appear where `walk` finds them (in a class's static

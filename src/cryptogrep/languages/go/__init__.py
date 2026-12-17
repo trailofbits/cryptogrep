@@ -32,6 +32,7 @@ from ...scopes import (
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
 )
 from ...treesitter import Captures, matches, node_text
@@ -112,9 +113,7 @@ class Plugin(LanguagePlugin):
         scope = Scope()
         for name, paths in packages.items():
             scope.bind(name, Module(frozenset(paths)))
-        walker = _Walker(
-            file, data, catalog, frozenset(dot_imports), _assigned(data, captures)
-        )
+        walker = _Walker(file, data, catalog, frozenset(dot_imports), captures)
         walker.source_file(tree.root_node, scope)
         return FileScan(walker.sites, {file.path: self.digest(data)})
 
@@ -293,7 +292,7 @@ class _Walker:
         data: bytes,
         catalog: Catalog,
         dot_imports: frozenset[str],
-        assigned: list[tuple[int, str]],
+        captures: list[Captures],
     ) -> None:
         self.file = file
         self.data = data
@@ -301,13 +300,18 @@ class _Walker:
         self.dot_imports = dot_imports
         self.sites: list[UsageSite] = []
         # Where names are assigned in the file, by position.
-        self.assigned = assigned
-        # The names that are assigned in the function being walked (None
-        # outside functions): locals with these names have no known value.
+        self.assigned = _assigned(data, captures)
+        self.escapes = sorted(
+            (node for match in captures for node in match.get("escape", ())),
+            key=lambda node: node.start_byte,
+        )
+        # Names a pointer or a nested function may change later.
         self.unstable: frozenset[str] | None = None
+        self.changed: frozenset[str] = frozenset()
         # The site whose value each expression is: the expression that
         # names a symbol, and a call of it.
         self.produced: dict[NodeKey, SiteValue] = {}
+        self.literals: dict[NodeKey, Literal] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -384,7 +388,8 @@ class _Walker:
         inner = self.type_parameters(node, scope)
         function = LocalFunction(self.results(_field(node, "result"), inner))
         if node.type == "function_declaration":
-            scope.bind(self.text(name), function)
+            literal = self.literal_return(node, scope)
+            scope.bind(self.text(name), dataclasses.replace(function, literal=literal))
             return
         receiver = _field(node, "receiver")
         declarations = receiver.named_children if receiver else []
@@ -392,6 +397,30 @@ class _Walker:
             owner = self.type_of(type_node, scope)
             if isinstance(owner, LocalType):
                 owner.methods[self.text(name)] = function
+
+    def literal_return(self, node: tree_sitter.Node, scope: Scope) -> Literal | None:
+        parameters = _field(node, "parameters")
+        result = _field(node, "result")
+        if (
+            not parameters
+            or parameters.named_child_count
+            or not result
+            or self.text(result) not in ("int", "string")
+        ):
+            return None
+        current = _field(node, "body")
+        for kind in ("block", "statement_list", "return_statement", "expression_list"):
+            if not current or current.type != kind or current.named_child_count != 1:
+                return None
+            current = current.named_children[0]
+        if current.type not in (
+            "int_literal",
+            "interpreted_string_literal",
+            "raw_string_literal",
+        ):
+            return None
+        value = self.known(current, scope)
+        return value if isinstance(value, Literal) else None
 
     def results(self, node: tree_sitter.Node | None, scope: Scope) -> Results:
         if node is None:
@@ -411,6 +440,8 @@ class _Walker:
         parameters and named results, then walks its body.
         """
         inner = self.type_parameters(node, scope)
+        if node.type == "func_literal":
+            inner.hide_changes(self.changed)
         self.reference_type_parameters(node, scope)
         # The names are bound in the body only, so the whole signature is
         # resolved first: in `func f(cipher int, b cipher.Block)`, `cipher`
@@ -427,9 +458,52 @@ class _Walker:
             inner.bind(name, value)
         if body := _field(node, "body"):
             outer = self.unstable
-            self.unstable = (outer or frozenset()) | self.assigned_in(body)
+            changed = self.changed
+            writes = self.assigned_in(body)
+            self.changed = changed | writes
+            self.unstable = outer or frozenset()
+            if writes:
+                self.unstable |= self.escaped(body)
             self.evaluate(body, inner)
             self.unstable = outer
+            self.changed = changed
+
+    def escaped(self, body: tree_sitter.Node) -> frozenset[str]:
+        """Names that escape by address or are written by a nested function."""
+        names: set[str] = set()
+        index = bisect.bisect_left(
+            self.escapes, body.start_byte, key=lambda node: node.start_byte
+        )
+        # Nested functions account for their own local declarations. Skip
+        # their children here so we don't count a shadowed name twice.
+        end = body.start_byte
+        while index < len(self.escapes):
+            node = self.escapes[index]
+            if node.start_byte >= body.end_byte:
+                break
+            index += 1
+            if node.start_byte < end:
+                continue
+            end = node.end_byte
+            if node.type == "func_literal":
+                names.update(self.captured_writes(node))
+            else:
+                names.update(self.assigned_in(node))
+        return frozenset(names)
+
+    def captured_writes(self, function: tree_sitter.Node) -> set[str]:
+        """Writes before a local declaration may still affect the outer variable."""
+        own: set[str] = set()
+        names: set[str] = set()
+        for block in _fields(function, "body"):
+            for statements in block.named_children:
+                for item in statements.named_children:
+                    names.update(self.assigned_in(item) - own)
+                    if item.type == "short_var_declaration" and (
+                        left := _field(item, "left")
+                    ):
+                        own.update(self.text(n) for n in left.named_children)
+        return names
 
     def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
         """The names assigned anywhere in `node`, nested functions included."""
@@ -595,20 +669,22 @@ class _Walker:
             return (self.type_of(type_node, scope),)
         if kind == "type_conversion_expression":
             return self.generic_call(node, scope)
-        if kind == "short_var_declaration":
-            self.assign(_field(node, "left"), _field(node, "right"), None, scope)
+        if kind == "if_statement":
+            self.conditional(node, scope.block())
             return ()
-        if kind in ("var_declaration", "const_declaration"):
-            self.declarations(node, scope)
+        if kind in (
+            "for_statement",
+            "expression_switch_statement",
+            "select_statement",
+            "type_switch_statement",
+        ):
+            scope.invalidate(self.assigned_in(node))
+            scope = scope.fork()
+        if kind == "for_clause":
+            self.for_clause(node, scope)
             return ()
-        if kind == "type_declaration":
-            self.declare_types([node], scope)
-            return ()
-        if kind == "range_clause":
-            if right := _field(node, "right"):
-                self.evaluate(right, scope)
-            # Element types are not tracked; binding the names still shadows.
-            self.assign(_field(node, "left"), None, None, scope)
+        if kind == "assignment_statement":
+            self.assignment(node, scope)
             return ()
         if kind == "type_switch_statement":
             self.type_switch(node, scope)
@@ -616,26 +692,98 @@ class _Walker:
         if kind == "func_literal":
             self.function(node, scope)
             return ()
-        if kind == "receive_statement":
-            # `case v := <-ch:` in a select. Channel element types are not
-            # tracked; binding the names still shadows.
-            if right := _field(node, "right"):
-                self.evaluate(right, scope)
-            left = _field(node, "left")
-            if any(child.type == ":=" for child in node.children):
-                self.assign(left, None, None, scope)
-            elif left:
-                self.evaluate(left, scope)
+        if self.bind_statement(node, scope):
             return ()
         if kind in TYPES:
             # `new(tls.Config)`, `make([]tls.Certificate, n)`.
             self.reference(node, scope)
             return ()
+        if kind in ("inc_statement", "dec_statement"):
+            scope.invalidate(self.assigned_in(node))
+        if kind in ("expression_case", "default_case", "communication_case"):
+            scope = scope.fork()
         if kind in SCOPES:
-            scope = Scope(scope)
+            scope = scope.block()
         for child in node.named_children:
             self.evaluate(child, scope)
         return ()
+
+    def bind_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        """Handle declarations and the names introduced by range or receive."""
+        kind = node.type
+        if kind == "short_var_declaration":
+            self.assign(_field(node, "left"), _field(node, "right"), None, scope)
+        elif kind in ("var_declaration", "const_declaration"):
+            self.declarations(node, scope)
+        elif kind == "type_declaration":
+            self.declare_types([node], scope)
+        elif kind == "range_clause":
+            if right := _field(node, "right"):
+                self.evaluate(right, scope)
+            # Element types are not tracked; binding the names still shadows.
+            self.assign(_field(node, "left"), None, None, scope)
+        elif kind == "receive_statement":
+            self.receive(node, scope)
+        else:
+            return False
+        return True
+
+    def receive(self, node: tree_sitter.Node, scope: Scope) -> None:
+        # `case v := <-ch:` in a select. Channel element types are not
+        # tracked; binding the names still shadows.
+        if right := _field(node, "right"):
+            self.evaluate(right, scope)
+        left = _field(node, "left")
+        if any(child.type == ":=" for child in node.children):
+            self.assign(left, None, None, scope)
+        elif left:
+            self.evaluate(left, scope)
+
+    def for_clause(self, node: tree_sitter.Node, scope: Scope) -> None:
+        if init := _field(node, "initializer"):
+            self.evaluate(init, scope)
+        if node.parent:
+            scope.invalidate(self.assigned_in(node.parent))
+        if condition := _field(node, "condition"):
+            self.evaluate(condition, scope)
+        if update := _field(node, "update"):
+            self.evaluate(update, scope.fork())
+
+    def assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
+        left = _field(node, "left")
+        right = _field(node, "right")
+        targets = left.named_children if left else []
+        for target in targets:
+            self.evaluate(target, scope)
+        if any(c.type == "=" for c in node.children):
+            self.assign_names(targets, right, None, scope, replace=True)
+        else:
+            if right:
+                self.evaluate(right, scope)
+            scope.invalidate(self.assigned_in(node))
+
+    def conditional(self, node: tree_sitter.Node, scope: Scope) -> None:
+        for field in ("initializer", "condition"):
+            if child := _field(node, field):
+                self.evaluate(child, scope)
+        ends = []
+        for field in ("consequence", "alternative"):
+            branch = _field(node, field)
+            path = scope.fork()
+            if branch:
+                self.evaluate(branch, path)
+                last = branch
+                while last.type in ("block", "statement_list") and last.named_children:
+                    last = last.named_children[-1]
+                if last.type in (
+                    "return_statement",
+                    "break_statement",
+                    "continue_statement",
+                ):
+                    continue
+            ends.append(path)
+        if ends:
+            scope.join(ends)
 
     def declarations(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
@@ -675,11 +823,12 @@ class _Walker:
         declared: Type | None,
         scope: Scope,
         constant: bool = False,
+        *,
+        replace: bool = False,
     ) -> None:
         """
         Evaluates the values in `right`, then binds `names` to their types
-        and, for constants and for locals that are never assigned again in
-        their function, their known values. Of several results of one call,
+        and their current known values. Of several results of one call,
         only one whose type the catalog gives is that call's value.
         """
         values = right.named_children if right else []
@@ -692,6 +841,8 @@ class _Walker:
             types = [next(iter(self.evaluate(value, scope)), None) for value in values]
             knowns = [self.known(value, scope) for value in values]
         for index, name in enumerate(names):
+            while name.type == "parenthesized_expression" and name.named_children:
+                name = name.named_children[0]
             if name.type != "identifier" or self.text(name) == "_":
                 continue
             value_type = declared or (types[index] if index < len(types) else None)
@@ -700,7 +851,10 @@ class _Walker:
                 self.unstable is None or self.text(name) in self.unstable
             ):
                 known = None
-            scope.bind(self.text(name), Value(value_type, known))
+            if replace:
+                scope.assign(self.text(name), known)
+            else:
+                scope.bind(self.text(name), Value(value_type, known))
 
     def type_switch(self, node: tree_sitter.Node, scope: Scope) -> None:
         """`switch v := x.(type)`: in a case with one type, `v` has that type."""
@@ -850,6 +1004,8 @@ class _Walker:
                 self.called(link, site.site, values, is_call, scope)
             referent = None
             if isinstance(callee, LocalFunction):
+                if not values and callee.literal:
+                    self.literals[_key(link)] = callee.literal
                 types = callee.returns
             elif isinstance(callee, Symbol) and self.catalog.is_type(callee):
                 types = (callee,)
@@ -1107,6 +1263,8 @@ class _Walker:
         while True:
             if (site := self.produced.get(_key(node))) is not None:
                 return site
+            if node.type == "call_expression":
+                return self.literals.get(_key(node))
             kind = node.type
             if kind == "parenthesized_expression" and node.named_children:
                 node = node.named_children[0]
@@ -1120,6 +1278,14 @@ class _Walker:
                 node = operand
             else:
                 break
+        if kind == "binary_expression" and node.end_byte - node.start_byte < 512:
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            operator = node.child_by_field_name("operator")
+            if left and right and operator:
+                a = self.known(left, scope)
+                b = self.known(right, scope)
+                return arithmetic(a, operator.type, b, 2147483647)
         if kind == "int_literal":
             value = _go_int(self.text(node))
             return None if value is None else Literal(value)

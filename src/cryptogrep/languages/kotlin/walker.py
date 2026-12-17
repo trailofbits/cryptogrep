@@ -1,8 +1,6 @@
 """
-The Kotlin walker: walks one file, binding each name once per declaration in
-plain block scopes (Kotlin fixes the type of every variable where it is
-declared), and records a usage site for each expression or type that names
-a catalog symbol.
+The Kotlin walker tracks local values in lexical scopes and records a
+usage site for each expression or type that names a catalog symbol.
 
 Code nests deeper than recursion allows (lambdas in lambdas, long call
 chains), so the walk is made of generators that yield the parts they need
@@ -36,9 +34,11 @@ from ...scopes import (
     Binding,
     LocalFunction,
     LocalType,
+    ReturnLinks,
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
     join_types,
 )
@@ -325,6 +325,37 @@ def assigned_in(node: Node, text: Callable[[Node], str]) -> frozenset[str]:
     return frozenset(names)
 
 
+def captured(node: Node, text: Callable[[Node], str]) -> frozenset[str]:
+    """Writes in deferred bodies may affect a later read of an outer var."""
+    names = set()
+    stack = list(node.named_children)
+    while stack:
+        child = stack.pop()
+        if child.type in (
+            "lambda_literal",
+            "function_declaration",
+            "anonymous_function",
+        ):
+            body = _child(child, "statements") or _child(
+                _child(child, "function_body"), "statements"
+            )
+            own = set()
+            if not body:
+                names.update(assigned_in(child, text))
+            for item in _named(body):
+                names.update(assigned_in(item, text) - own)
+                if item.type == "property_declaration":
+                    ident = _child(
+                        _child(item, "variable_declaration"), "simple_identifier"
+                    )
+                    if ident:
+                        own.add(text(ident))
+
+        else:
+            stack.extend(child.named_children)
+    return frozenset(names)
+
+
 def _tokens(node: Node) -> str:
     """The anonymous children of `node` joined: its operator (`!is`, `+=`)."""
     return "".join(c.type for c in node.children if not c.is_named)
@@ -344,13 +375,16 @@ def _joined(values: list[Literal | None]) -> Literal | None:
             result = value.value
         elif isinstance(result, str):
             result = f"{result}{value.value}"
+        elif isinstance(value.value, int):
+            added = arithmetic(Literal(result), "+", value, 2147483647)
+            if not added:
+                return None
+            result = added.value
         else:
             return None
-    return (
-        Literal(result)
-        if isinstance(result, str) and len(result) <= MAX_LITERAL
-        else None
-    )
+        if isinstance(result, str) and len(result) > MAX_LITERAL:
+            return None
+    return Literal(result) if result is not None else None
 
 
 class Walker:
@@ -370,12 +404,13 @@ class Walker:
         self.catalog = catalog
         self.names = names
         self.sites: list[UsageSite] = []
+        self.links = ReturnLinks()
         # The known value of each walked expression that has one.
         self.values: dict[NodeKey, Argument] = {}
         # The implicit receiver of each scope that has one, by the scope.
         # Each scope is kept with its entry: a scope that is dropped would
         # let a new one get its id.
-        self.receivers: dict[int, tuple[Scope, Receiver]] = {}
+        self.receivers: dict[object, Receiver] = {}
         # Bodies walked after the code that sets up the file's names, those
         # that give a function its result type first.
         self.deferred: list[Callable[[], Steps[None]]] = []
@@ -387,6 +422,7 @@ class Walker:
         # The names assigned in the function being walked: its local `var`s
         # with these names are not known.
         self.assigned: frozenset[str] = frozenset()
+        self.changed: frozenset[str] = frozenset()
         # The types of the initial values of constants walked before the
         # rest of the file, by the initial value.
         self.walked: dict[NodeKey, Type | None] = {}
@@ -396,8 +432,7 @@ class Walker:
 
     def receiver_of(self, scope: Scope) -> Receiver | None:
         """The implicit receiver of the code in `scope`, if it has one."""
-        entry = self.receivers.get(id(scope))
-        return entry[1] if entry is not None else None
+        return self.receivers.get(scope.identity)
 
     def complete(self, steps: Steps[T]) -> T:
         """Runs `steps` and the tasks it yields, from a stack (see `_Task`)."""
@@ -485,6 +520,8 @@ class Walker:
             for steps in pending:
                 self.complete(steps())
 
+        self.links.resolve(self.sites)
+
     def declare(self, nodes: list[Node], scope: Scope, outer: str) -> list[KotlinType]:
         """
         Declares the types and type aliases among `nodes` in `scope`, with
@@ -515,7 +552,7 @@ class Walker:
             node=node,
             body=body,
         )
-        self.receivers[id(cls.scope)] = (cls.scope, Receiver(cls, frozenset({simple})))
+        self.receivers[cls.scope.identity] = Receiver(cls, frozenset({simple}))
         if simple:
             parent.bind(TYPE + simple, cls)
         self.declare_type_parameters(node, cls.scope)
@@ -629,7 +666,7 @@ class Walker:
                 name = _child(member, "simple_identifier")
                 if name is not None:
                     self.add_method(
-                        cls, self.text(name), self.result_type(member, scope)
+                        cls, self.text(name), self.result_type(member, scope), member
                     )
             elif kind == "enum_entry":
                 name = _child(member, "simple_identifier")
@@ -647,12 +684,24 @@ class Walker:
             return None
         return self.type_of(type_node, inner, record=False)
 
-    def add_method(self, cls: LocalType, name: str, found: Type | None) -> None:
+    def add_method(
+        self, cls: LocalType, name: str, found: Type | None, node: Node
+    ) -> None:
         existing = cls.methods.get(name)
         if existing is not None and existing.returns != (found,):
             # Overloads with different result types.
             found = None
-        cls.methods[name] = LocalFunction(returns=(found,))
+        cls.methods[name] = self.local_function(node, found, existing)
+
+    def local_function(
+        self, node: Node, found: Type | None, existing: Binding | None
+    ) -> LocalFunction:
+        unique = existing is None and not _named(
+            _child(node, "function_value_parameters")
+        )
+        if _modifiers(node) & {"open", "override", "abstract", "suspend"}:
+            unique = False
+        return LocalFunction((found,), declaration=node.start_byte if unique else None)
 
     def declare_functions(self, nodes: list[Node], scope: Scope) -> None:
         """Binds the functions among `nodes`, of the file or of a block."""
@@ -668,7 +717,7 @@ class Walker:
                 existing = scope.get(self.text(name))
                 if isinstance(existing, LocalFunction) and existing.returns != (found,):
                     found = None
-                scope.bind(self.text(name), LocalFunction(returns=(found,)))
+                scope.bind(self.text(name), self.local_function(node, found, existing))
 
     def declare_extension(self, node: Node, scope: Scope) -> Extension | None:
         """Declares the extension function `node` in `scope`."""
@@ -850,6 +899,20 @@ class Walker:
         or a constant. A library constant has its catalog value only where
         strings are joined.
         """
+        node = self.unwrap(node)
+        if (
+            node.type in ("multiplicative_expression", "additive_expression")
+            and _tokens(node) != "+"
+            and node.end_byte - node.start_byte < 512
+        ):
+            children = _named(node)
+            if len(children) == 2:
+                return arithmetic(
+                    self.constant(children[0], scope),
+                    _tokens(node),
+                    self.constant(children[1], scope),
+                    2147483647,
+                )
         operands = self.concatenation(node)
         if operands is not None:
             return _joined([self.constant_part(o, scope) for o in operands])
@@ -1050,7 +1113,7 @@ class Walker:
     def member(self, node: Node, cls: KotlinType, initializers: Scope) -> Steps[None]:
         """A member of the body of `cls`."""
         kind = node.type
-        self.assigned = assigned_in(node, self.text)
+        self.assigned = captured(node, self.text)
         if kind in TYPE_DECLARATIONS:
             name_node = _child(node, "type_identifier")
             simple = self.text(name_node) if name_node is not None else "Companion"
@@ -1084,7 +1147,7 @@ class Walker:
 
     def secondary_constructor(self, node: Node, cls: KotlinType) -> Steps[None]:
         """`constructor(…) : super(…) { … }`."""
-        self.assigned = assigned_in(node, self.text)
+        self.assigned = captured(node, self.text)
         scope = Scope(cls.scope)
         self.parameters(_child(node, "function_value_parameters"), scope)
         delegation = _child(node, "constructor_delegation_call")
@@ -1107,6 +1170,16 @@ class Walker:
         body = _child(node, "block") or _child(node, "statements")
         if body is not None:
             yield from _nested(self.block(_named(body), Scope(scope)))
+
+    def fixed_property(self, node: Node, value: Node | None) -> bool:
+        return bool(
+            value
+            and value.type == "call_expression"
+            and self.is_val(node)
+            and not _child(node, "getter")
+            and not _child(node, "property_delegate")
+            and not (_modifiers(node) & {"open", "override", "abstract"})
+        )
 
     def property(self, node: Node, scope: Scope, cls: KotlinType | None) -> Steps[None]:
         """
@@ -1177,9 +1250,10 @@ class Walker:
                 text = self.text(name)
                 known = None
                 if scope.parent is None:
-                    # A property of the file: known if it is a constant.
                     existing = scope.get(text)
                     known = existing.known if isinstance(existing, Value) else None
+                    if self.fixed_property(node, value):
+                        known = self.values.get(_key(value)) if value else None
                 elif value is not None and (
                     self.is_val(node) or text not in self.assigned
                 ):
@@ -1187,8 +1261,13 @@ class Walker:
                 if scope.parent is not None:
                     scope.bind(DECLARED + text, Value(declared))
                 scope.bind(text, Value(declared, known))
-            elif type_node is None:
-                cls.fields[self.text(name)] = declared
+            else:
+                if type_node is None:
+                    cls.fields[self.text(name)] = declared
+                if value and self.fixed_property(node, value):
+                    site = self.values.get(_key(value))
+                    if isinstance(site, SiteValue):
+                        cls.constants[self.text(name)] = site
         if cls is None and several is not None:
             for item in _named(several):
                 name = _child(item, "simple_identifier")
@@ -1197,10 +1276,10 @@ class Walker:
 
     def accessor(self, node: Node, scope: Scope, receiver: Type | None) -> Steps[None]:
         """A getter or setter of a property."""
-        self.assigned = assigned_in(node, self.text)
+        self.assigned = captured(node, self.text)
         inner = Scope(scope)
         if receiver is not None:
-            self.receivers[id(inner)] = (inner, Receiver(receiver))
+            self.receivers[inner.identity] = Receiver(receiver)
         parameter = _child(node, "parameter_with_optional_type")
         if parameter is not None:
             name = _child(parameter, "simple_identifier")
@@ -1238,10 +1317,13 @@ class Walker:
             if extension is not None:
                 extension.result = found
             elif cls is not None:
-                if cls.methods.get(text) == LocalFunction((None,)):
-                    cls.methods[text] = LocalFunction((found,))
-            elif scope.get(text) == LocalFunction((None,)):
-                scope.bind(text, LocalFunction((found,)))
+                method = cls.methods.get(text)
+                if method and method.returns == (None,):
+                    cls.methods[text] = dataclasses.replace(method, returns=(found,))
+            else:
+                binding = scope.get(text)
+                if isinstance(binding, LocalFunction) and binding.returns == (None,):
+                    scope.bind(text, dataclasses.replace(binding, returns=(found,)))
 
         self.inferred.append(partial(self.function, node, scope, result))
 
@@ -1255,7 +1337,8 @@ class Walker:
         A function: its types, parameters and body; `result` is given the
         type of an expression body.
         """
-        self.assigned = assigned_in(node, self.text)
+        self.assigned = captured(node, self.text)
+        self.changed = assigned_in(node, self.text)
         scope = Scope(parent)
         self.declare_type_parameters(node, scope)
         self.bound_types(node, scope)
@@ -1268,7 +1351,7 @@ class Walker:
                 found = self.type_of(receiver_type, scope)
             name = _child(node, "simple_identifier")
             labels = frozenset({self.text(name)}) if name is not None else frozenset()
-            self.receivers[id(scope)] = (scope, Receiver(found, labels))
+            self.receivers[scope.identity] = Receiver(found, labels)
         type_node = next((c for c in _named(node) if c.type in TYPE_NODES), None)
         if type_node is not None:
             self.type_of(type_node, scope)
@@ -1282,6 +1365,42 @@ class Walker:
             found = yield from _nested(self.function_body(body, Scope(scope)))
             if result is not None:
                 result(found)
+            if not _named(_child(node, "function_value_parameters")):
+                self.returns(node, body)
+
+    def returns(self, node: Node, body: Node) -> None:
+        statements = _child(body, "statements")
+        if not statements:
+            parts = _named(body)
+            if len(parts) == 1:
+                self.links.returned(
+                    node.start_byte, [self.values.get(_key(self.unwrap(parts[0])))]
+                )
+            return
+        name = _child(node, "simple_identifier")
+        if _completes(statements) or not name:
+            return
+        stack = [statements]
+        values = []
+        while stack:
+            child = stack.pop()
+            if child.type in ("function_declaration", "lambda_literal"):
+                return
+            if (
+                child.type == "call_expression"
+                and _named(child)
+                and self.text(_named(child)[0]) == self.text(name)
+            ):
+                return
+            if child.type == "jump_expression" and _operator(child) == "return":
+                parts = _named(child)
+                values.append(
+                    self.values.get(_key(self.unwrap(parts[0])))
+                    if len(parts) == 1
+                    else None
+                )
+            stack.extend(child.named_children)
+        self.links.returned(node.start_byte, values)
 
     def function_body(self, body: Node, scope: Scope) -> Steps[Type | None]:
         """A block body `{ … }` or an expression body `= …`."""
@@ -1334,7 +1453,7 @@ class Walker:
     ) -> Steps[KotlinType]:
         """Declares and walks an object expression or an enum entry's body."""
         cls = KotlinType(name="", scope=Scope(scope), is_object=True, body=body)
-        self.receivers[id(cls.scope)] = (cls.scope, Receiver(cls))
+        self.receivers[cls.scope.identity] = Receiver(cls)
         cls.embedded.extend(bases)
         for member in _named(body):
             if member.type in TYPE_DECLARATIONS:
@@ -1398,19 +1517,32 @@ class Walker:
         if node is None:
             return None
         if node.type == "statements":
-            return (yield from _nested(self.block(_named(node), Scope(scope))))
+            return (yield from _nested(self.block(_named(node), scope.block())))
         children = _named(node)
         if len(children) == 1 and children[0].type == "statements":
-            return (yield from _nested(self.block(_named(children[0]), Scope(scope))))
+            return (yield from _nested(self.block(_named(children[0]), scope.block())))
         if len(children) == 1:
-            return (yield from _nested(self.statement(children[0], Scope(scope))))
-        yield from _nested(self.block(children, Scope(scope)))
+            return (yield from _nested(self.statement(children[0], scope.block())))
+        yield from _nested(self.block(children, scope.block()))
         return None
 
     # Expressions.
 
     def evaluate(self, node: Node, scope: Scope) -> Steps[Type | None]:
         """Walks the expression `node`, recording sites, and returns its type."""
+        if node.type in (
+            "while_statement",
+            "do_while_statement",
+            "for_statement",
+            "when_expression",
+            "try_expression",
+        ):
+            scope.invalidate(assigned_in(node, self.text))
+            scope = scope.fork()
+        elif node.type in ("prefix_expression", "postfix_expression") and _tokens(
+            node
+        ) in ("++", "--"):
+            scope.invalidate(assigned_in(node, self.text))
         ref = yield from _nested(self.expression(node, scope))
         return ref.type if isinstance(ref, Value) else None
 
@@ -1545,7 +1677,8 @@ class Walker:
             for part in parts:
                 yield from _nested(self.evaluate(part, scope))
         found = yield from _nested(self.evaluate(value, scope))
-        if "".join(c.type for c in node.children if not c.is_named) != "=":
+        if _tokens(node) != "=":
+            scope.invalidate(assigned_in(node, self.text))
             return
         if site is not None:
             self.arguments(site, [self.known(value, scope)])
@@ -1556,7 +1689,8 @@ class Walker:
                 declared, Value
             ):
                 found = _real(found)
-                scope.bind(name, Value(declared.type if found is None else found))
+                known = None if name in self.assigned else self.known(value, scope)
+                scope.assign(name, known, inferred=found or declared.type)
 
     def written(
         self,
@@ -1691,19 +1825,24 @@ class Walker:
             yield from _nested(self.condition(condition, scope))
         when_true, when_false = self.introduced(condition, scope)
         types: list[Type | None] = []
-        if consequence is not None:
-            inner = self.narrowed(scope, when_true)
-            types.append((yield from _nested(self.statements_of(consequence, inner))))
-        if alternative is not None:
-            inner = self.narrowed(scope, when_false)
-            types.append((yield from _nested(self.statements_of(alternative, inner))))
+        ends = []
+        for branch, casts in ((consequence, when_true), (alternative, when_false)):
+            path = scope.fork()
+            if branch:
+                branch_scope = path.block()
+                self.cast(branch_scope, casts)
+                types.append(
+                    (yield from _nested(self.statements_of(branch, branch_scope)))
+                )
+            if not branch or _completes(branch):
+                ends.append(path)
+        if ends:
+            scope.join(ends)
         if consequence is not None and not _completes(consequence):
             self.cast(scope, when_false)
         elif alternative is not None and not _completes(alternative):
             self.cast(scope, when_true)
-        if consequence is None or alternative is None:
-            return None
-        return _join(types)
+        return _join(types) if len(types) == 2 else None
 
     def when_expression(self, node: Node, scope: Scope) -> Steps[Type | None]:
         """
@@ -1773,7 +1912,9 @@ class Walker:
         types: list[Type | None] = []
         for child in _named(node):
             if child.type == "statements":
-                types.append((yield from _nested(self.statements_of(child, scope))))
+                types.append(
+                    (yield from _nested(self.statements_of(child, scope.fork())))
+                )
             elif child.type == "catch_block":
                 inner = Scope(scope)
                 name = _child(child, "simple_identifier")
@@ -1836,6 +1977,30 @@ class Walker:
         a literal, a template or strings joined with `+` from known parts,
         a site's value, or a constant or local with a known value.
         """
+        node = self.unwrap(node)
+        if (
+            node.type in ("multiplicative_expression", "additive_expression")
+            and _tokens(node) != "+"
+            and node.end_byte - node.start_byte < 512
+        ):
+            children = _named(node)
+            if len(children) == 2:
+                return arithmetic(
+                    self.known(children[0], scope),
+                    _tokens(node),
+                    self.known(children[1], scope),
+                    2147483647,
+                )
+        if node.type == "if_expression" and node.end_byte - node.start_byte < 512:
+            branches = [
+                _named(node.child_by_field_name(field))
+                for field in ("consequence", "alternative")
+            ]
+            if all(
+                len(items) == 1 and items[0].type != "statements" for items in branches
+            ):
+                a, b = (self.known(items[0], scope) for items in branches)
+                return a if a == b else None
         operands = self.concatenation(node)
         if operands is not None:
             return _joined([self.joined_value(self.known(o, scope)) for o in operands])
@@ -1990,8 +2155,9 @@ class Walker:
         Returns the type of its last expression.
         """
         inner = Scope(scope)
+        inner.hide_changes(self.changed)
         if receiver is not None:
-            self.receivers[id(inner)] = (inner, receiver)
+            self.receivers[inner.identity] = receiver
         parameters = _child(node, "lambda_parameters")
         if parameters is None:
             inner.bind("it", it or UNKNOWN)
@@ -2409,6 +2575,7 @@ class Walker:
         suffix = _child(node, "call_suffix")
         target: Symbol | LocalFunction | TypeName | Extension | None = None
         receiver: SiteValue | None = None
+        owner = None
         start, end = callee, callee
         if callee.type == "simple_identifier":
             target, receiver = self.function_named(callee, scope)
@@ -2465,6 +2632,8 @@ class Walker:
         elif isinstance(target, Symbol) and self.catalog.declares(target):
             symbol = target
             site = self.record(target, start, end, receiver, key=node)
+            if owner and not receiver:
+                self.links.receiver(site, _key(self.unwrap(owner)))
         values: list[Argument | None] = []
         if suffix is not None:
             for child in _named(suffix):
@@ -2477,6 +2646,8 @@ class Walker:
             results = self.catalog.returns(target, [self.hint(v) for v in values])
             result = results[0] if results else None
         elif isinstance(target, LocalFunction):
+            if target.declaration is not None and not values:
+                self.links.calls[_key(node)] = target.declaration
             result = target.returns[0] if target.returns else None
         elif isinstance(target, Extension):
             result = target.result

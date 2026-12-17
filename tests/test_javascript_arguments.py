@@ -67,9 +67,9 @@ def test_concatenation(tmp_path: Path) -> None:
         (Literal("sha256"),),
         (Literal("sha256"),),
         (Literal("sha512"),),
+        (Literal("3a"),),
         (),
-        (),
-        (),
+        (Literal("sha256"),),
     ]
 
 
@@ -245,7 +245,7 @@ def test_const_object_carried(tmp_path: Path) -> None:
     )
     assert arguments(tmp_path, code, "SubtleCrypto.sign") == [
         (ObjectValue((("name", Literal("RSA-PSS")), ("saltLength", Literal(32)))),),
-        (),
+        (ObjectValue((("name", Literal("RSA-PSS")),)),),
         (),
         (),
     ]
@@ -413,9 +413,12 @@ def test_typed_literal_passed_on_is_one_site(tmp_path: Path) -> None:
     assert names == ["ConnectionOptions", "ConnectionOptions.minVersion", "connect"]
 
 
-def test_changed_object_gives_no_field_sites(tmp_path: Path) -> None:
+def test_unrelated_write_preserves_field_sites(tmp_path: Path) -> None:
     code = 'const o = { minVersion: "TLSv1" };\no.x = 1;\ntls.connect(o);\n'
-    assert [n for _, n, _ in field_sites(tmp_path, code)] == ["connect"]
+    assert [n for _, n, _ in field_sites(tmp_path, code)] == [
+        "connect",
+        "ConnectionOptions.minVersion",
+    ]
 
 
 def test_intersection_with_one_catalog_type(tmp_path: Path) -> None:

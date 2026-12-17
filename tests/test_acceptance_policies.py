@@ -123,8 +123,7 @@ ARGUMENT_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (46, "gcm.Seal"): (OK, OK, OK),
     (47, "aes.NewCipher"): (OK, OK, OK),
     (48, "des.NewCipher"): ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK),
-    # b is reassigned, so its block cipher is not known.
-    (49, "cipher.NewCBCEncrypter"): (UNKNOWN, OK, UNKNOWN),
+    (49, "cipher.NewCBCEncrypter"): ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK),
     (50, "cipher.NewCBCDecrypter"): (OK, OK, OK),
     (51, "cbc.CryptBlocks"): (OK, OK, OK),
     (52, "cipher.NewCFBEncrypter"): (OK, OK, OK),

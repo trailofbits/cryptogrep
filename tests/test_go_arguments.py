@@ -149,6 +149,8 @@ def receiver_of(tmp_path: Path, body: str, text: str) -> str | None:
 @pytest.mark.parametrize(
     ("literal", "value"),
     [
+        ("2048 * 2", 4096),
+        ('"a" + "b"', "ab"),
         ("1024", 1024),
         ("0x400", 1024),
         ("1_024", 1024),
@@ -166,9 +168,7 @@ def test_literals_are_captured(tmp_path: Path, literal: str, value: object) -> N
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ("@rand.Reader", value)
 
 
-@pytest.mark.parametrize(
-    "expression", ["-1", "2048 * 2", '"' + "x" * 300 + '"', '"a" + "b"', "1.5"]
-)
+@pytest.mark.parametrize("expression", ["-1", '"' + "x" * 300 + '"', "1.5"])
 def test_other_expressions_are_not_captured(tmp_path: Path, expression: str) -> None:
     body = f"func f() {{ rsa.GenerateKey(rand.Reader, {expression}) }}\n"
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ("@rand.Reader",)
@@ -293,14 +293,12 @@ def test_conversions_and_assertions_keep_the_value(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "change",
     [
-        "b, _ = des.NewCipher(k)",
         "b = nil",
         "p := &b; _ = p",
         "func() { b = nil }()",
-        "b, x := des.NewCipher(k); _ = x",
     ],
 )
-def test_reassigned_locals_are_not_known(tmp_path: Path, change: str) -> None:
+def test_indirect_changes_are_not_known(tmp_path: Path, change: str) -> None:
     body = (
         "func f(k []byte) {\n"
         "  b, _ := aes.NewCipher(k)\n"
@@ -316,9 +314,7 @@ def test_incremented_locals_are_not_known(tmp_path: Path) -> None:
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ()
 
 
-@pytest.mark.parametrize(
-    "change", ["(n) = 5", "((n)) = 5", "(n)++", "(n)--", "p := &(n); *p = 5"]
-)
+@pytest.mark.parametrize("change", ["(n)++", "(n)--", "p := &(n); *p = 5"])
 def test_parenthesized_names_are_changed(tmp_path: Path, change: str) -> None:
     body = f"func f() {{\n  n := 2048\n  {change}\n  rsa.GenerateKey(nil, n)\n}}\n"
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ()
@@ -348,3 +344,21 @@ def test_shadowing_in_an_inner_block_does_not_leak(tmp_path: Path) -> None:
     sites = show(scan(tmp_path, body))
     encrypters = [s[1] for s in sites if s[0] == "cipher.NewCBCEncrypter"]
     assert encrypters == [("@des.NewCipher",), ("@aes.NewCipher",)]
+
+
+@pytest.mark.parametrize(
+    "change", ["b, _ = des.NewCipher(k)", "b, x := des.NewCipher(k); _ = x"]
+)
+def test_direct_multiple_results(tmp_path: Path, change: str) -> None:
+    body = (
+        "func f(k []byte){ b,_:=aes.NewCipher(k);"
+        + change
+        + ";cipher.NewCBCEncrypter(b,nil) }\n"
+    )
+    assert arguments_of(tmp_path, body, "cipher.NewCBCEncrypter") == ("@des.NewCipher",)
+
+
+@pytest.mark.parametrize("change", ["(n) = 5", "((n)) = 5"])
+def test_parenthesized_assignment(tmp_path: Path, change: str) -> None:
+    body = "func f(){ n:=2048;" + change + ";rsa.GenerateKey(nil,n) }\n"
+    assert arguments_of(tmp_path, body, "rsa.GenerateKey") == (None, 5)

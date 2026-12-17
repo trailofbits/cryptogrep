@@ -28,8 +28,10 @@ uv run ruff format            # format
 uv run ty check               # types
 ```
 
-CI runs `prek run --all-files` and `pytest` on Linux and macOS with Python
-3.11 and 3.13. pytest treats warnings as errors.
+CI runs `prek run --all-files` on Linux with Python 3.13. It runs
+`pytest -m "not slow"` on Linux and macOS with Python 3.11 and 3.13.
+Run `uv run pytest` locally to include the timing tests. pytest treats
+warnings as errors.
 
 `tests/test_report_golden.py` checks that the reports render exactly as
 cryptogrep 0.2's did, by running 0.2's report code from git history
@@ -48,11 +50,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    with `None` for paths it looked up but could not read. Each site has a
    `Location` in the scanned file, its source text, and a target `Symbol`: a
    name, such as `New`, plus the modules that may export it, such as
-   `{"crypto/sha512"}`. The Go plugin walks each file with lexical scopes
-   (`scopes.py`), tracking the types of local names, and resolves method
-   calls and fields through the catalog's type queries (`declares`,
-   `is_type`, `bases`, `returns`, `field_type`, and `find_member` for
-   members inherited from base types).
+   `{"crypto/sha512"}`. The plugins [track types and values](#tracking-values-at-calls)
+   as they read the file. They use the catalog's type information to
+   resolve method calls and fields.
 3. `Catalog.lookup` (`catalog.py`) matches each site's symbol against the
    catalogs in `catalogs/<language>/` and the scanner turns each hit into a
    `Finding`.
@@ -101,14 +101,89 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    `data/` (`validate.py`) and checking them against the algorithm registry
    (`registry.py`, `data/algorithms.json`). The built-in catalogs skip the
    schema check, the slowest part of loading; the test suite validates
-   them instead (`tests/test_classification_data.py`). A finding carries the symbol's
-   classification and the three report columns (`classification.py`). A
+   them instead (`tests/test_classification_data.py`). A finding carries the
+   symbol's classification and the four report columns (`classification.py`). A
    symbol with several classifications gives one finding per
    classification at the same site.
 7. `scan` prints findings as JSON, as a CycloneDX CBOM (`cbom.py`), or as
    SARIF (`sarif.py`). The reports (`report.py`) render them as tables.
    `build` (`build.py`) asks a plugin for a library's definitions and
    writes them as a catalog.
+
+## Tracking values at calls
+
+Each plugin works out what a variable holds when the code uses it.
+Keep a value only when all paths that reach the call agree.
+
+```java
+String name = "MD5";
+if (useSha256) {
+    name = "SHA-256";
+}
+MessageDigest.getInstance(name);  // Unknown
+```
+
+The call could receive either string. If the branch returns immediately
+after setting `name`, only the path with MD5 reaches the call. If an
+`else` also sets `name` to `"SHA-256"`, both paths give SHA-256.
+
+### What the plugins share
+
+[`scopes.py`](../src/cryptogrep/scopes.py) stores a variable's type and its
+current value separately in `Value.type` and `Value.known`. A plugin decides
+which declaration a name refers to and which statements can run next.
+
+1. Use `Scope.bind` for a declaration. Use `Scope.block()` for a nested
+   block. A new declaration inside the block can hide an outer variable.
+2. Evaluate the right side of an assignment first. `Scope.assign` updates
+   the nearest local declaration. An unknown value clears the previous
+   value. Keep the type if the language still guarantees it.
+3. Use `Scope.fork()` to start each branch with the same values. A write
+   in one branch leaves the other branch alone. For an `if` without an
+   `else`, include the path that skips the body.
+4. Pass the branches that reach the next statement to `Scope.join()`.
+   By default, `join_bindings` keeps a common type even when the values
+   differ. The JavaScript plugin also compares object properties one by one.
+
+The plugin handles loops, exceptions and functions that run later. For
+example, a loop may run zero times, or a later iteration may read a value
+written by an earlier one. Use `Scope.invalidate` to clear values that
+may have changed when the plugin cannot tell which assignment reaches a
+read. Leave unrelated variables alone.
+
+### What a plugin records
+
+[`UsageSite`](../src/cryptogrep/model.py) records what the plugin knows
+at the call. Later assignments leave earlier calls unchanged.
+
+- `arguments` holds values in parameter order. Index 0 is argument 1.
+  Use `None` for an unknown value and omit trailing unknowns.
+- `Literal` holds a string or integer. A plugin can compute it from an
+  expression such as `1024 * 2`. The plugin handles conversions and
+  decides which operations are safe to evaluate in its language.
+- `ObjectValue` and `ArrayValue` hold properties and elements. Some
+  values can be known even when others are unknown.
+- `SiteValue` points to another use in the same file, such as a library
+  constant or a call that created an object. `receiver` holds this link
+  for the object in a method call. `type_arguments` holds links for
+  types such as `SHA256` in `HMAC<SHA256>`.
+
+For example, two branches may each call `MessageDigest.getInstance`.
+The Java plugin can still identify `md.digest()` from the type of `md`.
+It leaves the receiver link empty if either call could have created
+`md`, even when both calls use the same algorithm.
+
+Java and Kotlin use `ReturnLinks` to connect a method call to the library
+call that created its receiver. They can do this through a simple function
+with no arguments when all its returns point to the same call. They resolve
+the links after reading the file, so the function can appear below its caller.
+The other plugins can read a literal returned by a simple function with
+no arguments in the same file.
+
+The plugin records values without reading classification rules.
+[`arguments.py`](../src/cryptogrep/arguments.py) applies the
+[catalog's rules](catalogs.md#argument-rules) to work out what those
+values mean for each finding.
 
 ## What the plugins support
 
@@ -139,6 +214,12 @@ file's imports or includes, is listed in a catalog.
   parameters, casts and template arguments, and calls written inside
   `#define` bodies.
 - Uses of a macro are not expanded.
+- At file scope, both `static const char name[] = "sha256";` and
+  `static const char *const name = "sha256";` give a known string.
+  With `const char *name`, the pointer can change.
+- The plugin uses the stated width for types such as `uint8_t`. When a
+  conversion depends on the target machine's integer widths, the result
+  stays unknown.
 - Every branch of `#if` is scanned.
 - A function that the file defines is the file's own, not the library's:
   in the whole file, or only in the `#if` branch that holds the
@@ -160,6 +241,10 @@ use:
 - field reads and writes (`cfg.InsecureSkipVerify`)
 - function parameters
 - package variables and constants (`tls.VersionTLS10`)
+
+The plugin follows direct assignments, including assignments to several
+names at once. Taking a variable's address or writing to it from a nested
+function can make its value unknown.
 
 ### Python
 
@@ -188,6 +273,11 @@ use:
   directory has no class of that name.
 - The plugin tracks the declared types of variables, parameters and fields,
   and `var`.
+- The plugin applies integer casts before using a value. For example,
+  `"SHA-" + (byte) 256` gives `"SHA-0"`.
+- A `final` field can link a method call to the object created in the
+  field's initializer. The plugin checks that the field has been
+  initialized before the read.
 - So it reports method calls (`cipher.doFinal(...)`), constructions
   (`new SecretKeySpec(key, "AES")`, anonymous classes and `super(...)`
   calls), method references, casts, and `instanceof` and `switch` patterns.
@@ -208,10 +298,8 @@ use:
   package (its own top-level declarations included), then star imports of
   packages or of a class's static members.
   Fully qualified names and `typealias` resolve too.
-- Kotlin fixes every variable's type where it is declared, so the plugin
-  binds each name once per declaration, as the Java plugin does. It
-  follows declared and inferred types, nullable types (`?.`, `!!`), `as`
-  and `as?`, smart casts after `is` (in `if`, `&&`, `||`, `when`, and
+- The plugin follows declared and inferred types, nullable types
+  (`?.`, `!!`), `as` and `as?`, smart casts after `is` (in `if`, `&&`, `||`, `when`, and
   after `if (x !is T) return`) and after a statement `x as T`, and the
   common type of `if`, `when`, `?:` and `try`.
 - A Java getter read as a property is a call of the getter: `cipher.iv`
@@ -228,13 +316,15 @@ use:
   the file or an import of that name hides them. A local variable,
   parameter or local function wins over a member of an implicit receiver;
   among receivers, the innermost wins.
-- Argument values: literals, templates and `+` joins of known parts,
-  `const val`s and `val`s that cannot be overridden, local `val`s, and
-  local `var`s that are never assigned. A library constant gives its
-  catalog value only inside a template or a join. A named argument takes
-  the position of the catalog parameter of that name and is not captured
-  without one; nothing after a spread (`*a`) is captured. Values passed to
-  a Java varargs parameter become one list, as in the Java plugin.
+- The plugin reads literals, templates and strings joined with `+`.
+  It follows local `val` and `var` assignments. A `val` property can
+  link a method call to its initializer if it cannot be overridden.
+  A custom getter or a delegate such as `by lazy` prevents that link.
+  The plugin uses the catalog value of a library constant when it builds
+  a string with a template or `+`.
+- The plugin matches a named argument to a parameter by name. It skips
+  arguments with no matching name and arguments after a spread (`*a`).
+  Values passed to a Java varargs parameter become one list.
 - The walk is iterative, so deeply nested lambdas and long chains scan.
 
 ### JavaScript and TypeScript
@@ -256,6 +346,14 @@ use:
   `crypto.subtle.digest(...)` is one finding, `digest`.
 - A name that a nested function assigns is unknown in the function that
   declares it, since the nested function may run at any time.
+- If two names refer to the same object, a write through either name
+  changes what the plugin sees through both. If the write could affect
+  more than one object, the property becomes unknown on each possible
+  object. Passing an object to an unknown function can also clear its
+  known properties.
+- When both branches set the same option to the same value, the plugin
+  keeps both source locations. For example, two separate `minVersion`
+  settings can both appear in a scan of a call to `tls.connect`.
 
 ### Swift
 
@@ -267,9 +365,8 @@ use:
 - A catalog module lists the modules that make it visible as its `paths`:
   Security's include `Foundation`, so `import Foundation` makes
   `SecRandomCopyBytes` visible.
-- Swift fixes every variable's type where it is declared, so the plugin
-  binds each name once per declaration, as the Java plugin does. It
-  follows types through annotations, initial values, `try`, `await`,
+- The plugin tracks changes to local `var` values separately from their
+  types. It follows types through annotations, initial values, `try`, `await`,
   optionals (`?`, `!`), `if let`, `guard let`, casts, `?:` and `??`, the
   file's own types, extensions and protocols, and generic parameters
   constrained to one library protocol (`<H: HashFunction>`, `some
@@ -432,19 +529,14 @@ To update to a newer API level:
      records the digest (`self.digest(data)`) of every file it reads in the
      `FileScan`. A plugin that keeps state between files, e.g. the
      includes of headers it has read, clears it in `start_scan()`, which the
-     scanner calls at the start of each scan. It may read type information
-     from `catalog`, but only through its type queries (`declares`,
-     `is_type`, `bases`, `returns`, `field_type`, `parameters`); the
-     scanner keys its cache on `catalog.fingerprint`. `scopes.py` has
-     shared building blocks for tracking the types of local names. For
-     languages whose names can be rebound, `Scope.fork` and `Scope.join`
-     merge what branches of control flow bind, a `closure` scope reads the
-     history of its enclosing scopes (function bodies run later), and
-     `local_names` keeps a name local before it is bound. The Python plugin
-     (`languages/python/walker.py`) shows them. The Java plugin is the
-     example of a language whose variables have declared types: it binds
-     each name once per declaration in plain scopes and needs no
-     `fork`/`join`. Names that only the file system can resolve (a class of
+     scanner calls at the start of each scan. Use the catalog to look up
+     types, parameters and constants. The scanner includes
+     `catalog.fingerprint` in the cache key. See
+     [Tracking values at calls](#tracking-values-at-calls) for how to
+     handle assignments and branches. The Python plugin shows how to use
+     `closure` to read the history of names in enclosing scopes and
+     `local_names` to keep a name local before its first assignment.
+     Names that only the file system can resolve (a class of
      the file's own package in another file) are checked by path, and every
      path checked, found or not, is recorded in `FileScan.dependencies`, so
      the cache notices when it appears. For `build`, `Definition`
@@ -456,16 +548,11 @@ To update to a newer API level:
      `reexports` and `resolve_type`; the Go and C/C++ plugins show both.
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.
-
-Plugins also record what they know about argument values:
-`UsageSite.arguments` holds, by position, a `Literal` (a string or integer
-literal, or a constant bound to one) or a `SiteValue` (the value that
-another site of the same scan names or returns), and `UsageSite.receiver`
-the `SiteValue` of a member's receiver. A local name carries its value
-(`Value.known`) only if it is initialised once and never reassigned,
-incremented or has its address taken anywhere in its function.
-Classification files decide what the values mean; plugins capture them for
-every site without reading any rule.
+4. Add examples to [`tests/data/dataflow.json`](../tests/data/dataflow.json).
+   Update [`tests/test_dataflow.py`](../tests/test_dataflow.py) to check
+   the plugin's calls, argument values and policy results. Cover
+   reassignment, copies, branches that agree or disagree, and early returns.
+   Check that the call is still found when the argument is unknown.
 
 Language knowledge belongs in the plugin and library knowledge in the
 catalogs; the core knows about neither. The Go plugin
@@ -540,9 +627,8 @@ C++ name lookup and re-parsing macro bodies.
   (`obj[name]`), JSX props, Vue and Svelte files, untyped callback
   parameters (`.then(k => k.export())`) and element types of arrays are
   not followed. `export = Class` typings of a class without a namespace
-  are not followed. An object passed to another function, or changed
-  through another name, is assumed unchanged. The result of a function without a result
-  annotation is known only where it is called in a function body.
+  are not followed. A function without a return type annotation can have
+  its result type inferred when called inside another function.
 - Swift: names seen through a bridging header or a framework's umbrella
   header (C functions used without an `import`) and names made visible by
   `@_exported import` in another file are not seen, and a project type

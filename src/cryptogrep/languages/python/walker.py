@@ -37,6 +37,7 @@ from ...scopes import (
     Scope,
     Type,
     Value,
+    arithmetic,
     find_member,
     join_bindings,
     join_types,
@@ -900,7 +901,15 @@ class Walker:
         if (name := _field(node, "name")) is not None and not (
             ACCESSORS & set(decorators)
         ):
-            binding: Binding = Function(returns, coroutine, key, infer)
+            literal = None
+            if not names and not decorators and not coroutine and len(nodes) == 1:
+                statement = nodes[0]
+                if (
+                    statement.type == "return_statement"
+                    and statement.named_child_count == 1
+                ):
+                    literal = self.literal(statement.named_children[0])
+            binding: Binding = Function(returns, coroutine, key, infer, literal=literal)
             if not all(decorator in KEEP for decorator in decorators):
                 binding = UNKNOWN
             elif owner is not None and PROPERTIES & set(decorators):
@@ -1149,6 +1158,34 @@ class Walker:
             )
         return (yield from _nested(self.expression(node, scope)))
 
+    def formatted(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
+        """Fold plain interpolations while still walking unsupported substitutions."""
+        text = ""
+        valid = True
+        for part in node.named_children:
+            if part.type == "string_content":
+                chunk = self.text(part)
+                valid = valid and "\\" not in chunk
+                text += chunk
+            elif (
+                part.type == "interpolation"
+                and part.named_child_count == 1
+                and not any(c.type == "=" for c in part.children)
+            ):
+                value = yield from self.evaluate(part.named_children[0], scope)
+                if isinstance(value.known, Literal):
+                    text += str(value.known.value)
+                else:
+                    valid = False
+            elif part.type not in ("string_start", "string_end"):
+                yield from self.walk(part, scope)
+                valid = False
+        return (
+            Evaluated(known=Literal(text))
+            if valid and len(text) <= MAX_LITERAL
+            else NOTHING
+        )
+
     def expression(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """Walks the expression `node`; returns what it names and its type."""
         kind = node.type
@@ -1160,13 +1197,26 @@ class Walker:
             while node.type == "parenthesized_expression" and node.named_children:
                 node = node.named_children[0]
             return (yield from self.evaluate(node, scope))
-        if kind in ("binary_operator", "boolean_operator"):
+        if kind == "binary_operator":
+            left = _field(node, "left")
+            right = _field(node, "right")
+            operator = _field(node, "operator")
+            if not left or not right or not operator:
+                return NOTHING
+            a = yield from self.evaluate(left, scope)
+            b = yield from self.evaluate(right, scope)
+            if operator.type == "/":
+                return NOTHING
+            return Evaluated(
+                known=arithmetic(a.known, operator.type, b.known, 2**256 - 1)
+            )
+        if kind == "boolean_operator":
             # `a or b` is one of its operands.
             joined = yield from self.operators(node, scope)
-            return Evaluated(None, joined) if kind == "boolean_operator" else NOTHING
+            return Evaluated(None, joined)
         if kind == "conditional_expression":
             # `a if c else b if d else e` nests on the right.
-            types: list[Type | None] = []
+            alternatives = []
             current: tree_sitter.Node | None = node
             while current is not None and current.type == "conditional_expression":
                 children = current.named_children
@@ -1174,16 +1224,20 @@ class Walker:
                     for child in children:
                         yield from self.evaluate(child, scope)
                     return NOTHING
-                for child in children[:2]:
-                    types.append((yield from self.evaluate(child, scope)).type)
+                yield from self.evaluate(children[1], scope)
+                path = scope.fork()
+                alternatives.append((yield from self.evaluate(children[0], path)))
+                scope.join([path, scope.fork()])
                 current = children[2]
             if current is not None:
-                types.append((yield from self.evaluate(current, scope)).type)
-            # Each branch's type, without the conditions'.
-            joined = types[-1]
-            for branch in reversed(types[:-1:2]):
-                joined = join_types(branch, joined)
-            return Evaluated(None, joined)
+                alternatives.append((yield from self.evaluate(current, scope)))
+            joined = alternatives[-1].type
+            known = alternatives[-1].known
+            for other in reversed(alternatives[:-1]):
+                joined = join_types(other.type, joined)
+                if other.known != known:
+                    known = None
+            return Evaluated(None, joined, known=known)
         if kind == "await":
             awaited: list[Evaluated] = []
             for child in node.named_children:
@@ -1195,6 +1249,10 @@ class Walker:
             if (value := _field(node, "value")) is not None:
                 yield from self.evaluate(value, scope)
             return NOTHING
+        if kind == "string" and any(
+            c.type == "interpolation" for c in node.named_children
+        ):
+            return (yield from self.formatted(node, scope))
         if kind in ("string", "concatenated_string", "integer"):
             yield from self.walk(node, scope)
             return Evaluated(known=self.literal(node))
@@ -1552,7 +1610,10 @@ class Walker:
         result = results[0] if len(results) == 1 else None
         if isinstance(referent, Function) and referent.coroutine:
             return Evaluated(None, None, result)
-        return Evaluated(None, result)
+        literal = (
+            referent.literal if isinstance(referent, Function) and not values else None
+        )
+        return Evaluated(None, result, known=literal)
 
     def arguments(
         self, node: tree_sitter.Node, callee: Evaluated, scope: Scope

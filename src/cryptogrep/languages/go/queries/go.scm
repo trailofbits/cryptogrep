@@ -8,15 +8,16 @@
   (package_identifier) @package)
 
 ; Names that are assigned, incremented or decremented, or whose address is
-; taken, also in parentheses: locals with these names carry no known value in
-; their function.
+; taken, also in parentheses. A pointer or nested function can
+; change the value later, outside the sequence of direct assignments.
 (assignment_statement
   left: (expression_list (_) @assigned))
 (inc_statement (_) @assigned)
 (dec_statement (_) @assigned)
 (unary_expression
   operator: "&"
-  operand: (_) @assigned)
+  operand: (_) @assigned) @escape
+(func_literal) @escape
 (range_clause
   left: (expression_list (_) @assigned)
   "=")

@@ -398,14 +398,33 @@ A classification can say how argument values fill the facts it marks
 "arguments": {"2": {"integer": "key_bits"}}
 ```
 
-This reads an integer literal in the second argument as the key length.
+This reads the second argument as the key length. The language plugin
+[works out the value at the call](developing.md#tracking-values-at-calls).
+The same rule reads `2048`, `1024 * 2` and a variable known to hold
+`2048`.
+
+When overloads take the same value in different positions, list those
+positions in the fact and give each one a rule. For example, the JDK
+catalog reads the algorithm from argument 2 in `SecretKeySpec(key, "AES")`
+and argument 4 in `SecretKeySpec(key, 0, 16, "AES")`. Java and Kotlin
+share this entry. These are the relevant fields.
+
+```json
+{
+    "algorithm": {"unknown": "selected-by-argument", "argument": [2, 4]},
+    "arguments": {
+        "2": {"table": "jca-secret-key-algorithms"},
+        "4": {"table": "jca-secret-key-algorithms"}
+    }
+}
+```
 
 The rules:
 
-- `"integer"`: read an integer literal as a fact. For lengths in bytes, use
+- `"integer"`: read an integer as a fact. For lengths in bytes, use
   `{"fact": "key_bits", "unit": "bytes"}`.
-- `"strings"`, `"integers"` and `"constants"`: map a string literal, an
-  integer literal, or a constant of the same library to the facts it
+- `"strings"`, `"integers"` and `"constants"`: map a string, an
+  integer, or a constant of the same library to the facts it
   selects. If the value names several algorithms that are each used, map it
   to a list of classifications. A list replaces the classification: a later
   argument fills only the facts that the listed uses select.

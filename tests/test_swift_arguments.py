@@ -38,7 +38,11 @@ def test_let_and_unchanged_var(tmp_path: Path) -> None:
         "  CCCrypt(a, b, c, d, e)\n"
         "}\n"
     )
-    assert scanned_sites(tmp_path, code)[0].arguments == (Literal("x"), Literal(256))
+    assert scanned_sites(tmp_path, code)[0].arguments == (
+        Literal("x"),
+        Literal(256),
+        Literal(2),
+    )
 
 
 def test_names_assigned_in_closures_are_not_known(tmp_path: Path) -> None:

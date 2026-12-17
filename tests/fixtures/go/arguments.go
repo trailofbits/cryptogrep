@@ -46,7 +46,7 @@ func Ciphers(key, nonce, msg []byte) {
 	gcm.Seal(nil, nonce, msg, nil)  // expect: AES-GCM | AEAD | encrypt |
 	b, _ := aes.NewCipher(key)  // expect: AES | block cipher | |
 	b, _ = des.NewCipher(key)  // expect: DES | block cipher | | 56
-	cipher.NewCBCEncrypter(b, nonce)  // expect: | block cipher | encrypt |
+	cipher.NewCBCEncrypter(b, nonce)  // expect: DES-CBC | block cipher | encrypt | 56
 	cbc := cipher.NewCBCDecrypter(block, nonce)  // expect: AES-CBC | block cipher | decrypt |
 	cbc.CryptBlocks(msg, msg)  // expect: AES-CBC | block cipher | decrypt |
 	ctr := cipher.NewCFBEncrypter(block, nonce)  // expect: AES-CFB | block cipher | encrypt |

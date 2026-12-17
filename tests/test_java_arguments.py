@@ -72,7 +72,7 @@ def test_constant_concatenation(tmp_path: Path) -> None:
         (Literal("AES/GCM/NoPadding"),),
         (Literal("AES_256"),),
         (),
-        (),
+        (Literal("3a"),),
         (Literal("AES/GCM/NoPadding"),),
     ]
 
@@ -116,10 +116,10 @@ def test_bracketed_numbers_are_not_joined_as_text(tmp_path: Path) -> None:
     )
     sites = scanned_sites(tmp_path, IMPORTS + code)
     assert [s.arguments for s in sites] == [
-        (),
-        (),
-        (),
-        (),
+        (Literal("AES_20/GCM/NoPadding"),),
+        (Literal("SHA-256"),),
+        (Literal("AES_20/GCM/NoPadding"),),
+        (Literal("SHA-256"),),
         (Literal("AES/GCM/NoPadding"),),
     ]
 
@@ -167,7 +167,7 @@ def test_local_initialised_once(tmp_path: Path) -> None:
     )
     for change in ('alg = "DES";', "alg += 1;", 'Runnable r = () -> { alg = "x"; };'):
         code = in_method(f'String alg = "AES";\nCipher.getInstance(alg);\n{change}')
-        assert arguments(tmp_path, code, "Cipher.getInstance") == ()
+        assert arguments(tmp_path, code, "Cipher.getInstance") == (Literal("AES"),)
 
 
 def test_parameters_are_unknown(tmp_path: Path) -> None:
@@ -390,3 +390,8 @@ def test_varargs_values_are_one_list(tmp_path: Path) -> None:
         (),
         (Literal(1), ArrayValue((Literal("a"),))),
     ]
+
+
+def test_byte_cast_before_concatenation(tmp_path: Path) -> None:
+    code = in_method('Cipher.getInstance("SHA-" + (byte) 256);')
+    assert arguments(tmp_path, code, "Cipher.getInstance") == (Literal("SHA-0"),)

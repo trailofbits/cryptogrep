@@ -84,19 +84,15 @@ Each unknown fact has one of eight reasons:
 | `negotiated` | The TLS version of a `crypto/tls` connection is agreed in the handshake. |
 | `not-stated` | An RSA signature whose classification does not name its hash. |
 
-More about some reasons:
+For `selected-by-argument`, the JSON output gives the position of the
+argument that would determine the fact. For `selected-by-receiver`,
+cryptogrep needs to know which call created the object. For example,
+`gcm` is the receiver in `gcm.Seal`. If two different calls could have
+created it, cryptogrep can report `Seal` from its type and leave the
+algorithm unknown.
 
-- `selected-by-argument`: cryptogrep reads the argument when it is a
-  literal, a constant, or a value that a library call in the same function
-  returned and that is not reassigned. Otherwise the fact stays unknown, with
-  the argument's position.
-- `selected-by-receiver`: cryptogrep follows `gcm` back to the call that
-  created it. This works when that call is in the same function and `gcm`
-  is not reassigned.
-- `set-elsewhere`: another example is a Tink keyset. It holds keys whose
-  algorithms were chosen when the keyset was made.
-- `not-stated`: only cryptogrep gives this reason. Catalogs do not use it.
-  See [Settings that are not stated](#settings-that-are-not-stated).
+Cryptogrep adds `not-stated` when it builds a finding. Catalogs do not
+use this reason.
 
 ### Settings that are not stated
 
@@ -121,55 +117,61 @@ Otherwise it does not apply. Examples:
 
 ### Argument values
 
-Arguments decide many facts. Examples:
+Cryptogrep reads the value of an argument at the call. A later assignment
+does not change what an earlier call received.
+
+```java
+String name = "MD5";
+MessageDigest.getInstance(name);  // MD5
+name = "SHA-256";
+MessageDigest.getInstance(name);  // SHA-256
+```
+
+If the code assigns `"SHA-256"` only when a condition holds, the second
+call could receive either name. Cryptogrep reports the call with an
+unknown algorithm. If both branches assign `"SHA-256"`, it reports SHA-256.
+
+The [classification rules](catalogs.md#argument-rules) say how to use
+the value. For example, an argument can give a key length, a cipher name
+or a curve.
 
 - `rsa.GenerateKey(rand.Reader, 1024)` makes a 1024-bit key.
 - `EVP_get_cipherbyname("des-ede3-cbc")` selects three-key Triple DES in CBC
   mode.
 - `ecdsa.GenerateKey(elliptic.P224(), rand.Reader)` uses the curve P-224.
 
-What cryptogrep reads:
+Cryptogrep can read strings, integers, constants and the results of
+library calls. It can also work out simple expressions such as
+`1024 * 2`. For names that a library compares without regard to case,
+such as OpenSSL algorithm names, cryptogrep does the same.
 
-- String and integer literals.
-- Constants, including `const` and `#define` constants of the scanned file.
-- Values returned by library calls.
+Some details depend on the language.
 
-It fills in the facts that the library's classification says the argument
-selects. A value fills a fact only in two cases:
+- Python matches keyword arguments by name. In
+  `rsa.generate_private_key(public_exponent=65537, key_size=2048)`,
+  the key size is 2048 bits.
+- Java and Kotlin use the same JDK catalog. Both `SecretKeySpec(k, "AES")`
+  and `SecretKeySpec(k, 0, 16, "AES")` select AES. The catalog reads the
+  algorithm from argument 2 or 4. For `Cipher.getInstance("AES")`, the
+  JDK catalog also supplies ECB mode.
+- JavaScript and TypeScript track properties separately. Suppose two
+  branches set `name: "AES-GCM"` but give different values for `length`.
+  For `crypto.subtle.generateKey`, cryptogrep reports AES-GCM with an
+  unknown key length. A spread such as `...options` can replace properties
+  written before it.
 
-- The classification lists the value exactly. Some libraries compare names
-  without regard to case, such as OpenSSL's algorithm names and the JDK's
-  `getInstance` names. Cryptogrep compares those the same way.
-- The value is the result of a library call, or a library constant, whose
-  own facts give the fact.
+In Java and Kotlin, cryptogrep can trace an object back to the call
+that created it in the same file. It can follow a Java `final` field,
+a Kotlin `val` property or a simple function with no arguments.
 
-Values do not flow through:
+Cryptogrep does not infer a parameter's value from callers or trace
+assignments across files. It also does not track the settings of a C
+context across calls. After
+`EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`, the cipher used by
+`EVP_EncryptUpdate(ctx, ...)` is still `set-elsewhere`.
 
-- struct fields
-- function parameters
-- other files
-- objects that a call configures. Example: after
-  `EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`,
-  `EVP_EncryptUpdate(ctx, ...)` still uses a cipher set elsewhere.
-
-Per language:
-
-- Python: a keyword argument counts as the argument it names, as in
-  `rsa.generate_private_key(public_exponent=65537, key_size=2048)`. A name
-  bound to a literal or a library value carries it only where every path to
-  its use agrees.
-- Java: `static final` fields, and other `final` fields set to a literal,
-  count as known values. So do strings joined from such values with `+`.
-  Example: `Cipher.getInstance(TRANSFORMATION)` reads `TRANSFORMATION`'s
-  value.
-- Java: `Cipher.getInstance("AES")` is AES in ECB mode, because that is
-  what the JDK's providers make.
-- JavaScript: objects and arrays written in place count, as in
-  `subtle.generateKey({ name: "AES-GCM", length: 256 }, ...)`. Properties
-  written before a `...spread` do not, since the spread may replace them. An
-  object held in a `const` counts if the function never changes it. A `const`
-  or `let` holding a literal counts where every path to its use agrees, and
-  strings joined from such values with `+` count too.
+See [Tracking values at calls](developing.md#tracking-values-at-calls)
+for how the plugins handle assignments and branches.
 
 ### Unknown values in reports
 
@@ -340,7 +342,8 @@ highlighted:
   `SHA256` in `HMAC<SHA256>` (then `position` counts type arguments),
   `property` when the value was a property of an object argument (with dots
   for nested objects: `hash.name`), and either:
-  - `value`: the literal or constant's value as written, or
+  - `value`: the string or integer passed to the call, such as `2048`
+    for `1024 * 2`, or
   - `uri` and `text`: the library call or constant it came from.
 
   A literal that the classification does not list is included too, so you

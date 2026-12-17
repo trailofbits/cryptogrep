@@ -137,8 +137,9 @@ dmypy.json
 # Cython debug symbols
 cython_debug/
 
-# Claude Code (local plans and settings)
+# Agent scratch directories (local plans and settings)
 .claude/
+.codex/
 
 # cryptogrep's default cache, with its write-ahead log
 cryptogrep.db

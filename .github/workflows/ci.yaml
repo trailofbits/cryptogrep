@@ -12,6 +12,7 @@ permissions:
 # machines set in /etc/uv/uv.toml. CI sets the same, or `uv sync --locked`
 # sees the cutoff as removed and fails.
 env:
+  UV_VERSION: "0.13.17"
   UV_EXCLUDE_NEWER: "1 week"
 
 jobs:
@@ -23,6 +24,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: ${{ env.UV_VERSION }}
           python-version: "3.13"
       - name: Install
         run: uv sync --locked
@@ -44,6 +46,7 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python }}
       - name: Install
         run: uv sync --locked

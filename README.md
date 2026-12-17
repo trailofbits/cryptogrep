@@ -3,8 +3,8 @@
 Find and audit use of cryptographic APIs in your code base, without building it.
 
 <p align="center">
-  <img src="images/its-10-pm.png" width="400"
-       alt="Its 10 pm: Do you know what your crypto is doing?" />
+  <img src="assets/demo.gif" width="500"
+       alt="Asciinema cast showing Cryptogrep in action" />
 </p>
 
 Cryptogrep reads your source code and finds calls and constants matching known
@@ -53,7 +53,9 @@ The tool defines the following commands:
   the corresponding algorithms used, and how often.
 - `cryptogrep report hotspots`: for each algorithm, the files that use it
   the most.
-- `cryptogrep scan`: lists all findings as JSON, for other tools and agents.
+- `cryptogrep scan`: lists all findings as JSON, SARIF, or CycloneDX, for use in
+  CI, or with downstream tools and agents. (If used together with `--policy`, the
+  SARIF findings include policy violations and unknowns.)
 
 ### Main options
 
@@ -65,6 +67,9 @@ The tool defines the following commands:
   regular expression.
 - `--policy PATH`, `--only` and `--fail-on` check findings against a policy
   (see [Policies](#policies)).
+- `--format FORMAT` can be used to specify the output format used for the `scan`
+  command. Supported formats are `sarif` (SARIF 2.1.0), `cbom` (CycloneDX 1.7),
+  and `json` (default).
 - `--catalog PATH` adds your own library descriptions (see
   [Adding a library](#adding-a-library)).
 - `--cache-path PATH` (`-c`) moves the cache. (Cryptogrep caches results per
@@ -76,23 +81,23 @@ cryptogrep logs a warning and exits with status 1.
 
 ## Supported languages and libraries
 
-Since Cryptogrep uses known library exports to determine metadata like algorithm
-usage and security levels, it only supports a pre-defined set of libraries. The
-tool ships with built-in support for a set of common libraries for each supported
-language. However, it is also possible to add support for additional libraries by providing a
-catalog and classification file ([Adding a library](#adding-a-library)). Out of
-the box, Cryptogrep supports the following languages and libraries:
+Cryptogrep detects uses of cryptography by matching calls and constants against
+known library exports. It ships with support for the following languages and
+libraries:
 
-| Language              | Supported libraries                                                                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C/C++                 | CommonCrypto, OpenSSL, Security                                                                                                                   |
-| Go                    | standard library (`crypto`), Tink, x/crypto                                                                                                       |
-| Java                  | Android (Keystore, biometrics, TLS), AndroidX Biometric, AndroidX Security, Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
-| JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`)                                                                       |
-| Python                | standard library (`hashlib`, `hmac`, `secrets`, `ssl`), cryptography, bcrypt                                                                      |
-| Swift                 | CommonCrypto, CryptoKit (also swift-crypto's `Crypto`), CryptoExtras, Security                                                                    |
+| Language              | Supported libraries                                                                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C/C++                 | MacOS/iOS CommonCrypto, libsodium, Mbed TLS (including PSA Crypto), OpenSSL, Security, Windows CNG, Windows CryptoAPI                                                       |
+| Go                    | standard library (`crypto`), Tink, x/crypto                                                                                                                                 |
+| Java/Kotlin           | Android (Keystore, biometrics, TLS), AndroidX Biometric, AndroidX Security, Bouncy Castle (including Spongy Castle), JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
+| JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`)                                                                                                 |
+| Python                | standard library (`hashlib`, `hmac`, `secrets`, `ssl`), cryptography, bcrypt                                                                                                |
+| Swift                 | CommonCrypto, CryptoKit (also swift-crypto's `Crypto`), CryptoExtras, Security                                                                                              |
 
-More libraries and languages are being added. If there is a particular library that you want to see support for, please file an issue. If you want to add support for a new library yourself, please see [Adding a library](#adding-a-library).
+More libraries and languages are being added. If there is a particular library
+that you want to see support for, please file an issue. If you want to add
+support for a new library yourself, please see [Adding a
+library](#adding-a-library).
 
 ## Policies
 
@@ -104,12 +109,15 @@ violations, use the `report policy` command.
 cryptogrep report policy --policy policies/legacy.json .
 ```
 
-This command shows one table per broken rule (titled by the policy and rule), and one table per policy for the findings it cannot decide (titled `<policy> (Unknown)`).
+This command shows one table per broken rule (titled by the policy and rule),
+and one table per policy for the findings it cannot decide (titled `<policy>
+(Unknown)`).
 
-Running `scan` with a policy set adds each finding's policy results to the JSON output. Two options allow other tools or agents to act on the results:
+Running `scan` with a policy set adds each finding's policy results to the JSON
+output. Two options allow other tools or agents to act on the results:
 
 - `--only violations` or `--only unknown` keeps only findings with that
-  status under some policy. (`report policy` then shows only the violation
+  status under the given policy. (`report policy` then shows only the violation
   tables, or only the Unknown tables.)
 - `--fail-on violations` or `--fail-on unknown` makes cryptogrep exit with
   status 3 when a finding has the given status.
@@ -195,7 +203,10 @@ Each condition names a fact of the finding:
   - Give a boolean value: E.g. `quantum_safe`: `false`.
 - `any`: a list of two or more sets of conditions. At least one set must hold.
 
-Note that the condition `"key_bits": {"lt": 2048}` evaluates to false if `key_bits` is either 1024 or 2048 for a particular finding. The same is true if `key_bits` is unknown. To include unknown findings, set `"flag_unknown": true` on the policy or rule.
+Note that the condition `"key_bits": {"lt": 2048}` evaluates to false if
+`key_bits` can be either 1024 or 2048 for a particular finding. The same is true if
+`key_bits` is unknown. To include unknown findings, set `"flag_unknown": true`
+on the policy or rule.
 
 ## Adding a library
 

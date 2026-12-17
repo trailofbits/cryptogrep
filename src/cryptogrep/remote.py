@@ -157,31 +157,50 @@ class GitOrigin:
         if not self.root.is_absolute():
             raise ValueError(f"'{self.root}': not an absolute path")
 
-    def uri(self, path: Path, start_line: int, end_line: int) -> str:
+    @property
+    def base_uri(self) -> str:
         """
-        `path` must be a normalised path to a file under `root`; anything
-        else, including a path with a `..` part, is a ValueError.
+        The permalink of the commit's top directory, which a file's
+        `relative_uri` completes: `https://github.com/owner/repo/blob/<commit>/`.
+        """
+        base, commit = self.web_url, self.commit
+        match self.host:
+            case Host.GITHUB:
+                return f"{base}/blob/{commit}/"
+            case Host.GITLAB:
+                return f"{base}/-/blob/{commit}/"
+            case Host.BITBUCKET:
+                return f"{base}/src/{commit}/"
+            case Host.FORGEJO:
+                return f"{base}/src/commit/{commit}/"
+
+    def relative_uri(self, path: Path) -> str:
+        """
+        The path of a file in the repository as a relative URI, each
+        segment quoted: `my%20dir/a.go`. `path` must be a normalised path to
+        a file under `root`; anything else, including a path with a `..`
+        part, is a ValueError.
         """
         if ".." in path.parts:
             raise ValueError(f"'{path}' is not normalised")
         parts = path.relative_to(self.root).parts
         if not parts:
             raise ValueError(f"'{path}' is the checkout itself, not a file in it")
-        quoted = "/".join(quote(part, safe="") for part in parts)
-        base, commit = self.web_url, self.commit
+        return "/".join(quote(part, safe="") for part in parts)
+
+    def uri(self, path: Path, start_line: int, end_line: int) -> str:
+        """`base_uri` and `relative_uri`, with the lines as `host` expects."""
         one = start_line == end_line
         match self.host:
-            case Host.GITHUB:
-                return f"{base}/blob/{commit}/{quoted}#{lines(start_line, end_line)}"
+            case Host.GITHUB | Host.FORGEJO:
+                fragment = lines(start_line, end_line)
             case Host.GITLAB:
                 fragment = f"L{start_line}" if one else f"L{start_line}-{end_line}"
-                return f"{base}/-/blob/{commit}/{quoted}#{fragment}"
             case Host.BITBUCKET:
-                fragment = f"{start_line}" if one else f"{start_line}:{end_line}"
-                return f"{base}/src/{commit}/{quoted}#lines-{fragment}"
-            case Host.FORGEJO:
-                fragment = lines(start_line, end_line)
-                return f"{base}/src/commit/{commit}/{quoted}#{fragment}"
+                fragment = "lines-" + (
+                    f"{start_line}" if one else f"{start_line}:{end_line}"
+                )
+        return f"{self.base_uri}{self.relative_uri(path)}#{fragment}"
 
 
 class GitNotFoundError(Exception):

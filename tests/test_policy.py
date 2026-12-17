@@ -84,6 +84,27 @@ def test_shipped_policies_load() -> None:
         assert not any(rule.flag_unknown for rule in policy.rules)
 
 
+def test_description_and_sources_are_loaded(tmp_path: Path) -> None:
+    data = policy_data({"family": "DES"}, {"family": "RC4"}, source="S")
+    data["rules"][0]["source"] = "R"
+    policy = load_policy(write(tmp_path / "p.json", data), REGISTRY)
+    assert policy.description == "D"
+    assert policy.source == "S"
+    assert [rule.source for rule in policy.rules] == ["R", None]
+    plain = load_policy(
+        write(tmp_path / "q.json", policy_data({"family": "DES"})), REGISTRY
+    )
+    assert plain.source is None
+
+
+def test_shipped_policy_sources() -> None:
+    legacy = load_policy(POLICIES / "legacy.json", REGISTRY)
+    assert legacy.description.startswith("Legacy algorithms")
+    assert legacy.source == "https://doi.org/10.6028/NIST.SP.800-131Ar2"
+    tdea = next(rule for rule in legacy.rules if rule.id == "TDEA")
+    assert tdea.source == "SP 800-131A Rev. 2, Table 1"
+
+
 def test_old_tls_cites_the_rfcs_that_deprecate_ssl() -> None:
     data = json.loads((POLICIES / "legacy.json").read_text())
     (old_tls,) = [rule for rule in data["rules"] if rule["id"] == "OLD-TLS"]

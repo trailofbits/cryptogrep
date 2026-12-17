@@ -1,0 +1,6 @@
+The SARIF 2.1.0 JSON Schema (errata 01), copied unchanged from
+https://github.com/oasis-tcs/sarif-spec at commit
+d428b42f8d4770c02cad2978d55b17252462eb2b, file
+sarif-2.1/schema/sarif-schema-2.1.0.json (SHA-256
+c3b4bb2d6093897483348925aaa73af03b3e3f4bd4ca38cef26dcb4212a2682e).
+Tests validate cryptogrep's SARIF logs against it (tests/sarif.py).

@@ -415,6 +415,7 @@ def rule(
 
 ALPHA = Policy(
     "alpha",
+    "Alpha.",
     (
         rule("A1", "No MD5.", {"family": "MD5"}),
         rule("A2", "Really no MD5.", {"algorithm": "MD5"}),
@@ -423,6 +424,7 @@ ALPHA = Policy(
 )
 BETA = Policy(
     "beta",
+    "Beta.",
     (
         rule("B1", "Too weak.", {"security_bits": 128}),
         rule("B2", "No curves.", {"basis": "elliptic-curve"}),
@@ -463,7 +465,9 @@ def test_policy_report_colors() -> None:
     assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report
     # Rows are never colored; the title carries the flag.
     assert "\x1b[31m|" not in report and "| \x1b[31m" not in report
-    flagging = Policy("beta", tuple(replace(r, flag_unknown=True) for r in BETA.rules))
+    flagging = replace(
+        BETA, rules=tuple(replace(r, flag_unknown=True) for r in BETA.rules)
+    )
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, flagging))
     assert "\x1b[31m\n  beta\x1b[0m (Unknown) 💥\n+" in report
     assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report

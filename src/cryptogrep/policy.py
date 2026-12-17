@@ -121,12 +121,15 @@ class Rule:
     message: str
     when: Conditions
     flag_unknown: bool  # the rule's own value, else the policy's
+    source: str | None = None  # where the rule comes from, as the file says
 
 
 @dataclass(frozen=True)
 class Policy:
     name: str
+    description: str
     rules: tuple[Rule, ...]
+    source: str | None = None  # where the policy comes from, as the file says
 
 
 def load_policy(path: Path, registry: Registry) -> Policy:
@@ -142,12 +145,15 @@ def load_policy(path: Path, registry: Registry) -> Policy:
     flag_unknown = data.get("flag_unknown", False)
     return Policy(
         name=data["name"],
+        description=data["description"],
+        source=data.get("source"),
         rules=tuple(
             Rule(
                 id=rule["id"],
                 message=rule["message"],
                 when=_conditions(rule["when"]),
                 flag_unknown=rule.get("flag_unknown", flag_unknown),
+                source=rule.get("source"),
             )
             for rule in data["rules"]
         ),
@@ -535,6 +541,10 @@ class Checker:
             tuple[str, str, str, Classification | None, bool],
             tuple[PolicyResult, ...],
         ] = {}
+
+    @property
+    def policies(self) -> tuple[Policy, ...]:
+        return self._policies
 
     def results(self, finding: Finding) -> tuple[PolicyResult, ...]:
         """The result of each policy, in order. Results do not depend on location."""

@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 
 import tree_sitter
 
+from cryptogrep.treesitter import Steps, node_text, run_statements
+
 from ...catalog import Catalog
 from ...model import (
     MAX_LITERAL,
@@ -25,6 +27,7 @@ from ...model import (
 )
 from ...scopes import (
     UNKNOWN,
+    Binding,
     LocalFunction,
     LocalType,
     ReturnLinks,
@@ -33,9 +36,9 @@ from ...scopes import (
     Value,
     arithmetic,
     find_member,
+    join_bindings,
     join_types,
 )
-from ...treesitter import node_text
 from .literals import char_value, integer_value, string_value
 from .names import SEPARATOR, Names
 
@@ -192,6 +195,17 @@ def _modifiers(node: tree_sitter.Node) -> set[str]:
     return found
 
 
+def _merge(a: Binding, b: Binding) -> Binding:
+    """Preserve binding identity only when both paths kept the same assignment.
+
+    A finally block applies only the writes on its completing paths. Even two
+    unknown values can come from different assignments.
+    """
+    if a is not b and isinstance(a, Value) and a == b:
+        return dataclasses.replace(a)
+    return join_bindings(a, b)
+
+
 def assigned_in(node: tree_sitter.Node) -> frozenset[str]:
     """
     The names that code under `node` assigns to or updates (`x = …`,
@@ -214,6 +228,128 @@ def assigned_in(node: tree_sitter.Node) -> frozenset[str]:
     return frozenset(names)
 
 
+class Primitive(Value):
+    """A local or parameter with a declared primitive type cannot need unboxing."""
+
+
+class Reference(Value):
+    """A local or parameter declared with a reference type."""
+
+
+def _primitive(node: tree_sitter.Node | None) -> bool:
+    return node is not None and node.type in (
+        "integral_type",
+        "floating_point_type",
+        "boolean_type",
+    )
+
+
+@dataclass
+class Cleanup:
+    """One input per exit destination, restricted to names visible in finally."""
+
+    start: int
+    scope: Scope
+    paths: dict[int, Scope] = field(default_factory=dict)
+
+    def save(
+        self, scope: Scope, target: int = -1, *, writes: frozenset[str] = frozenset()
+    ) -> None:
+        if target >= self.start:
+            return
+        visible = scope.enclosing(self.scope)
+        assert visible is not None
+        existing = self.paths.get(target)
+        if existing is None:
+            self.paths[target] = existing = visible.fork()
+        else:
+            existing.join([existing, visible])
+        # An expression can fail between any two of its writes. Losing
+        # precision here must not change its ordinary continuation.
+        existing.invalidate(writes)
+
+    def propagate(self, outer: Cleanup | None, *, may_throw: bool = False) -> None:
+        if outer:
+            for target, path in self.paths.items():
+                outer.save(path, target)
+                if may_throw and target != -1:
+                    outer.save(path)
+
+
+def _exit_target(node: tree_sitter.Node, yield_target: int) -> int | None:
+    """Find the enclosing construct. Named breaks have their own exit lists."""
+    if node.type == "yield_statement":
+        return yield_target
+    if node.type in ("return_statement", "throw_statement"):
+        return -1
+    if node.type not in ("break_statement", "continue_statement"):
+        return None
+    label = next(iter(_named(node)), None)
+    if label and node.type == "break_statement":
+        return None
+    parent = node.parent
+    while parent:
+        if _is_destination(parent, node.type, label):
+            return parent.start_byte
+        parent = parent.parent
+    return None
+
+
+def _is_destination(
+    node: tree_sitter.Node, kind: str, label: tree_sitter.Node | None
+) -> bool:
+    if label:
+        if node.type != "labeled_statement":
+            return False
+        parts = _named(node)
+        return bool(parts) and parts[0].text == label.text
+    if kind == "continue_statement" and node.type in (
+        "switch_expression",
+        "switch_statement",
+    ):
+        return False
+    return node.type in LOOPS
+
+
+def _assigned_value(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    """Only a simple assignment to a name can be checked from the RHS alone."""
+    left = node.child_by_field_name("left")
+    op = node.child_by_field_name("operator")
+    if left and left.type == "identifier" and op and op.type == "=":
+        return node.child_by_field_name("right")
+    return None
+
+
+def _simple_operations(node: tree_sitter.Node) -> bool:
+    """Operations safe when all operands are primitive or string literals."""
+    if node.type in ("parenthesized_expression", "ternary_expression"):
+        return True
+    if node.type not in ("binary_expression", "unary_expression"):
+        return False
+    operator = node.child_by_field_name("operator")
+    return operator is not None and operator.type in {
+        "+",
+        "-",
+        "*",
+        "~",
+        "!",
+        "<<",
+        ">>",
+        ">>>",
+        "&",
+        "|",
+        "^",
+        "==",
+        "!=",
+        "<",
+        ">",
+        "<=",
+        ">=",
+        "&&",
+        "||",
+    }
+
+
 class Walker:
     """
     Walks one Java file. The types a file declares, with their members, are
@@ -230,6 +366,9 @@ class Walker:
         self.names = names
         self.sites: list[UsageSite] = []
         self.links = ReturnLinks()
+        self.labels: dict[str, list[Scope]] = {}
+        self.abrupt: Cleanup | None = None
+        self.yield_target = -1
         # The known value of each walked expression: a site's value, or a
         # constant field's literal.
         self.values: dict[NodeKey, Argument] = {}
@@ -325,7 +464,7 @@ class Walker:
     # The file and its classes.
 
     def program(self, root: tree_sitter.Node) -> None:
-        scope = Scope()
+        scope = Scope(merge=_merge)
         nodes = [n for n in _named(root) if n.type in TYPE_DECLARATIONS]
         classes = [self.declare(node, scope, "") for node in nodes]
         self.prepare(classes)
@@ -659,6 +798,8 @@ class Walker:
             return
         scope = cls.scope
         self.classes.append(cls)
+        outer, self.labels = self.labels, {}
+        saved, self.abrupt = self.abrupt, None
         try:
             if node is not None:
                 self.type_parameters(node, scope)
@@ -676,6 +817,8 @@ class Walker:
             for member in _members(cls.body):
                 self.member(member, cls)
         finally:
+            self.labels = outer
+            self.abrupt = saved
             self.classes.pop()
 
     def member(self, node: tree_sitter.Node, cls: JavaClass) -> None:
@@ -737,9 +880,9 @@ class Walker:
                     self.type_of(item, scope)
         body = node.child_by_field_name("body")
         if body is not None:
-            self.block(_named(body), scope)
+            completes = run_statements(self.block(_named(body), scope))
             name = node.child_by_field_name("name")
-            if name:
+            if name and not completes:
                 target = self.classes[-1].methods.get(self.text(name))
                 if target and target.declaration == node.start_byte:
                     self.returns(node, body, self.text(name))
@@ -747,8 +890,6 @@ class Walker:
     def returns(
         self, node: tree_sitter.Node, body: tree_sitter.Node, name: str
     ) -> None:
-        if _completes(body):
-            return
         stack = [body]
         values = []
         while stack:
@@ -805,7 +946,10 @@ class Walker:
                 or parameter.type == "spread_parameter"
             )
             if name is not None:
-                scope.bind(self.text(name), Value(None if array else found))
+                binding = (
+                    Primitive if not array and _primitive(type_node) else Reference
+                )
+                scope.bind(self.text(name), binding(None if array else found))
 
     def enum_constant(self, node: tree_sitter.Node, cls: JavaClass) -> None:
         for argument in _named(node.child_by_field_name("arguments")):
@@ -838,151 +982,297 @@ class Walker:
 
     # Statements.
 
-    def block(self, nodes: list[tree_sitter.Node], scope: Scope) -> None:
+    def block(self, nodes: list[tree_sitter.Node], scope: Scope) -> Steps:
+        completes = True
         for node in nodes:
-            self.statement(node, scope)
+            completes = yield self.visit(node, scope)
+        return completes
 
     def statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        run_statements(self.visit(node, scope))
+
+    def visit(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         kind = node.type
         if kind in SKIPPED:
-            return
+            return True
         if kind in LOOPS:
             writes = assigned_in(node)
             scope.invalidate(writes)
-            self.walk_statement(node, scope)
+            yield from self.walk_statement(node, scope)
             scope.invalidate(writes)
-            return
+            return True
         if kind in ("try_statement", "try_with_resources_statement"):
-            self.try_statement(node, scope)
-            return
-        self.walk_statement(node, scope)
+            return (yield from self.try_statement(node, scope))
+        return (yield from self.walk_statement(node, scope))
 
-    def try_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """A handler may see a partial execution of the protected body."""
-        body = scope.fork()
-        ends = [body]
-        final = None
-        for child in _named(node):
-            if child.type == "catch_clause":
-                handler = scope.fork()
-                handler.invalidate(assigned_in(node))
-                self.catch(child, handler)
-                if _completes(child):
-                    ends.append(handler)
-            elif child.type == "finally_clause":
-                final = child
-            elif child.type == "resource_specification":
-                for resource in _named(child):
-                    self.resource(resource, body)
-            else:
-                self.statement(child, body)
-        scope.join(ends)
-        if final:
-            scope.invalidate(assigned_in(node))
-            self.statement(final, scope)
+    def try_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        """Pass normal and labeled exits through one walk of the cleanup."""
+        children = _named(node)
+        final = next((c for c in children if c.type == "finally_clause"), None)
+        if final is None or not any(_named(c) for c in _named(final)):
+            return (yield from self.protected_paths(node, scope))
 
-    def walk_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        marks = [(exits, len(exits)) for exits in self.labels.values()]
+        outer = self.abrupt
+        abrupt = Cleanup(node.start_byte, scope)
+        self.abrupt = abrupt
+        normal = yield from self.protected_paths(node, scope)
+        self.abrupt = outer
+
+        # A break in finally replaces the pending exit. Detach only breaks
+        # crossing this cleanup and let new ones go straight to their label.
+        pending = [
+            (exits, exits[start:]) for exits, start in marks if len(exits) > start
+        ]
+        for exits, start in marks:
+            del exits[start:]
+        inputs = [path for _, breaks in pending for path in breaks]
+        inputs.extend(abrupt.paths.values())
+        if normal and not inputs:
+            return (yield self.visit(final, scope))
+        if normal:
+            inputs.append(scope)
+        if not (yield from self.cleanup(final, scope, inputs)):
+            return False
+        for exits, paths in pending:
+            exits.extend(paths)
+        abrupt.propagate(outer)
+        return normal
+
+    def protected_paths(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        """Only normal completions from the body and handlers flow past the try."""
+        handlers = [c for c in _named(node) if c.type == "catch_clause"]
+        path = scope.fork() if handlers else scope
+        normal = yield from self.try_body(node, path)
+        if not handlers:
+            return normal
+        ends = [path] if normal else []
+        writes = assigned_in(node)
+        for child in handlers:
+            handler = scope.fork()
+            handler.invalidate(writes)
+            if (yield self.visit(child, handler)):
+                ends.append(handler)
+        if ends:
+            scope.join(ends)
+        return bool(ends)
+
+    def try_body(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        """Closing a resource may throw on any path leaving the body."""
+        body = node.child_by_field_name("body")
+        if body is None:
+            return False
+        resources = node.child_by_field_name("resources")
+        if resources is None:
+            return (yield self.visit(body, scope))
+        inner = scope.block()
+        for resource in _named(resources):
+            self.resource(resource, inner)
+        outer = self.abrupt
+        if outer is None:
+            return (yield self.visit(body, inner))
+
+        marks = [(exits, len(exits)) for exits in self.labels.values()]
+        closing = Cleanup(node.start_byte, scope)
+        self.abrupt = closing
+        normal = yield self.visit(body, inner)
+        self.abrupt = outer
+        if normal:
+            outer.save(scope)
+        for exits, start in marks:
+            for path in exits[start:]:
+                outer.save(path)
+        closing.propagate(outer, may_throw=True)
+        return normal
+
+    def cleanup(
+        self, final: tree_sitter.Node, scope: Scope, inputs: list[Scope]
+    ) -> Steps:
+        """Walk cleanup once and propagate only its completing writes to each exit."""
+        cleanup = scope.fork()
+        cleanup.join_incoming(inputs)
+        before = {name: cleanup.lookup(name) for name in assigned_in(final)}
+        if not (yield self.visit(final, cleanup)):
+            return False
+        changed = frozenset(
+            name for name, old in before.items() if old is not cleanup.lookup(name)
+        )
+        for path in inputs:
+            self.apply_cleanup(cleanup, path, changed)
+        return True
+
+    def apply_cleanup(self, scope: Scope, path: Scope, names: frozenset[str]) -> None:
+        """Copy cleanup writes only to declarations visible at the break target."""
+        for name in names:
+            current: Scope | None = scope
+            while current and current.get(name) is None:
+                current = current.parent
+            if current and (destination := path.enclosing(current)):
+                value = current.get(name)
+                destination.assign(
+                    name, value.known if isinstance(value, Value) else None
+                )
+
+    def walk_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         kind = node.type
         if kind == "local_variable_declaration":
             self.declaration(node, scope)
         elif kind in ("block", "constructor_body"):
-            self.block(_named(node), scope.block())
+            return (yield from self.block(_named(node), scope.block()))
         elif kind in TYPE_DECLARATIONS:
             self.local_class(node, scope)
+        elif kind == "if_statement":
+            return (yield from self.if_statement(node, scope))
+        elif kind == "labeled_statement":
+            return (yield from self.labeled_statement(node, scope))
+        elif kind == "catch_clause":
+            return (yield from self.catch(node, scope))
         else:
-            self.control_flow(node, scope)
+            return (yield from self.control_flow(node, scope))
+        return True
 
-    def control_flow(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def control_flow(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         kind = node.type
         if kind == "for_statement":
-            self.for_statement(node, scope)
+            yield from self.for_statement(node, scope)
         elif kind == "enhanced_for_statement":
-            self.enhanced_for(node, scope)
-        elif kind == "catch_clause":
-            self.catch(node, scope)
+            yield from self.enhanced_for(node, scope)
         elif kind == "explicit_constructor_invocation":
             self.constructor_call(node, scope)
-        elif kind == "if_statement":
-            self.if_statement(node, scope)
         elif kind in ("while_statement", "do_statement"):
-            self.loop(node, scope)
+            yield from self.loop(node, scope)
+        elif kind == "finally_clause":
+            return (yield from self.block(_named(node), scope))
+        elif kind == "synchronized_statement":
+            return (yield from self.synchronized(node, scope))
+        elif kind in ("switch_expression", "switch_statement"):
+            self.switch(node, scope.fork())
         else:
             self.statement_children(node, scope)
+        return kind not in ABRUPT
+
+    def synchronized(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        """Enter the monitor after evaluation, before any write in the body."""
+        body = node.child_by_field_name("body")
+        for lock in _named(node):
+            if lock != body:
+                self.evaluate(lock, scope.block())
+                if self.abrupt and self.unwrap(lock).type != "this":
+                    self.abrupt.save(scope)
+        return body is None or (yield self.visit(body, scope))
+
+    def labeled_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        parts = _named(node)
+        if len(parts) != 2:
+            return True
+        label, body = parts
+        name = self.text(label)
+        exits: list[Scope] = []
+        self.labels[name] = exits
+        path = scope.fork()
+        completes = yield self.visit(body, path)
+        del self.labels[name]
+        if completes:
+            exits.append(path)
+        if exits:
+            scope.join_incoming(exits)
+        return bool(exits)
+
+    def break_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        for label in _named(node):
+            exits = self.labels.get(self.text(label))
+            if exits is not None:
+                exits.append(scope.fork())
+
+    def assertion(self, node: tree_sitter.Node, scope: Scope) -> None:
+        # The detail expression runs only on failure, which throws.
+        parts = _named(node)
+        enabled = scope.fork()
+        if parts:
+            self.evaluate(parts[0], enabled.block())
+        failure = enabled.fork()
+        for detail in parts[1:]:
+            self.evaluate(detail, failure.block())
+        if self.abrupt:
+            self.abrupt.save(failure)
+        scope.join([scope, enabled])
 
     def statement_children(self, node: tree_sitter.Node, scope: Scope) -> None:
         kind = node.type
-        if kind in STATEMENTS or kind in ("finally_clause", "switch_block"):
-            for child in _named(node):
-                self.statement(child, scope)
-        elif kind in ("expression_statement", "parenthesized_expression"):
+        if kind == "break_statement":
+            self.break_statement(node, scope)
+        elif kind == "assert_statement":
+            self.assertion(node, scope)
+        elif kind != "continue_statement":
+            # A continue label names a destination, not a value read.
+            self.walk_children(node, scope)
+        if (
+            self.abrupt
+            and (target := _exit_target(node, self.yield_target)) is not None
+        ):
+            self.abrupt.save(scope, target)
+
+    def walk_children(self, node: tree_sitter.Node, scope: Scope) -> None:
+        # A switch inside one of these wrappers produces a value, including
+        # a switch used directly as another switch expression's rule.
+        if node.type in (
+            "parenthesized_expression",
+            "expression_statement",
+            "return_statement",
+            "yield_statement",
+            "throw_statement",
+        ):
             for child in _named(node):
                 self.evaluate(child, scope.block())
+        elif node.type in STATEMENTS or node.type == "switch_block":
+            for child in _named(node):
+                self.statement(child, scope)
         else:
             # The pattern variables of an expression end with it.
             self.evaluate(node, scope.block())
 
-    def for_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def for_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         inner = scope.block()
         updates = node.children_by_field_name("update")
         initializers = node.children_by_field_name("init")
         for child in initializers:
-            self.statement(child, inner)
+            yield self.visit(child, inner)
         for child in _named(node):
             if child not in initializers:
                 inner.invalidate(assigned_in(child))
         for child in _named(node):
             if child not in updates and child not in initializers:
-                self.statement(child, inner)
+                yield self.visit(child, inner)
         for update in updates:
             self.evaluate(update, inner)
+        return True
 
-    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """
-        `if`: the pattern variables of the condition are in scope in the
-        branch where the match held, and after the `if` when the other
-        branch cannot complete normally (`if (!(o instanceof Mac m))
-        return;`). A chain of `else if` is walked in a loop.
-        """
-        current: tree_sitter.Node | None = node
-        first = None
-        remaining = scope.fork()
-        ends = []
-        while current is not None:
-            condition = current.child_by_field_name("condition")
-            consequence = current.child_by_field_name("consequence")
-            alternative = current.child_by_field_name("alternative")
-            tested = remaining.block()
-            if condition:
-                self.evaluate(condition, tested)
-            when_true, when_false = self.introduced(condition)
-            if first is None:
-                first = (tested, when_true, when_false)
-            yes = remaining.fork()
-            if consequence:
-                self.statement(consequence, _narrowed(yes, tested, when_true))
-            if not consequence or _completes(consequence):
-                ends.append(yes)
-            if alternative and alternative.type == "if_statement":
-                _copy(tested, remaining, when_false)
-                current = alternative
-                continue
-            if alternative:
-                self.statement(alternative, _narrowed(remaining, tested, when_false))
-            if not alternative or _completes(alternative):
-                ends.append(remaining)
-            break
-        if ends:
-            scope.join(ends)
-        assert first is not None
-        tested, when_true, when_false = first
+    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        """Keep pattern variables after an if when the opposite arm exits."""
+        condition = node.child_by_field_name("condition")
         consequence = node.child_by_field_name("consequence")
         alternative = node.child_by_field_name("alternative")
-        if consequence is not None and not _completes(consequence):
-            _copy(tested, scope, when_false)
-        elif alternative is not None and not _completes(alternative):
+        tested = scope.block()
+        if condition:
+            self.evaluate(condition, tested)
+        when_true, when_false = self.introduced(condition)
+        yes = scope.fork()
+        positive = consequence is None or (
+            yield self.visit(consequence, _narrowed(yes, tested, when_true))
+        )
+        negative = alternative is None or (
+            yield self.visit(alternative, _narrowed(scope, tested, when_false))
+        )
+        if positive and negative:
+            scope.join([yes, scope])
+        elif positive:
+            scope.join([yes])
             _copy(tested, scope, when_true)
+        elif negative:
+            _copy(tested, scope, when_false)
+        return positive or negative
 
-    def loop(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def loop(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         """
         `while` and `do`: the body of `while` sees the pattern variables
         of a match that held, and the code after the loop those of a match
@@ -994,16 +1284,17 @@ class Walker:
         when_true, when_false = self.introduced(condition)
         if node.type == "do_statement":
             if body is not None:
-                self.statement(body, scope.block())
+                yield self.visit(body, scope.block())
             if condition is not None:
                 self.evaluate(condition, tested)
         else:
             if condition is not None:
                 self.evaluate(condition, tested)
             if body is not None:
-                self.statement(body, _narrowed(scope, tested, when_true))
+                yield self.visit(body, _narrowed(scope, tested, when_true))
         if body is None or not _breaks(body):
             _copy(tested, scope, when_false)
+        return True
 
     def introduced(
         self, node: tree_sitter.Node | None
@@ -1081,9 +1372,16 @@ class Walker:
         known = None
         if value is not None:
             known = self.known(value, inner)
-        scope.bind(text, Value(found if inferred else declared, known))
+        declaration = node.parent
+        primitive = declaration and _primitive(declaration.child_by_field_name("type"))
+        binding = Reference
+        if primitive and not node.child_by_field_name("dimensions"):
+            binding = Primitive
+        elif inferred:
+            binding = Value
+        scope.bind(text, binding(found if inferred else declared, known))
 
-    def enhanced_for(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def enhanced_for(self, node: tree_sitter.Node, scope: Scope) -> Steps:
         """`for (Cipher c : ciphers)`: the variable is not known."""
         inner = scope.block()
         value = node.child_by_field_name("value")
@@ -1099,7 +1397,8 @@ class Walker:
             inner.bind(self.text(name), Value(None if array else found))
         body = node.child_by_field_name("body")
         if body is not None:
-            self.statement(body, inner)
+            yield self.visit(body, inner)
+        return True
 
     def resource(self, node: tree_sitter.Node, scope: Scope) -> None:
         """A resource of `try (…)`: a declaration or an existing variable."""
@@ -1119,7 +1418,8 @@ class Walker:
         known = self.known(value, inner) if value is not None else None
         scope.bind(self.text(name), Value(found if inferred else declared, known))
 
-    def catch(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def catch(self, node: tree_sitter.Node, scope: Scope) -> Steps:
+        completes = True
         inner = scope.block()
         for child in _named(node):
             if child.type == "catch_formal_parameter":
@@ -1134,7 +1434,8 @@ class Walker:
                     found = types[0] if len(types) == 1 else None
                     inner.bind(self.text(name), Value(found))
             else:
-                self.statement(child, inner)
+                completes = yield self.visit(child, inner)
+        return completes
 
     def constructor_call(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
@@ -1226,11 +1527,98 @@ class Walker:
         if body is None:
             return
         if body.type == "block":
-            self.block(_named(body), inner)
+            outer, self.labels = self.labels, {}
+            saved, self.abrupt = self.abrupt, None
+            try:
+                run_statements(self.block(_named(body), inner))
+            finally:
+                self.labels = outer
+                self.abrupt = saved
         else:
             self.evaluate(body, inner)
 
     # Expressions.
+
+    def discarded(self, statement: tree_sitter.Node | None) -> bool:
+        """A switch expression uses the result of its rule's expression statement."""
+        if statement is None or statement.type != "expression_statement":
+            return False
+        rule = statement.parent
+        if rule is None or rule.type != "switch_rule":
+            return True
+        block = rule.parent
+        switch = block.parent if block else None
+        return switch is not None and switch.start_byte != self.yield_target
+
+    def reference_copy(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        """A plain local copy cannot unbox. Its enclosing expression still can."""
+        parent = node.parent
+        if node.type == "assignment_expression":
+            if not self.discarded(parent):
+                return False
+            left = node.child_by_field_name("left")
+            value = _assigned_value(node)
+            if (
+                not left
+                or not value
+                or not isinstance(scope.lookup(self.text(left)), Reference)
+            ):
+                return False
+        elif parent and parent.type == "variable_declarator":
+            declaration = parent.parent
+            if declaration is None or _primitive(
+                declaration.child_by_field_name("type")
+            ):
+                return False
+            value = node
+        else:
+            return False
+        source = self.unwrap(value)
+        return source.type == "null_literal" or (
+            source.type == "identifier"
+            and isinstance(scope.lookup(self.text(source)), Reference)
+        )
+
+    def safe_expression(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        """Prove safety from operations and declared types, never a folded value."""
+        if self.reference_copy(node, scope):
+            return True
+        node = self.unwrap(node)
+        if node.type == "assignment_expression":
+            right = _assigned_value(node)
+            if right is None:
+                return False
+            node = self.unwrap(right)
+        # Switch selectors and arms are evaluated separately.
+        if node.type in ("switch_expression", "this"):
+            return True
+        pending = [node]
+        while pending:
+            operand = pending.pop()
+            if _simple_operations(operand):
+                pending.extend(_named(operand))
+            elif not self.safe_operand(operand, scope):
+                return False
+        return True
+
+    def safe_operand(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        """A reference can require an implicit null check, even in a condition."""
+        if node.type == "identifier":
+            binding = scope.lookup(self.text(node))
+            parent = node.parent
+            if parent is not None and parent.type == "resource":
+                # Reading an existing resource does not unbox it. Closing it
+                # is a separate operation on the way out of the body.
+                return isinstance(binding, Value)
+            return isinstance(binding, Primitive)
+        return node.type in INTEGERS or node.type in (
+            "true",
+            "false",
+            "character_literal",
+            "string_literal",
+            "decimal_floating_point_literal",
+            "hex_floating_point_literal",
+        )
 
     def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
         """
@@ -1239,6 +1627,8 @@ class Walker:
         each subexpression is evaluated by a generator (`expression`) that
         yields the subexpressions it needs the types of, run from a stack.
         """
+        if self.abrupt and not self.safe_expression(node, scope):
+            self.abrupt.save(scope, writes=assigned_in(node))
         stack = [self.expression(node, scope)]
         found: Type | None = None
         while stack:
@@ -1313,7 +1703,9 @@ class Walker:
             return None
         if kind == "switch_expression":
             scope.invalidate(assigned_in(node))
+            outer, self.yield_target = self.yield_target, node.start_byte
             self.switch(node, scope.fork())
+            self.yield_target = outer
             return None
         if kind == "method_reference":
             yield from self.method_reference(node, scope)
@@ -1942,32 +2334,6 @@ ABRUPT = frozenset(
         "yield_statement",
     }
 )
-
-
-def _completes(node: tree_sitter.Node) -> bool:
-    """
-    Whether the statement `node` may complete normally. Only plain cases
-    are recognised as not completing: `return`, `throw`, `break`,
-    `continue` and `yield`, a block that ends in one, and an `if` whose
-    branches both end so.
-    """
-    current = node
-    while True:
-        if current.type in ABRUPT:
-            return False
-        if current.type == "block":
-            statements = [c for c in _named(current) if c.type not in SKIPPED]
-            if not statements:
-                return True
-            current = statements[-1]
-        elif current.type == "if_statement":
-            consequence = current.child_by_field_name("consequence")
-            alternative = current.child_by_field_name("alternative")
-            if consequence is None or alternative is None or _completes(consequence):
-                return True
-            current = alternative
-        else:
-            return True
 
 
 LOOPS = frozenset(

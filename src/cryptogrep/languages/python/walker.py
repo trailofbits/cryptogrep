@@ -1215,29 +1215,7 @@ class Walker:
             joined = yield from self.operators(node, scope)
             return Evaluated(None, joined)
         if kind == "conditional_expression":
-            # `a if c else b if d else e` nests on the right.
-            alternatives = []
-            current: tree_sitter.Node | None = node
-            while current is not None and current.type == "conditional_expression":
-                children = current.named_children
-                if len(children) != 3:
-                    for child in children:
-                        yield from self.evaluate(child, scope)
-                    return NOTHING
-                yield from self.evaluate(children[1], scope)
-                path = scope.fork()
-                alternatives.append((yield from self.evaluate(children[0], path)))
-                scope.join([path, scope.fork()])
-                current = children[2]
-            if current is not None:
-                alternatives.append((yield from self.evaluate(current, scope)))
-            joined = alternatives[-1].type
-            known = alternatives[-1].known
-            for other in reversed(alternatives[:-1]):
-                joined = join_types(other.type, joined)
-                if other.known != known:
-                    known = None
-            return Evaluated(None, joined, known=known)
+            return (yield from self.conditional(node, scope))
         if kind == "await":
             awaited: list[Evaluated] = []
             for child in node.named_children:
@@ -1375,6 +1353,35 @@ class Walker:
         binding = scope.lookup(name)
         if isinstance(binding, Value):
             scope.narrow(name, Value(checked, binding.known))
+
+    def conditional(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
+        """Each test runs only on the false path of the preceding test."""
+        remaining = scope.fork()
+        completed: Scope | None = None
+        alternatives = []
+        while node.type == "conditional_expression":
+            parts = [c for c in node.named_children if c.type != "comment"]
+            if len(parts) != 3:
+                for part in parts:
+                    yield from self.evaluate(part, remaining)
+                scope.join([completed, remaining] if completed else [remaining])
+                return NOTHING
+            yes, condition, node = parts
+            yield from self.evaluate(condition, remaining)
+            path = remaining.fork()
+            alternatives.append((yield from self.evaluate(yes, path)))
+            if completed is None:
+                completed = path
+            else:
+                completed.join([completed, path])
+        result = yield from self.evaluate(node, remaining)
+        scope.join([completed, remaining] if completed else [remaining])
+        joined, known = result.type, result.known
+        for other in reversed(alternatives):
+            joined = join_types(other.type, joined)
+            if other.known != known:
+                known = None
+        return Evaluated(None, joined, known=known)
 
     def named_expression(
         self, node: tree_sitter.Node, scope: Scope

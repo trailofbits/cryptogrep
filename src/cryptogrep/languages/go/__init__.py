@@ -10,6 +10,15 @@ from pathlib import Path
 
 import tree_sitter
 
+from cryptogrep.treesitter import (
+    Captures,
+    Statement,
+    Steps,
+    matches,
+    node_text,
+    run_statements,
+)
+
 from ...catalog import Catalog
 from ...model import (
     MAX_LITERAL,
@@ -26,6 +35,8 @@ from ...model import (
 )
 from ...plugin import LanguagePlugin
 from ...scopes import (
+    JumpGraph,
+    JumpPaths,
     LocalFunction,
     LocalType,
     Module,
@@ -34,23 +45,21 @@ from ...scopes import (
     Value,
     arithmetic,
     find_member,
+    names_between,
 )
-from ...treesitter import Captures, matches, node_text
 
 # Methods and fields are named `Type.Member`.
 SEPARATOR = "."
 
 # Nodes that open a new lexical scope.
-SCOPES = {
-    "block",
-    "if_statement",
+CASES = {"expression_case", "default_case", "communication_case", "type_case"}
+CONTROLS = {
     "for_statement",
     "expression_switch_statement",
     "select_statement",
-    "expression_case",
-    "default_case",
-    "communication_case",
+    "type_switch_statement",
 }
+SCOPES = {"block", "if_statement"} | CASES | CONTROLS
 
 # Type expressions that can appear where a value is expected, e.g. as the
 # argument of `new` or `make`.
@@ -113,7 +122,7 @@ class Plugin(LanguagePlugin):
         scope = Scope()
         for name, paths in packages.items():
             scope.bind(name, Module(frozenset(paths)))
-        walker = _Walker(file, data, catalog, frozenset(dot_imports), captures)
+        walker = _Walker(file, data, catalog, frozenset(dot_imports), captures=captures)
         walker.source_file(tree.root_node, scope)
         return FileScan(walker.sites, {file.path: self.digest(data)})
 
@@ -292,6 +301,7 @@ class _Walker:
         data: bytes,
         catalog: Catalog,
         dot_imports: frozenset[str],
+        *,
         captures: list[Captures],
     ) -> None:
         self.file = file
@@ -301,6 +311,14 @@ class _Walker:
         self.sites: list[UsageSite] = []
         # Where names are assigned in the file, by position.
         self.assigned = _assigned(data, captures)
+        self.jumps = JumpPaths()
+        jumps = []
+        for capture in captures:
+            for label in capture.get("jump", []):
+                jumps.append((self.label_key(label), label.start_byte))
+            for label in capture.get("destination", []):
+                self.jumps.labels[self.label_key(label)] = label.start_byte
+        self.jumps.index(jumps)
         self.escapes = sorted(
             (node for match in captures for node in match.get("escape", ())),
             key=lambda node: node.start_byte,
@@ -312,6 +330,16 @@ class _Walker:
         # names a symbol, and a call of it.
         self.produced: dict[NodeKey, SiteValue] = {}
         self.literals: dict[NodeKey, Literal] = {}
+
+    def label_key(self, label: tree_sitter.Node) -> tuple[int, str]:
+        owner = label.parent
+        while owner and owner.type not in (
+            "function_declaration",
+            "method_declaration",
+            "func_literal",
+        ):
+            owner = owner.parent
+        return (owner.start_byte if owner else -1, self.text(label))
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -464,7 +492,14 @@ class _Walker:
             self.unstable = outer or frozenset()
             if writes:
                 self.unstable |= self.escaped(body)
-            self.evaluate(body, inner)
+            previous = self.jumps.graph
+            self.jumps.graph = (
+                self.jump_graph(body)
+                if node.start_byte in self.jumps.graph_owners
+                else None
+            )
+            run_statements(self.statement(body, inner, True))
+            self.jumps.graph = previous
             self.unstable = outer
             self.changed = changed
 
@@ -507,9 +542,7 @@ class _Walker:
 
     def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
         """The names assigned anywhere in `node`, nested functions included."""
-        start = bisect.bisect_left(self.assigned, (node.start_byte, ""))
-        end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
-        return frozenset(name for _, name in self.assigned[start:end])
+        return names_between(self.assigned, node.start_byte, node.end_byte)
 
     def type_parameters(self, node: tree_sitter.Node, scope: Scope) -> Scope:
         """
@@ -620,74 +653,28 @@ class _Walker:
         """
         kind = node.type
         if kind == "identifier":
-            binding = scope.lookup(self.text(node))
-            if binding is None:
-                # A dot-imported function or variable used as a value.
-                if symbol := self.dot_imported(node):
-                    self.record(symbol, node)
-                    return (self.catalog.field_type(symbol),)
-            return (binding.type,) if isinstance(binding, Value) else ()
+            return self.identifier(node, scope)
         if kind == "binary_expression":
-            # Generated code chains thousands of operands (`"" + "..." + ...`),
-            # deeper than recursion allows, so walk the left operands in a
-            # loop. As before, a binary expression's value has no known type.
-            operands: list[tree_sitter.Node] = []
-            left: tree_sitter.Node | None = node
-            while left is not None and left.type == "binary_expression":
-                if right := _field(left, "right"):
-                    operands.append(right)
-                left = _field(left, "left")
-            if left is not None:
-                self.evaluate(left, scope)
-            for operand in reversed(operands):
-                self.evaluate(operand, scope)
-            return ()
+            return self.binary_expression(node, scope)
         if kind in ("call_expression", "selector_expression"):
             return self.chain(node, scope)
         if kind in ("parenthesized_expression", "unary_expression"):
-            # Walk nested parentheses and operators in a loop, as generated
-            # code can nest them deeper than recursion allows. `(x)`, `&x`
-            # and `*x` keep the type of `x`.
-            keeps_type = True
-            while kind in ("parenthesized_expression", "unary_expression"):
-                operator = node.children[0].type
-                if kind == "unary_expression" and operator not in ("&", "*"):
-                    keeps_type = False
-                node = _field(node, "operand") or node.named_children[0]
-                kind = node.type
-            types = self.evaluate(node, scope)
-            return types if keeps_type else ()
+            return self.unary_expression(node, scope)
         if kind == "composite_literal":
             return self.composite_literal(node, scope)
         if kind == "type_assertion_expression":
-            if operand := _field(node, "operand"):
-                self.evaluate(operand, scope)
-            type_node = _field(node, "type")
-            if type_node is None:
-                return ()
-            self.reference(type_node, scope)
-            return (self.type_of(type_node, scope),)
+            return self.type_assertion(node, scope)
         if kind == "type_conversion_expression":
             return self.generic_call(node, scope)
-        if kind == "if_statement":
-            self.conditional(node, scope.block())
-            return ()
-        if kind in (
-            "for_statement",
-            "expression_switch_statement",
-            "select_statement",
-            "type_switch_statement",
-        ):
-            scope.invalidate(self.assigned_in(node))
-            scope = scope.fork()
-        if kind == "for_clause":
-            self.for_clause(node, scope)
-            return ()
+        return self.evaluate_child(node, scope)
+
+    def evaluate_child(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        kind = node.type
         if kind == "assignment_statement":
             self.assignment(node, scope)
             return ()
-        if kind == "type_switch_statement":
-            self.type_switch(node, scope)
+        if kind == "for_clause":
+            self.for_clause(node, scope)
             return ()
         if kind == "func_literal":
             self.function(node, scope)
@@ -700,13 +687,253 @@ class _Walker:
             return ()
         if kind in ("inc_statement", "dec_statement"):
             scope.invalidate(self.assigned_in(node))
-        if kind in ("expression_case", "default_case", "communication_case"):
-            scope = scope.fork()
-        if kind in SCOPES:
-            scope = scope.block()
         for child in node.named_children:
             self.evaluate(child, scope)
         return ()
+
+    def identifier(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        binding = scope.lookup(self.text(node))
+        if binding is None:
+            # A dot-imported function or variable used as a value.
+            if symbol := self.dot_imported(node):
+                self.record(symbol, node)
+                return (self.catalog.field_type(symbol),)
+        return (binding.type,) if isinstance(binding, Value) else ()
+
+    def binary_expression(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        # Generated code chains thousands of operands (`"" + "..." + ...`),
+        # deeper than recursion allows, so walk the left operands in a
+        # loop. As before, a binary expression's value has no known type.
+        operands: list[tree_sitter.Node] = []
+        left: tree_sitter.Node | None = node
+        while left is not None and left.type == "binary_expression":
+            if right := _field(left, "right"):
+                operands.append(right)
+            left = _field(left, "left")
+        if left is not None:
+            self.evaluate(left, scope)
+        for operand in reversed(operands):
+            self.evaluate(operand, scope)
+        return ()
+
+    def unary_expression(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        kind = node.type
+        # Walk nested parentheses and operators in a loop, as generated
+        # code can nest them deeper than recursion allows. `(x)`, `&x`
+        # and `*x` keep the type of `x`.
+        keeps_type = True
+        while kind in ("parenthesized_expression", "unary_expression"):
+            operator = node.children[0].type
+            if kind == "unary_expression" and operator not in ("&", "*"):
+                keeps_type = False
+            node = _field(node, "operand") or node.named_children[0]
+            kind = node.type
+        types = self.evaluate(node, scope)
+        return types if keeps_type else ()
+
+    def type_assertion(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        if operand := _field(node, "operand"):
+            self.evaluate(operand, scope)
+        type_node = _field(node, "type")
+        if type_node is None:
+            return ()
+        self.reference(type_node, scope)
+        return (self.type_of(type_node, scope),)
+
+    def statement(self, node: tree_sitter.Node, scope: Scope, live: bool) -> Steps:
+        """Visit every statement once and return whether execution can continue."""
+        kind = node.type
+        if kind == "goto_statement":
+            label = next(
+                (c for c in node.named_children if c.type == "label_name"), None
+            )
+            if live and label:
+                self.jumps.jump(self.label_key(label), scope, position=node.start_byte)
+            return False
+        if kind in ("statement_list", "block", "labeled_statement"):
+            if kind == "block":
+                scope = scope.block()
+            elif label := _field(node, "label"):
+                live = self.jumps.arrive(self.label_key(label), scope, fallthrough=live)
+            return (yield from self.sequence(node, scope, live))
+        if kind == "if_statement":
+            return (yield from self.conditional(node, scope, live))
+        if kind in CONTROLS:
+            return (yield from self.control_statement(node, scope, live))
+        self.evaluate(node, scope)
+        return live and kind not in (
+            "return_statement",
+            "continue_statement",
+            "break_statement",
+            "fallthrough_statement",
+        )
+
+    def sequence(self, node: tree_sitter.Node, scope: Scope, live: bool) -> Steps:
+        path = scope
+        for child in node.named_children:
+            if child.type in ("label_name", "comment"):
+                continue
+            if not live and path is scope:
+                path = scope.fork()
+            live = yield self.statement(child, path, live)
+            if live and path is not scope:
+                scope.join([path])
+                path = scope
+        return live
+
+    def control_statement(
+        self, node: tree_sitter.Node, scope: Scope, live: bool
+    ) -> Steps:
+        # The initializer runs once. Assignments reach outer declarations,
+        # while short declarations stay in this block.
+        inner = scope.block()
+        init = _field(node, "initializer")
+        if init:
+            self.evaluate(init, inner)
+        start = init.end_byte if init else node.start_byte
+        inner.invalidate(names_between(self.assigned, start, node.end_byte))
+        inner = inner.fork()
+        if node.type == "type_switch_statement":
+            return (yield from self.type_switch(node, inner, live))
+        for child in node.named_children:
+            if child == init:
+                continue
+            if child.type in CASES:
+                yield from self.sequence(child, inner.fork().block(), live)
+            else:
+                yield self.statement(child, inner, live)
+        return live
+
+    def jump_graph(self, body: tree_sitter.Node) -> JumpGraph:
+        """Index statements in source order without evaluating their operands."""
+        graph = JumpGraph()
+        graph.edge(-1, body.start_byte)
+        controls: dict[str, Statement] = {}
+        pending = [Statement(body)]
+        while pending:
+            step = pending.pop()
+            node = step.node
+            graph.advance(node.start_byte)
+            if node.type in SCOPES:
+                graph.block(node.end_byte)
+            if node.type in CONTROLS or node.type in (
+                "if_statement",
+                "labeled_statement",
+                "goto_statement",
+                "return_statement",
+            ):
+                graph.prefix = False
+            pending.extend(self.successors(graph, step, controls))
+        graph.prepare()
+        return graph
+
+    def successors(
+        self, graph: JumpGraph, step: Statement, controls: dict[str, Statement]
+    ) -> list[Statement]:
+        node = step.node
+        pos = node.start_byte
+        kind = node.type
+        if kind == "if_statement":
+            if init := _field(node, "initializer"):
+                self.index_write(graph, init, pos)
+            return step.alternatives(
+                graph, [_field(node, "consequence"), _field(node, "alternative")]
+            )
+        if kind in CONTROLS:
+            if node.parent and node.parent.type == "labeled_statement":
+                if label := _field(node.parent, "label"):
+                    controls[self.text(label)] = step
+            return self.control_edges(graph, step)
+        if kind in CASES or kind in ("block", "labeled_statement"):
+            return step.sequence(graph, self.statements_in(node))
+        if kind in (
+            "goto_statement",
+            "break_statement",
+            "continue_statement",
+            "return_statement",
+        ):
+            self.exit_edge(graph, step, controls)
+        else:
+            self.index_write(graph, node, pos)
+            graph.edge(pos, step.after)
+        return []
+
+    def statements_in(self, node: tree_sitter.Node) -> list[tree_sitter.Node]:
+        # A statement list shares its start offset with its first child.
+        children = []
+        for child in node.named_children:
+            if child.type == "statement_list":
+                children.extend(child.named_children)
+            elif child.type == "receive_statement" or (
+                node.type == "labeled_statement" and child.type != "label_name"
+            ):
+                children.append(child)
+        return children
+
+    def exit_edge(
+        self, graph: JumpGraph, step: Statement, controls: dict[str, Statement]
+    ) -> None:
+        node = step.node
+        label = next((c for c in node.named_children if c.type == "label_name"), None)
+        target = controls.get(self.text(label)) if label else None
+        if node.type == "goto_statement":
+            if (
+                label
+                and (dst := self.jumps.labels.get(self.label_key(label))) is not None
+            ):
+                graph.jump(node.start_byte, dst)
+        elif node.type == "break_statement":
+            graph.edge(node.start_byte, target.after if target else step.stop)
+        elif node.type == "continue_statement":
+            graph.edge(
+                node.start_byte, target.node.start_byte if target else step.again
+            )
+
+    def control_edges(self, graph: JumpGraph, step: Statement) -> list[Statement]:
+        node = step.node
+        graph.edge(node.start_byte, step.after)
+        pending = []
+        init = _field(node, "initializer")
+        if init:
+            self.index_write(graph, init, node.start_byte)
+        for child in reversed(node.named_children):
+            if child == init:
+                continue
+            if child.type in CASES or child.type == "block":
+                pending.append(
+                    step.body(graph, child, loop=node.type == "for_statement")
+                )
+            else:
+                for name in self.assigned_in(child):
+                    graph.write(node.start_byte, name, None)
+        return pending
+
+    def index_write(self, graph: JumpGraph, node: tree_sitter.Node, pos: int) -> None:
+        if node.type in ("var_declaration", "const_declaration"):
+            for spec in self.specs(node):
+                for name in _fields(spec, "name"):
+                    graph.declare(pos, self.text(name), name.start_byte)
+        elif node.type in ("short_var_declaration", "receive_statement"):
+            self.index_short(graph, node, pos)
+        elif node.type in ("assignment_statement", "inc_statement", "dec_statement"):
+            start = bisect.bisect_left(self.assigned, (node.start_byte, ""))
+            end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
+            for offset, text in self.assigned[start:end]:
+                graph.write(
+                    pos, text, offset if node.type == "assignment_statement" else None
+                )
+
+    def index_short(self, graph: JumpGraph, node: tree_sitter.Node, pos: int) -> None:
+        if node.type == "receive_statement" and not any(
+            c.type == ":=" for c in node.children
+        ):
+            for name in self.assigned_in(node):
+                graph.write(pos, name, None)
+            return
+        if left := _field(node, "left"):
+            for name in left.named_children:
+                if name.type == "identifier" and self.text(name) != "_":
+                    graph.declare(pos, self.text(name), name.start_byte, reuse=True)
 
     def bind_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
         """Handle declarations and the names introduced by range or receive."""
@@ -738,6 +965,7 @@ class _Walker:
             self.assign(left, None, None, scope)
         elif left:
             self.evaluate(left, scope)
+            scope.invalidate(self.assigned_in(node))
 
     def for_clause(self, node: tree_sitter.Node, scope: Scope) -> None:
         if init := _field(node, "initializer"):
@@ -762,37 +990,35 @@ class _Walker:
                 self.evaluate(right, scope)
             scope.invalidate(self.assigned_in(node))
 
-    def conditional(self, node: tree_sitter.Node, scope: Scope) -> None:
-        for field in ("initializer", "condition"):
-            if child := _field(node, field):
-                self.evaluate(child, scope)
+    def conditional(self, node: tree_sitter.Node, scope: Scope, live: bool) -> Steps:
+        if init := _field(node, "initializer"):
+            scope = scope.block()
+            self.evaluate(init, scope)
+        if test := _field(node, "condition"):
+            self.evaluate(test, scope)
         ends = []
         for field in ("consequence", "alternative"):
             branch = _field(node, field)
-            path = scope.fork()
-            if branch:
-                self.evaluate(branch, path)
-                last = branch
-                while last.type in ("block", "statement_list") and last.named_children:
-                    last = last.named_children[-1]
-                if last.type in (
-                    "return_statement",
-                    "break_statement",
-                    "continue_statement",
-                ):
-                    continue
-            ends.append(path)
-        if ends:
+            path = scope.fork() if field == "consequence" else scope
+            completes = (yield self.statement(branch, path, live)) if branch else live
+            if completes:
+                ends.append(path)
+        if ends and ends != [scope]:
             scope.join(ends)
+        return bool(ends)
+
+    def specs(self, node: tree_sitter.Node) -> list[tree_sitter.Node]:
+        specs = node.named_children
+        if specs and specs[0].type in ("var_spec_list", "const_spec_list"):
+            specs = specs[0].named_children
+        return specs
 
     def declarations(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
         `var` and `const` declarations. In a group, a constant without a type
         or value repeats the previous type.
         """
-        specs = node.named_children
-        if specs and specs[0].type in ("var_spec_list", "const_spec_list"):
-            specs = specs[0].named_children
+        specs = self.specs(node)
         previous: tree_sitter.Node | None = None
         for spec in specs:
             type_node = _field(spec, "type")
@@ -805,7 +1031,7 @@ class _Walker:
             declared = self.type_of(type_node, scope) if type_node else None
             names = [n for n in spec.named_children if n.type == "identifier"]
             constant = node.type == "const_declaration"
-            self.assign_names(names, value, declared, scope, constant)
+            self.assign_names(names, value, declared, scope, constant=constant)
 
     def assign(
         self,
@@ -822,8 +1048,8 @@ class _Walker:
         right: tree_sitter.Node | None,
         declared: Type | None,
         scope: Scope,
-        constant: bool = False,
         *,
+        constant: bool = False,
         replace: bool = False,
     ) -> None:
         """
@@ -831,7 +1057,10 @@ class _Walker:
         and their current known values. Of several results of one call,
         only one whose type the catalog gives is that call's value.
         """
-        values = right.named_children if right else []
+        names = [name for name in names if name.type != "comment"]
+        values = (
+            [c for c in right.named_children if c.type != "comment"] if right else []
+        )
         knowns: list[Argument | None]
         if len(values) == 1 and len(names) > 1:
             types = list(self.evaluate(values[0], scope))
@@ -856,7 +1085,10 @@ class _Walker:
             else:
                 scope.bind(self.text(name), Value(value_type, known))
 
-    def type_switch(self, node: tree_sitter.Node, scope: Scope) -> None:
+            if self.jumps.graph:
+                self.jumps.graph.save(scope, self.text(name), name.start_byte)
+
+    def type_switch(self, node: tree_sitter.Node, scope: Scope, live: bool) -> Steps:
         """`switch v := x.(type)`: in a case with one type, `v` has that type."""
         if value := _field(node, "value"):
             self.evaluate(value, scope)
@@ -865,16 +1097,20 @@ class _Walker:
         for case in node.named_children:
             if case.type not in ("type_case", "default_case"):
                 continue
-            inner = Scope(scope)
-            types = _fields(case, "type")
-            for type_node in types:
-                self.reference(type_node, scope)
-            case_type = self.type_of(types[0], scope) if len(types) == 1 else None
+            inner = scope.fork().block()
+            case_type = self.case_type(case, scope)
             for name in names:
                 inner.bind(self.text(name), Value(case_type))
             for child in case.named_children:
-                if child not in types:
-                    self.evaluate(child, inner)
+                if child.type == "statement_list":
+                    yield self.statement(child, inner, live)
+        return live
+
+    def case_type(self, case: tree_sitter.Node, scope: Scope) -> Type | None:
+        types = _fields(case, "type")
+        for type_node in types:
+            self.reference(type_node, scope)
+        return self.type_of(types[0], scope) if len(types) == 1 else None
 
     def generic_call(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """

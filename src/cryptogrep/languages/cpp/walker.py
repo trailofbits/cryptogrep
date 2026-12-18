@@ -25,6 +25,8 @@ from ...model import (
 )
 from ...plugin import Parsed
 from ...scopes import (
+    JumpGraph,
+    JumpPaths,
     LocalFunction,
     LocalType,
     Namespace,
@@ -33,8 +35,9 @@ from ...scopes import (
     Value,
     arithmetic,
     find_member,
+    names_between,
 )
-from ...treesitter import Captures, Grammar, node_text
+from ...treesitter import Captures, Grammar, Statement, node_text
 from .branches import Spans
 from .literals import c_int, c_string
 from .names import (
@@ -159,7 +162,7 @@ def _direct(target: tree_sitter.Node) -> bool:
     if not current or current.type != "expression_statement":
         return False
     while current and current.type != "function_definition":
-        if current.type in PREPROCESSOR_TESTS or current.type in (
+        if current.type in (
             "lambda_expression",
             "switch_statement",
             "try_statement",
@@ -170,15 +173,75 @@ def _direct(target: tree_sitter.Node) -> bool:
     return True
 
 
-def _completes(node: tree_sitter.Node) -> bool:
-    while node.type in ("compound_statement", "else_clause") and node.named_children:
-        node = node.named_children[-1]
-    return node.type not in (
-        "return_statement",
-        "throw_statement",
-        "continue_statement",
-        "break_statement",
+LOOPS = {"for_statement", "for_range_loop", "while_statement", "do_statement"}
+EXITS = {
+    "return_statement",
+    "co_return_statement",
+    "throw_statement",
+    "goto_statement",
+    "break_statement",
+    "continue_statement",
+}
+
+
+def has_test(node: tree_sitter.Node) -> bool:
+    return (
+        node.type != "for_statement"
+        or node.child_by_field_name("condition") is not None
     )
+
+
+@dataclass
+class Arm:
+    scope: Scope
+    live: bool
+
+    control: Control | None = None
+    stopped: bool = False
+
+    def child(self, scope: Scope) -> Arm:
+        return Arm(scope, self.live, self.control)
+
+    def stop(self) -> None:
+        self.stopped = self.live
+        self.live = False
+
+    def resume(self) -> None:
+        # Only isolate unreachable statements if there are any to visit.
+        if self.stopped:
+            self.scope = self.scope.fork()
+            self.stopped = False
+
+
+@dataclass
+class Control:
+    entry: Arm
+    ends: list[Arm]
+    continues: list[Arm] | None
+
+
+Visit = tuple[tree_sitter.Node, Arm]
+
+
+@dataclass
+class Finish:
+    scope: Scope
+    parent: Arm
+    arms: list[Arm]
+
+    def complete(self) -> None:
+        ends = []
+        for arm in self.arms:
+            if arm.live:
+                path = arm.scope.enclosing(self.scope)
+                if path is not None:
+                    ends.append(path)
+        if ends:
+            if len(ends) != 1 or ends[0] is not self.scope:
+                self.scope.join(ends)
+            self.parent.live = True
+        else:
+            self.parent.stop()
 
 
 class Walker:
@@ -208,6 +271,7 @@ class Walker:
         parsed: Parsed,
         catalog: Catalog,
         modules: frozenset[str],
+        *,
         parser: Grammar,
         declared: dict[str, bool] | None = None,
         only: Spans | None = None,
@@ -239,7 +303,7 @@ class Walker:
         # The full name of the namespace each scope opens, and the
         # namespaces that `using namespace` names in each scope.
         self.namespaces: dict[Scope, str] = {}
-        self.directives: dict[Scope, list[str]] = {}
+        self.directives: dict[object, list[str]] = {}
         # The classes declared in the file, by full name.
         self.classes: dict[str, LocalType] = {}
         # Whether the catalog declares a name under `modules`, by name; it
@@ -251,6 +315,10 @@ class Walker:
         # are defined more than once or undefined.
         self.assigned: list[tuple[int, str]] = []
         self.direct: list[tuple[int, str]] = []
+        self.jumps = JumpPaths()
+        self.reentered: set[int] = set()
+        self.flow: list[int] = []
+        self.constants: dict[tuple[object, str], Value] = {}
         self.redefined: frozenset[str] = frozenset()
         # Where names are passed to C++ calls or are their objects, by
         # position.
@@ -261,6 +329,16 @@ class Walker:
         self.unstable: frozenset[str] | None = None
         self.changing: dict[str, list[Call]] = {}
 
+    def label_key(self, label: tree_sitter.Node) -> tuple[int, str]:
+        owner = label.parent
+        while owner and owner.type not in (
+            "function_definition",
+            "lambda_expression",
+            "method_definition",
+        ):
+            owner = owner.parent
+        return (owner.start_byte if owner else -1, self.text(label))
+
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
 
@@ -269,9 +347,38 @@ class Walker:
     ) -> None:
         """Walks the file; `captures` are the matches of the plugin's query."""
         self.file_scope = Scope()
+        jumps = []
+        destinations = {}
+        for capture in captures:
+            for label in capture.get("jump", []):
+                self.flow.append(label.start_byte)
+                jumps.append((self.label_key(label), label.start_byte))
+            for label in capture.get("destination", []):
+                self.flow.append(label.start_byte)
+                key = self.label_key(label)
+                destinations[key] = label
+                self.jumps.labels[key] = label.start_byte
+            self.flow.extend(node.start_byte for node in capture.get("exit", []))
+        self.flow.sort()
+        self.jumps.index(jumps)
+        for key, source in jumps:
+            if destination := destinations.get(key):
+                self.index_loops(key[0], source, destination)
         self.find_changes(captures)
         self.hoist(root)
         self.walk(root, self.file_scope)
+
+    def index_loops(self, owner: int, source: int, label: tree_sitter.Node) -> None:
+        """A jump into the body can reach its header on a later iteration."""
+        current = label.parent
+        while current and current.start_byte > owner:
+            if (
+                current.type in LOOPS
+                and not current.start_byte <= source < current.end_byte
+            ):
+                self.reentered.add(current.start_byte)
+                self.jumps.graph_owners.add(owner)
+            current = current.parent
 
     def hoist(self, root: tree_sitter.Node) -> None:
         """
@@ -427,15 +534,11 @@ class Walker:
         return Call()
 
     def direct_in(self, node: tree_sitter.Node) -> frozenset[str]:
-        start = bisect.bisect_left(self.direct, (node.start_byte, ""))
-        end = bisect.bisect_left(self.direct, (node.end_byte, ""))
-        return frozenset(name for _, name in self.direct[start:end])
+        return names_between(self.direct, node.start_byte, node.end_byte)
 
     def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
         """The names assigned anywhere in `node`, nested lambdas included."""
-        start = bisect.bisect_left(self.assigned, (node.start_byte, ""))
-        end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
-        return frozenset(name for _, name in self.assigned[start:end])
+        return names_between(self.assigned, node.start_byte, node.end_byte)
 
     def calls_in(self, node: tree_sitter.Node) -> dict[str, list[Call]]:
         """The calls anywhere in `node` that may change each name."""
@@ -483,8 +586,8 @@ class Walker:
             Parsed(buffer, tree, self.grammar),
             self.catalog,
             self.modules,
-            self.parser,
-            self._declared,
+            parser=self.parser,
+            declared=self._declared,
         )
         walker.sites = self.sites
         walker.file_scope = self.file_scope
@@ -508,30 +611,366 @@ class Walker:
 
     # Statements and declarations.
 
-    def walk(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """
-        Walks the statements and declarations in `node`. Generated code
-        nests blocks, `if`s and `#elif`s deeper than recursion allows, so
-        nested statements are walked from a stack, in source order.
-        """
-        pending = [(node, scope)]
+    def jump_graph(self, body: tree_sitter.Node) -> JumpGraph:
+        """Index statements in this function without entering nested functions."""
+        graph = JumpGraph()
+        graph.edge(-1, body.start_byte)
+        pending = [Statement(body)]
         while pending:
-            current, current_scope = pending.pop()
-            pending.extend(reversed(self.statement(current, current_scope)))
+            step = pending.pop()
+            node = step.node
+            graph.advance(node.start_byte)
+            if node.type in SCOPES or node.type == "if_statement":
+                graph.block(node.end_byte)
+            if node != body and node.type in FLOW_BOUNDARIES:
+                graph.prefix = False
+            pending.extend(self.successors(graph, step))
+        graph.prepare()
+        return graph
+
+    def successors(self, graph: JumpGraph, step: Statement) -> list[Statement]:
+        node = step.node
+        kind = node.type
+        if kind in EXITS:
+            self.exit_edge(graph, step)
+            return []
+        if kind == "if_statement":
+            if condition := node.child_by_field_name("condition"):
+                self.index_condition(graph, condition, node.start_byte)
+            return step.alternatives(
+                graph,
+                [
+                    node.child_by_field_name("consequence"),
+                    node.child_by_field_name("alternative"),
+                ],
+            )
+        if kind in LOOPS or kind == "switch_statement":
+            return self.control_edges(graph, step)
+        if kind == "try_statement":
+            return step.alternatives(graph, [*node.named_children])
+        if kind in CONTAINERS:
+            return self.sequence_edges(graph, step)
+        self.index_write(graph, node)
+        graph.edge(node.start_byte, step.after)
+        return []
+
+    def exit_edge(self, graph: JumpGraph, step: Statement) -> None:
+        node = step.node
+        if node.type == "goto_statement":
+            label = node.child_by_field_name("label")
+            if (
+                label
+                and (dst := self.jumps.labels.get(self.label_key(label))) is not None
+            ):
+                graph.jump(node.start_byte, dst)
+        elif node.type == "break_statement":
+            graph.edge(node.start_byte, step.stop)
+        elif node.type == "continue_statement":
+            graph.edge(node.start_byte, step.again)
+
+    def sequence_edges(self, graph: JumpGraph, step: Statement) -> list[Statement]:
+        node = step.node
+        children = [child for child in node.named_children if child.type in STATEMENTS]
+        if node.type in PREPROCESSOR_TESTS:
+            alternative = node.child_by_field_name("alternative")
+            if alternative:
+                children.remove(alternative)
+                graph.edge(node.start_byte, alternative.start_byte)
+                return [
+                    dataclasses.replace(step, node=alternative),
+                    *step.sequence(graph, children),
+                ]
+            graph.edge(node.start_byte, step.after)
+        return step.sequence(graph, children)
+
+    def control_edges(self, graph: JumpGraph, step: Statement) -> list[Statement]:
+        node = step.node
+        pos = node.start_byte
+        if has_test(node):
+            graph.edge(pos, step.after)
+        body = node.child_by_field_name("body")
+        for part in node.named_children:
+            if part != body:
+                self.index_condition(graph, part, pos)
+        if not body:
+            return []
+        if node.type == "switch_statement":
+            for case in body.named_children:
+                if case.type == "case_statement":
+                    graph.edge(pos, case.start_byte)
+        return [step.body(graph, body, loop=node.type in LOOPS)]
+
+    def index_write(self, graph: JumpGraph, node: tree_sitter.Node) -> None:
+        pos = node.start_byte
+        if node.type == "declaration":
+            self.index_declaration(graph, node, pos)
+        elif node.type == "expression_statement":
+            start = bisect.bisect_left(self.direct, (pos, ""))
+            end = bisect.bisect_left(self.direct, (node.end_byte, ""))
+            for offset, name in self.direct[start:end]:
+                graph.write(pos, name, offset)
+
+    def index_condition(
+        self, graph: JumpGraph, node: tree_sitter.Node, pos: int
+    ) -> None:
+        pending = [node]
+        while pending:
+            part = pending.pop()
+            if part.type == "declaration":
+                self.index_declaration(graph, part, pos)
+            elif part.type in ("condition_clause", "init_statement"):
+                pending.extend(reversed(part.named_children))
+            else:
+                for name in self.direct_in(part):
+                    graph.write(pos, name, None)
+
+    def index_declaration(
+        self, graph: JumpGraph, node: tree_sitter.Node, pos: int
+    ) -> None:
+        for declarator in node.children_by_field_name("declarator"):
+            if name := declared_name(declarator):
+                graph.declare(pos, self.text(name), name.start_byte)
+
+    def walk(self, node: tree_sitter.Node, scope: Scope) -> None:
+        self.sequence([node], scope)
+
+    def body(
+        self, owner: tree_sitter.Node, body: tree_sitter.Node, scope: Scope
+    ) -> None:
+        previous = self.jumps.graph
+        self.jumps.graph = (
+            self.jump_graph(body)
+            if owner.start_byte in self.jumps.graph_owners
+            else None
+        )
+        self.sequence(body.named_children, scope)
+        self.jumps.graph = previous
+
+    def sequence(self, nodes: list[tree_sitter.Node], scope: Scope) -> None:
+        """Share a live path between siblings, finishing nested arms on the stack."""
+        root = Arm(scope, True)
+        pending: list[Visit | Finish] = [(node, root) for node in reversed(nodes)]
+        while pending:
+            item = pending.pop()
+            if isinstance(item, Finish):
+                item.complete()
+                continue
+            node, arm = item
+            if node.type in SKIPPED:
+                continue
+            if self.skip is not None and self.skip.holds(
+                node.start_byte, node.end_byte
+            ):
+                continue
+            arm.resume()
+            self.visit(node, arm, pending)
+
+    def visit(
+        self, node: tree_sitter.Node, arm: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        if node.type == "if_statement" and self.affects_flow(node):
+            self.branch(node, arm, pending)
+        elif node.type == "compound_statement":
+            block = arm.child(arm.scope.block())
+            pending.append(Finish(arm.scope, arm, [block]))
+            pending.extend((child, block) for child in reversed(node.named_children))
+        elif node.type == "labeled_statement":
+            if label := node.child_by_field_name("label"):
+                arm.live = self.jumps.arrive(
+                    self.label_key(label),
+                    arm.scope,
+                    fallthrough=arm.live,
+                    skipped=self.skipped,
+                )
+            pending.extend((child, arm) for child in reversed(node.named_children))
+        elif node.type in EXITS:
+            self.exit_statement(node, arm)
+        else:
+            self.children(node, arm, pending)
+
+    def children(
+        self, node: tree_sitter.Node, arm: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        if node.type in PREPROCESSOR_TESTS and self.affects_flow(node):
+            self.compilation(node, arm, pending)
+            return
+        if node.type in LOOPS or node.type == "switch_statement":
+            self.control(node, arm, pending)
+            return
+        if node.type == "case_statement" and arm.control:
+            entry = arm.control.entry
+            if entry.live:
+                paths = [entry.scope, arm.scope] if arm.live else [entry.scope]
+                arm.live = arm.scope.join_incoming(paths, skipped=self.skipped)
+        if node.type == "try_statement":
+            self.try_statement(node, arm, pending)
+            return
+        parts = self.statement(node, arm.scope)
+        for child, scope in reversed(parts):
+            if node.type == "catch_clause":
+                arm.scope = scope
+            inner = arm if scope is arm.scope else arm.child(scope)
+            pending.append((child, inner))
+
+    def compilation(
+        self, node: tree_sitter.Node, parent: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        """A missing #else preserves the input when no test succeeds."""
+        yes = parent.child(parent.scope.fork())
+        no = parent.child(parent.scope)
+        alternative = node.child_by_field_name("alternative")
+        pending.append(Finish(parent.scope, parent, [yes, no]))
+        for child in reversed(branches(node)):
+            pending.append((child, no if child == alternative else yes))
+
+    def control(
+        self, node: tree_sitter.Node, parent: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        """Keep a distinct destination for each loop or switch's breaks."""
+        if node.type == "switch_statement":
+            self.switch_statement(node, parent, pending)
+            return
+        scope = parent.scope
+        if node.start_byte in self.reentered:
+            self.loop_header(node, parent)
+        scope.invalidate(self.direct_in(node))
+        entry = parent.child(scope)
+        ends: list[Arm] = []
+        tested = has_test(node)
+        if tested and node.type != "do_statement":
+            ends.append(entry)
+        continues = ends if tested else None
+        inner = Arm(scope.fork().block(), parent.live, Control(entry, ends, continues))
+        if node.type == "for_range_loop":
+            parts = self.range_for(node, inner.scope)
+        else:
+            parts = [(child, inner.scope) for child in node.named_children]
+        if tested:
+            ends.append(inner)
+        pending.append(Finish(scope, parent, ends))
+        pending.extend((child, inner) for child, _ in reversed(parts))
+
+    def loop_header(self, node: tree_sitter.Node, parent: Arm) -> None:
+        """Join reachable continues and fallthrough before visiting the body."""
+        graph = self.jumps.graph
+        if graph is None:
+            return
+        pos = node.start_byte
+        graph.sources[pos] = [
+            src for src in graph.predecessors.get(pos, ()) if pos < src < node.end_byte
+        ]
+        if path := graph.backward(parent.scope, pos):
+            inputs = [parent.scope, path] if parent.live else [path]
+            parent.live = parent.scope.join_incoming(inputs, skipped=self.skipped)
+
+    def switch_statement(
+        self, node: tree_sitter.Node, parent: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        """Dispatch to each case after evaluating the switch initializer once."""
+        body = node.child_by_field_name("body")
+        scope = self.test_condition(node, parent.scope.fork().block())
+        if not body:
+            return
+        entry = parent.child(scope)
+        ends = []
+        if not any(
+            c.type == "case_statement" and c.child_by_field_name("value") is None
+            for c in body.named_children
+        ):
+            ends.append(entry)
+        continues = parent.control.continues if parent.control else None
+        inner = Arm(scope.fork(), False, Control(entry, ends, continues))
+        ends.append(inner)
+        pending.append(Finish(parent.scope, parent, ends))
+        pending.append((body, inner))
+
+    def try_statement(
+        self, node: tree_sitter.Node, parent: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        """A try can continue when its body or any handler completes."""
+        branches = [
+            child
+            for child in node.named_children
+            if child.type in ("compound_statement", "catch_clause")
+        ]
+        arms = [parent.child(parent.scope.fork()) for child in branches]
+        pending.append(Finish(parent.scope, parent, arms))
+        pending.extend(zip(reversed(branches), reversed(arms), strict=True))
+
+    def exit_statement(self, node: tree_sitter.Node, arm: Arm) -> None:
+        if node.type == "goto_statement":
+            if arm.live and (label := node.child_by_field_name("label")):
+                self.jumps.jump(
+                    self.label_key(label), arm.scope, position=node.start_byte
+                )
+        else:
+            for child in node.named_children:
+                self.evaluate(child, arm.scope)
+        if arm.live and arm.control:
+            self.control_exit(node.type, arm)
+        arm.stop()
+
+    def control_exit(self, kind: str, arm: Arm) -> None:
+        control = arm.control
+        assert control is not None
+        if kind == "break_statement":
+            control.ends.append(arm.child(arm.scope.fork()))
+        elif kind == "continue_statement" and control.continues is not None:
+            control.continues.append(arm.child(arm.scope.fork()))
+
+    def affects_flow(self, node: tree_sitter.Node) -> bool:
+        index = bisect.bisect_left(self.flow, node.start_byte)
+        if index < len(self.flow) and self.flow[index] < node.end_byte:
+            return True
+        first = bisect.bisect_left(self.direct, (node.start_byte, ""))
+        return first < len(self.direct) and self.direct[first][0] < node.end_byte
+
+    def branch(
+        self, node: tree_sitter.Node, parent: Arm, pending: list[Visit | Finish]
+    ) -> None:
+        tested = self.test_condition(node, parent.scope)
+        yes = parent.child(tested.fork())
+        no = parent.child(tested)
+        pending.append(Finish(parent.scope, parent, [yes, no]))
+        for field, arm in (("alternative", no), ("consequence", yes)):
+            child = node.child_by_field_name(field)
+            if child is None:
+                continue
+            if child.type == "declaration" or (
+                child.type == "else_clause"
+                and any(c.type == "declaration" for c in child.named_children)
+            ):
+                arm.scope = arm.scope.block()
+            pending.append((child, arm))
+
+    def skipped(self, scope: Scope, name: str, old: Value) -> Value:
+        return self.constants.get(
+            (scope.identity, name), dataclasses.replace(old, known=None)
+        )
 
     def statement(
         self, node: tree_sitter.Node, scope: Scope
     ) -> list[tuple[tree_sitter.Node, Scope]]:
-        """
-        Walks one statement or declaration, and returns the statements
-        nested in it that are still to be walked, with their scopes.
-        """
         kind = node.type
-        if kind in SKIPPED:
-            return []
-        if self.skip is not None and self.skip.holds(node.start_byte, node.end_byte):
-            return []
-        if kind == "function_definition":
+        if kind == "if_statement":
+            return self.if_statement(node, scope)
+        elif kind in PREPROCESSOR_TESTS:
+            return [(child, scope) for child in branches(node)]
+        elif kind == "catch_clause":
+            return self.catch(node, scope)
+        elif kind in STATEMENT_CONTAINERS:
+            return [(child, scope) for child in node.named_children]
+        self.simple_statement(node, scope)
+        return []
+
+    def simple_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        kind = node.type
+        if kind == "expression_statement":
+            for child in node.named_children:
+                self.evaluate(child, scope)
+        elif kind == "lambda_expression":
+            self.lambda_expression(node, scope)
+        elif kind == "function_definition":
             self.function(node, scope)
         elif kind == "declaration":
             self.declaration(node, scope)
@@ -539,7 +978,12 @@ class Walker:
             self.type_definition(node, scope)
         elif kind in ("preproc_def", "preproc_function_def"):
             self.macro(node)
-        elif kind == "namespace_definition":
+        else:
+            self.name_statement(node, scope)
+
+    def name_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        kind = node.type
+        if kind == "namespace_definition":
             self.namespace(node, scope)
         elif kind == "namespace_alias_definition":
             self.namespace_alias(node, scope)
@@ -547,50 +991,16 @@ class Walker:
             self.using(node, scope)
         elif kind == "alias_declaration":
             self.alias(node, scope)
-        elif kind == "if_statement":
-            if self.direct_in(node):
-                self.branch(node, scope)
-            else:
-                return self.if_statement(node, scope)
-        elif kind in PREPROCESSOR_TESTS:
-            return [(child, scope) for child in branches(node)]
-        elif kind == "expression_statement":
-            for child in node.named_children:
-                self.evaluate(child, scope)
-        elif kind == "lambda_expression":
-            self.lambda_expression(node, scope)
-        elif kind == "for_range_loop":
-            scope.invalidate(self.direct_in(node))
-            return self.range_for(node, scope)
-        elif kind == "catch_clause":
-            return self.catch(node, scope)
-        elif kind in SCOPES:
-            if kind != "compound_statement":
-                scope.invalidate(self.direct_in(node))
-            inner_scope = (
-                scope.block() if kind == "compound_statement" else Scope(scope)
-            )
-            return [(child, inner_scope) for child in node.named_children]
-        elif kind in ("labeled_statement", "goto_statement"):
-            return [
-                (child, scope)
-                for child in node.named_children
-                if child.type != "statement_identifier"
-            ]
-        elif kind in STATEMENT_CONTAINERS:
-            return [(child, scope) for child in node.named_children]
         else:
             self.evaluate(node, scope)
-        return []
 
     def range_for(
-        self, node: tree_sitter.Node, scope: Scope
+        self, node: tree_sitter.Node, inner_scope: Scope
     ) -> list[tuple[tree_sitter.Node, Scope]]:
         """
         `for (T x : range) body`: `x` is bound in the loop with no known
         value. Returns the body, to be walked.
         """
-        inner_scope = Scope(scope)
         type_node = node.child_by_field_name("type")
         declarator = node.child_by_field_name("declarator")
         body = node.child_by_field_name("body")
@@ -598,10 +1008,12 @@ class Walker:
             if child not in (type_node, declarator, body):
                 self.walk(child, inner_scope)
         if type_node is not None:
-            self.reference(type_node, scope)
+            self.reference(type_node, inner_scope)
         auto = type_node is not None and type_node.type == "placeholder_type_specifier"
         self.bind_unknown(
-            declarator, None if auto else self.type_of(type_node, scope), inner_scope
+            declarator,
+            None if auto else self.type_of(type_node, inner_scope),
+            inner_scope,
         )
         return [] if body is None else [(body, inner_scope)]
 
@@ -612,7 +1024,7 @@ class Walker:
         `catch (T x) body`: `x` is bound in the handler with no known value.
         Returns the body, to be walked.
         """
-        inner_scope = Scope(scope)
+        inner_scope = scope.fork().block()
         parameters = node.child_by_field_name("parameters")
         for parameter in parameters.named_children if parameters else []:
             type_node = parameter.child_by_field_name("type")
@@ -695,7 +1107,7 @@ class Walker:
             return
         if any(child.type == "namespace" for child in node.children):
             name = self.namespace_name(target, scope).removeprefix("::")
-            self.directives.setdefault(scope, []).append(name)
+            self.directives.setdefault(scope.identity, []).append(name)
             return
         symbol = self.resolve(target, scope)
         if symbol is not None:
@@ -752,35 +1164,16 @@ class Walker:
             if known is not None:
                 self.file_scope.bind(self.text(name), Value(None, known))
 
-    def walk_else(self, children: list[tree_sitter.Node], scope: Scope) -> None:
-        for child in children:
-            self.walk(child, scope.block())
-
-    def branch(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """Walk paths with writes independently, including a missing else."""
-        ends = []
-        current = node
-        while True:
-            yes = scope.fork()
-            alternative = current.child_by_field_name("alternative")
-            consequence = current.child_by_field_name("consequence")
-            inner = yes.block()
-            for child in current.named_children:
-                if child != alternative:
-                    self.walk(child, inner)
-            if not consequence or _completes(consequence):
-                ends.append(yes)
-            rest = alternative.named_children if alternative else []
-            if len(rest) == 1 and rest[0].type == "if_statement":
-                current = rest[0]
-                continue
-            no = scope.fork()
-            self.walk_else(rest, no)
-            if not alternative or _completes(alternative):
-                ends.append(no)
-            break
-        if ends:
-            scope.join(ends)
+    def test_condition(self, node: tree_sitter.Node, scope: Scope) -> Scope:
+        condition = node.child_by_field_name("condition")
+        if condition is None:
+            return scope
+        if condition.child_by_field_name("initializer") or any(
+            part.type == "declaration" for part in condition.named_children
+        ):
+            scope = scope.block()
+        self.walk(condition, scope)
+        return scope
 
     def if_statement(
         self, node: tree_sitter.Node, scope: Scope
@@ -792,7 +1185,7 @@ class Walker:
         parts: list[tuple[tree_sitter.Node, Scope]] = []
         current: tree_sitter.Node | None = node
         while current is not None and current.type == "if_statement":
-            branch = Scope(scope)
+            branch = scope.block()
             alternative = current.child_by_field_name("alternative")
             parts.extend(
                 (child, branch)
@@ -803,9 +1196,10 @@ class Walker:
             if alternative is not None:
                 rest = alternative.named_children
                 if len(rest) == 1 and rest[0].type == "if_statement":
+                    scope = branch
                     current = rest[0]
                 else:
-                    else_scope = Scope(scope)
+                    else_scope = branch.block()
                     parts.extend((child, else_scope) for child in rest)
         return parts
 
@@ -845,6 +1239,11 @@ class Walker:
                 scope.bind(
                     self.text(name), dataclasses.replace(binding, literal=literal)
                 )
+        self.function_body(node, body, body_scope)
+
+    def function_body(
+        self, node: tree_sitter.Node, body: tree_sitter.Node | None, body_scope: Scope
+    ) -> None:
         if (
             body is not None
             and self.only is not None
@@ -857,8 +1256,7 @@ class Walker:
                 # K&R parameter declarations.
                 self.declaration(child, body_scope)
             elif child == body:
-                for statement in child.named_children:
-                    self.walk(statement, body_scope)
+                self.body(node, child, body_scope)
         if outer is not None:
             self.leave(outer)
 
@@ -918,8 +1316,7 @@ class Walker:
         body = node.child_by_field_name("body")
         if body is not None:
             outer = self.enter(body)
-            for statement in body.named_children:
-                self.walk(statement, body_scope)
+            self.body(node, body, body_scope)
             self.leave(outer)
 
     def declare_function(
@@ -985,24 +1382,13 @@ class Walker:
         )
         for declarator in node.children_by_field_name("declarator"):
             if (arguments := self.construction(declarator, scope)) is not None:
-                walker, root = self.reparse(arguments.start_byte, arguments.end_byte)
-                for child in root.named_children:
-                    walker.walk(child, scope)
-                if constructed is not None:
-                    values = [
-                        walker.known(child, scope)
-                        for statement in root.named_children
-                        for child in statement.named_children
-                        if child.type != "comment"
-                    ]
-                    self.arguments(constructed.site, values)
-                    self.construct(constructed.site)
-                name = declared_name(declarator)
-                if name is not None:
-                    known = self.stable(
-                        self.text(name), constructed, False, declared, scope
-                    )
-                    scope.bind(self.text(name), Value(declared, known))
+                self.construct_local(
+                    declarator,
+                    arguments,
+                    scope,
+                    declared=declared,
+                    constructed=constructed,
+                )
                 continue
             self.declarator_types(declarator, scope)
             if (name := function_name(declarator)) is not None:
@@ -1010,51 +1396,124 @@ class Walker:
                 results = self.results(type_node, declarator, scope)
                 self.declare_function(self.text(name), scope, results)
                 continue
-            # A declaration in a condition, `if (auto x = f())`, has a value.
-            value = node.child_by_field_name("value")
-            target = declarator
-            if declarator.type == "init_declarator":
-                value = declarator.child_by_field_name("value")
-                target = declarator.child_by_field_name("declarator")
-            value_type = self.evaluate(value, scope) if value is not None else None
-            name = declared_name(target)
-            if name is not None:
-                auto = (
-                    type_node is not None
-                    and type_node.type == "placeholder_type_specifier"
-                )
-                known = self.initial(value, declared, constructed, scope)
-                if isinstance(declared, LocalType) and isinstance(known, Literal):
-                    known = None
-                # `const char name[] = "..."` is constant; `const T *p` is not.
-                # An array that is not constant can be changed without naming
-                # it, `strcpy(name, ...)`, `char *p = name`.
-                constant_object = (
-                    constant
-                    and target is not None
-                    and (
-                        target.type in ("identifier", "array_declarator")
-                        or (
-                            target.type == "pointer_declarator"
-                            and any(
-                                c.type == "type_qualifier" and self.text(c) == "const"
-                                for c in target.named_children
-                            )
-                        )
+            self.declare_local(
+                node,
+                declarator,
+                scope,
+                declared=declared,
+                constructed=constructed,
+                constant=constant,
+            )
+
+    def construct_local(
+        self,
+        declarator: tree_sitter.Node,
+        arguments: tree_sitter.Node,
+        scope: Scope,
+        *,
+        declared: Type | None,
+        constructed: SiteValue | None,
+    ) -> None:
+        walker, root = self.reparse(arguments.start_byte, arguments.end_byte)
+        for child in root.named_children:
+            walker.walk(child, scope)
+        if constructed is not None:
+            values = [
+                walker.known(child, scope)
+                for statement in root.named_children
+                for child in statement.named_children
+                if child.type != "comment"
+            ]
+            self.arguments(constructed.site, values)
+            self.construct(constructed.site)
+        name = declared_name(declarator)
+        if name is not None:
+            known = self.stable(self.text(name), constructed, False, declared, scope)
+            scope.bind(self.text(name), Value(declared, known))
+            if self.jumps.graph:
+                self.jumps.graph.save(scope, self.text(name), name.start_byte)
+
+    def declare_local(
+        self,
+        node: tree_sitter.Node,
+        declarator: tree_sitter.Node,
+        scope: Scope,
+        *,
+        declared: Type | None,
+        constructed: SiteValue | None,
+        constant: bool,
+    ) -> None:
+        type_node = node.child_by_field_name("type")
+        # A declaration in a condition, `if (auto x = f())`, has a value.
+        value = node.child_by_field_name("value")
+        target = declarator
+        if declarator.type == "init_declarator":
+            value = declarator.child_by_field_name("value")
+            target = declarator.child_by_field_name("declarator")
+        value_type = self.evaluate(value, scope) if value is not None else None
+        name = declared_name(target)
+        if name is None:
+            return
+        auto = type_node is not None and type_node.type == "placeholder_type_specifier"
+        known = self.initial(value, declared, constructed, scope)
+        if isinstance(declared, LocalType) and isinstance(known, Literal):
+            known = None
+        # `const char name[] = "..."` is constant; `const T *p` is not.
+        # An array that is not constant can be changed without naming
+        # it, `strcpy(name, ...)`, `char *p = name`.
+        constant_object = (
+            constant
+            and target is not None
+            and (
+                target.type in ("identifier", "array_declarator")
+                or (
+                    target.type == "pointer_declarator"
+                    and any(
+                        c.type == "type_qualifier" and self.text(c) == "const"
+                        for c in target.named_children
                     )
                 )
-                if not constant and target and target.type == "array_declarator":
-                    known = None
-                if type_node is not None:
-                    known = _converted(known, self.text(type_node))
-                name_type = value_type if auto else declared
-                known = self.stable(
-                    self.text(name), known, constant_object, name_type, scope
-                )
-                scope.bind(
-                    self.text(name),
-                    Local(name_type, known, self.text(type_node) if type_node else ""),
-                )
+            )
+        )
+        if not constant and target and target.type == "array_declarator":
+            known = None
+        if type_node is not None:
+            known = _converted(known, self.text(type_node))
+        name_type = value_type if auto else declared
+        known = self.stable(self.text(name), known, constant_object, name_type, scope)
+        local = Local(name_type, known, self.text(type_node) if type_node else "")
+        scope.bind(self.text(name), local)
+        static = (
+            constant_object
+            and isinstance(known, Literal)
+            and self.static_literal(node, value)
+        )
+        self.save_local(scope, name, local, static)
+
+    def save_local(
+        self, scope: Scope, name: tree_sitter.Node, local: Local, static: bool
+    ) -> None:
+        if static:
+            self.constants[scope.identity, self.text(name)] = local
+        if graph := self.jumps.graph:
+            graph.save(scope, self.text(name), name.start_byte)
+            if static:
+                graph.stable |= graph.bits.get(name.start_byte, 0)
+
+    def static_literal(
+        self, node: tree_sitter.Node, value: tree_sitter.Node | None
+    ) -> bool:
+        if not value or value.type not in (
+            "string_literal",
+            "number_literal",
+            "char_literal",
+            "raw_string_literal",
+        ):
+            return False
+        return any(
+            c.type == "storage_class_specifier" and self.text(c) == "static"
+            for c in node.named_children
+        )
 
     def initial(
         self,
@@ -1372,6 +1831,8 @@ class Walker:
                 if not (isinstance(old.type, LocalType) and isinstance(value, Literal)):
                     known = self.stable(name, value, False, old.type, scope)
             scope.assign(name, known)
+            if self.jumps.graph:
+                self.jumps.graph.save(scope, name, left.start_byte)
         return found
 
     def name(
@@ -1780,7 +2241,7 @@ class Walker:
                 components = namespace.split("::")
                 for length in range(len(components), 0, -1):
                     found["::".join([*components[:length], name])] = None
-            for directive in self.directives.get(current, ()):
+            for directive in self.directives.get(current.identity, ()):
                 found[f"{directive}::{name}"] = None
             current = current.parent
         found[name] = None
@@ -1991,6 +2452,18 @@ STATEMENTS = (
     )
 )
 
+
+CONTAINERS = STATEMENT_CONTAINERS | {
+    "compound_statement",
+    "labeled_statement",
+    "catch_clause",
+    *PREPROCESSOR_TESTS,
+}
+FLOW_BOUNDARIES = (
+    EXITS
+    | SCOPES
+    | {"if_statement", "labeled_statement", "try_statement", *PREPROCESSOR_TESTS}
+)
 
 # Type expressions in expression position: casts, `sizeof`, compound
 # literals, `new`, template arguments.

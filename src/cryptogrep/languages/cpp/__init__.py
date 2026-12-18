@@ -94,7 +94,13 @@ class Plugin(LanguagePlugin):
             }
             spans = Spans(list(parts)) if parts else None
             walker = Walker(
-                file, parsed, catalog, modules, parser, declared, skip=spans
+                file,
+                parsed,
+                catalog,
+                modules,
+                parser=parser,
+                declared=declared,
+                skip=spans,
             )
             walker.translation_unit(root, captures)
             sites = walker.sites
@@ -105,7 +111,13 @@ class Plugin(LanguagePlugin):
                         self.queries[parsed.grammar], copy.tree.root_node
                     )
                     walker = Walker(
-                        file, copy, catalog, modules, parser, declared, only=spans
+                        file,
+                        copy,
+                        catalog,
+                        modules,
+                        parser=parser,
+                        declared=declared,
+                        only=spans,
                     )
                     walker.translation_unit(copy.tree.root_node, copy_captures)
                     copy_sites.append(walker.sites)

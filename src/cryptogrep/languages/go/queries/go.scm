@@ -28,3 +28,6 @@
 ; Names declared with `:=`: declaring a name again in the same block assigns it.
 (short_var_declaration
   left: (expression_list (identifier) @declared))
+
+(goto_statement (label_name) @jump)
+(labeled_statement (label_name) @destination)

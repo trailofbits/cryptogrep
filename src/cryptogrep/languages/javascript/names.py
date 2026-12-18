@@ -9,8 +9,9 @@ from collections.abc import Iterator
 
 import tree_sitter
 
+from cryptogrep.languages.javascript.literals import decode_escapes, string_value
+
 from ...treesitter import node_text
-from .literals import string_value
 
 # Code that runs in a scope of its own, later than the code around it.
 FUNCTIONS = frozenset(
@@ -70,6 +71,19 @@ def is_relative(specifier: str) -> bool:
     return specifier.startswith(("./", "../", "/")) or specifier in (".", "..")
 
 
+def name_text(data: bytes, node: tree_sitter.Node) -> str:
+    """Use the same identifier spelling when collecting and resolving bindings."""
+    text = node_text(data, node)
+    if "\\" in text and node.type in (
+        "identifier",
+        "shorthand_property_identifier",
+        "shorthand_property_identifier_pattern",
+        "type_identifier",
+    ):
+        return decode_escapes(text) or text
+    return text
+
+
 def pattern_names(node: tree_sitter.Node | None, data: bytes) -> list[str]:
     """The names a binding pattern binds: `a`, `{ a, b: c }`, `[a, ...b]`."""
     names: list[str] = []
@@ -77,8 +91,8 @@ def pattern_names(node: tree_sitter.Node | None, data: bytes) -> list[str]:
     while pending:
         current = pending.pop()
         kind = current.type
-        if kind in ("identifier", "shorthand_property_identifier_pattern"):
-            names.append(node_text(data, current))
+        if kind in ("identifier", "undefined", "shorthand_property_identifier_pattern"):
+            names.append(name_text(data, current))
         elif kind == "pair_pattern":
             if (value := current.child_by_field_name("value")) is not None:
                 pending.append(value)
@@ -107,8 +121,8 @@ def parameter_names(node: tree_sitter.Node | None, data: bytes) -> list[str]:
     """The names a parameter list binds, or an arrow function's one parameter."""
     if node is None:
         return []
-    if node.type == "identifier":
-        return [node_text(data, node)]
+    if node.type in ("identifier", "undefined"):
+        return [name_text(data, node)]
     return [
         name
         for parameter in node.named_children
@@ -145,22 +159,22 @@ def block_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
             "function_signature",
         ):
             if (name := node.child_by_field_name("name")) is not None:
-                names.add(node_text(data, name))
+                names.add(name_text(data, name))
                 if kind in CLASSES:
-                    names.add(TYPE + node_text(data, name))
+                    names.add(TYPE + name_text(data, name))
         elif kind in TYPE_DECLARATIONS:
             if (name := node.child_by_field_name("name")) is not None:
-                names.add(TYPE + node_text(data, name))
+                names.add(TYPE + name_text(data, name))
                 if kind == "enum_declaration":
-                    names.add(node_text(data, name))
+                    names.add(name_text(data, name))
         elif kind == "import_alias" and node.named_children:
-            names.add(node_text(data, node.named_children[0]))
+            names.add(name_text(data, node.named_children[0]))
         elif kind == "expression_statement" and node.named_children:
             # A TypeScript namespace, `namespace N { … }`.
             inner = node.named_children[0]
             if inner.type == "internal_module":
                 if (name := inner.child_by_field_name("name")) is not None:
-                    names.add(node_text(data, name))
+                    names.add(name_text(data, name))
     return names
 
 
@@ -196,14 +210,14 @@ def import_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
             continue
         for clause in node.named_children:
             if clause.type == "import_require_clause" and clause.named_children:
-                names.add(node_text(data, clause.named_children[0]))
+                names.add(name_text(data, clause.named_children[0]))
             if clause.type != "import_clause":
                 continue
             for part in clause.named_children:
                 if part.type == "identifier":
-                    names.add(node_text(data, part))
+                    names.add(name_text(data, part))
                 elif part.type == "namespace_import" and part.named_children:
-                    names.add(node_text(data, part.named_children[-1]))
+                    names.add(name_text(data, part.named_children[-1]))
                 elif part.type == "named_imports":
                     for item in part.named_children:
                         if item.type != "import_specifier":
@@ -212,7 +226,7 @@ def import_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
                             "alias"
                         ) or item.child_by_field_name("name")
                         if bound is not None:
-                            names.add(node_text(data, bound))
+                            names.add(name_text(data, bound))
     return names
 
 
@@ -227,43 +241,6 @@ def within_scope(nodes: list[tree_sitter.Node]) -> Iterator[tree_sitter.Node]:
         pending.extend(reversed(node.named_children))
 
 
-def everything(nodes: list[tree_sitter.Node]) -> Iterator[tree_sitter.Node]:
-    """Every node under `nodes`."""
-    pending = list(reversed(nodes))
-    while pending:
-        node = pending.pop()
-        yield node
-        pending.extend(reversed(node.named_children))
-
-
-def assigned_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
-    """
-    The names that code under `nodes` assigns (`x = …`, `x += …`, `x++`,
-    destructuring assignments, `for (x of …)`), nested functions included.
-    """
-    names: set[str] = set()
-    for node in everything(nodes):
-        kind = node.type
-        target: tree_sitter.Node | None = None
-        if kind in ("assignment_expression", "augmented_assignment_expression"):
-            target = node.child_by_field_name("left")
-        elif kind == "update_expression":
-            target = node.child_by_field_name("argument")
-        elif kind == "for_in_statement" and node.child_by_field_name("kind") is None:
-            target = node.child_by_field_name("left")
-        if target is None:
-            continue
-        while target.type in ("parenthesized_expression", "non_null_expression"):
-            if not target.named_children:
-                break
-            target = target.named_children[0]
-        if target.type == "identifier":
-            names.add(node_text(data, target))
-        elif target.type in ("object_pattern", "array_pattern"):
-            names.update(pattern_names(target, data))
-    return names
-
-
 def function_names(
     parameters: tree_sitter.Node | None, body: list[tree_sitter.Node], data: bytes
 ) -> set[str]:
@@ -275,53 +252,193 @@ def function_names(
     )
 
 
-def captured_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
-    """
-    The names that functions nested in `nodes` assign without declaring them
-    themselves: they may be names of the code around them, which such a
-    function changes whenever it runs.
-    """
-    names: set[str] = set()
-    for node in within_scope(nodes):
-        if node.type in FUNCTIONS:
-            body = node.child_by_field_name("body")
-            statements = [] if body is None else _statements(body)
-            own = function_names(_parameters(node), statements, data)
-            names |= assigned_names(statements, data) - own
-        elif node.type in CLASSES and (body := node.child_by_field_name("body")):
-            names |= captured_names(body.named_children, data)
-            for member in body.named_children:
-                if member.type in FUNCTIONS:
-                    names |= captured_names([member], data)
-    return names
-
-
 def _parameters(node: tree_sitter.Node) -> tree_sitter.Node | None:
     return node.child_by_field_name("parameters") or node.child_by_field_name(
         "parameter"
     )
 
 
-def _statements(body: tree_sitter.Node) -> list[tree_sitter.Node]:
-    return body.named_children if body.type == "statement_block" else [body]
+def _declarations(node: tree_sitter.Node, data: bytes) -> set[str]:
+    """Parameters are visible in defaults. Body declarations start at the block."""
+    if node.type in FUNCTIONS:
+        return set(parameter_names(_parameters(node), data))
+    if node.type == "statement_block":
+        statements = node.named_children
+        names = block_names(statements, data)
+        parent = node.parent
+        if parent is not None and parent.type in FUNCTIONS:
+            if variables := var_names(statements, data):
+                names |= variables - set(parameter_names(_parameters(parent), data))
+        return names
+    if node.type == "catch_clause":
+        return set(pattern_names(node.child_by_field_name("parameter"), data))
+    if node.type == "for_statement":
+        return block_names(node.named_children, data)
+    if node.type == "for_in_statement" and node.child_by_field_name("kind"):
+        return set(pattern_names(node.child_by_field_name("left"), data))
+    return set()
 
 
-def mutated_names(
+_SCOPES = FUNCTIONS | {
+    "statement_block",
+    "catch_clause",
+    "for_statement",
+    "for_in_statement",
+}
+_EFFECTS = frozenset(
+    {
+        "assignment_expression",
+        "augmented_assignment_expression",
+        "update_expression",
+        "for_in_statement",
+        "unary_expression",
+        "call_expression",
+        "variable_declarator",
+        "assignment_pattern",
+    }
+)
+
+
+def _scope_events(nodes: list[tree_sitter.Node]) -> Iterator[tree_sitter.Node]:
+    """Traverse all children, yielding only scope boundaries and possible writes."""
+    pending = list(reversed(nodes))
+    while pending:
+        node = pending.pop()
+        kind = node.type
+        if kind in _SCOPES or kind in _EFFECTS:
+            yield node
+        if node.named_child_count:
+            pending.extend(reversed(node.named_children))
+
+
+def _scoped_nodes(
     nodes: list[tree_sitter.Node], data: bytes
+) -> Iterator[tuple[tree_sitter.Node, dict[str, int]]]:
+    """Visit writes and alias sources with each local mapped to its declaring scope."""
+    visible: dict[str, int] = {}
+    scopes: list[tuple[int, dict[str, int | None]]] = []
+    for node in _scope_events(nodes):
+        while scopes and scopes[-1][0] <= node.start_byte:
+            _, previous = scopes.pop()
+            for name, binding in previous.items():
+                if binding is None:
+                    del visible[name]
+                else:
+                    visible[name] = binding
+        if node.type in _SCOPES and (names := _declarations(node, data)):
+            scopes.append((node.end_byte, {name: visible.get(name) for name in names}))
+            visible.update(dict.fromkeys(names, node.start_byte))
+        if node.type in _EFFECTS:
+            yield node, visible
+
+
+def _sources(node: tree_sitter.Node, data: bytes) -> Iterator[str]:
+    """Names whose objects the expression can return."""
+    pending = [node]
+    while pending:
+        value = pending.pop()
+        if value.type == "identifier":
+            yield name_text(data, value)
+        elif value.type in ("parenthesized_expression", "non_null_expression"):
+            pending.extend(value.named_children)
+        elif value.type == "ternary_expression":
+            for field in ("consequence", "alternative"):
+                if (branch := value.child_by_field_name(field)) is not None:
+                    pending.append(branch)
+
+
+def _aliases(node: tree_sitter.Node, data: bytes) -> Iterator[tuple[str, str]]:
+    if node.type == "variable_declarator":
+        target = node.child_by_field_name("name")
+        value = node.child_by_field_name("value")
+    elif node.type in ("assignment_pattern", "assignment_expression"):
+        target = node.child_by_field_name("left")
+        value = node.child_by_field_name("right")
+    else:
+        return
+    if value is not None:
+        for source in _sources(value, data):
+            for name in pattern_names(target, data):
+                yield name, source
+
+
+# None denotes a binding outside the nested code.
+_Binding = tuple[str, int | None]
+
+
+def _outer_objects(
+    writes: set[_Binding], sources: dict[_Binding, set[_Binding]]
+) -> set[str]:
+    """Trace possible aliases backwards from each mutation, including cycles."""
+    pending = list(writes)
+    while pending:
+        for source in sources.get(pending.pop(), ()):
+            if source not in writes:
+                writes.add(source)
+                pending.append(source)
+    return {name for name, scope in writes if scope is None}
+
+
+def _closure_mutations(
+    node: tree_sitter.Node, visible: dict[str, int], data: bytes
+) -> Iterator[_Binding]:
+    if name := _mutated(node, data):
+        yield name, visible.get(name)
+    if node.type != "call_expression":
+        return
+    # A local callback may mutate the objects it receives, even when its
+    # parameters shadow the names used at the call.
+    function = node.child_by_field_name("function")
+    arguments = node.child_by_field_name("arguments")
+    if function is None or function.type != "identifier" or arguments is None:
+        return
+    if name_text(data, function) in visible:
+        for argument in arguments.named_children:
+            for name in _sources(argument, data):
+                yield name, visible.get(name)
+
+
+def write_effects(
+    nodes: list[tree_sitter.Node], data: bytes, *, include_immediate: bool = False
 ) -> tuple[frozenset[str], frozenset[str]]:
-    """Find mutations in this scope and in deferred code in a single walk."""
-    nested: list[tree_sitter.Node] = []
+    """Find outer bindings reassigned or mutated by closures or loop iterations."""
+    assigned: set[str] = set()
+    mutated: set[_Binding] = set()
+    sources: dict[_Binding, set[_Binding]] = {}
+    nested = []
+    for node in within_scope(nodes):
+        if node.type in FUNCTIONS or node.type in CLASSES:
+            nested.append(node)
+        elif include_immediate:
+            assigned.update(_assigned(node, data))
+            if name := _mutated(node, data):
+                mutated.add((name, None))
 
-    def immediate() -> Iterator[tree_sitter.Node]:
-        for node in within_scope(nodes):
-            if node.type in FUNCTIONS or node.type in CLASSES:
-                nested.append(node)
-            else:
-                yield node
+    for node, visible in _scoped_nodes(nested, data):
+        assigned.update(name for name in _assigned(node, data) if name not in visible)
+        mutated.update(_closure_mutations(node, visible, data))
+        for target, source in _aliases(node, data):
+            binding = (target, visible.get(target))
+            sources.setdefault(binding, set()).add((source, visible.get(source)))
+    return frozenset(assigned), frozenset(_outer_objects(mutated, sources))
 
-    direct = _mutations(immediate(), data)
-    deferred = _mutations(everything(nested), data)
-    return frozenset(direct | deferred), frozenset(deferred)
+
+def _assigned(node: tree_sitter.Node, data: bytes) -> list[str]:
+    kind = node.type
+    if kind in ("assignment_expression", "augmented_assignment_expression"):
+        target = node.child_by_field_name("left")
+    elif kind == "update_expression":
+        target = node.child_by_field_name("argument")
+    elif kind == "for_in_statement" and node.child_by_field_name("kind") is None:
+        target = node.child_by_field_name("left")
+    else:
+        return []
+    while target is not None and target.type in (
+        "parenthesized_expression",
+        "non_null_expression",
+    ):
+        target = target.named_child(0)
+    return pattern_names(target, data)
 
 
 def _mutation_target(node: tree_sitter.Node, data: bytes) -> tree_sitter.Node | None:
@@ -332,13 +449,13 @@ def _mutation_target(node: tree_sitter.Node, data: bytes) -> tree_sitter.Node | 
         return None
     method = function.child_by_field_name("property")
     owner = function.child_by_field_name("object")
-    name = node_text(data, method) if method is not None else ""
+    name = name_text(data, method) if method is not None else ""
     if name in MUTATORS:
         return function
     if (
         name in ("assign", "defineProperty", "defineProperties", "setPrototypeOf")
         and owner is not None
-        and node_text(data, owner) in ("Object", "Reflect")
+        and name_text(data, owner) in ("Object", "Reflect")
         and arguments is not None
         and arguments.named_children
         and arguments.named_children[0].type == "identifier"
@@ -347,7 +464,29 @@ def _mutation_target(node: tree_sitter.Node, data: bytes) -> tree_sitter.Node | 
     return None
 
 
-def _add_base(names: set[str], data: bytes, node: tree_sitter.Node | None) -> None:
+def _mutated(node: tree_sitter.Node, data: bytes) -> str | None:
+    """The base of a member write, deletion or known mutating call."""
+    kind = node.type
+    if kind in ("assignment_expression", "augmented_assignment_expression"):
+        target = node.child_by_field_name("left")
+    elif kind == "update_expression":
+        target = node.child_by_field_name("argument")
+    elif (
+        kind == "unary_expression"
+        and node.children
+        and node.children[0].type == "delete"
+    ):
+        target = node.child_by_field_name("argument")
+    elif kind == "call_expression":
+        target = _mutation_target(node, data)
+        if target is not None and target.type == "identifier":
+            return name_text(data, target)
+    else:
+        return None
+    return _base(target, data)
+
+
+def _base(node: tree_sitter.Node | None, data: bytes) -> str | None:
     while node is not None and node.type in (
         "member_expression",
         "subscript_expression",
@@ -357,41 +496,10 @@ def _add_base(names: set[str], data: bytes, node: tree_sitter.Node | None) -> No
         if node.type in ("member_expression", "subscript_expression"):
             node = node.child_by_field_name("object")
         else:
-            node = node.named_children[0] if node.named_children else None
+            node = node.named_child(0)
         if node is not None and node.type == "identifier":
-            names.add(node_text(data, node))
-            return
-
-
-def _mutations(nodes: Iterator[tree_sitter.Node], data: bytes) -> set[str]:
-    """
-    The names whose arrays or objects code under `nodes` may change, nested functions
-    included: `o.x = …`, `o[k] = …`, `o.x += …`, `o.x++`, `delete o.x`,
-    `Object.assign(o, …)`, and calls of array methods that change the array
-    (`o.push(…)`).
-    """
-    names: set[str] = set()
-
-    for node in nodes:
-        kind = node.type
-        if kind in ("assignment_expression", "augmented_assignment_expression"):
-            _add_base(names, data, node.child_by_field_name("left"))
-        elif kind == "update_expression":
-            _add_base(names, data, node.child_by_field_name("argument"))
-        elif (
-            kind == "unary_expression"
-            and node.children
-            and node.children[0].type == "delete"
-        ):
-            _add_base(names, data, node.child_by_field_name("argument"))
-        elif kind == "call_expression":
-            target = _mutation_target(node, data)
-            if target is not None:
-                if target.type == "identifier":
-                    names.add(node_text(data, target))
-                else:
-                    _add_base(names, data, target)
-    return names
+            return name_text(data, node)
+    return None
 
 
 # Methods that change the array they are called on.

@@ -2305,7 +2305,7 @@ mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_ARIA	ARIA	block cip
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_BLOWFISH	Blowfish	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_CAMELLIA	CAMELLIA	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_CHACHA20	ChaCha20	stream cipher		256	primitive=stream-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
-mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_DES	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
+mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_DES	DES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CBC'	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CCM'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CCM*-NO-TAG'	AES-128-CTR	block cipher		128	primitive=block-cipher;key_bits=128;basis=symmetric	symbol

@@ -12,6 +12,7 @@ from cryptogrep.registry import (
     CLASSICAL_BASES,
     DATA,
     POST_QUANTUM_BASES,
+    Algorithm,
     Curve,
     Registry,
     default_registry,
@@ -34,6 +35,19 @@ def check(data: Mapping[str, Any]) -> list[str]:
     if problems:
         return problems
     registry = Registry.from_data(data)
+    problems = _check_names(registry)
+    for id, entry in _entries(data):
+        algorithm = registry.algorithm(id)
+        for fact in entry.get("parameters", ()):
+            if algorithm.fixed(fact) is not None:
+                problems.append(f"'{id}': takes the {fact} it fixes")
+    for algorithm in registry.algorithms():
+        problems.extend(_check_algorithm(registry, algorithm))
+    return problems
+
+
+def _check_names(registry: Registry) -> list[str]:
+    problems = []
     for entries in (registry.algorithms(), registry.curves(), registry.groups()):
         seen: dict[str, str] = {}
         for entry in entries:
@@ -42,46 +56,52 @@ def check(data: Mapping[str, Any]) -> list[str]:
                 if key in seen and seen[key] != entry.id:
                     problems.append(f"'{name}' of '{entry.id}' is '{seen[key]}'")
                 seen.setdefault(key, entry.id)
-    for id, entry in _entries(data):
-        algorithm = registry.algorithm(id)
-        for fact in entry.get("parameters", ()):
-            if getattr(algorithm, fact, None) is not None:
-                problems.append(f"'{id}': takes the {fact} it fixes")
-    for algorithm in registry.algorithms():
-        where = f"'{algorithm.id}'"
-        family = registry.algorithm(algorithm.family)
-        if not algorithm.primitives <= family.primitives:
-            problems.append(f"{where}: primitive not one of its family's")
-        if not algorithm.basis <= family.basis:
-            problems.append(f"{where}: basis not one of its family's")
-        if algorithm.strength == "curve" and algorithm.basis.isdisjoint(
-            {"elliptic-curve", "pairing"}
-        ):
-            problems.append(f"{where}: strength 'curve' needs a curve basis")
-        if (
-            algorithm.quantum_safe
-            and algorithm.basis & CLASSICAL_BASES
-            and not algorithm.basis & POST_QUANTUM_BASES
-        ):
-            problems.append(f"{where}: quantum-safe on a classical basis")
-        if algorithm.curve is not None and not registry.has_curve(algorithm.curve):
-            problems.append(f"{where}: unknown curve '{algorithm.curve}'")
-        if algorithm.hash is not None and (
-            algorithm.hash not in registry
-            or not registry.algorithm(algorithm.hash).primitives & {"hash", "xof"}
-        ):
-            problems.append(f"{where}: '{algorithm.hash}' is not a hash")
-        for component in algorithm.components:
-            if component not in registry:
-                problems.append(f"{where}: unknown component '{component}'")
-        # A variant that states its own strength may have a key its family
-        # does not: DESX adds 128 whitening bits to DES's 56.
-        if (
-            algorithm.key_bits is not None
-            and algorithm.security_bits is None
-            and not registry.is_key_length(family.id, algorithm.key_bits)
-        ):
-            problems.append(f"{where}: key size not one of its family's")
+    return problems
+
+
+def _check_algorithm(registry: Registry, algorithm: Algorithm) -> list[str]:
+    problems = []
+    where = f"'{algorithm.id}'"
+    family = registry.algorithm(algorithm.family)
+    if not algorithm.primitives <= family.primitives:
+        problems.append(f"{where}: primitive not one of its family's")
+    if not algorithm.basis <= family.basis:
+        problems.append(f"{where}: basis not one of its family's")
+    if algorithm.strength == "curve" and algorithm.basis.isdisjoint(
+        {"elliptic-curve", "pairing"}
+    ):
+        problems.append(f"{where}: strength 'curve' needs a curve basis")
+    if (
+        algorithm.quantum_safe
+        and algorithm.basis & CLASSICAL_BASES
+        and not algorithm.basis & POST_QUANTUM_BASES
+    ):
+        problems.append(f"{where}: quantum-safe on a classical basis")
+    problems.extend(_check_references(registry, algorithm))
+    # Check each half of a two-key construction against the family.
+    # DESX states its own strength and adds independent whitening keys.
+    size = algorithm.fixed_key_bits
+    if size is None or algorithm.security_bits is not None:
+        return problems
+    parts = 2 if algorithm.strength == "double-length" else 1
+    if size % parts or not registry.is_key_length(family.id, size // parts):
+        problems.append(f"{where}: key size not one of its family's")
+    return problems
+
+
+def _check_references(registry: Registry, algorithm: Algorithm) -> list[str]:
+    problems = []
+    where = f"'{algorithm.id}'"
+    if algorithm.curve is not None and not registry.has_curve(algorithm.curve):
+        problems.append(f"{where}: unknown curve '{algorithm.curve}'")
+    if algorithm.hash is not None and (
+        algorithm.hash not in registry
+        or not registry.algorithm(algorithm.hash).primitives & {"hash", "xof"}
+    ):
+        problems.append(f"{where}: '{algorithm.hash}' is not a hash")
+    for component in algorithm.components:
+        if component not in registry:
+            problems.append(f"{where}: unknown component '{component}'")
     return problems
 
 
@@ -105,6 +125,7 @@ def registry_data(**families: Mapping[str, Any]) -> dict[str, Any]:
             "P-256": {
                 "security_bits": 128,
                 "field_bits": 256,
+                "key_bits": 256,
                 "basis": "elliptic-curve",
                 "source": "SP 800-186",
             }
@@ -196,7 +217,7 @@ def test_variants_inherit_family_facts() -> None:
     aes = registry.algorithm("AES")
     assert aes.is_family
     assert aes.primitives == {"aead", "block-cipher", "key-wrap", "mac"}
-    assert aes.key_sizes == (128, 192, 256)
+    assert aes.key_bits == gcm.key_bits == {128, 192, 256}
 
 
 @pytest.mark.parametrize(
@@ -417,7 +438,7 @@ def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
         ("ChaCha20", 128, None, None),
         ("XSalsa20", 128, None, None),
         ("AES-128-CBC-HMAC-SHA-256", None, None, 128),
-        ("AES-128-CBC-HMAC-SHA-256", 256, None, None),
+        ("AES-128-CBC-HMAC-SHA-256", 128, None, None),
         ("3DES-2KEY", 168, None, None),
         ("Blowfish", 448, None, 448),
         ("Blowfish", 456, None, None),
@@ -597,12 +618,13 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("Salsa20", 256, True),
         ("Salsa20", 192, False),
         ("XSalsa20", 128, False),
-        ("AES-128-CBC-HMAC-SHA-256", 256, False),
+        ("AES-128-CBC-HMAC-SHA-256", 128, False),
         ("RSA", 1000, True),
         ("ECDSA", 256, True),
         ("AES-SIV", 384, True),
         ("AES-SIV", 512, True),
         ("AES-SIV", 192, False),
+        ("AES-GCM-SIV", 192, True),
         ("AES-XTS", 256, True),
         ("AES-XTS", 512, True),
         ("AES-XTS", 384, False),
@@ -873,7 +895,7 @@ FAMILY_STRENGTHS = {
 }  # fmt: skip
 
 
-# (strength, curve, key_bits, security_bits) of every algorithm that has one
+# (strength, curve, fixed_key_bits, security_bits) of every algorithm that has one
 # of them; every other algorithm has none.
 STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]] = {
     "RSASSA-PKCS1": ("modulus", None, None, None),
@@ -881,9 +903,14 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "RSA-X931": ("modulus", None, None, None),
     "RSAES-PKCS1": ("modulus", None, None, None),
     "RSAES-OAEP": ("modulus", None, None, None),
+    "Poly1305": (None, None, 256, None),
+    "SipHash": (None, None, 128, None),
+    "MILENAGE": (None, None, 128, None),
+    "GOST28147-MAC": (None, None, 256, None),
+    "Elephant": (None, None, 128, None),
     "EdDSA": ("curve", None, None, None),
-    "Ed25519": ("curve", "Edwards25519", None, None),
-    "Ed448": ("curve", "Edwards448", None, None),
+    "Ed25519": ("curve", "Edwards25519", 256, None),
+    "Ed448": ("curve", "Edwards448", 456, None),
     "ECDSA": ("curve", None, None, None),
     "ECDSA-deterministic": ("curve", None, None, None),
     "ECIES": ("curve", None, None, None),
@@ -893,8 +920,8 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "ElGamal": ("modulus", None, None, None),
     "DSA": ("modulus", None, None, None),
     "ECDH": ("curve", None, None, None),
-    "X25519": ("curve", "Curve25519", None, None),
-    "X448": ("curve", "Curve448", None, None),
+    "X25519": ("curve", "Curve25519", 256, None),
+    "X448": ("curve", "Curve448", 448, None),
     "FFDH": ("modulus", None, None, None),
     "SRP": ("modulus", None, None, None),
     "AES": ("symmetric", None, None, None),
@@ -918,9 +945,9 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "AES-OCB": ("symmetric", None, None, None),
     "AES-EAX": ("symmetric", None, None, None),
     "AES-SIV": ("double-length", None, None, None),
-    "AES-128-CBC-HMAC-SHA-256": ("symmetric", None, 128, None),
-    "AES-192-CBC-HMAC-SHA-384": ("symmetric", None, 192, None),
-    "AES-256-CBC-HMAC-SHA-512": ("symmetric", None, 256, None),
+    "AES-128-CBC-HMAC-SHA-256": ("double-length", None, 256, None),
+    "AES-192-CBC-HMAC-SHA-384": ("double-length", None, 384, None),
+    "AES-256-CBC-HMAC-SHA-512": ("double-length", None, 512, None),
     "AES-CBC-HMAC-SHA-1": ("symmetric", None, None, None),
     "AES-CBC-HMAC-SHA-256": ("symmetric", None, None, None),
     "AES-CTR-HMAC": ("symmetric", None, None, None),
@@ -931,14 +958,14 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "XChaCha20-Poly1305": ("symmetric", None, 256, None),
     "ChaCha8": ("symmetric", None, 256, None),
     "ChaCha12": ("symmetric", None, 256, None),
-    "ChaCha20-Poly1305-OpenSSH": ("symmetric", None, 256, None),
+    "ChaCha20-Poly1305-OpenSSH": ("double-length", None, 512, None),
     "Salsa20": ("symmetric", None, None, None),
     "XSalsa20": ("symmetric", None, 256, None),
     "XSalsa20-Poly1305": ("symmetric", None, 256, None),
     "3DES": ("tdea", None, None, None),
     "3DES-2KEY": ("tdea", None, 112, 80),
     "3DES-3KEY": ("tdea", None, 168, 112),
-    "DES": ("symmetric", None, 56, None),
+    "DES": ("symmetric", None, None, None),
     "DESX": ("symmetric", None, 184, 80),
     "IDEA": ("symmetric", None, 128, None),
     "ML-DSA-44": (None, None, None, 128),
@@ -989,7 +1016,7 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "Ascon-AEAD128": (None, None, 128, 128),
     "RSA": ("modulus", None, None, None),
     "RSA-KEM": ("modulus", None, None, None),
-    "NaCl-box": ("curve", "Curve25519", None, None),
+    "NaCl-box": ("curve", "Curve25519", 256, None),
     "KASUMI": ("symmetric", None, 128, None),
     "EC": ("curve", None, None, None),
     "TEA": ("symmetric", None, 128, None),
@@ -1001,8 +1028,8 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "DHKEM-P-256": ("curve", "P-256", None, None),
     "DHKEM-P-384": ("curve", "P-384", None, None),
     "DHKEM-P-521": ("curve", "P-521", None, None),
-    "DHKEM-X25519": ("curve", "Curve25519", None, None),
-    "DHKEM-X448": ("curve", "Curve448", None, None),
+    "DHKEM-X25519": ("curve", "Curve25519", 256, None),
+    "DHKEM-X448": ("curve", "Curve448", 448, None),
     "Kyber512": (None, None, None, 128),
     "Kyber768": (None, None, None, 192),
     "Kyber1024": (None, None, None, 256),
@@ -1030,10 +1057,10 @@ GROUP_KEY_BITS = {
     "dh2048_256": 2048,
 }
 
-# (key_sizes, max_key_bits) of every algorithm that has either; every other
-# algorithm accepts only its key_bits, or any length.
+# Explicit permitted lengths and upper bounds, before inheritance.
 KEY_LENGTHS = {
     "AES": ((128, 192, 256), None),
+    "3DES": ((112, 168), None),
     "AES-SIV": ((256, 384, 512), None),
     "AES-XTS": ((256, 512), None),
     "ARIA": ((128, 192, 256), None),
@@ -1159,7 +1186,7 @@ STRENGTH_FACTS |= {
     "ipcrypt-pfx": ("double-length", None, 256, None),
     "Salsa20-12": ("symmetric", None, None, None),
     "Salsa20-8": ("symmetric", None, None, None),
-    "curve25519xchacha20poly1305": ("curve", "Curve25519", None, None),
+    "curve25519xchacha20poly1305": ("curve", "Curve25519", 256, None),
 }
 KEY_LENGTHS |= {"AEGIS": ((128, 256), None)}
 # Windows (phase 7b): KEA, CBC-MAC, CAPI-KDF, FIPS186-RNG, Composite-ML-KEM
@@ -1236,7 +1263,7 @@ def test_binary_curve_sources() -> None:
 def test_strength_facts() -> None:
     registry = default_registry()
     facts = {
-        a.id: (a.strength, a.curve, a.key_bits, a.security_bits)
+        a.id: (a.strength, a.curve, a.fixed_key_bits, a.security_bits)
         for a in registry.algorithms()
     }
     assert {id: f for id, f in facts.items() if f != (None,) * 4} == STRENGTH_FACTS
@@ -1248,9 +1275,20 @@ def test_group_key_bits() -> None:
 
 
 def test_key_lengths() -> None:
-    registry = default_registry()
-    lengths = {a.id: (a.key_sizes, a.max_key_bits) for a in registry.algorithms()}
+    lengths = {}
+    for id, entry in _entries(json.loads(ALGORITHMS.read_bytes())):
+        bits = entry.get("key_bits")
+        choices = tuple(sorted(bits)) if isinstance(bits, list) else ()
+        lengths[id] = choices, entry.get("max_key_bits")
     assert {id: k for id, k in lengths.items() if k != ((), None)} == KEY_LENGTHS
+    for algorithm in default_registry().algorithms():
+        if algorithm.fixed_key_bits is not None:
+            continue
+        choices, maximum = KEY_LENGTHS.get(
+            algorithm.id, KEY_LENGTHS.get(algorithm.family, ((), None))
+        )
+        assert algorithm.key_bits == (frozenset(choices) or None), algorithm.id
+        assert algorithm.max_key_bits == maximum, algorithm.id
 
 
 def test_gost_hash_sources() -> None:
@@ -1637,3 +1675,128 @@ def test_libsodium_registry_additions() -> None:
     box = registry.algorithm("curve25519xchacha20poly1305")
     assert box.family == "NaCl-box"
     assert box.components == ("X25519", "XChaCha20-Poly1305")
+
+
+@pytest.mark.parametrize("size", [0, -1, [], [128], [128, 128], [256, 0], [1, -2]])
+@pytest.mark.parametrize("variant", [False, True])
+def test_bad_registry_lengths(size: object, variant: bool) -> None:
+    data = registry_data(
+        A={"primitives": ["mac"], "basis": "symmetric", "quantum_safe": True}
+    )
+    entry = data["families"]["A"]
+    if variant:
+        entry["variants"] = {"B": {}}
+        entry = entry["variants"]["B"]
+    entry["key_bits"] = size
+    assert check(data)
+
+
+def test_required_lengths_and_old_spelling() -> None:
+    data = registry_data(
+        A={"primitives": ["mac"], "basis": "symmetric", "quantum_safe": True}
+    )
+    assert not check(data)
+    for entry in [data["curves"]["P-256"], data["groups"]["ffdhe2048"]]:
+        bits = entry.pop("key_bits")
+        assert check(data)
+        entry["key_bits"] = bits
+    data["families"]["A"]["key_sizes"] = [128, 256]
+    assert check(data)
+
+
+def test_defaults_and_overrides() -> None:
+    data = registry_data(
+        A={
+            "primitives": ["mac"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "parameters": ["key_bits"],
+            "key_bits": [256, 128],
+            "default_key_bits": 128,
+            "variants": {"B": {}, "C": {"key_bits": [256, 512]}},
+        }
+    )
+    registry = Registry.from_data(data)
+    assert registry.algorithm("B").default_key_bits == 128
+    assert registry.algorithm("C").default_key_bits is None
+    assert not registry.is_key_length("C", 128)
+    assert registry.is_key_length("C", 512)
+    data["families"]["A"]["default_key_bits"] = 192
+    with pytest.raises(ValueError, match="default_key_bits"):
+        Registry.from_data(data)
+
+
+def test_permitted_lengths_have_no_order_or_implicit_default() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    data["families"]["AES"]["key_bits"].reverse()
+    registry = Registry.from_data(data)
+    for name in ("AES", "AES-GCM"):
+        algorithm = registry.algorithm(name)
+        assert algorithm.fixed_key_bits is algorithm.default_key_bits is None
+        assert "key_bits" in algorithm.parameters
+        for bits in (128, 192, 256):
+            assert registry.is_key_length(name, bits)
+        assert not registry.is_key_length(name, 512)
+        assert registry.security_bits(name) is None
+    assert registry.algorithm("DES").default_key_bits == 56
+    assert "key_bits" in registry.algorithm("DES").parameters
+    for name, size in [("AES-256", 256), ("DESX", 184), ("ChaCha20-Poly1305", 256)]:
+        algorithm = registry.algorithm(name)
+        assert algorithm.fixed_key_bits == size
+        assert algorithm.default_key_bits is None
+        assert "key_bits" not in algorithm.parameters
+
+
+def test_scalar_and_scheme_key_lengths() -> None:
+    registry = default_registry()
+    # Subgroup order bit lengths (SP 800-186 section 3 and SEC 2 section 2.3.1).
+    for name, field, bits in [
+        ("P-521", 521, 521),
+        ("secp224k1", 224, 225),
+        ("Curve25519", 255, 253),
+        ("Edwards25519", 255, 253),
+        ("Edwards448", 448, 446),
+        ("BLS12-381", 381, 255),
+    ]:
+        curve = registry.curve(name)
+        assert (curve.field_bits, curve.key_bits) == (field, bits)
+    # RFC 7748 section 5 uses the scalar input before clamping. RFC 8032
+    # sections 5.1.5 and 5.2.5 use the seed before hashing and pruning.
+    for name, octets in [("X25519", 32), ("Ed25519", 32), ("X448", 56), ("Ed448", 57)]:
+        assert registry.algorithm(name).fixed_key_bits == 8 * octets
+
+
+@pytest.mark.parametrize(
+    ("name", "bits", "strength"),
+    [
+        ("Poly1305", 256, None),
+        ("SipHash", 128, None),
+        ("MILENAGE", 128, None),
+        ("GOST28147-MAC", 256, None),
+        ("Elephant", 128, None),
+        ("AES-128-CBC-HMAC-SHA-256", 256, 128),
+        ("AES-192-CBC-HMAC-SHA-384", 384, 192),
+        ("AES-256-CBC-HMAC-SHA-512", 512, 256),
+        ("ChaCha20-Poly1305-OpenSSH", 512, 256),
+    ],
+)
+def test_complete_symmetric_keys(name: str, bits: int, strength: int | None) -> None:
+    registry = default_registry()
+    assert registry.algorithm(name).key_bits == bits
+    assert registry.security_bits(name) == strength
+
+
+def test_double_length_variant_checks_each_half() -> None:
+    data = registry_data(
+        AES={
+            "primitives": ["aead"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "key_bits": [128, 192, 256],
+            "variants": {"Pair": {"strength": "double-length", "key_bits": 384}},
+        }
+    )
+    assert check(data) == []
+    for invalid in [128, 385]:
+        data["families"]["AES"]["variants"]["Pair"]["key_bits"] = invalid
+        assert check(data) == ["'Pair': key size not one of its family's"]

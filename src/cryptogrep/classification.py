@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from typing import Any, TypeAlias, TypeVar
 
 from . import vocabulary
-from .registry import Algorithm, Registry
+from .registry import CLASSICAL_BASES, POST_QUANTUM_BASES, Algorithm, Registry
 
 NOT_AN_ASSET = "library"
 
@@ -303,6 +303,11 @@ class Classification:
             if strengths - {None}:
                 return Unknown("runtime-value")
             return None
+        if (
+            isinstance(self.key_bits, Unknown)
+            and algorithm.default_key_bits is not None
+        ):
+            return self.key_bits
         key_bits = self.key_bits if isinstance(self.key_bits, int) else None
         curve = self.curve if isinstance(self.curve, str) else None
         group = self.group if isinstance(self.group, str) else None
@@ -330,15 +335,110 @@ class Classification:
         if value is not None or name not in FIXED:
             return value
         if isinstance(self.algorithm, str):
-            return getattr(registry.algorithm(self.algorithm), name)
+            return registry.algorithm(self.algorithm).fixed(name)
         if isinstance(self.algorithm, frozenset):
             values: frozenset[str | int | None] = frozenset(
-                getattr(registry.algorithm(a), name) for a in self.algorithm
+                registry.algorithm(a).fixed(name) for a in self.algorithm
             )
             if values == {None}:
                 return None
             return _single(values)
         return None
+
+    def for_algorithm(self, algorithm: Algorithm) -> Classification:
+        """Keep the parameters and primitives of one algorithm alternative."""
+        primitive = self.primitive
+        if isinstance(primitive, frozenset):
+            own = primitive & algorithm.primitives
+            if own:
+                primitive = next(iter(own)) if len(own) == 1 else own
+        cleared = {
+            name: None
+            for name in PARAMETERS
+            if getattr(self, name) is not None and name not in algorithm.parameters
+        }
+        return dataclasses.replace(
+            self, algorithm=algorithm.id, primitive=primitive, **cleared
+        )
+
+    def key_lengths(self, registry: Registry) -> Derived[int | None]:
+        """Resolve whole-key lengths for policy evaluation, one per alternative."""
+        if isinstance(self.algorithm, str):
+            return self._key_length(registry, registry.algorithm(self.algorithm))
+        if not isinstance(self.algorithm, frozenset):
+            return self._key_length(registry, None)
+        sizes: set[int | None] = set()
+        unknown = None
+        for id in sorted(self.algorithm):
+            algorithm = registry.algorithm(id)
+            size = self.for_algorithm(algorithm)._key_length(registry, algorithm)
+            if isinstance(size, Unknown):
+                # A stated reason takes precedence over a missing parameter.
+                if unknown is None or unknown == NOT_STATED:
+                    unknown = size
+            else:
+                sizes.add(size)
+        return unknown if unknown is not None else _single(frozenset(sizes))
+
+    def _key_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        if isinstance(self.key_bits, Unknown):
+            return self.key_bits
+        if isinstance(self.curve, str) and isinstance(self.group, str):
+            return Unknown("runtime-value")
+        if algorithm is not None and algorithm.curve is not None:
+            if isinstance(self.curve, str) and self.curve != algorithm.curve:
+                return Unknown("runtime-value")
+        size = self._registry_length(registry, algorithm)
+        if self.key_bits is None:
+            return size
+        if algorithm is not None and not registry.is_key_length(
+            algorithm.id, self.key_bits
+        ):
+            return Unknown("runtime-value")
+        if isinstance(size, int) and size != self.key_bits:
+            return Unknown("runtime-value")
+        return self.key_bits
+
+    def _registry_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        if algorithm is None:
+            return self._parameter_length(registry, None)
+        if algorithm.fixed_key_bits is not None:
+            return algorithm.fixed_key_bits
+        parameter = self._parameter_length(registry, algorithm)
+        if parameter is not None:
+            return parameter
+        if self.key_bits is None and algorithm.default_key_bits is not None:
+            return algorithm.default_key_bits
+        return NOT_STATED if "key_bits" in algorithm.parameters else None
+
+    def _parameter_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        """A curve or group determines the length only for keys that use it."""
+        if algorithm is not None:
+            # A hybrid's curve describes only one component of the key.
+            if (
+                algorithm.basis & POST_QUANTUM_BASES
+                and algorithm.basis & CLASSICAL_BASES
+            ):
+                return None
+            if algorithm.curve is not None:
+                return registry.curve(algorithm.curve).key_bits
+        takes_curve = algorithm is None or "curve" in algorithm.parameters
+        takes_group = algorithm is None or "group" in algorithm.parameters
+        if takes_curve and isinstance(self.curve, str):
+            return registry.curve_key_bits(self.curve, algorithm)
+        if takes_group and isinstance(self.group, str):
+            return registry.group(self.group).key_bits
+        if takes_curve and isinstance(self.curve, Unknown):
+            return self.curve
+        if takes_group and isinstance(self.group, Unknown):
+            return self.group
+        return NOT_STATED if algorithm is not None and takes_curve else None
 
     def setting(
         self, name: str, registry: Registry
@@ -348,6 +448,11 @@ class Classification:
         setting (`PARAMETERS`) that the use takes and the classification
         does not state is unknown: an RSA signature whose hash is not named.
         """
+        if name == "key_bits":
+            lengths = self.key_lengths(registry)
+            return (
+                Unknown("runtime-value") if isinstance(lengths, frozenset) else lengths
+            )
         value = self.given_or_fixed(name, registry)
         if name not in PARAMETERS or getattr(self, name) is not None:
             return value
@@ -362,10 +467,6 @@ class Classification:
         fixes the key length and excludes the other. The registry cannot say
         what an unknown algorithm takes.
         """
-        if name == "key_bits" and (
-            isinstance(self.curve, str) or isinstance(self.group, str)
-        ):
-            return False
         if (name, isinstance(self.group, str), isinstance(self.curve, str)) in (
             ("curve", True, False),
             ("group", False, True),
@@ -402,11 +503,10 @@ class Classification:
             variants = [
                 v
                 for v in registry.members(id)
-                if not v.is_family and getattr(v, fact) == stated
+                if not v.is_family and v.fixed(fact) == stated
             ]
             if variants and not any(
-                name in v.parameters or getattr(v, name, None) is not None
-                for v in variants
+                name in v.parameters or v.fixed(name) is not None for v in variants
             ):
                 return False
         return True
@@ -1217,8 +1317,7 @@ def _check_parameters(
 ) -> None:
     """
     Checks that a fact given or selected for known algorithms is a parameter
-    one of them takes, or the value one of them fixes (X25519's curve), or a
-    key length one of them lists besides its own (DES's 40 bits). Of
+    one of them takes, or the value one of them fixes (X25519's curve). Of
     an argument value merged with its classification, only the facts the
     `value` gives are checked: the algorithm the value picks may leave out
     a fact of the classification (a key size is not a fact of EC keys).
@@ -1231,8 +1330,7 @@ def _check_parameters(
         given = data[fact]
         if any(
             fact in registry.algorithm(id).parameters
-            or getattr(registry.algorithm(id), fact, None) == given
-            or (fact == "key_bits" and given in registry.algorithm(id).key_sizes)
+            or registry.algorithm(id).fixed(fact) == given
             for id in algorithms
         ):
             continue
@@ -1337,7 +1435,11 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
     """
     algorithm = registry.algorithm(id)
     name = id
-    if isinstance(c.key_bits, int) and algorithm.key_bits is None:
+    if (
+        isinstance(c.key_bits, int)
+        and algorithm.fixed_key_bits is None
+        and algorithm.default_key_bits is None
+    ):
         if algorithm.strength in ("symmetric", "tdea") and id.startswith(
             algorithm.family
         ):
@@ -1354,7 +1456,7 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
     if algorithm.curve is None and algorithm.strength in ("curve", "modulus"):
         parameter = c.curve if algorithm.strength == "curve" else c.group
         if isinstance(parameter, str):
-            name = f"{name}-{parameter}"
+            name = parameter if id == "EC" else f"{name}-{parameter}"
     if isinstance(c.hash, str) and algorithm.hash is None:
         name = f"{name}-{c.hash}"
     return name

@@ -33,6 +33,10 @@ FIXTURE = FIXTURES / "go" / "stdlib.go"
 # fixtures and the Java, Kotlin, JavaScript, Swift and Objective-C fixtures,
 # whose TLS versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
+    # Report examples have their own policy and location checks.
+    *("--exclude", "cpp/report_sites.c", "--exclude", "go/report_sites.go"),
+    *("--exclude", "go/report_signer.go", "--exclude", "python/report_aes.py"),
+    *("--exclude", "python/report_certificates.py"),
     *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
     *("--exclude", "windows_*.c", "--exclude", "mbedtls_*.c"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
@@ -443,7 +447,7 @@ def test_scan_continues_without_a_cache_that_is_busy(
         (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
         (["algorithms", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
         (["operations"], "hash (Matches by location)\n"),
-        (["operations"], "| Location                     | Algorithm "),
+        (["operations"], "| Location                             | Algorithm "),
         (["operations", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )
@@ -1736,3 +1740,172 @@ def test_scan_help() -> None:
         "--format [json|cbom|sarif] Output format: json (default), cbom "
         "(CycloneDX 1.7) or sarif (SARIF 2.1.0)." in text
     )
+
+
+@pytest.mark.parametrize(
+    ("ignore", "count"), [([], 2), (["^P-256$"], 0), (["^EC-P-256$"], 2)]
+)
+def test_ignore_uses_displayed_curve_name(
+    tmp_path: Path, ignore: list[str], count: int
+) -> None:
+    path = tmp_path / "key.py"
+    path.write_text(
+        "from cryptography.hazmat.primitives.asymmetric import ec\n"
+        "key = ec.generate_private_key(ec.SECP256R1())\n"
+    )
+    policy = FIXTURES.parents[1] / "policies/quantum-vulnerable.json"
+    args = [
+        "scan",
+        "--no-cache",
+        "-l",
+        "python",
+        "--policy",
+        str(policy),
+        "--fail-on",
+        "violations",
+    ]
+    if ignore:
+        args.extend(["--ignore-algorithms", *ignore])
+    result = CliRunner().invoke(main, [*args, "--format", "json", str(path)])
+    assert result.exit_code == (3 if count else 0), result.output
+    rows = json.loads(result.stdout)
+    assert len(rows) == count
+    for row in rows:
+        assert row["policies"][0]["status"] == "violation"
+        assert row["classification"]["key_bits"] == 256
+        assert row["classification"]["security_bits"] == 128
+    if count:
+        assert rows[0]["classification"]["algorithm"] == "EC"
+    for fmt in ("cbom", "sarif"):
+        result = CliRunner().invoke(main, [*args, "--format", fmt, str(path)])
+        assert result.exit_code == (3 if count else 0), result.output
+        document = json.loads(result.stdout)
+        if fmt == "sarif":
+            messages = [r["message"]["text"] for r in document["runs"][0]["results"]]
+            assert len(messages) == count
+            for message in messages:
+                assert "P-256" in message and "EC-P-256" not in message
+        else:
+            names = [c["name"] for c in document.get("components", [])]
+            assert ("P-256" in names) == bool(count)
+            assert "EC-P-256" not in names
+
+
+def test_des_receiver_policy(tmp_path: Path) -> None:
+    path = tmp_path / "block.go"
+    block = (
+        'package sample\nimport "crypto/des"\n'
+        "func encrypt(key, text []byte) {\n"
+        "    b, _ := des.NewCipher(key)\n"
+        "    b.Encrypt(text, text)\n"
+        "}\n"
+    )
+    path.write_text(block)
+    policy = tmp_path / "length.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check the encryption key.",
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "when": {"operation": "encrypt", "key_bits": {"lt": 64}},
+                    }
+                ],
+            }
+        )
+    )
+    code, rows, _ = scan_json(
+        "--policy", str(policy), "--fail-on", "violations", str(path)
+    )
+    assert code == 3
+    assert [(r["symbol"], r["policies"][0]["status"]) for r in rows] == [
+        ("NewCipher", "ok"),
+        ("Block.Encrypt", "violation"),
+    ]
+    for row in rows:
+        c = row["classification"]
+        assert c["key_bits"] == c["security_bits"] == 56
+
+
+def test_des_cbc_receiver_strength(tmp_path: Path) -> None:
+    path = tmp_path / "use.go"
+    path.write_text(
+        'package sample\nimport "crypto/des"\nimport "crypto/cipher"\n'
+        "func encrypt(key, iv, text []byte) {\n"
+        "    b, _ := des.NewCipher(key)\n"
+        "    b.Encrypt(text, text)\n"
+        "    c := cipher.NewCBCEncrypter(b, iv)\n"
+        "    c.CryptBlocks(text, text)\n"
+        "}\n"
+    )
+    code, rows, _ = scan_json("--policy", str(LEGACY), str(path))
+    assert code == 0
+    assert [row["symbol"] for row in rows] == [
+        "NewCipher",
+        "Block.Encrypt",
+        "NewCBCEncrypter",
+        "BlockMode.CryptBlocks",
+    ]
+    for row in rows:
+        c = row["classification"]
+        assert c["key_bits"] == c["security_bits"] == 56
+        rules = {rule["id"] for rule in row["policies"][0]["rules"]}
+        assert {"LOW-STRENGTH", "BROKEN-CIPHER"} <= rules
+
+
+def test_lms_verification_has_an_unknown_key_length(tmp_path: Path) -> None:
+    policy = tmp_path / "length.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check the verification key.",
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "flag_unknown": True,
+                        "when": {
+                            "algorithm": "LMS",
+                            "operation": "verify",
+                            "key_bits": {"lt": 256},
+                        },
+                    }
+                ],
+            }
+        )
+    )
+    code, rows, _ = scan_json(
+        "--policy",
+        str(policy),
+        "--fail-on",
+        "unknown",
+        str(FIXTURES / "cpp/mbedtls_v4.c"),
+    )
+    assert code == 3
+    (verify,) = [row for row in rows if row["symbol"] == "mbedtls_lms_verify"]
+    assert verify["classification"]["key_bits"] == {"unknown": "not-stated"}
+    assert verify["policies"][0]["status"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("fixture", "symbol", "lines"),
+    [
+        ("swift/security.swift", "SecPadding.PKCS1SHA256", ["L46", "L47", "L48"]),
+        ("cpp/apple.m", "kSecPaddingPKCS1SHA256", ["L33"]),
+    ],
+)
+def test_padding_alternatives_preserve_key_length_reason(
+    fixture: str, symbol: str, lines: list[str]
+) -> None:
+    code, rows, _ = scan_json(str(FIXTURES / fixture))
+    assert code == 0
+    padding = [row for row in rows if row["symbol"] == symbol]
+    assert [row["uri"].split("#")[-1] for row in padding] == lines
+    for row in padding:
+        c = row["classification"]
+        assert c["algorithm"] == ["ECDSA", "RSASSA-PKCS1"]
+        assert c["key_bits"] == {"unknown": "set-elsewhere"}

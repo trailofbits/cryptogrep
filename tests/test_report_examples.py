@@ -1,6 +1,8 @@
 """Preserve separate occurrences even when reports show the same location."""
 
+from datetime import UTC, datetime
 from pathlib import Path
+from uuid import UUID
 
 import click
 import pytest
@@ -127,3 +129,40 @@ def test_certificate_method_ranges() -> None:
     assert report.count("report_certificates.py#") == 3
     for span in ("L9-L11", "L21", "L22"):
         assert report.count(f"report_certificates.py#{span}") == 1
+
+
+def test_hybrid_counts_once_and_has_no_whole_key_size(tmp_path: Path) -> None:
+    from cryptogrep import cbom
+
+    path = tmp_path / "hybrid.go"
+    path.write_text(
+        'package p\nimport "crypto/tls"\nvar group = tls.SecP256r1MLKEM768\n'
+    )
+    findings = create_scanner(["go"]).scan([path]).findings
+    (finding,) = findings
+    name = "SecP256r1MLKEM768"
+    assert algorithm_report(findings, name).count("hybrid.go#L3") == 1
+    rows = click.unstyle(libraries_report(findings)).splitlines()
+    assert [row.split("|")[-2].strip() for row in rows if row.startswith("|")] == [
+        "Calls",
+        "1",
+    ]
+    registry = default_registry()
+    data = finding.to_dict(registry)["classification"]
+    assert (data["algorithm"], data["curve"]) == (name, "P-256")
+    assert "key_bits" not in data
+    document = cbom.document(
+        findings,
+        registry,
+        tool_version="VERSION",
+        serial=UUID(int=0),
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
+    )
+    (component,) = [
+        c for c in document["components"] if c["type"] == "cryptographic-asset"
+    ]
+    assert component["name"] == name
+    assert (
+        "parameterSetIdentifier"
+        not in component["cryptoProperties"]["algorithmProperties"]
+    )

@@ -296,7 +296,7 @@ def test_related_material() -> None:
         (
             {"curve": "P-256", "related_material": "domain-parameters"},
             "P-256 domain parameters",
-            {"type": "other"},
+            {"type": "other", "size": 256},
         ),
         (
             {"algorithm": RUNTIME, "related_material": "private-key"},
@@ -463,6 +463,7 @@ def test_the_algorithm_of_material_and_certificates() -> None:
             "algorithmProperties": {
                 "primitive": "signature",
                 "algorithmFamily": "ECDSA",
+                "parameterSetIdentifier": "256",
                 "ellipticCurve": "nist/P-256",
                 "classicalSecurityLevel": 128,
                 "nistQuantumSecurityLevel": 0,
@@ -888,3 +889,17 @@ def test_the_cbom_of_every_fixture_is_valid() -> None:
                     assert link["ref"] in known
     for dependency in cbom_["dependencies"]:
         assert set(dependency["provides"]) <= known
+
+
+def test_signature_material_has_no_key_size_of_its_own() -> None:
+    signature = Classification(
+        asset_type="related-crypto-material",
+        related_material="signature",
+        algorithm="ECDSA",
+        curve="P-256",
+    )
+    properties = cbom.asset(signature, REGISTRY)["cryptoProperties"]
+    assert "size" not in properties["relatedCryptoMaterialProperties"]
+    linked = cbom.linked_algorithm(signature, REGISTRY)
+    assert linked is not None
+    assert algorithm_properties(linked)["parameterSetIdentifier"] == "256"

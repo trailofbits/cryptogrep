@@ -69,13 +69,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/FFDH-modp2048@309a0d35",
+            "bom-ref": "algorithm/FFDH-modp2048@110e43b7",
             "name": "FFDH-modp2048",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "key-agree",
                     "algorithmFamily": "FFDH",
+                    "parameterSetIdentifier": "2048",
                     "cryptoFunctions": [
                         "keygen"
                     ],
@@ -295,7 +296,7 @@
             "ref": "library/Node.js",
             "provides": [
                 "algorithm/AES-256-GCM@5712a1ae",
-                "algorithm/FFDH-modp2048@309a0d35",
+                "algorithm/FFDH-modp2048@110e43b7",
                 "algorithm/MD5@ddb08b5a",
                 "algorithm/RSA-1024@1ac75ac1",
                 "algorithm/RSAES-PKCS1@48ec8f81",

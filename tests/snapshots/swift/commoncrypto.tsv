@@ -190,7 +190,7 @@ CommonCrypto	table cc-algorithms: kCCAlgorithmAES	AES	block cipher			primitive=b
 CommonCrypto	table cc-algorithms: kCCAlgorithmAES128	AES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
 CommonCrypto	table cc-algorithms: kCCAlgorithmBlowfish	Blowfish	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
 CommonCrypto	table cc-algorithms: kCCAlgorithmCAST	CAST5	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
-CommonCrypto	table cc-algorithms: kCCAlgorithmDES	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto	table cc-algorithms: kCCAlgorithmDES	DES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
 CommonCrypto	table cc-algorithms: kCCAlgorithmRC2	RC2	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
 CommonCrypto	table cc-algorithms: kCCAlgorithmRC4	RC4	stream cipher			primitive=stream-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
 CommonCrypto	table cc-hmac-hashes: kCCHmacAlgMD5	HMAC-MD5	MAC	authenticate		primitive=mac;hash=MD5	symbol

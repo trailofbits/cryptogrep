@@ -13,7 +13,6 @@ A fact that does not apply is left out.
 from __future__ import annotations
 
 import copy
-import dataclasses
 import hashlib
 import json
 from collections.abc import Iterable, Mapping
@@ -23,9 +22,9 @@ from typing import Any
 from uuid import UUID
 
 from . import vocabulary
-from .classification import PARAMETERS, Classification, Unknown, columns
+from .classification import Classification, Unknown, columns
 from .model import Finding
-from .registry import Algorithm, Registry
+from .registry import Registry
 
 SPEC_VERSION = "1.7"
 
@@ -337,27 +336,9 @@ def split(classification: Classification, registry: Registry) -> list[Classifica
     if not isinstance(classification.algorithm, frozenset):
         return [classification]
     return [
-        _only(classification, registry.algorithm(id))
+        classification.for_algorithm(registry.algorithm(id))
         for id in sorted(classification.algorithm)
     ]
-
-
-def _only(classification: Classification, algorithm: Algorithm) -> Classification:
-    """`classification` for `algorithm` alone, one of the set it names."""
-    primitive = classification.primitive
-    if isinstance(primitive, frozenset):
-        own = primitive & algorithm.primitives
-        if own:
-            primitive = next(iter(own)) if len(own) == 1 else own
-    cleared = {
-        name: None
-        for name in PARAMETERS
-        if getattr(classification, name) is not None
-        and name not in algorithm.parameters
-    }
-    return dataclasses.replace(
-        classification, algorithm=algorithm.id, primitive=primitive, **cleared
-    )
 
 
 def asset(classification: Classification, registry: Registry) -> dict[str, Any]:
@@ -430,10 +411,7 @@ def _linked_facts(c: Classification, registry: Registry) -> tuple[object, ...]:
     """
     facts = (
         c.algorithm,
-        *(
-            c.given_or_fixed(name, registry)
-            for name in ("key_bits", "curve", "group", "hash")
-        ),
+        *(c.setting(name, registry) for name in ("key_bits", "curve", "group", "hash")),
     )
     return tuple(
         UNKNOWN if fact is None or isinstance(fact, Unknown) else fact for fact in facts
@@ -492,7 +470,17 @@ def _algorithm(c: Classification, registry: Registry) -> dict[str, Any]:
 
 
 def _material(c: Classification, registry: Registry) -> dict[str, Any]:
-    key_bits = c.setting("key_bits", registry)
+    # A key length describes the key, not the signature or ciphertext it produces.
+    key_bits = None
+    if c.related_material in (
+        "key",
+        "key-pair",
+        "private-key",
+        "public-key",
+        "secret-key",
+        "domain-parameters",
+    ):
+        key_bits = c.setting("key_bits", registry)
     return _present(
         {
             "type": _enum(c.related_material, MATERIALS),

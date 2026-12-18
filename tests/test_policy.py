@@ -523,8 +523,9 @@ def test_registry_fixes_parameters() -> None:
     assert fact({"algorithm": "X25519"}, "curve") == "Curve25519"
     assert fact({"algorithm": "RSAES-PKCS1"}, "padding") == "pkcs1v15"
     assert fact({"algorithm": "3DES-3KEY"}, "key_bits") == 168
-    # The classification's own value wins.
-    assert fact({"algorithm": "3DES-3KEY", "key_bits": 112}, "key_bits") == 112
+    assert fact({"algorithm": "J-PAKE", "curve": "P-256"}, "key_bits") == 256
+    assert fact({"algorithm": "FFDH", "group": "ffdhe2048"}, "key_bits") == 2048
+    assert fact({"algorithm": "3DES-3KEY", "key_bits": 112}, "key_bits") == RUNTIME
     # A use that does not state a setting its algorithm takes leaves it
     # unknown; an algorithm only named uses no mode.
     assert fact({"algorithm": "AES", "operation": "encrypt"}, "mode") == NOT_STATED
@@ -638,18 +639,10 @@ def test_a_setting_a_finding_does_not_state_is_unknown(
         ),
         ({"algorithm": "AES", "operation": "encrypt", "mode": "ctr"}, "padding"),
         # A known curve or group fixes the key length and excludes the other.
-        (
-            {"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"},
-            "key_bits",
-        ),
         ({"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"}, "group"),
         (
             {"algorithm": "J-PAKE", "operation": "derive-key", "group": "ffdhe2048"},
             "curve",
-        ),
-        (
-            {"algorithm": "FFDH", "operation": "derive-key", "group": "ffdhe2048"},
-            "key_bits",
         ),
         # The registry cannot say what an unknown algorithm takes.
         (
@@ -1631,3 +1624,85 @@ def test_unsigned_jwt_is_legacy() -> None:
         "JSON Web Tokens with algorithm 'none' have no signature, "
         "so anyone can forge them."
     )
+
+
+@pytest.mark.parametrize(
+    ("limit", "flag", "expected"),
+    [
+        (512, True, Status.VIOLATION),
+        (512, False, Status.VIOLATION),
+        (256, True, Status.UNKNOWN),
+        (256, False, Status.OK),
+        (128, True, Status.OK),
+        (128, False, Status.OK),
+    ],
+)
+def test_key_choice_policy(
+    tmp_path: Path, limit: int, flag: bool, expected: Status
+) -> None:
+    from cryptogrep.report import policy_report
+
+    catalog = Catalog()
+    header = {"library": "lib", "version": 3}
+    catalog.add_symbols(
+        header | {"modules": {"m": {"version": "1", "symbols": ["Encrypt"]}}},
+        "'lib.json'",
+    )
+    entry = {
+        "algorithm": ["AES-128", "AES-256"],
+        "primitive": "block-cipher",
+        "operation": "encrypt",
+    }
+    catalog.add_classification(
+        header | {"modules": {"m": {"symbols": {"Encrypt": entry}}}}, "'f.json'"
+    )
+    (hit,) = catalog.lookup(Symbol("Encrypt", frozenset({"m"})))
+    assert hit.classification is not None
+    finding = dataclasses.replace(
+        make_finding(entry, "lib", "m", "Encrypt"), classification=hit.classification
+    )
+    policy = custom({"key_bits": {"lt": limit}}, tmp_path, flag_unknown=flag)
+    checker = Checker([policy], REGISTRY)
+    (result,) = checker.results(finding)
+    assert result.to_dict()["status"] == expected.value
+    for status in (Status.VIOLATION, Status.UNKNOWN):
+        report = policy_report([finding], checker.results, {status})
+        assert report.count("a.go#L1") == int(status == expected)
+    data = finding.to_dict(REGISTRY)["classification"]
+    assert data["algorithm"] == entry["algorithm"]
+    assert data["key_bits"] == RUNTIME.to_dict()
+
+
+def test_key_policy_uses_curve_size_independently_of_strength(tmp_path: Path) -> None:
+    key = custom({"key_bits": {"lt": 256}}, tmp_path, flag_unknown=True)
+    strength = custom({"security_bits": {"lt": 256}}, tmp_path, flag_unknown=True)
+    assert status(key, {"algorithm": "AES"}) == Status.UNKNOWN
+    ec = {"algorithm": "EC", "curve": "P-256"}
+    assert (
+        status(custom({"key_bits": {"lt": 512}}, tmp_path, flag_unknown=True), ec)
+        == Status.VIOLATION
+    )
+    assert status(key, ec) == Status.OK
+    assert status(strength, ec) == Status.VIOLATION
+
+
+@pytest.mark.parametrize(
+    ("names", "size"),
+    [
+        (["Ed25519", "ML-DSA-44"], 256),
+        (["AES-128", "SHA-256"], 128),
+        (["X25519", "SecP256r1MLKEM768"], 256),
+    ],
+)
+def test_inapplicable_alternative_does_not_establish_a_key_length(
+    names: list[str], size: int, tmp_path: Path
+) -> None:
+    data = {"algorithm": names}
+    finding = make_finding(data)
+    assert facts(finding, REGISTRY)["key_bits"] == frozenset({None, size})
+    assert finding.to_dict(REGISTRY)["classification"]["key_bits"] == RUNTIME.to_dict()
+    for flag, expected in [(False, Status.OK), (True, Status.UNKNOWN)]:
+        policy = custom({"key_bits": {"lt": 512}}, tmp_path, flag_unknown=flag)
+        assert status(policy, data) == expected
+        policy = custom({"key_bits": {"lt": 128}}, tmp_path, flag_unknown=flag)
+        assert status(policy, data) == Status.OK

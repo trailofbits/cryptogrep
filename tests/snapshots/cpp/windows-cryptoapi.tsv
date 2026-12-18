@@ -1683,7 +1683,7 @@ wincrypt.h	table capi-algorithms: CALG_AES_128	AES-128	block cipher	derive-key	1
 wincrypt.h	table capi-algorithms: CALG_AES_192	AES-192	block cipher	derive-key	192	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_AES_256	AES-256	block cipher	derive-key	256	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_CYLINK_MEK	DES	block cipher	derive-key	40	primitive=block-cipher;key_bits=40	symbol
-wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key	56	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:2,4	symbol
 wincrypt.h	table capi-algorithms: CALG_DESX	DESX	block cipher	derive-key	80	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_DH_EPHEM	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol
 wincrypt.h	table capi-algorithms: CALG_DH_SF	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol

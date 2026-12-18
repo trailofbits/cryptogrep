@@ -1734,7 +1734,7 @@ def key_cells(*sites: UsageSite) -> list[tuple[str, str, str]]:
 def test_facts_the_algorithm_cannot_have_are_dropped() -> None:
     # A size that picks a curve for EC keys is a key length for RSA keys.
     assert key_cells(call("ECKey"), call("Generate", SiteValue(0), Literal(256))) == [
-        ("EC-P-256", "generate-key", "128")
+        ("P-256", "generate-key", "128")
     ]
     assert key_cells(call("RSAKey"), call("Generate", SiteValue(0), Literal(256))) == [
         ("RSA-256", "generate-key", "80")
@@ -1775,7 +1775,7 @@ def test_a_fact_selected_by_several_arguments() -> None:
     }
 
 
-def test_a_key_length_the_algorithm_lists_besides_its_own_applies() -> None:
+def test_des_selection_overrides_default() -> None:
     # DES's own key is 56 bits; a value may name a 40-bit DES key.
     rule = {
         "primitive": "block-cipher",
@@ -1796,9 +1796,10 @@ def test_a_key_length_the_algorithm_lists_besides_its_own_applies() -> None:
         for name in ("mek", "des")
     )
     assert cells(mek) == [("DES", "", "40")]
-    # A DES key otherwise has DES's own length, without waiting for argument 2.
-    assert cells(des) == [("DES", "", "56")]
-    assert [r.classification and r.classification.key_bits for r in des] == [None]
+    assert cells(des) == [("DES", "", "")]
+    assert [r.classification and r.classification.key_bits for r in des] == [
+        Unknown("selected-by-argument", (1, 2))
+    ]
 
 
 def test_argument_lists_are_checked() -> None:
@@ -1840,3 +1841,75 @@ def test_a_key_narrows_a_set_of_algorithms() -> None:
     assert (rsa.algorithm, rsa.key_bits) == ("RSASSA-PKCS1", 2048)
     either = signed()
     assert either.algorithm == frozenset({"ECDSA", "RSASSA-PKCS1"})
+
+
+def test_permitted_lengths_do_not_transfer_as_a_key() -> None:
+    catalog = catalog_with(
+        {
+            "Get": {"algorithm": "AES", "primitive": "block-cipher"},
+            "Generate": {
+                "algorithm": "AES",
+                "primitive": "block-cipher",
+                "key_bits": unknown(1),
+            },
+            "Encrypt": {
+                "algorithm": "AES",
+                "primitive": "block-cipher",
+                "mode": unknown(1),
+                "arguments": {"1": {"strings": {"cbc": {"mode": "cbc"}}}},
+            },
+        }
+    )
+    _, [generated], [cbc] = resolve(
+        catalog,
+        [call("Get"), call("Generate", SiteValue(0)), call("Encrypt", Literal("cbc"))],
+    )
+    assert generated.classification is not None
+    assert generated.classification.key_bits == Unknown("selected-by-argument", 1)
+    assert cbc.classification is not None
+    assert cbc.classification.algorithm == "AES-CBC"
+    assert cbc.classification.key_bits is None
+
+
+def test_des_name_without_a_length_uses_the_default() -> None:
+    rule = {
+        "primitive": "block-cipher",
+        "algorithm": unknown(1),
+        "key_bits": unknown(1),
+        "arguments": {"1": {"strings": {"des": {"algorithm": "DES"}}}},
+    }
+    catalog = catalog_with({"Generate": rule})
+    [[resolved]] = resolve(catalog, [call("Generate", Literal("des"))])
+    assert resolved.classification is not None
+    assert resolved.classification.key_bits is None
+    assert resolved.classification.setting("key_bits", default_registry()) == 56
+
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ({}, 56),
+        ({"key_bits": 40}, 40),
+        ({"key_bits": unknown(1)}, Unknown("selected-by-receiver")),
+        ({"key_bits": {"unknown": "runtime-value"}}, Unknown("runtime-value")),
+    ],
+)
+def test_des_receiver_uses_default_only_if_omitted(
+    source: dict[str, Any], expected: int | Unknown
+) -> None:
+    catalog = catalog_with(
+        {
+            "Get": {"primitive": "block-cipher", "algorithm": "DES", **source},
+            "Encrypt": {
+                "primitive": "block-cipher",
+                "operation": "encrypt",
+                "algorithm": RECEIVER,
+                "key_bits": RECEIVER,
+            },
+        }
+    )
+    _, [use] = resolve(catalog, [call("Get"), call("Encrypt", receiver=SiteValue(0))])
+    c = use.classification
+    assert c is not None
+    assert c.setting("key_bits", default_registry()) == expected
+    assert c.security_bits(default_registry()) == expected

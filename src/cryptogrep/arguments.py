@@ -211,8 +211,6 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
-        A key length the algorithm lists besides its own applies (a 40-bit
-        DES key).
         A cipher and a mode, or an algorithm and a curve, that its family
         has a variant for name that variant (see `_named_by_mode` and
         `_named_by_curve`), and a key of symmetric algorithms is a secret
@@ -235,7 +233,6 @@ class _Resolver:
                 and not isinstance(value, Unknown)
                 and value != getattr(given, name)
                 and _cannot_have(self.registry, c, name)
-                and not (name == "key_bits" and _listed_key_length(self.registry, c))
             ):
                 c = dataclasses.replace(c, **{name: None})
         return c
@@ -536,16 +533,24 @@ class _Resolver:
     def agreed(self, sources: list[Classification], name: str) -> object | None:
         """
         The value of fact `name` that every source gives, None if one does
-        not or they disagree. A fact the source does not state is the one
-        its algorithm fixes (X25519's curve), and `hash` is else its
+        not or they disagree. An omitted fact can come from the algorithm
+        (X25519's fixed curve or DES's default length), and `hash` is else its
         algorithm if that is a hash function. A source's fact that is itself
         still selected by an argument or receiver is no value.
         """
         values = []
         for source in sources:
             value = getattr(source, name)
-            if value is None and name in FIXED:
-                value = self.fixed(source.algorithm, name)
+            if (
+                value is None
+                and name in FIXED
+                and isinstance(source.algorithm, str)
+                and source.algorithm in self.registry
+            ):
+                algorithm = self.registry.algorithm(source.algorithm)
+                value = algorithm.fixed(name)
+                if name == "key_bits" and value is None:
+                    value = algorithm.default_key_bits
             if name == "hash" and value is None:
                 value = self.hash_algorithm(source)
             if value is None or (
@@ -561,7 +566,7 @@ class _Resolver:
         """The value of fact `name` that `algorithm` fixes, if it is known."""
         if not isinstance(algorithm, str) or algorithm not in self.registry:
             return None
-        return getattr(self.registry.algorithm(algorithm), name)
+        return self.registry.algorithm(algorithm).fixed(name)
 
     def hash_algorithm(self, source: Classification) -> str | None:
         """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""
@@ -737,6 +742,16 @@ def _fill(
         c, **{n: v for n, v in given.items() if n in _FIELDS and v is not KEEP}
     )
     changes: dict[str, object] = {}
+    # A resolved name (DES-CBC) can omit the length. A separate size
+    # selection still takes precedence, even when its value is unknown.
+    algorithm = given.get("algorithm")
+    if (
+        isinstance(algorithm, str)
+        and c.key_bits == Unknown("selected-by-argument", position)
+        and "key_bits" not in given
+        and registry.algorithm(algorithm).default_key_bits is not None
+    ):
+        changes["key_bits"] = None
     for name in _selected(c, "selected-by-argument", position):
         value = given.get(name)
         if value is None and not _cannot_have(registry, result, name):
@@ -779,7 +794,7 @@ def _named_by_mode(registry: Registry, c: Classification) -> Classification:
     # A variant for a key length (AES-256) gives its length to the use.
     key_bits = c.key_bits
     if key_bits is None:
-        key_bits = registry.algorithm(algorithm).key_bits
+        key_bits = registry.algorithm(algorithm).fixed_key_bits
     padding = c.padding
     if padding == "none" and "padding" not in variant.parameters:
         padding = None
@@ -873,16 +888,6 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     if not isinstance(algorithm, str) or algorithm not in registry:
         return False
     return fact in PARAMETERS and fact not in registry.algorithm(algorithm).parameters
-
-
-def _listed_key_length(registry: Registry, c: Classification) -> bool:
-    """Whether the key length of `c` is one its algorithm lists (DES's 40)."""
-    algorithm = c.algorithm
-    return (
-        isinstance(algorithm, str)
-        and algorithm in registry
-        and c.key_bits in registry.algorithm(algorithm).key_sizes
-    )
 
 
 _FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))

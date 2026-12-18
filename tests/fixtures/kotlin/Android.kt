@@ -30,7 +30,7 @@ class Android {
         val kpg: KeyPairGenerator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")  // expect:  |  |  |, EC |  |  |, EC |  |  |
         kpg.initialize(  // expect: EC |  | configure |
             KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)  // expect:  | key storage | configure |,  | key storage | configure |,  |  | configure |,  |  | configure |,  |  | configure |,  | key storage | configure |,  | library |  |
-                .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))  // expect: EC-P-256 | domain parameters |  | 128
+                .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))  // expect: P-256 | domain parameters |  | 128
                 .setDigests(KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA512)  // expect: SHA-256 | hash |  |, SHA-512 | hash |  |
                 .setUserAuthenticationRequired(true)
                 .build()

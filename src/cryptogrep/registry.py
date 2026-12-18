@@ -48,7 +48,6 @@ _INHERITED = (
     "quantum_safe",
     "nist_quantum_level",
     "strength",
-    "key_bits",
     "curve",
     "mode",
     "padding",
@@ -82,8 +81,8 @@ class Algorithm:
     quantum_safe: bool
     nist_quantum_level: int | None = None
     strength: str | None = None
-    key_bits: int | None = None
-    key_sizes: tuple[int, ...] = ()
+    key_bits: int | frozenset[int] | None = None
+    default_key_bits: int | None = None
     max_key_bits: int | None = None
     curve: str | None = None
     mode: str | None = None
@@ -96,6 +95,17 @@ class Algorithm:
     components: tuple[str, ...] = ()
     aliases: tuple[str, ...] = ()
     cyclonedx: str | None = None
+
+    @property
+    def fixed_key_bits(self) -> int | None:
+        """The single required length, independent of any default."""
+        return self.key_bits if isinstance(self.key_bits, int) else None
+
+    def fixed(self, name: str) -> str | int | None:
+        """Return only a fixed parameter, never a set of allowed lengths."""
+        if name == "key_bits":
+            return self.fixed_key_bits
+        return getattr(self, name, None)
 
     @property
     def is_family(self) -> bool:
@@ -112,6 +122,7 @@ class Curve:
 
     id: str
     security_bits: int
+    key_bits: int
     field_bits: int
     basis: str  # "elliptic-curve" or "pairing"
     aliases: tuple[str, ...] = ()
@@ -175,6 +186,7 @@ class Registry:
             id: Curve(
                 id,
                 entry["security_bits"],
+                entry["key_bits"],
                 entry["field_bits"],
                 entry["basis"],
                 tuple(entry.get("aliases", ())),
@@ -279,6 +291,16 @@ class Registry:
         found = [a for a in variants if a.curve == curve and not a.components]
         return found[0] if len(found) == 1 else None
 
+    def curve_key_bits(self, curve: str, algorithm: Algorithm | None) -> int:
+        """Return the scheme input length or the curve's scalar length."""
+        if algorithm is not None and algorithm.is_family:
+            # RFC 9180 section 7.1 uses the DHKEM key for the selected curve.
+            family = "DHKEM" if algorithm.id == "HPKE" else algorithm.id
+            variant = self.curve_variant(family, curve) if family in self else None
+            if variant is not None and variant.fixed_key_bits is not None:
+                return variant.fixed_key_bits
+        return self._curves[curve].key_bits
+
     def security_bits(
         self,
         id: str,
@@ -303,8 +325,14 @@ class Registry:
             return algorithm.security_bits
         if group is not None and key_bits is None:
             key_bits = self._groups[group].key_bits
-        key_bits = key_bits if key_bits is not None else algorithm.key_bits
+        if key_bits is None:
+            key_bits = algorithm.fixed_key_bits or algorithm.default_key_bits
         curve = curve if curve is not None else algorithm.curve
+        return self._strength_from_parameters(algorithm, key_bits, curve)
+
+    def _strength_from_parameters(
+        self, algorithm: Algorithm, key_bits: int | None, curve: str | None
+    ) -> int | None:
         if algorithm.strength == "tdea":
             return None if key_bits is None else TDEA_STRENGTHS.get(key_bits)
         if algorithm.strength == "symmetric":
@@ -318,27 +346,15 @@ class Registry:
         return None
 
     def is_key_length(self, id: str, key_bits: int) -> bool:
-        """
-        Whether `key_bits` is an effective key length of algorithm `id`: one
-        it lists (AES-SIV's, or DES's 40 besides its own 56), else its own key
-        length if it fixes one, else one its strength rule accepts.
-        Algorithms whose strength depends on something else (a curve) or that
-        list no key lengths accept any; a family with `max_key_bits` accepts
-        any up to it.
-        """
+        """Check a proposed length against the effective variant or family limits."""
+        if key_bits <= 0:
+            return False
         algorithm = self._algorithms[id]
-        if algorithm.key_sizes:
-            return key_bits in algorithm.key_sizes
-        if algorithm.key_bits is not None:
-            return key_bits == algorithm.key_bits
-        if algorithm.strength == "tdea":
-            return key_bits in TDEA_STRENGTHS
-        if algorithm.strength == "symmetric":
-            family = self._algorithms[algorithm.family]
-            if family.max_key_bits is not None:
-                return key_bits <= family.max_key_bits
-            return not family.key_sizes or key_bits in family.key_sizes
-        return True
+        if isinstance(algorithm.key_bits, frozenset):
+            return key_bits in algorithm.key_bits
+        if algorithm.fixed_key_bits is not None:
+            return key_bits == algorithm.fixed_key_bits
+        return algorithm.max_key_bits is None or key_bits <= algorithm.max_key_bits
 
     def names(self) -> dict[str, str]:
         """Every algorithm ID and alias, normalised, mapped to its algorithm ID."""
@@ -358,6 +374,15 @@ def _algorithm(
     primitives = variant.get("primitive", family["primitives"])
     basis = variant.get("basis", family["basis"])
     entry = variant if id != family_id else family
+    lengths = variant if "key_bits" in variant else family
+    bits = lengths.get("key_bits")
+    if isinstance(bits, list):
+        bits = frozenset(bits)
+    default = variant.get("default_key_bits", lengths.get("default_key_bits"))
+    if default is not None and (not isinstance(bits, frozenset) or default not in bits):
+        raise ValueError(
+            f"'{id}': default_key_bits must be one of the permitted key_bits"
+        )
     return Algorithm(
         id=id,
         family=family_id,
@@ -365,8 +390,8 @@ def _algorithm(
             [primitives] if isinstance(primitives, str) else primitives
         ),
         basis=frozenset([basis] if isinstance(basis, str) else basis),
-        key_sizes=tuple(entry.get("key_sizes", ())),
-        max_key_bits=family.get("max_key_bits") if id == family_id else None,
+        default_key_bits=default,
+        max_key_bits=lengths.get("max_key_bits"),
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),
         cyclonedx=family.get("cyclonedx"),
@@ -374,7 +399,9 @@ def _algorithm(
             name
             for name in variant.get("parameters", family.get("parameters", ()))
             if facts.get(name) is None
+            and not (name == "key_bits" and isinstance(bits, int))
         ),
+        key_bits=bits,
         **facts,
     )
 

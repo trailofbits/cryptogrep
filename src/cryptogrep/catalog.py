@@ -14,7 +14,6 @@ from .classification import (
     ArgumentRules,
     CatalogError,
     Classification,
-    Columns,
     Rules,
     check_rules,
     value_tables,
@@ -469,10 +468,14 @@ class Catalog:
     def registry(self) -> Registry:
         return self._registry
 
-    def ignores(self, columns: Columns) -> bool:
-        """Whether findings shown as `columns` are left out (`ignore_algorithms`)."""
+    def ignores(self, algorithm: str | None) -> bool:
+        """Match the displayed name only when the finding has one."""
         ignore = self._ignore_algorithms
-        return ignore is not None and ignore.search(columns.algorithm) is not None
+        return (
+            algorithm is not None
+            and ignore is not None
+            and ignore.search(algorithm) is not None
+        )
 
     def lookup(self, symbol: Symbol) -> list[Hit]:
         """

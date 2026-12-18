@@ -1,0 +1,49 @@
+
+  ChaCha20-Poly1305 or XChaCha20-Poly1305 (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_sites.go#L17  | Overhead           | reference    |      256 |
+| report_sites.go#L17  | Overhead           | reference    |      256 |
+| report_sites.go#L20  | KeySize            | reference    |      256 |
++---------------------------------------------------------------------+
+
+  HMAC-SHA-256 (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_sites.go#L12  | New                | authenticate |          |
+| report_sites.go#L13  | Hash.Sum           | authenticate |          |
++---------------------------------------------------------------------+
+
+  OS-RNG (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_signer.go#L13 | Reader             | reference    |          |
++---------------------------------------------------------------------+
+
+  SHA-256 (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_sites.go#L12  | New                | reference    |          |
+| report_sites.go#L24  | New                | reference    |          |
+| report_sites.go#L25  | New                | hash         |          |
++---------------------------------------------------------------------+
+
+  SecP256r1MLKEM768 (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_sites.go#L21  | SecP256r1MLKEM768  | reference    |          |
++---------------------------------------------------------------------+
+
+  Unknown (Matches by location)
++---------------------------------------------------------------------+
+| Location             | Symbol             | Operation    | Key size |
++---------------------------------------------------------------------+
+| report_signer.go#L11 | ParseRawPrivateKey | parse        |          |
+| report_signer.go#L12 | NewSignerFromKey   | configure    |          |
+| report_signer.go#L13 | Signer.Sign        | sign         |          |
++---------------------------------------------------------------------+

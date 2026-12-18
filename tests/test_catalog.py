@@ -124,11 +124,11 @@ def test_a_symbol_of_two_libraries_gives_two_hits() -> None:
 
 def test_ignored_algorithms() -> None:
     ignoring = catalog(ignore_algorithms=re.compile("^hash$|SHA", re.IGNORECASE))
-    assert ignoring.ignores(Columns("SHA-512", "hash", "hash", ""))
-    assert not ignoring.ignores(Columns("HMAC", "MAC", "", ""))
-    assert not catalog().ignores(Columns("SHA-512", "hash", "hash", ""))
-    # Only the algorithm cell is matched, never the type.
-    assert not ignoring.ignores(Columns("", "hash", "hash", ""))
+    assert ignoring.ignores("SHA-512")
+    assert not ignoring.ignores("HMAC")
+    assert not catalog().ignores("SHA-512")
+    assert not ignoring.ignores(None)
+    assert not catalog(ignore_algorithms=re.compile(".*")).ignores(None)
 
 
 def write(path: Path, data: object) -> Path:

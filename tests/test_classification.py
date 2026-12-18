@@ -419,7 +419,12 @@ def found(data: dict[str, Any]) -> Classification:
     ],
 )
 def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> None:
-    assert columns(found(data), default_registry()) == Columns(*expected)
+    registry = default_registry()
+    classification = found(data)
+    size = classification.to_dict(registry).get("key_bits")
+    assert columns(classification, registry) == Columns(
+        *expected, key_size=str(size) if isinstance(size, int) else ""
+    )
 
 
 @pytest.mark.parametrize(

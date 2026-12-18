@@ -8,8 +8,9 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 import tree_sitter
 
+from cryptogrep.classification import Classification, Columns, Unknown
+
 if TYPE_CHECKING:
-    from .classification import Classification, Columns
     from .registry import Registry
 
 
@@ -475,6 +476,24 @@ class Finding:
     type_reference: bool = False
     syntax: Syntax | None = None
     construction: bool = False
+
+    @property
+    def report_algorithm(self) -> str | None:
+        """The name for scan exclusions and reports, if an algorithm applies."""
+        if self.columns.algorithm:
+            return self.columns.algorithm
+        c = self.classification
+        if c is None:
+            return None
+        if isinstance(c.curve, str):
+            return c.curve
+        if isinstance(c.group, str):
+            return c.group
+        if any(
+            isinstance(v, Unknown) for v in (c.algorithm, c.curve, c.group, c.protocol)
+        ):
+            return "Unknown"
+        return None
 
     @property
     def report_operation(self) -> str:

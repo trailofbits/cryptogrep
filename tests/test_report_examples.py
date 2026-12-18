@@ -108,6 +108,11 @@ def test_dsa_type_and_accessor_share_one_table() -> None:
     findings = create_scanner(["cpp"]).scan([path]).findings
     report = algorithm_report(findings, "DSA")
     assert report.count("report_sites.c#L6") == 2
+    assert [
+        row.split("|")[2].strip()
+        for row in click.unstyle(report).splitlines()
+        if "report_sites.c#L6" in row
+    ] == ["DSA", "EVP_PKEY_get0_DSA"]
 
 
 def test_certificate_method_ranges() -> None:
@@ -141,7 +146,9 @@ def test_hybrid_counts_once_and_has_no_whole_key_size(tmp_path: Path) -> None:
     findings = create_scanner(["go"]).scan([path]).findings
     (finding,) = findings
     name = "SecP256r1MLKEM768"
-    assert algorithm_report(findings, name).count("hybrid.go#L3") == 1
+    report = click.unstyle(algorithm_report(findings, name))
+    assert report.count("hybrid.go#L3") == 1
+    assert "| hybrid.go#L3 | SecP256r1MLKEM768 | reference |          |" in report
     rows = click.unstyle(libraries_report(findings)).splitlines()
     assert [row.split("|")[-2].strip() for row in rows if row.startswith("|")] == [
         "Calls",
@@ -216,6 +223,13 @@ def test_function_references_and_constants() -> None:
         assert "operation" not in f.to_dict(registry)["classification"]
     assert findings[-1].to_dict(registry)["classification"]["operation"] == "hash"
     assert algorithm_report(findings).count("reference") == 6
+    for render in (algorithm_report, operation_report):
+        rows = [
+            line
+            for line in click.unstyle(render(findings)).splitlines()
+            if "report_sites.go#L12" in line
+        ]
+        assert [row.split("|")[2].strip() for row in rows] == ["New", "New"]
     assert libraries_report(findings).count("reference") == 3
     report = sarif.document(
         findings, None, set(Status), tool_version="test", working_directory=path.parent
@@ -239,18 +253,19 @@ def test_ssh_signing_and_comparison() -> None:
     report = algorithm_report(findings, "Unknown")
     assert click.unstyle(report) == (
         "\n  Unknown (Matches by location)\n"
-        "+-------------------------------------------------------+\n"
-        "| Location             | Type        | Operation | Bits |\n"
-        "+-------------------------------------------------------+\n"
-        "| report_signer.go#L11 | private key | parse     |      |\n"
-        "| report_signer.go#L12 | signature   | configure |      |\n"
-        "| report_signer.go#L13 | signature   | sign      |      |\n"
-        "+-------------------------------------------------------+"
+        "+------------------------------------------------------------------+\n"
+        "| Location             | Symbol             | Operation | Key size |\n"
+        "+------------------------------------------------------------------+\n"
+        "| report_signer.go#L11 | ParseRawPrivateKey | parse     |          |\n"
+        "| report_signer.go#L12 | NewSignerFromKey   | configure |          |\n"
+        "| report_signer.go#L13 | Signer.Sign        | sign      |          |\n"
+        "+------------------------------------------------------------------+"
     )
     parsed = findings[0].to_dict(default_registry())["classification"]
     assert parsed["algorithm"] == {"unknown": "runtime-value"}
     assert "report_signer.go#L17" not in algorithm_report(findings)
-    assert "utility" in libraries_report(findings)
+    assert findings[-1].columns.type == "utility"
+    assert "|           | compare   |          |     1 |" in libraries_report(findings)
 
 
 @pytest.mark.parametrize("suffix", [".c", ".cpp", ".m"])

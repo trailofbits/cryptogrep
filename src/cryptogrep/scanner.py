@@ -240,11 +240,7 @@ class Scanner:
                 logger.warning(f"'{path}' is nested too deeply to scan; skipping it")
                 unreadable.append(path)
                 continue
-            for site, results in zip(sites, resolve(catalog, sites), strict=True):
-                for result in results:
-                    finding = _finding(root, catalog, site, result)
-                    if not catalog.ignores(finding.columns):
-                        findings.append(finding)
+            findings.extend(_included_findings(root, catalog, sites))
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
 
     def _scan_file(
@@ -326,6 +322,17 @@ def _site_operation(syntax: Syntax | None, operation: Value | None) -> Value | N
     if len(matches) == 1:
         return next(iter(matches))
     return matches or None
+
+
+def _included_findings(
+    root: Path, catalog: Catalog, sites: Sequence[UsageSite]
+) -> Iterator[Finding]:
+    """Apply exclusions after resolving the names of all sites in the file."""
+    for site, results in zip(sites, resolve(catalog, sites), strict=True):
+        for result in results:
+            finding = _finding(root, catalog, site, result)
+            if not catalog.ignores(finding.report_algorithm):
+                yield finding
 
 
 def _finding(

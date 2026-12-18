@@ -51,8 +51,6 @@ The tool defines the following commands:
   policy. Use `--only` and `--fail-on` to act on the results.
 - `cryptogrep report libraries`: the libraries used, and for each library
   the corresponding algorithms used, and how often.
-- `cryptogrep report hotspots`: for each algorithm, the files that use it
-  the most.
 - `cryptogrep scan`: lists all findings as JSON, SARIF, or CycloneDX, for use in
   CI, or with downstream tools and agents. (If used together with `--policy`, the
   SARIF findings include policy violations and unknowns.)

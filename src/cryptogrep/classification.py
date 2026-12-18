@@ -1,7 +1,6 @@
 """
 What a catalog symbol is and does: its classification, the facts that follow
-from it through the registry, and how findings show it (the algorithm,
-type, operation and bits columns).
+from it through the registry, and how findings show it.
 
 A fact is absent (None) when it does not apply, such as the curve of AES, and
 `Unknown` when it applies but is not known. `primitive`, `algorithm` and
@@ -1455,14 +1454,16 @@ def _values(value: object) -> list[str]:
 @dataclass(frozen=True)
 class Columns:
     """
-    How a finding is shown in text reports. A cell is empty when its fact
-    does not apply or is unknown.
+    Display values for a classification. A cell is empty when its fact
+    does not apply or is unknown. Catalog checks use security strength
+    (bits). Reports show the whole key length (key_size).
     """
 
     algorithm: str
     type: str
     operation: str
     bits: str
+    key_size: str = ""
 
 
 def columns(classification: Classification | None, registry: Registry) -> Columns:
@@ -1478,11 +1479,13 @@ def columns(classification: Classification | None, registry: Registry) -> Column
         "certificate",
     ):
         bits = _show(classification.security_bits(registry))
+    size = classification.setting("key_bits", registry)
     return Columns(
         _algorithm_column(classification, registry),
         _type_column(classification),
         operation,
         bits,
+        str(size) if isinstance(size, int) else "",
     )
 
 

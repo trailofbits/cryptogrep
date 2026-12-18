@@ -359,7 +359,7 @@ org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setAuthInfoSender		l
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setIssuer		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionAgreeMAC	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionRaVerified		library				prefix:CertificateRequestMessageBuilder.
-org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSubsequentMessage		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setPublicKey		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setRegInfo		library				prefix:CertificateRequestMessageBuilder.
@@ -472,7 +472,7 @@ org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setAuthInf
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setIssuer		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionAgreeMAC	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionRaVerified		library				prefix:JcaCertificateRequestMessageBuilder.
-org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSubsequentMessage		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setPublicKey		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setRegInfo		library				prefix:JcaCertificateRequestMessageBuilder.
@@ -6731,7 +6731,7 @@ org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumL	ML-DSA	signature
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumPolyEtaPackedBytes	ML-DSA	signature	inspect		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getInstance	ML-DSA	signature			primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getShake256Digest	SHAKE256	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	sign		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	configure		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initVerify	ML-DSA	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.signInternal	ML-DSA	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternal	ML-DSA	signature	verify		primitive=signature	symbol
@@ -9338,7 +9338,7 @@ org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.generateWrappedKey		public-k
 org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.getAlgorithmIdentifier		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol
@@ -9346,7 +9346,7 @@ org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.build		signature	v
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.createSigner		signature			primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.extractKeyParameters		public key	parse		algorithm=runtime-value;related_material=public-key	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder	DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcDSAContentVerifierProviderBuilder	DSA	signature			primitive=signature	symbol
@@ -9361,7 +9361,7 @@ org.bouncycastle.operator.bc	BcDigestCalculatorProvider.get		hash			primitive=ha
 org.bouncycastle.operator.bc	BcDigestProvider		library				symbol
 org.bouncycastle.operator.bc	BcDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder	ECDSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcECContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcECContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcECContentVerifierProviderBuilder	ECDSA	signature			primitive=signature	symbol
@@ -9374,11 +9374,11 @@ org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.build	EdDSA	s
 org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.createSigner	EdDSA	signature			primitive=signature	symbol
 org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.extractKeyParameters	EdDSA	public key	parse		related_material=public-key	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder	EdDSA	signature			primitive=signature	symbol
-org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder	LMS	signature			primitive=signature	symbol
-org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentVerifierProviderBuilder	LMS	signature			primitive=signature	symbol
@@ -9395,7 +9395,7 @@ org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.generateWrappedKey	RSAES-
 org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.getAlgorithmIdentifier	RSAES-OAEP or RSAES-PKCS1	public-key encryption	inspect		primitive=public-key-encryption	symbol
 org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder	RSASSA-PKCS1	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcRSAContentVerifierProviderBuilder	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature	symbol
@@ -9415,7 +9415,7 @@ org.bouncycastle.operator.bc	BcSymmetricKeyWrapper.setSecureRandom		RNG	configur
 org.bouncycastle.operator.jcajce	JcaAlgorithmParametersConverter		library				symbol
 org.bouncycastle.operator.jcajce	JcaAlgorithmParametersConverter.getAlgorithmIdentifier		library				symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.setProvider		library				symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol

@@ -37,7 +37,7 @@ void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, EVP_CIPHER_CTX *cctx, EVP_PKEY_CTX *p
   EC_KEY_new_by_curve_name(NID_secp384r1);  // expect: P-384 | | | 192, P-384 | domain parameters | | 192
   EVP_DigestInit_ex(ctx, EVP_md5(), NULL);  // expect: MD5 | hash | |, MD5 | hash | hash |
   const EVP_MD *md = EVP_sha1();  // expect: SHA-1 | hash | |, | hash | |
-  EVP_DigestSignInit(ctx, NULL, md, NULL, NULL);  // expect: | signature | sign |
+  EVP_DigestSignInit(ctx, NULL, md, NULL, NULL);  // expect: | signature | configure |
   X509_sign(x, k, EVP_sha1());  // expect: SHA-1 | hash | |, | certificate | sign |
   EVP_EncryptInit_ex(cctx, EVP_get_cipherbyname("aes-128-cbc"), NULL, NULL, NULL);  // expect: AES-128-CBC | block cipher | | 128, AES-128-CBC | block cipher | encrypt | 128
   EVP_CipherInit_ex(cctx, EVP_aes_256_gcm(), NULL, NULL, NULL, 0);  // expect: AES-256-GCM | AEAD | | 256, AES-256-GCM | AEAD | decrypt | 256

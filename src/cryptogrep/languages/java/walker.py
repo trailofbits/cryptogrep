@@ -23,6 +23,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...scopes import (
@@ -404,6 +405,7 @@ class Walker:
         )
         self.sites.append(
             UsageSite(
+                syntax=Syntax.REFERENCE,
                 target=symbol,
                 text=self.data[start.start_byte : end.end_byte].decode(
                     "utf-8", errors="replace"
@@ -443,10 +445,9 @@ class Walker:
             values = [*values[: varargs - 1], ArrayValue(tuple(values[varargs - 1 :]))]
         while values and values[-1] is None:
             values.pop()
-        if values:
-            self.sites[site.site] = dataclasses.replace(
-                self.sites[site.site], arguments=tuple(values)
-            )
+        self.sites[site.site] = dataclasses.replace(
+            self.sites[site.site], arguments=tuple(values), syntax=Syntax.CALL
+        )
 
     def construct(self, site: SiteValue) -> None:
         self.sites[site.site] = dataclasses.replace(
@@ -1775,7 +1776,13 @@ class Walker:
         left = node.child_by_field_name("left")
         right = node.child_by_field_name("right")
         if left is not None:
+            first = len(self.sites)
             yield left
+            site = self.values.get(_key(self.unwrap(left)))
+            if isinstance(site, SiteValue) and site.site >= first:
+                self.sites[site.site] = dataclasses.replace(
+                    self.sites[site.site], syntax=Syntax.WRITE
+                )
         found = (yield right) if right is not None else None
         if left and (target := self.unwrap(left)).type == "identifier":
             operator = node.child_by_field_name("operator")

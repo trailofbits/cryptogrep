@@ -15,7 +15,7 @@ import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 class Pkix {
     Object certificate(PrivateKey key, X500Name name, Date from, Date to,  // expect:  | private key |  |
             org.bouncycastle.asn1.x509.SubjectPublicKeyInfo info) throws Exception {
-        var signer = new JcaContentSignerBuilder("SHA256withRSA").build(key);  // expect: RSASSA-PKCS1-SHA-256 | signature | sign |, RSASSA-PKCS1-SHA-256 | signature |  |
+        var signer = new JcaContentSignerBuilder("SHA256withRSA").build(key);  // expect: RSASSA-PKCS1-SHA-256 | signature | configure |, RSASSA-PKCS1-SHA-256 | signature |  |
         var builder = new X509v3CertificateBuilder(name, BigInteger.ONE, from, to, name, info);  // expect:  | library |  |
         X509CertificateHolder holder = builder.build(signer);  // expect:  | certificate |  |, RSASSA-PKCS1-SHA-256 | certificate | sign |
         return new JcaX509CertificateConverter().getCertificate(holder);  // expect:  | certificate | parse |,  | library |  |

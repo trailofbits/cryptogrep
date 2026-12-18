@@ -1459,38 +1459,75 @@
                     "module": "globalThis",
                     "name": "bigint"
                 },
+                "CipherInfoOptions.ivLength": null,
+                "CipherInfoOptions.keyLength": null,
+                "DHKeyPairOptions.generator": null,
+                "DHKeyPairOptions.groupName": null,
                 "DHKeyPairOptions.prime": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "DHKeyPairOptions.primeLength": null,
+                "DHKeyPairOptions.privateKeyEncoding": null,
+                "DHKeyPairOptions.publicKeyEncoding": null,
+                "DSAKeyPairOptions.divisorLength": null,
+                "DSAKeyPairOptions.modulusLength": null,
+                "DSAKeyPairOptions.privateKeyEncoding": null,
+                "DSAKeyPairOptions.publicKeyEncoding": null,
+                "ECKeyPairOptions.namedCurve": null,
+                "ECKeyPairOptions.paramEncoding": null,
+                "ECKeyPairOptions.privateKeyEncoding": null,
+                "ECKeyPairOptions.publicKeyEncoding": null,
+                "ED25519KeyPairOptions.privateKeyEncoding": null,
+                "ED25519KeyPairOptions.publicKeyEncoding": null,
+                "ED448KeyPairOptions.privateKeyEncoding": null,
+                "ED448KeyPairOptions.publicKeyEncoding": null,
                 "HmacOptions.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "JsonWebKeyInput.format": null,
                 "JsonWebKeyInput.key": {
                     "module": "globalThis",
                     "name": "JsonWebKey"
                 },
+                "JwkKeyExportOptions.format": null,
                 "KeyObject.asymmetricKeyDetails": {
                     "module": "crypto",
                     "name": "AsymmetricKeyDetails"
                 },
+                "KeyObject.asymmetricKeyType": null,
+                "KeyObject.symmetricKeySize": null,
+                "MLDSAKeyPairOptions.privateKeyEncoding": null,
+                "MLDSAKeyPairOptions.publicKeyEncoding": null,
+                "MLKEMKeyPairOptions.privateKeyEncoding": null,
+                "MLKEMKeyPairOptions.publicKeyEncoding": null,
                 "OneShotDigestOptionsWithStringEncoding.outputEncoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PrivateKeyExportOptions.cipher": null,
+                "PrivateKeyExportOptions.format": null,
+                "PrivateKeyExportOptions.passphrase": null,
+                "PrivateKeyExportOptions.type": null,
                 "PrivateKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PrivateKeyInput.format": null,
+                "PrivateKeyInput.key": null,
+                "PrivateKeyInput.passphrase": null,
+                "PrivateKeyInput.type": null,
                 "PublicDecryptJsonWebKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicDecryptJsonWebKeyInput.format": null,
                 "PublicDecryptJsonWebKeyInput.key": {
                     "module": "globalThis",
                     "name": "JsonWebKey"
                 },
+                "PublicDecryptJsonWebKeyInput.padding": null,
                 "PublicDecryptKeyObjectInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
@@ -1507,18 +1544,31 @@
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicDecryptPrivateKeyInput.format": null,
+                "PublicDecryptPrivateKeyInput.key": null,
+                "PublicDecryptPrivateKeyInput.padding": null,
+                "PublicDecryptPrivateKeyInput.passphrase": null,
+                "PublicDecryptPrivateKeyInput.type": null,
                 "PublicDecryptPublicKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicDecryptPublicKeyInput.format": null,
+                "PublicDecryptPublicKeyInput.key": null,
+                "PublicDecryptPublicKeyInput.padding": null,
+                "PublicDecryptPublicKeyInput.type": null,
                 "PublicEncryptJsonWebKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicEncryptJsonWebKeyInput.format": null,
                 "PublicEncryptJsonWebKeyInput.key": {
                     "module": "globalThis",
                     "name": "JsonWebKey"
                 },
+                "PublicEncryptJsonWebKeyInput.oaepHash": null,
+                "PublicEncryptJsonWebKeyInput.oaepLabel": null,
+                "PublicEncryptJsonWebKeyInput.padding": null,
                 "PublicEncryptKeyObjectInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
@@ -1535,26 +1585,77 @@
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicEncryptPrivateKeyInput.format": null,
+                "PublicEncryptPrivateKeyInput.key": null,
+                "PublicEncryptPrivateKeyInput.oaepHash": null,
+                "PublicEncryptPrivateKeyInput.oaepLabel": null,
+                "PublicEncryptPrivateKeyInput.padding": null,
+                "PublicEncryptPrivateKeyInput.passphrase": null,
+                "PublicEncryptPrivateKeyInput.type": null,
                 "PublicEncryptPublicKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicEncryptPublicKeyInput.format": null,
+                "PublicEncryptPublicKeyInput.key": null,
+                "PublicEncryptPublicKeyInput.oaepHash": null,
+                "PublicEncryptPublicKeyInput.oaepLabel": null,
+                "PublicEncryptPublicKeyInput.padding": null,
+                "PublicEncryptPublicKeyInput.type": null,
+                "PublicKeyExportOptions.format": null,
+                "PublicKeyExportOptions.type": null,
                 "PublicKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "PublicKeyInput.format": null,
+                "PublicKeyInput.key": null,
+                "PublicKeyInput.type": null,
+                "RSAKeyPairOptions.modulusLength": null,
+                "RSAKeyPairOptions.privateKeyEncoding": null,
+                "RSAKeyPairOptions.publicExponent": null,
+                "RSAKeyPairOptions.publicKeyEncoding": null,
+                "RSAPSSKeyPairOptions.hashAlgorithm": null,
+                "RSAPSSKeyPairOptions.mgf1HashAlgorithm": null,
+                "RSAPSSKeyPairOptions.modulusLength": null,
+                "RSAPSSKeyPairOptions.privateKeyEncoding": null,
+                "RSAPSSKeyPairOptions.publicExponent": null,
+                "RSAPSSKeyPairOptions.publicKeyEncoding": null,
+                "RSAPSSKeyPairOptions.saltLength": null,
+                "RawPrivateKeyExportOptions.format": null,
+                "RawPrivateKeyInput.asymmetricKeyType": null,
+                "RawPrivateKeyInput.format": null,
+                "RawPrivateKeyInput.key": null,
+                "RawPrivateKeyInput.namedCurve": null,
+                "RawPublicKeyExportOptions.format": null,
+                "RawPublicKeyInput.asymmetricKeyType": null,
+                "RawPublicKeyInput.format": null,
+                "RawPublicKeyInput.key": null,
+                "RawPublicKeyInput.namedCurve": null,
                 "RsaPrivateKey.oaepLabel": {
                     "module": "globalThis",
                     "name": "NodeJS.TypedArray"
                 },
+                "SLHDSAKeyPairOptions.privateKeyEncoding": null,
+                "SLHDSAKeyPairOptions.publicKeyEncoding": null,
+                "ScryptOptions.N": null,
+                "ScryptOptions.blockSize": null,
+                "ScryptOptions.cost": null,
+                "ScryptOptions.p": null,
+                "ScryptOptions.parallelization": null,
+                "ScryptOptions.r": null,
                 "SignJsonWebKeyInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "SignJsonWebKeyInput.dsaEncoding": null,
+                "SignJsonWebKeyInput.format": null,
                 "SignJsonWebKeyInput.key": {
                     "module": "globalThis",
                     "name": "JsonWebKey"
                 },
+                "SignJsonWebKeyInput.padding": null,
+                "SignJsonWebKeyInput.saltLength": null,
                 "SignKeyObjectInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
@@ -1567,26 +1668,45 @@
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "SignPrivateKeyInput.dsaEncoding": null,
                 "SignPrivateKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "SignPrivateKeyInput.format": null,
+                "SignPrivateKeyInput.key": null,
+                "SignPrivateKeyInput.padding": null,
+                "SignPrivateKeyInput.passphrase": null,
+                "SignPrivateKeyInput.saltLength": null,
+                "SignPrivateKeyInput.type": null,
+                "SignRawPrivateKeyInput.asymmetricKeyType": null,
                 "SignRawPrivateKeyInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "SignRawPrivateKeyInput.dsaEncoding": null,
+                "SignRawPrivateKeyInput.format": null,
+                "SignRawPrivateKeyInput.key": null,
+                "SignRawPrivateKeyInput.namedCurve": null,
+                "SignRawPrivateKeyInput.padding": null,
+                "SignRawPrivateKeyInput.saltLength": null,
                 "SigningOptions.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "SymmetricKeyExportOptions.format": null,
                 "VerifyJsonWebKeyInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "VerifyJsonWebKeyInput.dsaEncoding": null,
+                "VerifyJsonWebKeyInput.format": null,
                 "VerifyJsonWebKeyInput.key": {
                     "module": "globalThis",
                     "name": "JsonWebKey"
                 },
+                "VerifyJsonWebKeyInput.padding": null,
+                "VerifyJsonWebKeyInput.saltLength": null,
                 "VerifyKeyObjectInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
@@ -1599,14 +1719,31 @@
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "VerifyPublicKeyInput.dsaEncoding": null,
                 "VerifyPublicKeyInput.encoding": {
                     "module": "globalThis",
                     "name": "BufferEncoding"
                 },
+                "VerifyPublicKeyInput.format": null,
+                "VerifyPublicKeyInput.key": null,
+                "VerifyPublicKeyInput.padding": null,
+                "VerifyPublicKeyInput.saltLength": null,
+                "VerifyPublicKeyInput.type": null,
+                "VerifyRawPublicKeyInput.asymmetricKeyType": null,
                 "VerifyRawPublicKeyInput.context": {
                     "module": "globalThis",
                     "name": "NodeJS.ArrayBufferView"
                 },
+                "VerifyRawPublicKeyInput.dsaEncoding": null,
+                "VerifyRawPublicKeyInput.format": null,
+                "VerifyRawPublicKeyInput.key": null,
+                "VerifyRawPublicKeyInput.namedCurve": null,
+                "VerifyRawPublicKeyInput.padding": null,
+                "VerifyRawPublicKeyInput.saltLength": null,
+                "X25519KeyPairOptions.privateKeyEncoding": null,
+                "X25519KeyPairOptions.publicKeyEncoding": null,
+                "X448KeyPairOptions.privateKeyEncoding": null,
+                "X448KeyPairOptions.publicKeyEncoding": null,
                 "X509Certificate.issuerCertificate": {
                     "module": "crypto",
                     "name": "X509Certificate"
@@ -2262,22 +2399,58 @@
                 ]
             },
             "fields": {
+                "CommonConnectionOptions.ALPNProtocols": null,
+                "CommonConnectionOptions.SNICallback": null,
+                "CommonConnectionOptions.enableTrace": null,
+                "CommonConnectionOptions.rejectUnauthorized": null,
+                "CommonConnectionOptions.requestCert": null,
+                "CommonConnectionOptions.requestOCSP": null,
                 "CommonConnectionOptions.secureContext": {
                     "module": "node:tls",
                     "name": "SecureContext"
                 },
+                "ConnectionOptions.ALPNCallback": null,
+                "ConnectionOptions.ALPNProtocols": null,
+                "ConnectionOptions.SNICallback": null,
+                "ConnectionOptions.allowPartialTrustChain": null,
+                "ConnectionOptions.ca": null,
+                "ConnectionOptions.cert": null,
+                "ConnectionOptions.checkServerIdentity": null,
+                "ConnectionOptions.ciphers": null,
+                "ConnectionOptions.crl": null,
+                "ConnectionOptions.dhparam": null,
+                "ConnectionOptions.ecdhCurve": null,
+                "ConnectionOptions.enableTrace": null,
+                "ConnectionOptions.honorCipherOrder": null,
+                "ConnectionOptions.key": null,
                 "ConnectionOptions.lookup": {
                     "module": "node:net",
                     "name": "LookupFunction"
                 },
+                "ConnectionOptions.maxVersion": null,
+                "ConnectionOptions.minDHSize": null,
+                "ConnectionOptions.minVersion": null,
+                "ConnectionOptions.passphrase": null,
+                "ConnectionOptions.pfx": null,
+                "ConnectionOptions.privateKeyIdentifier": null,
+                "ConnectionOptions.pskCallback": null,
+                "ConnectionOptions.rejectUnauthorized": null,
+                "ConnectionOptions.requestCert": null,
+                "ConnectionOptions.requestOCSP": null,
                 "ConnectionOptions.secureContext": {
                     "module": "node:tls",
                     "name": "SecureContext"
                 },
+                "ConnectionOptions.secureOptions": null,
+                "ConnectionOptions.secureProtocol": null,
+                "ConnectionOptions.servername": null,
                 "ConnectionOptions.session": {
                     "module": "globalThis",
                     "name": "Buffer"
                 },
+                "ConnectionOptions.sessionIdContext": null,
+                "ConnectionOptions.sessionTimeout": null,
+                "ConnectionOptions.sigalgs": null,
                 "ConnectionOptions.socket": {
                     "module": "stream",
                     "name": "Duplex"
@@ -2334,6 +2507,26 @@
                     "module": "node:tls",
                     "name": "Certificate"
                 },
+                "SecureContextOptions.ALPNCallback": null,
+                "SecureContextOptions.allowPartialTrustChain": null,
+                "SecureContextOptions.ca": null,
+                "SecureContextOptions.cert": null,
+                "SecureContextOptions.ciphers": null,
+                "SecureContextOptions.crl": null,
+                "SecureContextOptions.dhparam": null,
+                "SecureContextOptions.ecdhCurve": null,
+                "SecureContextOptions.honorCipherOrder": null,
+                "SecureContextOptions.key": null,
+                "SecureContextOptions.maxVersion": null,
+                "SecureContextOptions.minVersion": null,
+                "SecureContextOptions.passphrase": null,
+                "SecureContextOptions.pfx": null,
+                "SecureContextOptions.privateKeyIdentifier": null,
+                "SecureContextOptions.secureOptions": null,
+                "SecureContextOptions.secureProtocol": null,
+                "SecureContextOptions.sessionIdContext": null,
+                "SecureContextOptions.sessionTimeout": null,
+                "SecureContextOptions.sigalgs": null,
                 "SecureContextOptions.ticketKeys": {
                     "module": "globalThis",
                     "name": "Buffer"
@@ -2358,10 +2551,38 @@
                     "module": "globalThis",
                     "name": "Buffer"
                 },
+                "TlsOptions.ALPNCallback": null,
+                "TlsOptions.ALPNProtocols": null,
+                "TlsOptions.SNICallback": null,
+                "TlsOptions.allowPartialTrustChain": null,
+                "TlsOptions.ca": null,
+                "TlsOptions.cert": null,
+                "TlsOptions.ciphers": null,
+                "TlsOptions.crl": null,
+                "TlsOptions.dhparam": null,
+                "TlsOptions.ecdhCurve": null,
+                "TlsOptions.enableTrace": null,
+                "TlsOptions.honorCipherOrder": null,
+                "TlsOptions.key": null,
+                "TlsOptions.maxVersion": null,
+                "TlsOptions.minVersion": null,
+                "TlsOptions.passphrase": null,
+                "TlsOptions.pfx": null,
+                "TlsOptions.privateKeyIdentifier": null,
+                "TlsOptions.pskCallback": null,
+                "TlsOptions.pskIdentityHint": null,
+                "TlsOptions.rejectUnauthorized": null,
+                "TlsOptions.requestCert": null,
+                "TlsOptions.requestOCSP": null,
                 "TlsOptions.secureContext": {
                     "module": "node:tls",
                     "name": "SecureContext"
                 },
+                "TlsOptions.secureOptions": null,
+                "TlsOptions.secureProtocol": null,
+                "TlsOptions.sessionIdContext": null,
+                "TlsOptions.sessionTimeout": null,
+                "TlsOptions.sigalgs": null,
                 "TlsOptions.ticketKeys": {
                     "module": "globalThis",
                     "name": "Buffer"

@@ -206,12 +206,12 @@ golang.org/x/crypto/chacha20	KeySize	ChaCha20 or XChaCha20	stream cipher	inspect
 golang.org/x/crypto/chacha20	NewUnauthenticatedCipher	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
 golang.org/x/crypto/chacha20	NonceSize	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
 golang.org/x/crypto/chacha20	NonceSizeX	XChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
-golang.org/x/crypto/chacha20poly1305	KeySize	ChaCha20-Poly1305 or XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+golang.org/x/crypto/chacha20poly1305	KeySize	ChaCha20-Poly1305 or XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 golang.org/x/crypto/chacha20poly1305	New	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 golang.org/x/crypto/chacha20poly1305	NewX	XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
-golang.org/x/crypto/chacha20poly1305	NonceSize	ChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
-golang.org/x/crypto/chacha20poly1305	NonceSizeX	XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
-golang.org/x/crypto/chacha20poly1305	Overhead	ChaCha20-Poly1305 or XChaCha20-Poly1305	AEAD	inspect	256	primitive=aead	symbol
+golang.org/x/crypto/chacha20poly1305	NonceSize	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+golang.org/x/crypto/chacha20poly1305	NonceSizeX	XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+golang.org/x/crypto/chacha20poly1305	Overhead	ChaCha20-Poly1305 or XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 golang.org/x/crypto/cryptobyte	BuildError		library				default
 golang.org/x/crypto/cryptobyte	Builder		library				default
 golang.org/x/crypto/cryptobyte	Builder.AddASN1		library				default
@@ -440,12 +440,12 @@ golang.org/x/crypto/otr	SMPFailed		library				symbol
 golang.org/x/crypto/otr	SMPSecretNeeded		library				symbol
 golang.org/x/crypto/otr	SecurityChange		library				symbol
 golang.org/x/crypto/pbkdf2	Key	PBKDF2	password hash	derive-key		primitive=password-hash;hash=selected-by-argument:5	symbol
-golang.org/x/crypto/pkcs12	Decode		private key	parse		related_material=private-key;material_format=pkcs12	symbol
+golang.org/x/crypto/pkcs12	Decode		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 golang.org/x/crypto/pkcs12	ErrDecryption		library				symbol
 golang.org/x/crypto/pkcs12	ErrIncorrectPassword		library				symbol
 golang.org/x/crypto/pkcs12	NotImplementedError		library				symbol
 golang.org/x/crypto/pkcs12	NotImplementedError.Error		library				symbol
-golang.org/x/crypto/pkcs12	ToPEM		private key	parse		related_material=private-key;material_format=pkcs12	symbol
+golang.org/x/crypto/pkcs12	ToPEM		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 golang.org/x/crypto/poly1305	MAC	Poly1305	MAC			primitive=mac	symbol
 golang.org/x/crypto/poly1305	MAC.Size	Poly1305	MAC	inspect		primitive=mac	symbol
 golang.org/x/crypto/poly1305	MAC.Sum	Poly1305	MAC	authenticate		primitive=mac	symbol
@@ -717,9 +717,9 @@ golang.org/x/crypto/ssh	KeyExchangeMLKEM768X25519	SSH-KDF-SHA-256	KDF			primitiv
 golang.org/x/crypto/ssh	KeyboardInteractive	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	KeyboardInteractiveChallenge	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	Marshal		library				symbol
-golang.org/x/crypto/ssh	MarshalAuthorizedKey		public key	serialize		related_material=public-key;material_format=openssh	symbol
-golang.org/x/crypto/ssh	MarshalPrivateKey		private key	serialize		related_material=private-key;material_format=openssh	symbol
-golang.org/x/crypto/ssh	MarshalPrivateKeyWithPassphrase		private key	serialize		related_material=private-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MarshalAuthorizedKey		public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MarshalPrivateKey		private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MarshalPrivateKeyWithPassphrase		private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=openssh	symbol
 golang.org/x/crypto/ssh	MultiAlgorithmSigner		signature			primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.Algorithms		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.PublicKey		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
@@ -727,7 +727,7 @@ golang.org/x/crypto/ssh	MultiAlgorithmSigner.Sign		signature	sign		primitive=sig
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.SignWithAlgorithm		signature	sign		primitive=signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 golang.org/x/crypto/ssh	NOFLSH		library				symbol
 golang.org/x/crypto/ssh	NegotiatedAlgorithms	SSH 2	protocol	inspect		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	NewCertSigner		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/ssh	NewCertSigner		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	NewChannel		library				symbol
 golang.org/x/crypto/ssh	NewChannel.Accept		library				symbol
 golang.org/x/crypto/ssh	NewChannel.ChannelType		library				symbol
@@ -737,11 +737,11 @@ golang.org/x/crypto/ssh	NewClient	SSH 2	protocol	configure		protocol=ssh;version
 golang.org/x/crypto/ssh	NewClientConn	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	NewCompositePrivateKey	Composite-ML-DSA	private key	parse		related_material=private-key;material_format=raw	symbol
 golang.org/x/crypto/ssh	NewControlClientConn	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	NewPublicKey		public key	parse		related_material=public-key	symbol
+golang.org/x/crypto/ssh	NewPublicKey		public key	parse		algorithm=runtime-value;related_material=public-key	symbol
 golang.org/x/crypto/ssh	NewServerConn	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	NewSignerFromKey		signature	sign		primitive=signature;algorithm=selected-by-argument:1	symbol
-golang.org/x/crypto/ssh	NewSignerFromSigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1	symbol
-golang.org/x/crypto/ssh	NewSignerWithAlgorithms		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/ssh	NewSignerFromKey		signature	configure		primitive=signature;algorithm=selected-by-argument:1	symbol
+golang.org/x/crypto/ssh	NewSignerFromSigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1	symbol
+golang.org/x/crypto/ssh	NewSignerWithAlgorithms		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	OCRNL		library				symbol
 golang.org/x/crypto/ssh	OLCUC		library				symbol
 golang.org/x/crypto/ssh	ONLCR		library				symbol
@@ -754,14 +754,14 @@ golang.org/x/crypto/ssh	PARENB		library				symbol
 golang.org/x/crypto/ssh	PARMRK		library				symbol
 golang.org/x/crypto/ssh	PARODD		library				symbol
 golang.org/x/crypto/ssh	PENDIN		library				symbol
-golang.org/x/crypto/ssh	ParseAuthorizedKey		public key	parse		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParseAuthorizedKey		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
 golang.org/x/crypto/ssh	ParseDSAPrivateKey	DSA	private key	parse		related_material=private-key;material_format=der	symbol
-golang.org/x/crypto/ssh	ParseKnownHosts		public key	parse		related_material=public-key;material_format=openssh	symbol
-golang.org/x/crypto/ssh	ParsePrivateKey		private key	parse		related_material=private-key;material_format=pem	symbol
-golang.org/x/crypto/ssh	ParsePrivateKeyWithPassphrase		private key	parse		related_material=private-key;material_format=pem	symbol
-golang.org/x/crypto/ssh	ParsePublicKey		public key	parse		related_material=public-key;material_format=openssh	symbol
-golang.org/x/crypto/ssh	ParseRawPrivateKey		private key	parse		related_material=private-key;material_format=pem	symbol
-golang.org/x/crypto/ssh	ParseRawPrivateKeyWithPassphrase		private key	parse		related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParseKnownHosts		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParsePrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParsePrivateKeyWithPassphrase		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParsePublicKey		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParseRawPrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParseRawPrivateKeyWithPassphrase		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pem	symbol
 golang.org/x/crypto/ssh	PartialSuccessError		library				symbol
 golang.org/x/crypto/ssh	PartialSuccessError.Error		library				symbol
 golang.org/x/crypto/ssh	PassphraseMissingError		library				symbol
@@ -893,7 +893,7 @@ golang.org/x/crypto/ssh/agent	Agent.Lock		key storage				prefix:Agent.
 golang.org/x/crypto/ssh/agent	Agent.Remove		key storage				prefix:Agent.
 golang.org/x/crypto/ssh/agent	Agent.RemoveAll		key storage				prefix:Agent.
 golang.org/x/crypto/ssh/agent	Agent.Sign		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
-golang.org/x/crypto/ssh/agent	Agent.Signers		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	Agent.Signers		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh/agent	Agent.Unlock		key storage				prefix:Agent.
 golang.org/x/crypto/ssh/agent	ConstraintExtension		key storage				symbol
 golang.org/x/crypto/ssh/agent	ErrExtensionUnsupported		library				symbol
@@ -906,7 +906,7 @@ golang.org/x/crypto/ssh/agent	ExtendedAgent.Remove		key storage				prefix:Extend
 golang.org/x/crypto/ssh/agent	ExtendedAgent.RemoveAll		key storage				prefix:ExtendedAgent.
 golang.org/x/crypto/ssh/agent	ExtendedAgent.Sign		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh/agent	ExtendedAgent.SignWithFlags		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
-golang.org/x/crypto/ssh/agent	ExtendedAgent.Signers		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Signers		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh/agent	ExtendedAgent.Unlock		key storage				prefix:ExtendedAgent.
 golang.org/x/crypto/ssh/agent	ForwardToAgent	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh/agent	ForwardToRemote	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
@@ -928,7 +928,7 @@ golang.org/x/crypto/ssh/knownhosts	KeyError		library				symbol
 golang.org/x/crypto/ssh/knownhosts	KeyError.Error		library				symbol
 golang.org/x/crypto/ssh/knownhosts	KnownKey		public key			algorithm=runtime-value;related_material=public-key	symbol
 golang.org/x/crypto/ssh/knownhosts	KnownKey.String		library				symbol
-golang.org/x/crypto/ssh/knownhosts	Line		public key	serialize		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh/knownhosts	Line		public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
 golang.org/x/crypto/ssh/knownhosts	New	SSH 2	protocol	validate		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh/knownhosts	Normalize		library				symbol
 golang.org/x/crypto/ssh/knownhosts	RevokedError		library				symbol

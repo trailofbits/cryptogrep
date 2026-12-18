@@ -18,4 +18,4 @@ val trustAll = object : X509TrustManager {  // expect: TLS | protocol | validate
     override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()  // expect:  | certificate |  |
 }
 
-fun issuers(tm: X509TrustManager) = tm.acceptedIssuers  // expect: TLS | protocol | validate |,  | certificate | inspect |
+fun issuers(tm: X509TrustManager) = tm.acceptedIssuers  // expect: TLS | protocol | |,  | certificate | inspect |

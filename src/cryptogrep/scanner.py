@@ -4,17 +4,18 @@ import fnmatch
 import os
 import re
 from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from loguru import logger
 
-from .arguments import resolve
+from .arguments import Resolved, resolve
 from .cache import Cache
 from .catalog import Catalog
+from .classification import Unknown, Value, columns
 from .exclude import Excludes
 from .languages import available_languages, load_plugin
-from .model import Finding, LocalOrigin, Origin, SourceFile, UsageSite
+from .model import Finding, LocalOrigin, Origin, SourceFile, Syntax, UsageSite
 from .plugin import LanguagePlugin
 from .registry import default_registry
 
@@ -241,23 +242,9 @@ class Scanner:
                 continue
             for site, results in zip(sites, resolve(catalog, sites), strict=True):
                 for result in results:
-                    if catalog.ignores(result.columns):
-                        continue
-                    findings.append(
-                        Finding(
-                            location=site.location,
-                            root=root,
-                            text=site.text,
-                            library=result.hit.library,
-                            module=result.hit.module,
-                            symbol=result.hit.symbol,
-                            classification=result.classification,
-                            columns=result.columns,
-                            evidence=result.evidence,
-                            type_reference=catalog.is_type(site.target)
-                            and not site.construction,
-                        )
-                    )
+                    finding = _finding(root, catalog, site, result)
+                    if not catalog.ignores(finding.columns):
+                        findings.append(finding)
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
 
     def _scan_file(
@@ -296,6 +283,79 @@ class Scanner:
             if fnmatch.fnmatchcase(path.name, pattern):
                 return plugin
         return self._by_extension.get(path.suffix.removeprefix("."))
+
+
+# Setting a data property alone can configure these operations. A call
+# that consumes an options object supplies separate execution evidence.
+_CONFIGURED_OPERATIONS = frozenset(
+    {
+        "decrypt",
+        "encrypt",
+        "generate-key",
+        "parse",
+        "serialize",
+        "sign",
+        "validate",
+        "verify",
+    }
+)
+
+# Inspecting a field does not run the operation its value configures.
+# A property getter can also produce a serialized representation.
+_READ_OPERATIONS = {
+    Syntax.READ: frozenset({"inspect"}),
+    Syntax.GETTER: frozenset({"inspect", "serialize"}),
+}
+
+
+def _site_operation(syntax: Syntax | None, operation: Value | None) -> Value | None:
+    """Keep only the catalog operations supported by the site's syntax."""
+    if syntax is Syntax.REFERENCE:
+        return None
+    if operation is None or isinstance(operation, Unknown):
+        return operation
+    if syntax is not Syntax.PROPERTY_WRITE and syntax not in _READ_OPERATIONS:
+        return operation
+    choices = operation if isinstance(operation, frozenset) else frozenset({operation})
+    if syntax is Syntax.PROPERTY_WRITE:
+        matches = frozenset(
+            "configure" if op in _CONFIGURED_OPERATIONS else op for op in choices
+        )
+    else:
+        matches = choices & _READ_OPERATIONS[syntax]
+    if len(matches) == 1:
+        return next(iter(matches))
+    return matches or None
+
+
+def _finding(
+    root: Path, catalog: Catalog, site: UsageSite, result: Resolved
+) -> Finding:
+    """A reference names the symbol without performing its catalog operation."""
+    c = result.classification
+    shown = result.columns
+    reference = site.syntax is Syntax.REFERENCE
+    if c is not None:
+        operation = _site_operation(site.syntax, c.operation)
+        if operation != c.operation:
+            c = replace(c, operation=operation)
+            shown = columns(c, catalog.registry)
+    return Finding(
+        location=site.location,
+        root=root,
+        text=site.text,
+        library=result.hit.library,
+        module=result.hit.module,
+        symbol=result.hit.symbol,
+        classification=c,
+        columns=shown,
+        evidence=result.evidence,
+        type_reference=reference
+        and not site.construction
+        and catalog.is_type(site.target),
+        syntax=site.syntax,
+        construction=site.construction,
+    )
 
 
 def _scan_root(root: Root) -> tuple[Path, Origin]:

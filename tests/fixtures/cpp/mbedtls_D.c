@@ -35,7 +35,7 @@ void agree(mbedtls_ecdh_context *ecdh, unsigned char *out, size_t *len) {  // ex
 void random_and_kdf(mbedtls_ctr_drbg_context *drbg, mbedtls_entropy_context *entropy,  // expect:  | RNG |  |, CTR_DRBG | RNG |  |
                     const unsigned char *in, unsigned char *out) {
   mbedtls_entropy_init(entropy);  // expect:  | library |  |
-  mbedtls_ctr_drbg_seed(drbg, mbedtls_entropy_func, entropy, NULL, 0);  // expect:  | RNG | generate-random |, CTR_DRBG | RNG | configure |
+  mbedtls_ctr_drbg_seed(drbg, mbedtls_entropy_func, entropy, NULL, 0);  // expect:  | RNG | |, CTR_DRBG | RNG | configure |
   mbedtls_ctr_drbg_random(drbg, out, 32);  // expect: CTR_DRBG | RNG | generate-random |
   mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), NULL, 0, in, 32, NULL, 0, out, 32);  // expect: HKDF-SHA-256 | KDF | derive-key |, SHA-256 | hash |  |, SHA-256 | hash |  |
   mbedtls_pkcs5_pbkdf2_hmac_ext(MBEDTLS_MD_SHA1, in, 8, in, 8, 1000, 16, out);  // expect: PBKDF2-SHA-1 | password hash | derive-key |, SHA-1 | hash |  |

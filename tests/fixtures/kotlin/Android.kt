@@ -69,7 +69,7 @@ class Android {
         k.generateKey()  // expect: AES |  | generate-key |
     }
 
-    fun settings(info: android.security.keystore.KeyInfo) {  // expect:  | key storage | inspect |
+    fun settings(info: android.security.keystore.KeyInfo) {  // expect:  | key storage | |
         android.security.keystore.KeyProtection.Builder(KeyProperties.PURPOSE_ENCRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).build()  // expect:  | key storage | configure |,  | key storage | configure |,  | AEAD | configure |,  | library |  |,  | AEAD |  |
         KeyGenParameterSpec.Builder("r", KeyProperties.PURPOSE_SIGN).setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PSS)  // expect:  | key storage | configure |,  | signature | configure |,  | library |  |, RSASSA-PSS | signature |  |
         KeyGenParameterSpec.Builder("o", KeyProperties.PURPOSE_DECRYPT).setMgf1Digests(KeyProperties.DIGEST_SHA1)  // expect:  | key storage | configure |, RSAES-OAEP-SHA-1 | public-key encryption | configure |,  | library |  |, SHA-1 | hash |  |

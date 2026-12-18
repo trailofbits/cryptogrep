@@ -35,7 +35,7 @@ def references(entry: dict[str, Any]) -> list[dict[str, str]]:
     """Every type reference in a module: bases, results and field types."""
     found = [ref for bases in entry.get("types", {}).values() for ref in bases]
     found += [r for results in entry.get("returns", {}).values() for r in results if r]
-    found += list(entry.get("fields", {}).values())
+    found += [t for t in entry.get("fields", {}).values() if t is not None]
     return found
 
 

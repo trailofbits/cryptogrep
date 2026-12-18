@@ -497,7 +497,11 @@ def test_build_copies_members_of_library_bases(tmp_path: Path) -> None:
             "Outer.Seal",
         ]
         assert box["returns"]["Outer.Seal"] == [{"module": "hash", "name": "Hash32"}]
-        assert box["fields"] == {"Outer.Inner": {"module": "box", "name": "Inner"}}
+        assert box["fields"] == {
+            "Inner.Key": None,
+            "Outer.Inner": {"module": "box", "name": "Inner"},
+            "Outer.Key": None,
+        }
 
 
 def test_build_gives_a_defined_type_the_members_go_gives_it(tmp_path: Path) -> None:
@@ -1710,6 +1714,7 @@ def test_build_writes_no_values_for_unlisted_fields(
         "symbols": ["T", "T.b"],
         "types": {"T": []},
         "values": {"T.b": "GCM"},
+        "fields": {"T.b": None},
     }
 
 

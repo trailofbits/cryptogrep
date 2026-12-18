@@ -166,3 +166,245 @@ def test_hybrid_counts_once_and_has_no_whole_key_size(tmp_path: Path) -> None:
         "parameterSetIdentifier"
         not in component["cryptoProperties"]["algorithmProperties"]
     )
+
+
+def test_syntax_survives_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from cryptogrep.cache import Cache
+    from cryptogrep.languages import load_plugin
+
+    files = [FIXTURES / "python/report_aes.py", FIXTURES / "go/report_sites.go"]
+    scanner = create_scanner(["python", "go"])
+    with Cache(tmp_path / "cache.db") as cache:
+        cold = scanner.scan(files, cache)
+        for language in ("python", "go"):
+            monkeypatch.setattr(type(load_plugin(language)), "scan_file", pytest.fail)
+        warm = scanner.scan(files, cache)
+    assert cold == warm
+    assert [f.text for f in warm.findings if f.construction] == ["algorithms.AES"]
+    assert [
+        (f.text, f.type_reference, f.report_operation)
+        for f in warm.findings
+        if f.symbol == "AES" or f.module == "crypto/sha256"
+    ] == [
+        ("sha256.New", False, "reference"),
+        ("sha256.New", False, "reference"),
+        ("sha256.New", False, "hash"),
+        ("algorithms.AES", True, "reference"),
+        ("algorithms.AES", False, "configure"),
+    ]
+
+
+def test_function_references_and_constants() -> None:
+    from cryptogrep import sarif
+
+    path = FIXTURES / "go/report_sites.go"
+    findings = create_scanner(["go"]).scan([path]).findings
+    registry = default_registry()
+    assert [f.columns.algorithm for f in findings] == [
+        "HMAC-SHA-256",
+        "SHA-256",
+        "HMAC",
+        *(["ChaCha20-Poly1305 or XChaCha20-Poly1305"] * 3),
+        "SecP256r1MLKEM768",
+        "SHA-256",
+        "SHA-256",
+    ]
+    refs = [f for f in findings if f.report_operation == "reference"]
+    assert [f.location.start_line for f in refs] == [12, 17, 17, 20, 21, 24]
+    for f in refs:
+        assert not f.type_reference
+        assert "operation" not in f.to_dict(registry)["classification"]
+    assert findings[-1].to_dict(registry)["classification"]["operation"] == "hash"
+    assert algorithm_report(findings).count("reference") == 6
+    assert libraries_report(findings).count("reference") == 3
+    report = sarif.document(
+        findings, None, set(Status), tool_version="test", working_directory=path.parent
+    )
+    assert [r["message"]["text"] for r in report["runs"][0]["results"]][-2:] == [
+        "SHA-256 (hash, reference).",
+        "SHA-256 (hash, hash).",
+    ]
+
+
+def test_ssh_signing_and_comparison() -> None:
+    path = FIXTURES / "go/report_signer.go"
+    findings = create_scanner(["go"]).scan([path]).findings
+    assert [(f.symbol, f.report_operation) for f in findings] == [
+        ("ParseRawPrivateKey", "parse"),
+        ("NewSignerFromKey", "configure"),
+        ("Signer.Sign", "sign"),
+        ("Reader", "reference"),
+        ("ConstantTimeCompare", "compare"),
+    ]
+    report = algorithm_report(findings, "Unknown")
+    assert click.unstyle(report) == (
+        "\n  Unknown (Matches by location)\n"
+        "+-------------------------------------------------------+\n"
+        "| Location             | Type        | Operation | Bits |\n"
+        "+-------------------------------------------------------+\n"
+        "| report_signer.go#L11 | private key | parse     |      |\n"
+        "| report_signer.go#L12 | signature   | configure |      |\n"
+        "| report_signer.go#L13 | signature   | sign      |      |\n"
+        "+-------------------------------------------------------+"
+    )
+    parsed = findings[0].to_dict(default_registry())["classification"]
+    assert parsed["algorithm"] == {"unknown": "runtime-value"}
+    assert "report_signer.go#L17" not in algorithm_report(findings)
+    assert "utility" in libraries_report(findings)
+
+
+@pytest.mark.parametrize("suffix", [".c", ".cpp", ".m"])
+def test_tls_version_reference_and_configuration(tmp_path: Path, suffix: str) -> None:
+    path = tmp_path / ("tls" + suffix)
+    path.write_bytes((FIXTURES / "cpp/report_sites.c").read_bytes())
+    findings = create_scanner(["cpp"]).scan([path]).findings
+    registry = default_registry()
+    checker = Checker(
+        [load_policy(FIXTURES.parents[1] / "policies/legacy.json", registry)], registry
+    )
+    tls = [f for f in findings if f.columns.algorithm == "SSL 3.0"]
+    assert [(f.symbol, f.report_operation) for f in tls] == [
+        ("SSL3_VERSION", "reference"),
+        ("SSL_CTX_set_min_proto_version", "configure"),
+        ("SSL3_VERSION", "reference"),
+    ]
+    for f in tls:
+        (result,) = checker.results(f)
+        assert result.status == Status.VIOLATION
+        assert [r.rule.id for r in result.rules] == ["OLD-TLS"]
+    assert [
+        (f.symbol, f.report_operation)
+        for f in findings
+        if f.columns.algorithm == "AES-256"
+    ] == [
+        ("CALG_AES_256", "reference"),
+    ]
+
+
+def test_signing_context_setup(tmp_path: Path) -> None:
+    path = tmp_path / "sign.c"
+    path.write_text(
+        "#include <openssl/evp.h>\n"
+        "void f(void) { EVP_DigestSignInit(c,a,b,d,k); EVP_DigestSign(c,s,n,m,l); }"
+    )
+    findings = create_scanner(["cpp"]).scan([path]).findings
+    assert [(f.symbol, f.report_operation) for f in findings] == [
+        ("EVP_DigestSignInit", "configure"),
+        ("EVP_DigestSign", "sign"),
+    ]
+    assert algorithm_report(findings, "Unknown").count("sign.c#L2") == 2
+
+
+def test_curve_construction_and_field_write(tmp_path: Path) -> None:
+    path = tmp_path / "example.py"
+    path.write_text(
+        "from cryptography.hazmat.primitives.asymmetric.ec import SECP256R1\n"
+        "import ssl\n"
+        "curve = SECP256R1()\n"
+        "def f(ctx: ssl.SSLContext, version):\n"
+        "    ctx.minimum_version = version\n"
+        "    return ssl.TLSVersion.TLSv1\n"
+    )
+    findings = create_scanner(["python"]).scan([path]).findings
+    assert [
+        (f.location.start_line, f.type_reference, f.report_operation) for f in findings
+    ] == [
+        (3, False, "reference"),
+        (4, True, "reference"),
+        (5, False, "configure"),
+        (6, False, "reference"),
+    ]
+
+
+def test_go_field_and_composite_literal(tmp_path: Path) -> None:
+    path = tmp_path / "conf.go"
+    path.write_text(
+        'package p\nimport "crypto/tls"\n'
+        "func f(v uint16) {\n"
+        " c := tls.Config{MinVersion: v}\n"
+        " c.MaxVersion = v\n"
+        " _ = c.MinVersion\n"
+        "}\n"
+    )
+    findings = create_scanner(["go"]).scan([path]).findings
+    assert [(f.symbol, f.type_reference, f.report_operation) for f in findings] == [
+        ("Config", False, "configure"),
+        ("Config.MinVersion", False, "configure"),
+        ("Config.MaxVersion", False, "configure"),
+        ("Config.MinVersion", False, "reference"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("filename", "source", "symbol", "operation"),
+    [
+        (
+            "hash.py",
+            "from hashlib import sha256 as sha\nf = sha\nh = sha()\n",
+            "sha256",
+            "hash",
+        ),
+        (
+            "hash.go",
+            'package p\nimport . "crypto/sha256"\nvar f = New\nvar h = New()\n',
+            "New",
+            "hash",
+        ),
+        (
+            "hash.mjs",
+            'import { createHash as sha } from "node:crypto"\n'
+            'const f = sha\nconst h = sha("sha256")\n',
+            "createHash",
+            "",
+        ),
+    ],
+)
+def test_imported_alias_reference_and_call(
+    tmp_path: Path, filename: str, source: str, symbol: str, operation: str
+) -> None:
+    path = tmp_path / filename
+    path.write_text(source)
+    findings = create_scanner().scan([path]).findings
+    assert [(f.symbol, f.report_operation) for f in findings] == [
+        (symbol, "reference"),
+        (symbol, operation),
+    ]
+    assert findings[-1].columns.algorithm == "SHA-256"
+
+
+def test_reading_a_known_public_key_field_is_inspection() -> None:
+    for fixture, symbol in [
+        ("go/methods.go", "PublicKey.N"),
+        ("swift/cryptokit.swift", "Curve25519.Signing.PrivateKey.publicKey"),
+    ]:
+        path = FIXTURES / fixture
+        findings = create_scanner([path.parent.name]).scan([path]).findings
+        assert [f.report_operation for f in findings if f.symbol == symbol] == [
+            "inspect"
+        ]
+
+
+def test_parenthesized_function_calls(tmp_path: Path) -> None:
+    go = tmp_path / "call.go"
+    go.write_text('package p\nimport "crypto/sha256"\nvar f = (sha256.New)()\n')
+    c = tmp_path / "call.c"
+    c.write_text("#include <openssl/sha.h>\nvoid f(void) { (SHA256)(p, n, md); }\n")
+    findings = create_scanner(["cpp", "go"]).scan([go, c]).findings
+    assert [(f.symbol, f.report_operation) for f in findings] == [
+        ("SHA256", "hash"),
+        ("New", "hash"),
+    ]
+
+
+def test_signature_initialization_does_not_sign(tmp_path: Path) -> None:
+    path = tmp_path / "Signing.java"
+    path.write_text(
+        "import java.security.Signature;\n"
+        "class Signing { void f(Signature s) { s.initSign(key); s.sign(); } }\n"
+    )
+    findings = create_scanner(["java"]).scan([path]).findings
+    assert [(f.symbol, f.report_operation) for f in findings] == [
+        ("Signature", "reference"),
+        ("Signature.initSign", "configure"),
+        ("Signature.sign", "sign"),
+    ]

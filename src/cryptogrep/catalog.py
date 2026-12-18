@@ -47,8 +47,8 @@ class ModuleEntry(TypedDict):
     types: NotRequired[dict[str, list[TypeRef]]]
     # Function or method -> its result types by position, None where unknown.
     returns: NotRequired[dict[str, list[TypeRef | None]]]
-    # Field, variable or constant -> its type.
-    fields: NotRequired[dict[str, TypeRef]]
+    # Field, variable or constant -> its type, None for a field of unknown type.
+    fields: NotRequired[dict[str, TypeRef | None]]
     # Function -> result types that depend on the value of an argument.
     argument_returns: NotRequired[dict[str, ArgumentReturns]]
     # Function, method or type -> its parameter names in position order.
@@ -110,7 +110,8 @@ class Catalog:
 
     A module may also give the base types of its types, the result types of
     its functions and methods, and the types of fields, variables and
-    constants, each type written as the module that declares it and its name:
+    constants. A listed field with no known type has a null entry. Each known
+    type gives the module that declares it and its name:
 
         "crypto/cipher": {"version": "go1.27.5",
             "symbols": ["AEAD", "AEAD.Seal", "NewGCM", "StreamReader.S"],
@@ -128,7 +129,7 @@ class Catalog:
             "values": {"KeyProperties.KEY_ALGORITHM_AES": "AES"}}
 
     Plugins read the type information through `declares`, `is_type`, `bases`,
-    `returns`, `field_type`, `parameters`, `parameter_type`, `value` and
+    `returns`, `is_field`, `field_type`, `parameters`, `parameter_type`, `value` and
     `varargs`;
     members of a type are named `Type<separator>member` with the language's
     separator.
@@ -169,7 +170,7 @@ class Catalog:
         self._path_modules: dict[str, dict[str, None]] = defaultdict(dict)
         self._bases: dict[tuple[str, str], list[TypeRef]] = {}
         self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}
-        self._fields: dict[tuple[str, str], TypeRef] = {}
+        self._fields: dict[tuple[str, str], TypeRef | None] = {}
         self._argument_returns: dict[tuple[str, str], _ByArgument] = {}
         self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
         self._parameter_types: dict[tuple[str, str], dict[int, TypeRef]] = {}
@@ -233,11 +234,11 @@ class Catalog:
             for name, bases in entry.get("types", {}).items():
                 self._bases[(module, name)] = [_ref(b) for b in bases]
             for name, results in entry.get("returns", {}).items():
-                self._returns[(module, name)] = [
-                    None if r is None else _ref(r) for r in results
-                ]
+                self._returns[(module, name)] = _refs(results)
             for name, field_type in entry.get("fields", {}).items():
-                self._fields[(module, name)] = _ref(field_type)
+                self._fields[(module, name)] = (
+                    None if field_type is None else _ref(field_type)
+                )
             for name, table in entry.get("argument_returns", {}).items():
                 self._argument_returns[(module, name)] = _ByArgument.from_data(
                     module, table
@@ -386,6 +387,13 @@ class Catalog:
             for key in self._keys.get(path, ())
         )
 
+    def same_symbol(self, left: Symbol, right: Symbol) -> bool:
+        """Whether two paths resolve to the same named catalog declarations."""
+        if left.name != right.name:
+            return False
+        modules = self._declaring_modules(left)
+        return bool(modules) and modules == self._declaring_modules(right)
+
     def shared(self, library: str, name: str) -> bool:
         """
         Whether two modules of `library` declare a symbol named `name`, so
@@ -432,6 +440,14 @@ class Catalog:
             results = by_argument.results(arguments, self._module_paths) or results
         return tuple(None if r is None else self._symbol(r) for r in results)
 
+    def is_field(self, symbol: Symbol) -> bool:
+        """Whether the catalog records a field, even when its type is unknown."""
+        return any(
+            (module, symbol.name) in self._fields
+            for path in symbol.modules
+            for module in self._path_modules.get(path, ())
+        )
+
     def field_type(self, symbol: Symbol) -> Symbol | None:
         """The type of the field, variable or constant `symbol`, if known."""
         ref = self._first(self._fields, symbol)
@@ -464,12 +480,17 @@ class Catalog:
         of its module paths and per classification of the symbol there (one
         if it is unclassified).
         """
+        keys = self._declaring_modules(symbol)
+        return [hit for key in keys for hit in self._hits_of(key, symbol.name)]
+
+    def _declaring_modules(self, symbol: Symbol) -> dict[ModuleKey, None]:
+        """Return distinct declaring modules in lookup order."""
         keys: dict[ModuleKey, None] = {}
         for module_path in sorted(symbol.modules):
             for key in self._keys.get(module_path, ()):
                 if symbol.name in self._symbols[key]:
                     keys[key] = None
-        return [hit for key in keys for hit in self._hits_of(key, symbol.name)]
+        return keys
 
     def _hits_of(self, key: ModuleKey, name: str) -> list[Hit]:
         hits = self._hits.get((key, name))

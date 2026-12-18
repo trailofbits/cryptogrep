@@ -114,3 +114,11 @@ def test_cryptoextras_extends_cryptokit_types() -> None:
     assert references
     for ref in references:
         assert catalog.is_type(symbol(ref["name"], "CryptoKit")), ref
+
+
+def test_cryptoextras_static_and_instance_properties() -> None:
+    catalog = swift_catalog()
+    count = symbol("SHA512256Digest.byteCount", "CryptoExtras")
+    assert catalog.declares(count)
+    assert not catalog.is_field(count)
+    assert catalog.is_field(symbol("AES.CMAC.MAC.byteCount", "CryptoExtras"))

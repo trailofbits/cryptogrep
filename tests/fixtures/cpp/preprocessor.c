@@ -41,7 +41,7 @@ int versions(int v) {
   return ver_min;
 }
 
-void nested(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
+void nested(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | |
   mbedtls_ssl_conf_min_tls_version(conf,  // expect: TLS 1.2 | protocol | configure |, TLS 1.3 | protocol | configure |
 #ifdef A
     MBEDTLS_SSL_VERSION_TLS1_2  // expect: TLS 1.2 | protocol |  |
@@ -79,7 +79,7 @@ int commented(void) {
 
 // A value split by #if gives one finding per branch; a variable assigned in
 // separate branches is unknown.
-void by_variable(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
+void by_variable(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | |
   mbedtls_ssl_protocol_version v =  // expect: TLS | protocol |  |
 #ifdef A
     MBEDTLS_SSL_VERSION_TLS1_2  // expect: TLS 1.2 | protocol |  |

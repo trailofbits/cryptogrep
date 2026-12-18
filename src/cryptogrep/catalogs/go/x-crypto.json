@@ -457,10 +457,12 @@
                     "module": "golang.org/x/crypto/acme",
                     "name": "ExternalAccountBinding"
                 },
+                "Manager.ForceRSA": null,
                 "Manager.HostPolicy": {
                     "module": "golang.org/x/crypto/acme/autocert",
                     "name": "HostPolicy"
                 },
+                "Manager.Prompt": null,
                 "Manager.RenewBefore": {
                     "module": "time",
                     "name": "Duration"
@@ -2634,6 +2636,9 @@
                     "module": "golang.org/x/crypto/ssh",
                     "name": "HostKeyCallback"
                 },
+                "CertChecker.IsHostAuthority": null,
+                "CertChecker.IsRevoked": null,
+                "CertChecker.IsUserAuthority": null,
                 "Certificate.Key": {
                     "module": "golang.org/x/crypto/ssh",
                     "name": "PublicKey"
@@ -2674,6 +2679,7 @@
                     "module": "golang.org/x/crypto/ssh",
                     "name": "Config"
                 },
+                "ClientConfig.HostKeyAlgorithms": null,
                 "ClientConfig.HostKeyCallback": {
                     "module": "golang.org/x/crypto/ssh",
                     "name": "HostKeyCallback"
@@ -2686,6 +2692,9 @@
                     "module": "time",
                     "name": "Duration"
                 },
+                "Config.Ciphers": null,
+                "Config.KeyExchanges": null,
+                "Config.MACs": null,
                 "Config.Rand": {
                     "module": "io",
                     "name": "Reader"
@@ -2794,6 +2803,12 @@
                     "module": "golang.org/x/crypto/ssh",
                     "name": "GSSAPIWithMICConfig"
                 },
+                "ServerConfig.KeyboardInteractiveCallback": null,
+                "ServerConfig.NoClientAuth": null,
+                "ServerConfig.NoClientAuthCallback": null,
+                "ServerConfig.PasswordCallback": null,
+                "ServerConfig.PublicKeyAuthAlgorithms": null,
+                "ServerConfig.PublicKeyCallback": null,
                 "ServerConfig.Rand": {
                     "module": "io",
                     "name": "Reader"
@@ -2921,6 +2936,7 @@
                     "module": "golang.org/x/crypto/ssh",
                     "name": "Certificate"
                 },
+                "AddedKey.PrivateKey": null,
                 "SignatureFlagReserved": {
                     "module": "golang.org/x/crypto/ssh/agent",
                     "name": "SignatureFlags"

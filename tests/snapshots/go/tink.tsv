@@ -33,7 +33,7 @@ github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GetAEADWithContext		
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClient		library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClientWithOptions		library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCMAC		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCSigner		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCSigner		signature	configure		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifier		signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifierFromPublicKey		signature	verify		primitive=signature;algorithm=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Option		library				default
@@ -483,8 +483,8 @@ github.com/tink-crypto/tink-go/v2/jwt	NewMAC	HMAC	MAC			primitive=mac;hash=selec
 github.com/tink-crypto/tink-go/v2/jwt	NewMACWithConfig	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	prefix:NewMAC
 github.com/tink-crypto/tink-go/v2/jwt	NewRawJWT		token			related_material=token	symbol
 github.com/tink-crypto/tink-go/v2/jwt	NewRawJWTFromJSON		token	parse		related_material=token	symbol
-github.com/tink-crypto/tink-go/v2/jwt	NewSigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
-github.com/tink-crypto/tink-go/v2/jwt	NewSignerWithConfig		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/jwt	NewSigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/jwt	NewSignerWithConfig		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
 github.com/tink-crypto/tink-go/v2/jwt	NewValidator	JOSE	protocol	validate		protocol=jose	symbol
 github.com/tink-crypto/tink-go/v2/jwt	NewVerifier		signature	verify		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewVerifier
 github.com/tink-crypto/tink-go/v2/jwt	NewVerifierWithConfig		signature	verify		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewVerifier
@@ -1059,8 +1059,8 @@ github.com/tink-crypto/tink-go/v2/signature	ECDSAP521KeyTemplate	ECDSA-P-521-SHA
 github.com/tink-crypto/tink-go/v2/signature	ECDSAP521KeyWithoutPrefixTemplate	ECDSA-P-521-SHA-512	signature		256	primitive=signature;curve=P-521;hash=SHA-512	prefix:ECDSAP521
 github.com/tink-crypto/tink-go/v2/signature	ED25519KeyTemplate	Ed25519	signature		128	primitive=signature	prefix:ED25519
 github.com/tink-crypto/tink-go/v2/signature	ED25519KeyWithoutPrefixTemplate	Ed25519	signature		128	primitive=signature	prefix:ED25519
-github.com/tink-crypto/tink-go/v2/signature	NewSigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
-github.com/tink-crypto/tink-go/v2/signature	NewSignerWithConfig		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/signature	NewSigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/signature	NewSignerWithConfig		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewSigner
 github.com/tink-crypto/tink-go/v2/signature	NewVerifier		signature	verify		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewVerifier
 github.com/tink-crypto/tink-go/v2/signature	NewVerifierWithConfig		signature	verify		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewVerifier
 github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PKCS1_3072_SHA256_F4_Key_Template	RSASSA-PKCS1-3072-SHA-256	signature		128	primitive=signature;key_bits=3072;hash=SHA-256	symbol
@@ -1083,7 +1083,7 @@ github.com/tink-crypto/tink-go/v2/signature/compositemldsa	MLDSAInstance		librar
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewParameters	Composite-ML-DSA	signature			primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewPrivateKey	Composite-ML-DSA	private key	parse		related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewPublicKey	Composite-ML-DSA	public key	parse		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewSigner	Composite-ML-DSA	signature	sign		primitive=signature	symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewSigner	Composite-ML-DSA	signature	configure		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewVerifier	Composite-ML-DSA	signature	verify		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	Parameters	Composite-ML-DSA	signature			primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/compositemldsa	Parameters.ClassicalAlgorithm	Composite-ML-DSA	signature	inspect		primitive=signature	symbol
@@ -1126,7 +1126,7 @@ github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewParameters	ECDSA	signature	
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPrivateKey	ECDSA	private key	parse		curve=selected-by-argument:3;related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPrivateKeyFromPublicKey	ECDSA	private key	parse		curve=selected-by-argument:1;related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPublicKey	ECDSA	public key	parse		curve=selected-by-argument:3;related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewSigner	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewSigner	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewVerifier	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NistP256	ECDSA-P-256	signature		128	primitive=signature;curve=P-256	symbol
 github.com/tink-crypto/tink-go/v2/signature/ecdsa	NistP384	ECDSA-P-384	signature		192	primitive=signature;curve=P-384	symbol
@@ -1171,7 +1171,7 @@ github.com/tink-crypto/tink-go/v2/signature/ed25519	NewParameters	Ed25519	signat
 github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPrivateKey	Ed25519	private key	parse	128	related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPrivateKeyWithPublicKey	Ed25519	private key	parse	128	related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPublicKey	Ed25519	public key	parse	128	related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/ed25519	NewSigner	Ed25519	signature	sign	128	primitive=signature	symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewSigner	Ed25519	signature	configure	128	primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/ed25519	NewVerifier	Ed25519	signature	verify	128	primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/ed25519	Parameters	Ed25519	signature		128	primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/ed25519	Parameters.Equal		library				symbol
@@ -1207,7 +1207,7 @@ github.com/tink-crypto/tink-go/v2/signature/mldsa	NewParameters	ML-DSA	signature
 github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPrivateKey	ML-DSA	private key	parse		related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPrivateKeyWithPublicKey	ML-DSA	private key	parse		related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPublicKey	ML-DSA	public key	parse		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/mldsa	NewSigner	ML-DSA	signature	sign		primitive=signature	symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewSigner	ML-DSA	signature	configure		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/mldsa	NewVerifier	ML-DSA	signature	verify		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/mldsa	Parameters	ML-DSA	signature			primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/mldsa	Parameters.Equal		library				symbol
@@ -1240,7 +1240,7 @@ github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	HashType.String		library
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewParameters	RSASSA-PKCS1	signature			primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewPrivateKey	RSASSA-PKCS1	private key	parse		key_bits=selected-by-argument:1;related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewPublicKey	RSASSA-PKCS1	public key	parse		key_bits=selected-by-argument:3;related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewSigner	RSASSA-PKCS1	signature	sign		primitive=signature;key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewSigner	RSASSA-PKCS1	signature	configure		primitive=signature;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewVerifier	RSASSA-PKCS1	signature	verify		primitive=signature;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	Parameters	RSASSA-PKCS1	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	Parameters.Equal		library				symbol
@@ -1285,7 +1285,7 @@ github.com/tink-crypto/tink-go/v2/signature/rsassapss	HashType.String		library		
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewParameters	RSASSA-PSS	signature			primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewPrivateKey	RSASSA-PSS	private key	parse		key_bits=selected-by-argument:1;related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewPublicKey	RSASSA-PSS	public key	parse		key_bits=selected-by-argument:3;related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewSigner	RSASSA-PSS	signature	sign		primitive=signature;key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewSigner	RSASSA-PSS	signature	configure		primitive=signature;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewVerifier	RSASSA-PSS	signature	verify		primitive=signature;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	Parameters	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/signature/rsassapss	Parameters.Equal		library				symbol
@@ -1334,7 +1334,7 @@ github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewParameters	SLH-DSA	signatu
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPrivateKey	SLH-DSA	private key	parse		related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPrivateKeyWithPublicKey	SLH-DSA	private key	parse		related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPublicKey	SLH-DSA	public key	parse		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewSigner	SLH-DSA	signature	sign		primitive=signature	symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewSigner	SLH-DSA	signature	configure		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewVerifier	SLH-DSA	signature	verify		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	Parameters	SLH-DSA	signature			primitive=signature;hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	Parameters.Equal		library				symbol
@@ -1380,21 +1380,21 @@ github.com/tink-crypto/tink-go/v2/signature/subtle	ED25519Signer.Sign	Ed25519	si
 github.com/tink-crypto/tink-go/v2/signature/subtle	ED25519Verifier	Ed25519	signature		128	primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	ED25519Verifier.Verify	Ed25519	signature	verify	128	primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignature		signature value			related_material=signature	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignerFromPrivateKey	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignerFromPrivateKey	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifier	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifierFromPublicKey	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519Signer	Ed25519	signature	sign	128	primitive=signature	prefix:NewED25519Signer
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519SignerFromPrivateKey	Ed25519	signature	sign	128	primitive=signature	prefix:NewED25519Signer
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519Signer	Ed25519	signature	configure	128	primitive=signature	prefix:NewED25519Signer
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519SignerFromPrivateKey	Ed25519	signature	configure	128	primitive=signature	prefix:NewED25519Signer
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519Verifier	Ed25519	signature	verify	128	primitive=signature	prefix:NewED25519Verifier
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519VerifierFromPublicKey	Ed25519	signature	verify	128	primitive=signature	prefix:NewED25519Verifier
 github.com/tink-crypto/tink-go/v2/signature/subtle	ValidateECDSAParams	ECDSA	signature	validate		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signprehash	NewPrehash		signature	hash		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPrehashSigner
-github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSignerWithConfig		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPrehashSigner
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPrehashSigner
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSignerWithConfig		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPrehashSigner
 github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashWithConfig		signature	hash		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPrehashWithConfig
 github.com/tink-crypto/tink-go/v2/signprehash/mldsa	NewPrehash	ML-DSA	signature	hash		primitive=signature	symbol
-github.com/tink-crypto/tink-go/v2/signprehash/mldsa	NewPrehashSigner	ML-DSA	signature	sign		primitive=signature	symbol
+github.com/tink-crypto/tink-go/v2/signprehash/mldsa	NewPrehashSigner	ML-DSA	signature	configure		primitive=signature	symbol
 github.com/tink-crypto/tink-go/v2/signprehash/mldsa	RegisterPrimitiveConstructor		library				prefix:Register
 github.com/tink-crypto/tink-go/v2/streamingaead	AES128CTRHMACSHA256Segment1MBKeyTemplate	AES-128-CTR-HMAC-SHA-256	AEAD		128	primitive=aead;key_bits=128;hash=SHA-256	prefix:AES128CTRHMACSHA256Segment
 github.com/tink-crypto/tink-go/v2/streamingaead	AES128CTRHMACSHA256Segment4KBKeyTemplate	AES-128-CTR-HMAC-SHA-256	AEAD		128	primitive=aead;key_bits=128;hash=SHA-256	prefix:AES128CTRHMACSHA256Segment
@@ -1563,9 +1563,9 @@ github.com/tink-crypto/tink-go/v2/prf/subtle	ValidateHMACPRFParams #1 table hash
 github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewParameters #1 integer → key_bits	RSASSA-PKCS1	signature			primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	DecodeECDSASignature #2 table signature-encodings		signature value	parse		related_material=signature;material_format=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	ECDSASignature.EncodeECDSASignature #1 table signature-encodings		signature value	serialize		related_material=signature;material_format=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner #1 table hash-names	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner #2 table curve-names	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignerFromPrivateKey #1 table hash-names	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner #1 table hash-names	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner #2 table curve-names	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignerFromPrivateKey #1 table hash-names	ECDSA	signature	configure		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifier #1 table hash-names	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifier #2 table curve-names	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifierFromPublicKey #1 table hash-names	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:3;hash=selected-by-argument:1	symbol
@@ -1578,9 +1578,9 @@ github.com/tink-crypto/tink-go/v2/subtle	ComputeHKDF #1 table hash-names	HKDF	KD
 github.com/tink-crypto/tink-go/v2/subtle	GetCurve #1 table curve-names		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
 github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize #1 table hash-functions		hash	inspect		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc #1 table hash-functions		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P256'	ECDSA-P-256	signature	sign	128	primitive=signature;curve=P-256;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P384'	ECDSA-P-384	signature	sign	192	primitive=signature;curve=P-384;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P521'	ECDSA-P-521	signature	sign	256	primitive=signature;curve=P-521;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P256'	ECDSA-P-256	signature	configure	128	primitive=signature;curve=P-256;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P384'	ECDSA-P-384	signature	configure	192	primitive=signature;curve=P-384;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P521'	ECDSA-P-521	signature	configure	256	primitive=signature;curve=P-521;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA1'	SHA-1	hash	inspect		primitive=hash;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA224'	SHA-224	hash	inspect		primitive=hash;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA256'	SHA-256	hash	inspect		primitive=hash;basis=symmetric	symbol

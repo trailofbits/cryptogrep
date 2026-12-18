@@ -71,7 +71,7 @@ def retarget(
                 values = {n: [ref(r) for r in v] for n, v in values.items()}
                 values = {n: v for n, v in values.items() if any(v)}
             elif table == "fields":
-                values = {n: r for n, v in values.items() if (r := ref(v))}
+                values = {n: ref(v) for n, v in values.items()}
             elif table == "parameter_types":
                 values = {
                     n: {p: r for p, t in v.items() if (r := ref(t))}

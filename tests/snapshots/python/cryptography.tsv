@@ -458,9 +458,9 @@ cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.decrypt_into	ChaCha
 cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.encrypt	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
 cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.encrypt_into	ChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
 cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.generate_key	ChaCha20-Poly1305	AEAD	generate-key	256	primitive=aead	symbol
-cryptography.hazmat.primitives.ciphers.algorithms	AES	AES	block cipher			primitive=block-cipher;key_bits=runtime-value	symbol
-cryptography.hazmat.primitives.ciphers.algorithms	AES128	AES-128	block cipher		128	primitive=block-cipher	symbol
-cryptography.hazmat.primitives.ciphers.algorithms	AES256	AES-256	block cipher		256	primitive=block-cipher	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES	AES	block cipher	configure		primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES128	AES-128	block cipher	configure	128	primitive=block-cipher	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES256	AES-256	block cipher	configure	256	primitive=block-cipher	symbol
 cryptography.hazmat.primitives.ciphers.algorithms	ChaCha20	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
 cryptography.hazmat.primitives.ciphers.algorithms	SM4	SM4	block cipher		128	primitive=block-cipher	symbol
 cryptography.hazmat.primitives.ciphers.modes	CBC		block cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=cbc	symbol

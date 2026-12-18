@@ -283,7 +283,7 @@ def build_catalog(
         returns = [known(result) for result in d.returns]
         if any(returns):
             entry.setdefault("returns", {})[d.name] = returns
-        if value_type := known(d.value_type):
+        if (value_type := known(d.value_type)) or (listed and d.is_field):
             entry.setdefault("fields", {})[d.name] = value_type
         parameters = [name for name in d.parameters if name != "*"]
         if parameters and not d.is_field:

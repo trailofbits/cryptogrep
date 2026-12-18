@@ -8097,7 +8097,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_DigestSignInit_ex": {
                     "primitive": "signature",
@@ -8108,7 +8108,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_DigestSignUpdate": {
                     "primitive": "signature",
@@ -9911,14 +9911,14 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_init_ex": {
                     "primitive": "signature",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_init_ex2": {
                     "primitive": "signature",
@@ -9926,7 +9926,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_message_final": {
                     "primitive": "signature",
@@ -9941,7 +9941,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_message_update": {
                     "primitive": "signature",
@@ -10399,7 +10399,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -10411,7 +10411,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -16563,7 +16563,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "PEM_SignUpdate": {
                     "primitive": "signature",

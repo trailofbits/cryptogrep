@@ -51,7 +51,7 @@ func modulus(key *rsa.PrivateKey) int {  // expect: RSA | private key | |
 	return key.PublicKey.N.BitLen()  // expect: RSA | public key | inspect |
 }
 
-func config() *tls.Config {  // expect: TLS | protocol | configure |
+func config() *tls.Config {  // expect: TLS | protocol | |
 	return &tls.Config{  // expect: TLS | protocol | configure |
 		MinVersion:         tls.VersionTLS10,  // expect: TLS | protocol | configure |, TLS 1.0 | protocol | |
 		InsecureSkipVerify: true,  // expect: TLS | protocol | configure |

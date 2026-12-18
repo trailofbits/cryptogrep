@@ -158,9 +158,8 @@ def test_default_glob_selects_every_algorithm() -> None:
         finding("d.go", 1, None),
     ]
     report = click.unstyle(algorithm_report(findings))
-    # Uses without an algorithm are titled by their type, else `unknown`.
-    for title in ("library", "certificate", "P-256", "unknown"):
-        assert f"\n  {title} (Matches by location)\n" in report
+    assert report == click.unstyle(algorithm_report([findings[2]]))
+    assert "\n  P-256 (Matches by location)\n" in report
     assert "| domain parameters |           |  128 |" in report
 
 
@@ -179,14 +178,13 @@ def test_algorithm_report_groups_by_the_algorithm_cell() -> None:
     assert "| a.go#L2  | signature   | sign      |" in report
 
 
-def test_algorithm_pattern_matches_the_type_of_uses_without_an_algorithm() -> None:
+def test_algorithm_pattern_does_not_match_the_type() -> None:
     findings = [
         finding("a.go", 1, {"asset_type": "certificate"}),
         finding("b.go", 1, MD5),
     ]
     report = click.unstyle(algorithm_report(findings, "cert*"))
-    assert report.startswith("\n  certificate (Matches by location)\n")
-    assert "MD5" not in report
+    assert report == ""
 
 
 NOTHING_KNOWN = {
@@ -207,13 +205,14 @@ def test_unknown_cells_are_empty() -> None:
     assert "| a.go#L1  |           | AEAD |      |" in operation
 
 
-def test_titles_without_an_algorithm_read_the_type() -> None:
+def test_unresolved_algorithm_does_not_group_by_primitive() -> None:
     findings = [finding("a.go", 1, NOTHING_KNOWN)]
     hotspots = click.unstyle(hotspots_report(findings))
     assert hotspots.startswith("\n  AEAD (Hotspots by algorithm)\n")
-    for pattern in ("*", "AEAD*"):
+    assert algorithm_report(findings, "AEAD*") == ""
+    for pattern in ("*", "Unknown"):
         report = click.unstyle(algorithm_report(findings, pattern))
-        assert report.startswith("\n  AEAD (Matches by location)\n")
+        assert report.startswith("\n  Unknown (Matches by location)\n")
         assert "| a.go#L1  | AEAD |" in report
 
 
@@ -225,9 +224,9 @@ def test_titles_without_an_algorithm_or_type_read_unknown() -> None:
     findings = [finding("a.go", 1, nothing)]
     hotspots = click.unstyle(hotspots_report(findings))
     assert hotspots.startswith("\n  unknown (Hotspots by algorithm)\n")
-    for pattern in ("*", "unknown"):
+    for pattern in ("*", "Unknown"):
         report = click.unstyle(algorithm_report(findings, pattern))
-        assert report.startswith("\n  unknown (Matches by location)\n")
+        assert report.startswith("\n  Unknown (Matches by location)\n")
 
 
 def test_empty_report() -> None:
@@ -581,3 +580,32 @@ def test_columns_are_as_wide_as_their_widest_cell_or_header() -> None:
     assert hotspots[3] == "| Relative path | Type | Calls |"
     assert hotspots[5] == "| a.go          | hash |     1 |"
     assert hotspots[6] == "| b/c.go        | hash |     1 |"
+
+
+def test_only_explicitly_unresolved_algorithms_enter_unknown() -> None:
+    cases = [
+        None,
+        {},
+        {"asset_type": "utility", "operation": "compare"},
+        NOTHING_KNOWN,
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "key",
+            "algorithm": {"unknown": "runtime-value"},
+        },
+        P256,
+    ]
+    findings = [finding("x.go", line, c) for line, c in enumerate(cases, 1)]
+    assert [
+        f.to_dict(default_registry()).get("classification") for f in findings[:2]
+    ] == [None, {}]
+    assert algorithm_report(findings) == algorithm_report(findings[3:])
+    assert algorithm_report(findings, "Unknown") == algorithm_report(findings[3:5])
+    assert algorithm_report(findings, "Unknown").count("x.go#") == 2
+    assert "  Unknown (Matches by location)" in click.unstyle(
+        algorithm_report(findings)
+    )
+    assert "x.go#L3" in operation_report(findings, "compare")
+    assert operation_report(findings, "reference") == ""
+    assert operation_report(findings, "unknown").count("x.go#") == 1
+    assert libraries_report(findings).count("    1 |") == 6

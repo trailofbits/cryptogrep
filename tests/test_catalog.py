@@ -93,6 +93,17 @@ def test_lookup_uses_alternative_paths_without_duplicates() -> None:
     assert catalog().lookup(both) == expected
 
 
+def test_symbol_identity_uses_the_declaring_modules() -> None:
+    loaded = catalog()
+    alias = symbol("New", "example.com/aead")
+    assert loaded.same_symbol(alias, symbol("New", "example.com/v2/aead"))
+    assert not loaded.same_symbol(alias, symbol("New", "crypto/hmac"))
+    assert not loaded.same_symbol(
+        alias, symbol("New", "example.com/aead", "crypto/hmac")
+    )
+    assert not loaded.same_symbol(symbol("New", "x"), symbol("New", "y"))
+
+
 def test_unclassified_symbols() -> None:
     plain = Catalog()
     plain.add_symbols(CATALOG, "'crypto.json'")

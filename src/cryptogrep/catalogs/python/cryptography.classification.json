@@ -4029,15 +4029,18 @@
                     "primitive": "block-cipher",
                     "key_bits": {
                         "unknown": "runtime-value"
-                    }
+                    },
+                    "operation": "configure"
                 },
                 "AES128": {
                     "algorithm": "AES-128",
-                    "primitive": "block-cipher"
+                    "primitive": "block-cipher",
+                    "operation": "configure"
                 },
                 "AES256": {
                     "algorithm": "AES-256",
-                    "primitive": "block-cipher"
+                    "primitive": "block-cipher",
+                    "operation": "configure"
                 },
                 "ChaCha20": {
                     "algorithm": "ChaCha20",

@@ -3794,7 +3794,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ContentSigner in argument 1 signs the proof of possession when the request is built"
                 },
                 "CertificateResponse": {
@@ -4246,7 +4246,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ContentSigner in argument 1 signs the proof of possession when the request is built"
                 },
                 "JcaEncryptedValueBuilder": {
@@ -35129,7 +35129,7 @@
                 "MLDSAEngine.initSign": {
                     "primitive": "signature",
                     "algorithm": "ML-DSA",
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.initVerify": {
@@ -47103,7 +47103,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcContentSignerBuilder.createSigner": {
@@ -47171,7 +47171,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcDSAContentSignerBuilder.createSigner": {
@@ -47275,7 +47275,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcECContentSignerBuilder.createSigner": {
@@ -47356,7 +47356,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcEdECContentSignerBuilder.createSigner": {
@@ -47390,7 +47390,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcHssLmsContentSignerBuilder.createSigner": {
@@ -47522,7 +47522,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcRSAContentSignerBuilder.createSigner": {
@@ -47691,7 +47691,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "JcaContentSignerBuilder.setProvider": {

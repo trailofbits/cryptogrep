@@ -21,7 +21,7 @@ func Encrypt(key, plaintext []byte) []byte {
 func Hashes(data []byte) {
 	sha.New()  // expect: SHA-512 | hash | hash |
 	Sum(data)  // expect: MD5 | hash | hash |
-	mac := hmac.New(sha256.New, data)  // expect: SHA-256 | hash | hash |, HMAC-SHA-256 | MAC | authenticate |
+	mac := hmac.New(sha256.New, data)  // expect: SHA-256 | hash | |, HMAC-SHA-256 | MAC | authenticate |
 	mac.Write(data)  // expect: HMAC | MAC | authenticate |
 }
 

@@ -1706,3 +1706,20 @@ def test_inapplicable_alternative_does_not_establish_a_key_length(
         assert status(policy, data) == expected
         policy = custom({"key_bits": {"lt": 128}}, tmp_path, flag_unknown=flag)
         assert status(policy, data) == Status.OK
+
+
+def test_reference_label_alone_never_exempts_unknown_key_size(tmp_path: Path) -> None:
+    from cryptogrep.model import Syntax
+
+    policy = custom({"key_bits": {"lt": 256}}, tmp_path, flag_unknown=True)
+    checker = Checker([policy], REGISTRY)
+    aes = make_finding({"primitive": "block-cipher", "algorithm": "AES"})
+    function = dataclasses.replace(aes, syntax=Syntax.REFERENCE)
+    named = dataclasses.replace(function, type_reference=True)
+    assert function.report_operation == named.report_operation == "reference"
+    assert facts(function, REGISTRY)["operation"] is None
+    assert [checker.results(f)[0].status for f in (named, function, named)] == [
+        Status.OK,
+        Status.UNKNOWN,
+        Status.OK,
+    ]

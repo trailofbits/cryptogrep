@@ -183,7 +183,10 @@
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "block-cipher",
-                    "algorithmFamily": "AES"
+                    "algorithmFamily": "AES",
+                    "cryptoFunctions": [
+                        "other"
+                    ]
                 }
             },
             "evidence": {

@@ -1209,8 +1209,7 @@
                     "algorithm": [
                         "ChaCha20-Poly1305",
                         "XChaCha20-Poly1305"
-                    ],
-                    "operation": "inspect"
+                    ]
                 },
                 "New": {
                     "primitive": "aead",
@@ -1222,21 +1221,18 @@
                 },
                 "NonceSize": {
                     "primitive": "aead",
-                    "algorithm": "ChaCha20-Poly1305",
-                    "operation": "inspect"
+                    "algorithm": "ChaCha20-Poly1305"
                 },
                 "NonceSizeX": {
                     "primitive": "aead",
-                    "algorithm": "XChaCha20-Poly1305",
-                    "operation": "inspect"
+                    "algorithm": "XChaCha20-Poly1305"
                 },
                 "Overhead": {
                     "primitive": "aead",
                     "algorithm": [
                         "ChaCha20-Poly1305",
                         "XChaCha20-Poly1305"
-                    ],
-                    "operation": "inspect"
+                    ]
                 }
             }
         },
@@ -2129,7 +2125,10 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "note": "decrypts a PKCS #12 file with a password and returns its key and certificate; supports only the legacy PBES1 schemes (3DES or RC2 with SHA-1)",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ErrDecryption": {
                     "note": "an error value or type"
@@ -2148,7 +2147,10 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "note": "decrypts a PKCS #12 file with a password and returns its key and certificate; supports only the legacy PBES1 schemes (3DES or RC2 with SHA-1)",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 }
             }
         },
@@ -3694,20 +3696,29 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "material_format": "openssh",
-                    "operation": "serialize"
+                    "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "MarshalPrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "openssh",
-                    "operation": "serialize"
+                    "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "MarshalPrivateKeyWithPassphrase": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "openssh",
                     "note": "encrypts the key with a passphrase (aes256-ctr, bcrypt KDF)",
-                    "operation": "serialize"
+                    "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "MultiAlgorithmSigner": {
                     "primitive": "signature",
@@ -3775,7 +3786,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "SSH signer that presents a certificate; the signer in argument 2 decides the algorithm"
                 },
                 "NewChannel": {
@@ -3823,7 +3834,10 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "note": "wraps a Go public key (RSA, DSA, ECDSA, Ed25519 or ML-DSA) as an SSH public key",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "NewServerConn": {
                     "asset_type": "protocol",
@@ -3837,7 +3851,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "SSH signer for a Go private key, which decides the algorithm"
                 },
                 "NewSignerFromSigner": {
@@ -3846,7 +3860,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "SSH signer for a crypto.Signer, whose key decides the algorithm"
                 },
                 "NewSignerWithAlgorithms": {
@@ -3855,7 +3869,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "restricts a signer to the SSH signature algorithms in argument 2"
                 },
                 "OCRNL": {
@@ -3898,7 +3912,10 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "material_format": "openssh",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParseDSAPrivateKey": {
                     "asset_type": "related-crypto-material",
@@ -3912,41 +3929,59 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "material_format": "openssh",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParsePrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "pem",
                     "note": "PEM: PKCS #1, PKCS #8, SEC 1, OpenSSL DSA or OpenSSH private keys",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParsePrivateKeyWithPassphrase": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "pem",
                     "note": "PEM: PKCS #1, PKCS #8, SEC 1, OpenSSL DSA or OpenSSH private keys, decrypted with a passphrase",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParsePublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "material_format": "openssh",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParseRawPrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "pem",
                     "note": "PEM: PKCS #1, PKCS #8, SEC 1, OpenSSL DSA or OpenSSH private keys",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "ParseRawPrivateKeyWithPassphrase": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "material_format": "pem",
                     "note": "PEM: PKCS #1, PKCS #8, SEC 1, OpenSSL DSA or OpenSSH private keys, decrypted with a passphrase",
-                    "operation": "parse"
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "PartialSuccessError": {
                     "note": "an error value or type"
@@ -4498,7 +4533,7 @@
                         "unknown": "selected-by-receiver"
                     },
                     "note": "SSH signers for the agent's keys",
-                    "operation": "sign"
+                    "operation": "inspect"
                 },
                 "ConstraintExtension": {
                     "asset_type": "key-storage",
@@ -4533,7 +4568,7 @@
                         "unknown": "selected-by-receiver"
                     },
                     "note": "SSH signers for the agent's keys",
-                    "operation": "sign"
+                    "operation": "inspect"
                 },
                 "ForwardToAgent": {
                     "asset_type": "protocol",
@@ -4663,7 +4698,10 @@
                     "related_material": "public-key",
                     "material_format": "openssh",
                     "note": "formats a known_hosts line",
-                    "operation": "serialize"
+                    "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
                 },
                 "New": {
                     "asset_type": "protocol",

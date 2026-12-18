@@ -282,7 +282,7 @@ def results(
 def _inventory_message(finding: Finding) -> str:
     name = label(finding)
     columns = finding.columns
-    cells = [c for c in (columns.type, columns.operation) if c and c != name]
+    cells = [c for c in (columns.type, finding.report_operation) if c and c != name]
     details = f" ({', '.join(cells)})" if cells else ""
     return INVENTORY_MESSAGE.format(label=name, details=details)
 

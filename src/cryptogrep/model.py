@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import codecs
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
@@ -187,6 +188,18 @@ class ArrayValue:
 Argument = Literal | SiteValue | ObjectValue | ArrayValue
 
 
+class Syntax(StrEnum):
+    """What the source does with a symbol, independent of known arguments."""
+
+    REFERENCE = "reference"
+    CALL = "call"
+    READ = "read"
+    GETTER = "getter"
+    WRITE = "write"
+    PROPERTY_WRITE = "property-write"
+    ARGUMENT = "argument"
+
+
 @dataclass(frozen=True)
 class UsageSite:
     """
@@ -201,6 +214,9 @@ class UsageSite:
     (`opts.minVersion = "TLSv1"`, or a key of an object literal of the
     field's type) carries the written value as argument 1. `receiver` is the value of
     the receiver of a member (`gcm` in `gcm.Seal`), if known.
+    `syntax` records a reference, a call or a field access even if the
+    argument values are all unknown. A standalone data property assignment
+    differs from an object key supplied to a call. None means no syntax evidence.
     `construction` is set when the site constructs a value of the type it
     names, like a call (`new T(...)`, `T x(...)` in C++), rather than only
     naming the type. `type_arguments` holds the type arguments of a generic
@@ -215,6 +231,7 @@ class UsageSite:
     arguments: tuple[Argument | None, ...] = ()
     receiver: SiteValue | None = None
     construction: bool = False
+    syntax: Syntax | None = None
     type_arguments: tuple[SiteValue | None, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
@@ -230,6 +247,7 @@ class UsageSite:
                 "modules": sorted(self.target.modules),
             },
             "text": self.text,
+            "syntax": self.syntax,
             "start_line": location.start_line,
             "start_column": location.start_column,
             "end_line": location.end_line,
@@ -264,6 +282,7 @@ class UsageSite:
             arguments=tuple(map(_argument, data.get("arguments", ()))),
             receiver=SiteValue(data["receiver"]) if "receiver" in data else None,
             construction=data.get("construction", False),
+            syntax=Syntax(data["syntax"]) if data["syntax"] is not None else None,
             type_arguments=tuple(
                 None if t is None else SiteValue(t)
                 for t in data.get("type_arguments", ())
@@ -441,8 +460,7 @@ class Finding:
     with the facts that argument values and the receiver select filled in;
     `evidence` lists those values. `columns` is how text reports show it.
     `type_reference` is set when the symbol is a type that the site only
-    names (in a declaration, a parameter, a conversion or a literal),
-    without constructing a value.
+    names, such as a declaration or parameter type.
     """
 
     location: Location
@@ -455,6 +473,26 @@ class Finding:
     columns: Columns
     evidence: tuple[Evidence, ...] = ()
     type_reference: bool = False
+    syntax: Syntax | None = None
+    construction: bool = False
+
+    @property
+    def report_operation(self) -> str:
+        """Show references without introducing a policy operation."""
+        if self.syntax is Syntax.REFERENCE or self.type_reference:
+            return "reference"
+        c = self.classification
+        if c is None or c.operation is not None:
+            return self.columns.operation
+        if self.syntax in (Syntax.READ, Syntax.GETTER):
+            return "reference"
+        if (
+            self.construction
+            and c.related_material == "domain-parameters"
+            and (isinstance(c.curve, str) or isinstance(c.group, str))
+        ):
+            return "reference"
+        return self.columns.operation
 
     @property
     def relative_path(self) -> Path:

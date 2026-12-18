@@ -490,7 +490,8 @@ def test_operation_report_filters_operations() -> None:
 def test_algorithm_report_selects_every_algorithm_by_default() -> None:
     result = CliRunner().invoke(main, ["report", "algorithms", str(FIXTURES)])
     assert result.exit_code == 0, result.output
-    assert "library (Matches by location)" in result.stdout
+    assert "library (Matches by location)" not in result.stdout
+    assert "Unknown (Matches by location)" in result.stdout
     assert "MD5 (Matches by location)" in result.stdout
 
 
@@ -1909,3 +1910,71 @@ def test_padding_alternatives_preserve_key_length_reason(
         c = row["classification"]
         assert c["algorithm"] == ["ECDSA", "RSASSA-PKCS1"]
         assert c["key_bits"] == {"unknown": "set-elsewhere"}
+
+
+@pytest.mark.parametrize("flag_unknown", [True, False])
+def test_aes_type_and_constructor(
+    tmp_path: Path, flag_unknown: bool, in_fixtures: None
+) -> None:
+    policy = tmp_path / "aes.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check AES keys.",
+                "flag_unknown": flag_unknown,
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "when": {"algorithm": "AES", "key_bits": {"lt": 256}},
+                    }
+                ],
+            }
+        )
+    )
+    source = FIXTURES / "python/report_aes.py"
+    args = ["--policy", str(policy), "--fail-on", "unknown"]
+    bare = tmp_path / "bare.py"
+    bare.write_text("\n".join(source.read_text().splitlines()[:3]))
+    assert scan_json(*args, str(bare))[0] == 0
+    code, rows, _ = scan_json(*args, str(source))
+    assert code == (3 if flag_unknown else 0)
+    assert [(r["symbol"], r["policies"][0]["status"]) for r in rows] == [
+        ("AES", "ok"),
+        ("AES", "unknown" if flag_unknown else "ok"),
+    ]
+    assert "operation" not in rows[0]["classification"]
+    assert rows[1]["classification"]["operation"] == "configure"
+    code, log, _ = scan_sarif(*args, str(source))
+    assert code == (3 if flag_unknown else 0)
+    assert sarif_results(log) == (
+        [("size/unknown", "warning", f"{source.as_uri()}#L7")] if flag_unknown else []
+    )
+    result = CliRunner().invoke(
+        main, ["report", "policy", "--no-cache", *args, str(source)]
+    )
+    assert result.exit_code == code
+    assert "report_aes.py#L3" not in result.stdout
+    assert ("report_aes.py#L7" in result.stdout) == flag_unknown
+    assert ("configure" in result.stdout) == flag_unknown
+
+
+def test_operation_filter_uses_reference_label() -> None:
+    path = FIXTURES / "go/report_sites.go"
+    for operation, lines in [("reference", [12, 17, 17, 20, 21, 24]), ("hash", [25])]:
+        result = CliRunner().invoke(
+            main,
+            [
+                "report",
+                "operations",
+                "--no-cache",
+                "--operation",
+                operation,
+                str(path),
+            ],
+        )
+        assert result.exit_code == 0
+        assert re.findall(r"report_sites.go#L(\d+)", result.stdout) == list(
+            map(str, lines)
+        )

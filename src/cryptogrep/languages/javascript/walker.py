@@ -50,6 +50,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...scopes import (
@@ -367,7 +368,7 @@ class Walker:
         self.literals: dict[int, tuple[Container, list[_ObjectKey]]] = {}
         # The object keys that are already sites of a field: a literal used
         # in several places, or as several types, gives one site per key.
-        self.typed_keys: set[NodeKey] = set()
+        self.typed_keys: dict[NodeKey, int] = {}
         # How many object and array literals the expression being walked is
         # nested in.
         self.depth = 0
@@ -747,34 +748,37 @@ class Walker:
     # Sites.
 
     def record(
-        self, symbol: Symbol, node: tree_sitter.Node, receiver: SiteValue | None = None
+        self, symbol: Symbol, node: tree_sitter.Node, owner: Evaluated | None = None
     ) -> int | None:
         """
-        Records a site at `node`, a member of the value `receiver` if known,
+        Records a site at `node`, a member of the value `owner` if known,
         unless in a dry run; returns its index.
         """
         if not self.recording:
             return None
+        value = owner.known if owner is not None else None
+        field = owner is not None and self.catalog.is_field(symbol)
         self.sites.append(
             UsageSite(
+                syntax=Syntax.READ if field else Syntax.REFERENCE,
                 target=symbol,
                 text=node_text(self.data, node),
                 location=Location.from_node(self.file, self.data, node),
-                receiver=receiver,
+                receiver=value if isinstance(value, SiteValue) else None,
             )
         )
         return len(self.sites) - 1
 
     def named(
-        self, symbol: Symbol, node: tree_sitter.Node, receiver: SiteValue | None = None
+        self, symbol: Symbol, node: tree_sitter.Node, owner: Evaluated | None = None
     ) -> Evaluated:
         """
         `node` names the catalog symbol `symbol`, a member of the value
-        `receiver` if known; its value is the site's.
+        `owner` if known; its value is the site's.
         """
         site = None
         if self.catalog.declares(symbol):
-            site = self.record(symbol, node, receiver)
+            site = self.record(symbol, node, owner)
         known = None if site is None else SiteValue(site)
         return Evaluated(symbol, self.catalog.field_type(symbol), known=known)
 
@@ -1482,7 +1486,7 @@ class Walker:
         if isinstance(referent, (Module, LocalType, LocalFunction)):
             return referent
         if isinstance(referent, Symbol) and (
-            self.catalog.is_type(referent) or self.catalog.field_type(referent) is None
+            self.catalog.is_type(referent) or not self.catalog.is_field(referent)
         ):
             # A function or class named without calling it: an alias.
             return referent
@@ -1524,7 +1528,7 @@ class Walker:
             owner = dataclasses.replace(owner, known=None)
         member = self.member(owner, name, target)
         # A field that is written carries the value it is given.
-        self.carry(member, value.known)
+        self.carry(member, value.known, key=key)
         return value
 
     def accessor(
@@ -1625,12 +1629,26 @@ class Walker:
             return operator != "??=" and bool(old.value) == (operator == "&&=")
         return None
 
-    def carry(self, field: Evaluated, value: Argument | None) -> None:
+    def carry(
+        self,
+        field: Evaluated,
+        value: Argument | None,
+        *,
+        key: tree_sitter.Node | None = None,
+    ) -> None:
         """Gives the site of a field the value written to it, as argument 1."""
         site = field.known
-        if isinstance(site, SiteValue) and value is not None:
+        if isinstance(site, SiteValue):
+            destination = self.sites[site.site]
+            syntax = Syntax.WRITE
+            if self.catalog.is_field(destination.target):
+                syntax = Syntax.PROPERTY_WRITE
+                if key is not None:
+                    self.typed_keys[_key(key)] = site.site
             self.sites[site.site] = dataclasses.replace(
-                self.sites[site.site], arguments=(value,)
+                destination,
+                arguments=(value,) if value is not None else (),
+                syntax=syntax,
             )
 
     def member_name(self, node: tree_sitter.Node, scope: Scope) -> Steps[str | None]:
@@ -2744,7 +2762,7 @@ class Walker:
         type `owner`, where it is used: its keys that name fields are sites,
         as if the literal were written there.
         """
-        if not isinstance(value, ObjectValue):
+        if not self.recording or not isinstance(value, ObjectValue):
             return
         literal = self.literals.get(id(value))
         if literal is None or literal[0] is not value:
@@ -2752,6 +2770,17 @@ class Walker:
         for name, key, known in literal[1]:
             field = self.typed_key(owner, name, key)
             self.carry(field, known)
+            # A typed literal may already have a site from its declaration.
+            # Only a matching parameter establishes use of that field by a call.
+            index = self.typed_keys.get(_key(key))
+            if (
+                index is not None
+                and isinstance(field.referent, Symbol)
+                and self.catalog.same_symbol(self.sites[index].target, field.referent)
+            ):
+                self.sites[index] = dataclasses.replace(
+                    self.sites[index], syntax=Syntax.ARGUMENT
+                )
             if isinstance(field.type, Symbol):
                 self.literal_fields(field.type, known)
 
@@ -2763,8 +2792,8 @@ class Walker:
         if _key(key) in self.typed_keys:
             return Evaluated(found, self.catalog.field_type(found))
         field = self.named(found, key)
-        if field.known is not None:
-            self.typed_keys.add(_key(key))
+        if isinstance(field.known, SiteValue):
+            self.typed_keys[_key(key)] = field.known.site
         return field
 
     def array(self, node: tree_sitter.Node, scope: Scope) -> Steps[ArrayValue | None]:
@@ -3264,9 +3293,8 @@ class Walker:
         if isinstance(referent, LocalType):
             return self.local_member(referent, name, node)
         if isinstance(owner.type, Symbol):
-            receiver = owner.known if isinstance(owner.known, SiteValue) else None
             found = find_member(self.catalog, owner.type, name, SEPARATOR)
-            return NOTHING if found is None else self.named(found, node, receiver)
+            return NOTHING if found is None else self.named(found, node, owner)
         if isinstance(owner.type, LocalType):
             return self.local_member(owner.type, name, node)
         if isinstance(owner.known, Container):
@@ -3334,11 +3362,15 @@ class Walker:
         if isinstance(referent, Symbol):
             # A call's value is the callee's site.
             site = callee.known if isinstance(callee.known, SiteValue) else None
-            if site is not None and known:
+            construction = self.catalog.is_type(referent)
+            if site is not None:
                 self.sites[site.site] = dataclasses.replace(
-                    self.sites[site.site], arguments=tuple(known)
+                    self.sites[site.site],
+                    arguments=tuple(known),
+                    syntax=Syntax.CALL,
+                    construction=construction,
                 )
-            if self.catalog.is_type(referent):
+            if construction:
                 return Evaluated(known=site)
             results = self.catalog.returns(referent, self.hints(known))
             if len(results) == 1:
@@ -3408,7 +3440,10 @@ class Walker:
             )
             if site is not None:
                 self.sites[site.site] = dataclasses.replace(
-                    self.sites[site.site], arguments=tuple(known), construction=True
+                    self.sites[site.site],
+                    arguments=tuple(known),
+                    construction=True,
+                    syntax=Syntax.CALL,
                 )
             return Evaluated(None, referent, known=site)
         if isinstance(referent, LocalType):

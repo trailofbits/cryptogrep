@@ -10,7 +10,7 @@ import (
 
 var block cipher.Block  // expect: | block cipher | |
 
-const curve tls.CurveID = 23  // expect: TLS | protocol | configure |
+const curve tls.CurveID = 23  // expect: TLS | protocol | |
 
 type keys struct {
 	private *rsa.PrivateKey  // expect: RSA | private key | |
@@ -36,7 +36,7 @@ func expressions(x any) {
 	}
 	_ = &tls.Config{}  // expect: TLS | protocol | configure |
 	_ = (*rsa.PublicKey)(nil)  // expect: RSA | public key | |
-	_ = [sha256.Size]byte{}  // expect: SHA-256 | hash | inspect |
+	_ = [sha256.Size]byte{}  // expect: SHA-256 | hash | |
 }
 
 type box[T any] struct{ t T }

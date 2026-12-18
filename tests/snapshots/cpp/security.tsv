@@ -422,7 +422,7 @@ Security/Security.h	SecPreferencesDomain		library				symbol
 Security/Security.h	SecProtocolType		library				symbol
 Security/Security.h	SecRandomCopyBytes	OS-RNG	RNG	generate-random		primitive=rng	symbol
 Security/Security.h	SecRequestSharedWebCredential		credential			related_material=credential	symbol
-Security/Security.h	SecSignTransformCreate		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=set-elsewhere	symbol
+Security/Security.h	SecSignTransformCreate		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=set-elsewhere	symbol
 Security/Security.h	SecTransformConnectTransforms		library				symbol
 Security/Security.h	SecTransformCopyExternalRepresentation		library				symbol
 Security/Security.h	SecTransformCreate		library				symbol

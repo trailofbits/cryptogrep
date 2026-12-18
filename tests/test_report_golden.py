@@ -5,10 +5,9 @@ colors on. These deliberate differences are substituted into 0.2's source,
 each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
 
 1. Findings are shown by algorithm, type, operation and bits instead of
-   one API type. 0.2's evidence type is the algorithm column, else the type
-   column, else `unknown`, as cryptogrep titles that table; for the
-   libraries report it is the four columns joined by tabs. Evidence objects
-   also carry `type`, `operation` and `bits`.
+   one API type. Give the historical renderer each report's selected
+   findings and displayed labels, including references and unresolved
+   algorithms. The libraries report uses the four columns joined by tabs.
 2. The libraries report has the columns Algorithm, Type, Operation, Bits
    and Calls, Bits and Calls right-aligned, and one row per (algorithm,
    type, operation, bits).
@@ -40,7 +39,7 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from cryptogrep.classification import Classification, columns
+from cryptogrep.classification import Classification, Unknown, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
 from cryptogrep.registry import default_registry
 from cryptogrep.report import algorithm_report, hotspots_report, libraries_report
@@ -170,7 +169,7 @@ def reporter(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ModuleType]:
 
 
 def evidence(
-    findings: Sequence[Finding], all_columns: bool = False
+    findings: Sequence[Finding], all_columns: bool = False, *, algorithms: bool = False
 ) -> list[SimpleNamespace]:
     """
     0.2's evidence for `findings`. Its type is the algorithm table's title,
@@ -183,14 +182,16 @@ def evidence(
                 (
                     finding.columns.algorithm,
                     finding.columns.type,
-                    finding.columns.operation,
+                    finding.report_operation,
                     finding.columns.bits,
                 )
             )
             if all_columns
+            else (finding.columns.algorithm or "Unknown")
+            if algorithms
             else title(finding),
             type=finding.columns.type,
-            operation=finding.columns.operation,
+            operation=finding.report_operation,
             bits=finding.columns.bits,
             source_path=finding.location.path,
             root_path=finding.root,
@@ -200,11 +201,23 @@ def evidence(
             matching_str=finding.text,
         )
         for finding in findings
+        if not algorithms or has_algorithm(finding)
     ]
 
 
+def has_algorithm(finding: Finding) -> bool:
+    c = finding.classification
+    if finding.columns.algorithm:
+        return True
+    if c is None:
+        return False
+    return any(
+        isinstance(v, Unknown) for v in (c.algorithm, c.curve, c.group, c.protocol)
+    )
+
+
 def title(finding: Finding) -> str:
-    """The title of the finding's table in the hotspots and algorithm reports."""
+    """The title of the finding's table in the hotspots report."""
     return finding.columns.algorithm or finding.columns.type or "unknown"
 
 
@@ -321,7 +334,11 @@ def test_reports_render_as_in_0_2(
 ) -> None:
     old, new = REPORTS[name]
     selected = findings()
-    evd = evidence(selected, all_columns=name == "libraries")
+    evd = evidence(
+        selected,
+        all_columns=name == "libraries",
+        algorithms=name.startswith("algorithm"),
+    )
     assert new(selected) == old(reporter, evd)
 
 
@@ -338,7 +355,7 @@ def test_synthetic_findings_cover_the_columns() -> None:
 
 def row(finding: Finding) -> str:
     columns = finding.columns
-    cells = (columns.algorithm, columns.type, columns.operation, columns.bits)
+    cells = (columns.algorithm, columns.type, finding.report_operation, columns.bits)
     return "\t".join(cells)
 
 

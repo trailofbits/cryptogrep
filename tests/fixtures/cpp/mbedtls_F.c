@@ -8,7 +8,7 @@
 #include "mbedtls/constant_time.h"
 #include "mbedtls/base64.h"
 
-void tls(mbedtls_ssl_context *ssl, mbedtls_ssl_config *conf, mbedtls_x509_crt *ca,  // expect:  | certificate |  | , TLS | protocol |  | , TLS | protocol | configure |
+void tls(mbedtls_ssl_context *ssl, mbedtls_ssl_config *conf, mbedtls_x509_crt *ca,  // expect:  | certificate |  | , TLS | protocol |  | , TLS | protocol | |
          mbedtls_ssl_ticket_context *tk, unsigned char *buf, size_t n) {  // expect: TLS | protocol |  |
   mbedtls_ssl_init(ssl);  // expect:  | library |  |
   mbedtls_ssl_config_defaults(conf, 0, 0, 0);  // expect: TLS | protocol | configure |
@@ -46,7 +46,7 @@ void x509(mbedtls_x509_crt *crt, mbedtls_x509write_csr *req, mbedtls_pkcs7 *p7, 
   mbedtls_x509_crt_free(crt);  // expect:  | utility | zeroize |
 }
 
-void versions(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | configure |
+void versions(mbedtls_ssl_config *conf) {  // expect: TLS | protocol | |
   mbedtls_ssl_conf_min_tls_version(conf, 0x0303);  // expect: TLS 1.2 | protocol | configure |
   mbedtls_ssl_conf_max_tls_version(conf, 772);  // expect: TLS 1.3 | protocol | configure |
   mbedtls_ssl_conf_max_tls_version(conf, 3);  // expect: TLS | protocol | configure |

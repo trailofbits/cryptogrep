@@ -37,11 +37,11 @@ func Hashes(data []byte) {
 }
 
 func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey, ecPriv *ecdsa.PrivateKey, edPriv ed25519.PrivateKey, der, digest []byte) {  // expect: RSA | public key | |, RSA | private key | |, DSA | private key | |, ECDSA | private key | |, Ed25519 | private key | | 128
-	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | public-key encryption | encrypt |, OS-RNG | RNG | generate-random |
-	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: OS-RNG | RNG | generate-random |, SHA-256 | hash | |, RSASSA-PSS-SHA-256 | signature | sign |
-	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | signature | sign |, OS-RNG | RNG | generate-random |
+	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | public-key encryption | encrypt |, OS-RNG | RNG | |
+	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: OS-RNG | RNG | |, SHA-256 | hash | |, RSASSA-PSS-SHA-256 | signature | sign |
+	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | signature | sign |, OS-RNG | RNG | |
 	ed25519.Sign(edPriv, digest)  // expect: Ed25519 | signature | sign | 128
-	ecdsa.Sign(rand.Reader, ecPriv, digest)  // expect: ECDSA | signature | sign |, OS-RNG | RNG | generate-random |
+	ecdsa.Sign(rand.Reader, ecPriv, digest)  // expect: ECDSA | signature | sign |, OS-RNG | RNG | |
 	elliptic.P224()  // expect: P-224 | domain parameters | | 112
 	elliptic.P256()  // expect: P-256 | domain parameters | | 128
 	x509.ParsePKCS1PrivateKey(der)  // expect: RSA | private key | parse |

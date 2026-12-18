@@ -425,7 +425,7 @@ java.security	Signature.VERIFY		library				symbol
 java.security	Signature.clone		library				symbol
 java.security	Signature.engineGetParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineGetParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	Signature.engineInitSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	Signature.engineInitSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineInitVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineSetParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	Signature.engineSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -436,7 +436,7 @@ java.security	Signature.getInstance		signature			primitive=signature;algorithm=s
 java.security	Signature.getParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.getParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.getProvider		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	Signature.initSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	Signature.initSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.initVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.setParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	Signature.sign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -447,7 +447,7 @@ java.security	SignatureSpi		signature			primitive=signature;algorithm=selected-b
 java.security	SignatureSpi.clone		library				symbol
 java.security	SignatureSpi.engineGetParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineGetParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SignatureSpi.engineInitSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	SignatureSpi.engineInitSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineInitVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineSetParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	SignatureSpi.engineSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol

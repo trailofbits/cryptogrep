@@ -207,3 +207,14 @@ def test_type_arguments_round_trip() -> None:
     assert UsageSite.from_dict(data, file) == site
     plain = dataclasses.replace(site, type_arguments=())
     assert "type_arguments" not in plain.to_dict()
+
+
+def test_site_syntax_round_trip_without_argument_evidence() -> None:
+    from cryptogrep.model import Syntax
+
+    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    for syntax in Syntax:
+        use = dataclasses.replace(site(file), syntax=syntax)
+        data = json.loads(json.dumps(use.to_dict()))
+        assert data["syntax"] == syntax.value
+        assert UsageSite.from_dict(data, file).syntax is syntax

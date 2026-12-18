@@ -4617,8 +4617,8 @@ openssl/evp.h	EVP_DigestInit_ex		hash	hash		primitive=hash;algorithm=selected-by
 openssl/evp.h	EVP_DigestInit_ex2		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 openssl/evp.h	EVP_DigestSign		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_DigestSignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/evp.h	EVP_DigestSignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
-openssl/evp.h	EVP_DigestSignInit_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/evp.h	EVP_DigestSignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/evp.h	EVP_DigestSignInit_ex		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
 openssl/evp.h	EVP_DigestSignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_DigestSqueeze		XOF	hash		primitive=xof;algorithm=set-elsewhere;basis=symmetric	symbol
 openssl/evp.h	EVP_DigestUpdate		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
@@ -5096,11 +5096,11 @@ openssl/evp.h	EVP_PKEY_set_type_str		key			algorithm=selected-by-argument:2;rela
 openssl/evp.h	EVP_PKEY_set_utf8_string_param		key			algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_
 openssl/evp.h	EVP_PKEY_settable_params		key			algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_
 openssl/evp.h	EVP_PKEY_sign		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init_ex		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init_ex2		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_PKEY_sign_init		signature	configure		primitive=signature;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_sign_init_ex		signature	configure		primitive=signature;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_sign_init_ex2		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_PKEY_sign_message_final		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_message_init		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_PKEY_sign_message_init		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_PKEY_sign_message_update		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_size		key	inspect		algorithm=set-elsewhere;related_material=key	symbol
 openssl/evp.h	EVP_PKEY_todata		key	serialize		algorithm=set-elsewhere;related_material=key	symbol
@@ -5190,8 +5190,8 @@ openssl/evp.h	EVP_SealInit			encrypt		primitive=aead,block-cipher,stream-cipher;
 openssl/evp.h	EVP_SealUpdate			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/evp.h	EVP_SignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
-openssl/evp.h	EVP_SignInit_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/evp.h	EVP_SignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/evp.h	EVP_SignInit_ex		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
 openssl/evp.h	EVP_SignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_VerifyFinal		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_VerifyFinal_ex		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
@@ -6716,7 +6716,7 @@ openssl/pem.h	PEM_ASN1_write		library				default
 openssl/pem.h	PEM_ASN1_write_bio		library				default
 openssl/pem.h	PEM_ASN1_write_bio_ctx		library				default
 openssl/pem.h	PEM_SignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/pem.h	PEM_SignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/pem.h	PEM_SignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
 openssl/pem.h	PEM_SignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/pem.h	PEM_X509_INFO_read		certificate	parse		algorithm=runtime-value	symbol
 openssl/pem.h	PEM_X509_INFO_read_bio		certificate	parse		algorithm=runtime-value	symbol

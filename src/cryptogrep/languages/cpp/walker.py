@@ -10,6 +10,14 @@ from dataclasses import dataclass
 
 import tree_sitter
 
+from cryptogrep.treesitter import (
+    Captures,
+    Grammar,
+    Statement,
+    node_text,
+    unparenthesized,
+)
+
 from ...catalog import Catalog
 from ...model import (
     MAX_ITEMS,
@@ -21,6 +29,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...plugin import Parsed
@@ -37,7 +46,6 @@ from ...scopes import (
     find_member,
     names_between,
 )
-from ...treesitter import Captures, Grammar, Statement, node_text
 from .branches import Spans
 from .literals import c_int, c_string
 from .names import (
@@ -1821,6 +1829,11 @@ class Walker:
         operator = node.child_by_field_name("operator")
         if left:
             yield left
+            site = self.produced.get(_key(unparenthesized(left)))
+            if site is not None:
+                self.sites[site.site] = dataclasses.replace(
+                    self.sites[site.site], syntax=Syntax.WRITE
+                )
         found = (yield right) if right else None
         if left and _direct(left):
             name = self.text(left)
@@ -1868,6 +1881,8 @@ class Walker:
     def call(self, node: tree_sitter.Node, scope: Scope) -> Expression:
         """A call; returns the type of its result, if known."""
         function = node.child_by_field_name("function")
+        if function is not None:
+            function = unparenthesized(function)
         arguments = node.child_by_field_name("arguments")
         result: Type | None = None
         if function is None:
@@ -1892,6 +1907,17 @@ class Walker:
             for child in (arguments.named_children if arguments else [])
             if child.type != "comment"
         ]
+        self.record_call(node, function, values, scope)
+        return result
+
+    def record_call(
+        self,
+        node: tree_sitter.Node,
+        function: tree_sitter.Node | None,
+        values: list[tree_sitter.Node],
+        scope: Scope,
+    ) -> None:
+        """Attach arguments to the callee and carry the result through casts."""
         site = self.produced.get(_key(function)) if function is not None else None
         if site is not None:
             self.arguments(site.site, [self.known(v, scope) for v in values])
@@ -1906,7 +1932,6 @@ class Walker:
             and isinstance(cast := self.known(values[0], scope), SiteValue)
         ):
             self.produced[_key(node)] = cast
-        return result
 
     def call_result(
         self,
@@ -2256,6 +2281,7 @@ class Walker:
         """Records a site at `node`, which then has the site's value."""
         self.sites.append(
             UsageSite(
+                syntax=Syntax.REFERENCE,
                 target=symbol,
                 text=self.text(node),
                 location=Location.from_node(
@@ -2270,10 +2296,9 @@ class Walker:
         """Records the known values of the arguments of site number `site`."""
         while values and values[-1] is None:
             values.pop()
-        if values:
-            self.sites[site] = dataclasses.replace(
-                self.sites[site], arguments=tuple(values)
-            )
+        self.sites[site] = dataclasses.replace(
+            self.sites[site], arguments=tuple(values), syntax=Syntax.CALL
+        )
 
     def construct(self, site: int) -> None:
         """Marks site number `site` as a construction of the type it names."""

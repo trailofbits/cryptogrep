@@ -368,6 +368,7 @@ def test_retarget_uses_the_types_of_another_module(tmp_path: Path) -> None:
                 "symbols": [
                     "KeyObject",
                     "KeyObject.from",
+                    "KeyObject.size",
                     "subtle",
                     "webcrypto",
                     "webcrypto.SubtleCrypto",
@@ -379,6 +380,7 @@ def test_retarget_uses_the_types_of_another_module(tmp_path: Path) -> None:
                     "webcrypto.SubtleCrypto": [],
                 },
                 "fields": {
+                    "KeyObject.size": None,
                     "subtle": ref,
                     "webcrypto": {"module": "crypto", "name": "webcrypto.Crypto"},
                 },
@@ -404,9 +406,16 @@ def test_retarget_uses_the_types_of_another_module(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["modules"]["crypto"] == {
         "version": "1",
-        "symbols": ["KeyObject", "KeyObject.from", "subtle", "webcrypto"],
+        "symbols": [
+            "KeyObject",
+            "KeyObject.from",
+            "KeyObject.size",
+            "subtle",
+            "webcrypto",
+        ],
         "types": {"KeyObject": []},
         "fields": {
+            "KeyObject.size": None,
             "subtle": {"module": "globalThis", "name": "SubtleCrypto"},
             "webcrypto": {"module": "globalThis", "name": "Crypto"},
         },
@@ -545,7 +554,9 @@ def apple_catalog() -> dict[str, Any]:
 
 def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
     catalog = tmp_path / "security.json"
-    catalog.write_text(json.dumps(apple_catalog()))
+    data = apple_catalog()
+    data["modules"]["Security"]["fields"]["SecKey.size"] = None
+    catalog.write_text(json.dumps(data))
     result = run_script(
         "edit.py", "drop", str(catalog), "Security.SecCode*", "Security.errSec*"
     )
@@ -553,6 +564,7 @@ def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
     module = json.loads(result.stdout)["modules"]["Security"]
     key = {"module": "Security", "name": "SecKey"}
     assert module == {
+        "fields": {"SecKey.size": None},
         "version": "1",
         "symbols": ["SecKey", "SecKeyCreateRandomKey", "SecKeyFromCode"],
         "types": {"SecKey": []},

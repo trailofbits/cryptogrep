@@ -56,6 +56,7 @@
                     "module": "jsonwebtoken",
                     "name": "JwtHeader"
                 },
+                "JwtHeader.alg": null,
                 "JwtHeader.crit": {
                     "module": "globalThis",
                     "name": "Array"
@@ -68,6 +69,7 @@
                     "module": "globalThis",
                     "name": "Error"
                 },
+                "SignOptions.algorithm": null,
                 "SignOptions.header": {
                     "module": "jsonwebtoken",
                     "name": "JwtHeader"
@@ -79,7 +81,8 @@
                 "TokenExpiredError.inner": {
                     "module": "globalThis",
                     "name": "Error"
-                }
+                },
+                "VerifyOptions.algorithms": null
             },
             "parameter_types": {
                 "decode": {

@@ -27,7 +27,7 @@ func Tink() {
 	primitive.Decrypt(ciphertext, nil)  // expect: AES-256-GCM | AEAD | decrypt | 256
 	registry.NewKey(nil)  // expect: | key | generate-key |
 	awskms.NewClient(context.Background(), "aws-kms://")  // expect: | library | |
-	signer, _ := gcpkms.NewGRPCSigner("key", nil)  // expect: | signature | sign |
+	signer, _ := gcpkms.NewGRPCSigner("key", nil)  // expect: | signature | configure |
 	signer.Sign([]byte("message"))  // expect: | signature | sign |
 }
 
@@ -54,7 +54,7 @@ func Arguments(key []byte) {
 	subtle.GetHashFunc("SHA1")  // expect: SHA-1 | hash | |
 	subtle.GetHashFunc("SHA-1")  // expect: | hash | |
 	subtle.GetCurve("NIST_P384")  // expect: P-384 | domain parameters | | 192
-	signaturesubtle.NewECDSASigner("SHA512", "NIST_P521", "DER", key)  // expect: ECDSA-P-521-SHA-512 | signature | sign | 256
+	signaturesubtle.NewECDSASigner("SHA512", "NIST_P521", "DER", key)  // expect: ECDSA-P-521-SHA-512 | signature | configure | 256
 	streamingsubtle.NewAESCTRHMAC(key, "SHA256", 32, "SHA512", 32, 4096, 0)  // expect: AES-256-CTR-HMAC-SHA-512 | AEAD | | 256
 	registry.Primitive("type.googleapis.com/google.crypto.tink.AesSivKey", key)  // expect: AES-SIV | AEAD | |
 	cipher, _ := aeadsubtle.NewAESCTR(key, 16)  // expect: AES-CTR | block cipher | |

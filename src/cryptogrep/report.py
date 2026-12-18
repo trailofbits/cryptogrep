@@ -96,7 +96,7 @@ def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -
         cells = (
             finding.columns.algorithm,
             finding.columns.type,
-            finding.columns.operation,
+            finding.report_operation,
             finding.columns.bits,
         )
         counts[finding.library][cells] += 1
@@ -149,23 +149,33 @@ def _algorithm_title(finding: Finding) -> str:
     return finding.columns.algorithm or finding.columns.type or UNKNOWN
 
 
+def _algorithm_group(finding: Finding) -> str | None:
+    """Leave helpers and unclassified names out of the algorithms report."""
+    if finding.columns.algorithm:
+        return finding.columns.algorithm
+    c = finding.classification
+    if c and any(
+        isinstance(v, Unknown) for v in (c.algorithm, c.curve, c.group, c.protocol)
+    ):
+        return "Unknown"
+    return None
+
+
 def algorithm_report(
     findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
 ) -> str:
-    """
-    Every use of each algorithm matching `pattern`, a glob, and of each type
-    of the uses without an algorithm.
-    """
+    """Group by displayed algorithm, including unresolved algorithms."""
     selected: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
-        if fnmatchcase(_algorithm_title(finding), pattern):
-            selected[_algorithm_title(finding)].append(finding)
+        title = _algorithm_group(finding)
+        if title is not None and fnmatchcase(title, pattern):
+            selected[title].append(finding)
     return _matches_by_location(
         sorted(selected.items()),
         ["Location", "Type", "Operation", "Bits"],
         lambda finding: [
             finding.columns.type,
-            finding.columns.operation,
+            finding.report_operation,
             finding.columns.bits,
         ],
         flagged,
@@ -186,7 +196,7 @@ def operation_report(
         for operation in _operations(finding):
             if fnmatchcase(operation, pattern):
                 selected[operation].append(finding)
-    order = [*vocabulary.OPERATIONS, UNKNOWN]
+    order = [*vocabulary.OPERATIONS, "reference", UNKNOWN]
     return _matches_by_location(
         sorted(selected.items(), key=lambda entry: order.index(entry[0])),
         ["Location", "Algorithm", "Type", "Bits"],
@@ -201,6 +211,8 @@ def operation_report(
 
 def _operations(finding: Finding) -> list[str]:
     """The operations a finding may perform, `unknown` if it is not known."""
+    if finding.report_operation == "reference":
+        return ["reference"]
     if finding.classification is None or finding.classification.operation is None:
         return []
     operation = finding.classification.operation
@@ -311,6 +323,6 @@ def _policy_cells(finding: Finding) -> list[str]:
         _location(finding),
         columns.algorithm,
         columns.type,
-        columns.operation,
+        finding.report_operation,
         columns.bits,
     ]

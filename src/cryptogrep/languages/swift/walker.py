@@ -86,7 +86,6 @@ SKIPPED = frozenset(
         "comment",
         "multiline_comment",
         "import_declaration",
-        "directive",
         "diagnostic",
         "modifiers",
         "attribute",
@@ -287,9 +286,28 @@ def _branches(current: Node) -> tuple[list[Node], list[Node], Node | None]:
     return first, rest, nested
 
 
-def _completes(nodes: list[Node]) -> bool:
-    statements = _flat(nodes)
-    return not statements or statements[-1].type != "control_transfer_statement"
+@dataclass
+class _Compilation:
+    entry: Scope
+    reachable: bool
+    ends: list[Scope] = field(default_factory=list)
+    exhaustive: bool = False
+
+    def advance(
+        self, directive: str, scope: Scope, reachable: bool
+    ) -> tuple[Scope, bool]:
+        if directive not in ("#elseif", "#else", "#endif"):
+            return scope, reachable
+        if reachable:
+            self.ends.append(scope)
+        if directive != "#endif":
+            self.exhaustive = directive == "#else"
+            return self.entry.fork(), self.reachable
+        if not self.exhaustive and self.reachable:
+            self.ends.append(self.entry)
+        if self.ends:
+            self.entry.join(self.ends)
+        return self.entry, bool(self.ends)
 
 
 def assigned_in(
@@ -484,7 +502,7 @@ class Walker:
         self.assigned = assigned_in(root, self.text)
         declared = self.declare(nodes, scope)
         self.prepare(declared, nodes, scope)
-        self.complete(self.top_level(nodes, scope))
+        self.complete(self.statements(nodes, scope))
         while self.deferred:
             pending, self.deferred = self.deferred, []
             for steps in pending:
@@ -820,9 +838,31 @@ class Walker:
 
     # Walking declarations.
 
-    def top_level(self, nodes: list[Node], scope: Scope) -> Steps[None]:
+    def statements(self, nodes: list[Node], scope: Scope) -> Steps[bool]:
+        """Walk conditional compilation arms from the same incoming state."""
+        groups: list[_Compilation] = []
+        reachable = True
         for node in nodes:
-            yield from _nested(self.statement(node, scope))
+            if node.type != "directive":
+                continues = yield from _nested(self.statement(node, scope))
+                reachable = reachable and continues
+                if node.type != "control_transfer_statement":
+                    continue
+                # The grammar can attach a following directive to a bare return.
+                result = node.child_by_field_name("result")
+                if result is None or result.type != "directive":
+                    continue
+                node = result
+            directive = next((c.type for c in node.children), "")
+            if directive == "#if":
+                groups.append(_Compilation(scope, reachable))
+                scope = scope.fork()
+            elif groups:
+                group = groups.pop() if directive == "#endif" else groups[-1]
+                scope, reachable = group.advance(directive, scope, reachable)
+        while groups:
+            scope, reachable = groups.pop().advance("#endif", scope, reachable)
+        return reachable
 
     def walk_type(self, node: Node, scope: Scope) -> Steps[None]:
         """
@@ -1112,29 +1152,44 @@ class Walker:
 
     # Statements.
 
-    def block(self, nodes: list[Node], scope: Scope) -> Steps[None]:
+    def block(self, nodes: list[Node], scope: Scope) -> Steps[bool]:
         """Statements in one scope; its functions are known from its start."""
         for node in nodes:
             if node.type == "function_declaration":
                 name = node.child_by_field_name("name")
                 if name is not None:
                     self.fill_declaration(node, scope, None)
-        for node in nodes:
-            yield from _nested(self.statement(node, scope))
+        return (yield from self.statements(nodes, scope))
 
-    def statement(self, node: Node, scope: Scope) -> Steps[None]:
+    def statement(self, node: Node, scope: Scope) -> Steps[bool]:
         kind = node.type
         if kind in SKIPPED:
-            return
-        if kind in (
-            "while_statement",
-            "repeat_while_statement",
-            "for_statement",
-            "switch_statement",
-            "do_statement",
-        ):
-            scope.invalidate(assigned_in(node, self.text))
-            scope = scope.fork()
+            return True
+        if kind == "statements":
+            return (yield from _nested(self.block(_named(node), scope)))
+        elif kind in ("if_statement", "guard_statement"):
+            completes = yield from _nested(self.conditional(node, scope))
+            return completes if kind == "if_statement" else True
+        elif kind == "control_transfer_statement":
+            yield from self.control_transfer(node, scope)
+            return False
+        elif kind == "labeled_statement":
+            for child in _named(node):
+                if child.type != "statement_label":
+                    yield from _nested(self.statement(child, scope))
+        else:
+            yield from self.ordinary_statement(node, scope)
+        return True
+
+    def control_transfer(self, node: Node, scope: Scope) -> Steps[None]:
+        result = node.child_by_field_name("result")
+        expected = self.results[-1] if self.results else None
+        for child in _named(node):
+            context = expected if child == result else None
+            yield from _nested(self.evaluate(child, Scope(scope), context))
+
+    def ordinary_statement(self, node: Node, scope: Scope) -> Steps[None]:
+        kind = node.type
         if kind == "property_declaration":
             yield from _nested(self.property(node, scope, None))
         elif kind in TYPE_DECLARATIONS:
@@ -1146,9 +1201,21 @@ class Walker:
             yield from _nested(self.function_declaration(node, scope, None, later))
         elif kind == "typealias_declaration":
             self.alias(node, scope, record=True)
-        elif kind == "statements":
-            yield from _nested(self.block(_named(node), scope))
-        elif kind in ("if_statement", "guard_statement", "while_statement"):
+        elif kind in (
+            "while_statement",
+            "repeat_while_statement",
+            "for_statement",
+            "switch_statement",
+            "do_statement",
+        ):
+            scope.invalidate(assigned_in(node, self.text))
+            yield from self.loop_or_switch(node, scope.fork())
+        else:
+            yield from _nested(self.evaluate(node, scope.block()))
+
+    def loop_or_switch(self, node: Node, scope: Scope) -> Steps[None]:
+        kind = node.type
+        if kind == "while_statement":
             yield from _nested(self.conditional(node, scope))
         elif kind == "switch_statement":
             yield from _nested(self.switch(node, scope))
@@ -1161,18 +1228,6 @@ class Walker:
                 yield from _nested(self.evaluate(condition, Scope(scope)))
         elif kind == "do_statement":
             yield from _nested(self.do_statement(node, scope))
-        elif kind == "control_transfer_statement":
-            result = node.child_by_field_name("result")
-            expected = self.results[-1] if self.results else None
-            for child in _named(node):
-                context = expected if child == result else None
-                yield from _nested(self.evaluate(child, Scope(scope), context))
-        elif kind == "labeled_statement":
-            for child in _named(node):
-                if child.type != "statement_label":
-                    yield from _nested(self.statement(child, scope))
-        else:
-            yield from _nested(self.evaluate(node, scope.block()))
 
     def local_type(self, node: Node, scope: Scope) -> None:
         """A type declared in a function: visible from its declaration on."""
@@ -1194,7 +1249,7 @@ class Walker:
             for one in everything:
                 self.find_constants(one)
 
-    def conditional(self, node: Node, scope: Scope) -> Steps[None]:
+    def conditional(self, node: Node, scope: Scope) -> Steps[bool]:
         """
         `if`, `guard` and `while`, with the names their conditions bind
         (`if let k = opt`, `guard let k = opt else { return }`): in the
@@ -1211,18 +1266,18 @@ class Walker:
             if guard:
                 yield from _nested(self.block(_flat(first + rest), Scope(scope)))
             else:
-                yield from _nested(self.block(_flat(first), tested.block()))
-                if _completes(first):
+                if (yield from _nested(self.block(_flat(first), tested.block()))):
                     ends.append(yes)
                 if not nested:
                     no = scope.fork()
-                    if rest:
+                    if not rest or (
                         yield from _nested(self.block(_flat(rest), no.block()))
-                    if _completes(rest):
+                    ):
                         ends.append(no)
             current = nested
         if ends:
             scope.join(ends)
+        return bool(ends)
 
     def conditions(self, node: Node, scope: Scope) -> Steps[None]:
         """

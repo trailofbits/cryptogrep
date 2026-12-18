@@ -135,8 +135,10 @@ which declaration a name refers to and which statements can run next.
 
 1. Use `Scope.bind` for a declaration. Use `Scope.block()` for a nested
    block. A new declaration inside the block can hide an outer variable.
-2. Evaluate the right side of an assignment first. `Scope.assign` updates
-   the nearest local declaration. An unknown value clears the previous
+2. Evaluate the target and value in the order the language requires.
+   For example, JavaScript selects the object and property before it
+   evaluates the right side. `Scope.assign` updates the nearest local
+   declaration. An unknown value clears the previous
    value. Keep the type if the language still guarantees it.
 3. Use `Scope.fork()` to start each branch with the same values. A write
    in one branch leaves the other branch alone. For an `if` without an
@@ -150,6 +152,19 @@ example, a loop may run zero times, or a later iteration may read a value
 written by an earlier one. Use `Scope.invalidate` to clear values that
 may have changed when the plugin cannot tell which assignment reaches a
 read. Leave unrelated variables alone.
+
+Go and C/C++ save a copy of the current path at each reachable forward
+`goto`. A label also receives the preceding path if it can reach the label.
+For example, after `if (a) goto L; n = 2; return;`, only the jump reaches
+`L`. The assignment to `n` has no effect there.
+
+Forks share bindings until one path changes them. For a backward jump,
+the plugin can reuse the value at the label if every path back to it
+preserves the visible locals. Otherwise it follows statement edges back
+to the last writes to each local. It keeps a value when the writes agree.
+If a jump skips an initializer or a needed write has yet to be visited, the value
+is unknown. A static constant with a literal initializer keeps its value.
+The plugin visits calls once, even on paths that have already returned.
 
 ### What a plugin records
 
@@ -221,10 +236,17 @@ file's imports or includes, is listed in a catalog.
   conversion depends on the target machine's integer widths, the result
   stays unknown.
 - Every branch of `#if` is scanned.
+- In C++, a name declared in an `if` or `switch` initializer is visible
+  in every branch and goes out of scope after the statement.
 - A function that the file defines is the file's own, not the library's:
   in the whole file, or only in the `#if` branch that holds the
   definition. A prototype alone does not change this. In C++, only
   functions with C linkage (`extern "C"`) count.
+- Each preprocessor branch can exit independently. Without an `#else`,
+  the plugin also considers the path that skips the conditional.
+  A jump into a loop or switch can leave it through a `break`.
+  A `continue` inside a switch goes to the enclosing loop. After a jump
+  into a loop, the plugin also considers exits on later iterations.
 - In C++, names are resolved through namespaces, namespace aliases, `using`
   declarations and directives, and type aliases.
 - In C++, the plugin tracks the types of values. So it reports method calls
@@ -275,6 +297,16 @@ function can make its value unknown.
   and `var`.
 - The plugin applies integer casts before using a value. For example,
   `"SHA-" + (byte) 256` gives `"SHA-0"`.
+- The plugin considers assertions both enabled and disabled. A labeled
+  `break` carries the current values to the end of the labeled statement.
+  A `finally` block sees normal completion and any return, throw, break,
+  continue or yield that leaves the protected block. Unboxing a nullable
+  value, entering a lock, closing a resource or failing an assertion can
+  also run `finally`. An assertion detail runs only on failure.
+  The plugin keeps the names visible in `finally` and joins exits with
+  the same destination. It keeps normal completion separate. An exception
+  reaches the next statement only if it is handled or a transfer such as
+  a break replaces it.
 - A `final` field can link a method call to the object created in the
   field's initializer. The plugin checks that the field has been
   initialized before the read.
@@ -317,7 +349,9 @@ function can make its value unknown.
   parameter or local function wins over a member of an implicit receiver;
   among receivers, the innermost wins.
 - The plugin reads literals, templates and strings joined with `+`.
-  It follows local `val` and `var` assignments. A `val` property can
+  It follows local `val` and `var` assignments. A local function can run
+  before or after a captured variable changes, so its value is unknown
+  inside the function. A `val` property can
   link a method call to its initializer if it cannot be overridden.
   A custom getter or a delegate such as `by lazy` prevents that link.
   The plugin uses the catalog value of a library constant when it builds
@@ -350,13 +384,42 @@ function can make its value unknown.
   changes what the plugin sees through both. If the write could affect
   more than one object, the property becomes unknown on each possible
   object. Passing an object to an unknown function can also clear its
-  known properties.
+  known properties. A direct call to the built-in `Object.freeze(opts)`
+  preserves the properties even after an attempted write through an
+  alias. Nested objects can still change. A local declaration named
+  `Object` hides the built-in.
+- The plugin follows object references through array literals and known
+  indices. A hole takes one position. If branches give an array different
+  lengths, a spread places later elements at each possible offset.
+  If a length is unknown, later elements can move to any position
+  from their earliest possible index. A write through an uncertain
+  index can affect several objects. A later write to a fixed index
+  replaces that slot even if the spread left its old value uncertain.
+- A shallow array copy, object spread or object rest binding keeps
+  references to tracked nested objects. Replacing a slot affects only
+  the copy. Writing through the slot can change the original object.
+  Object spread and rest also copy known strings and integers from
+  direct object literals with explicit keys. For example, spreading
+  `{modulusLength: 1024}` over a default of 2048 gives 1024.
+  A spread that might override an option makes its value unknown.
+  An explicit option after the spread supplies its value. Computed keys
+  and copies beyond the literal size limits can also cause the plugin
+  to drop values.
+- A destructuring default can change an object before the rest of the
+  properties are copied. The plugin checks for inherited properties
+  on ordinary object literals, including `constructor`. It also recognizes
+  `__proto__: null` and direct literal values on an explicit prototype.
+  When it cannot tell whether the default runs, it considers both paths.
 - When both branches set the same option to the same value, the plugin
   keeps both source locations. For example, two separate `minVersion`
   settings can both appear in a scan of a call to `tls.connect`.
 
 ### Swift
 
+- The plugin scans each arm of a conditional compilation block. Without
+  an `#else`, it also considers the path that skips the block. The value
+  after `#endif` must agree across the paths that reach it. An arm where
+  both sides of a nested `if` return contributes no value after `#endif`.
 - A name that the file does not bind is looked up in every module the file
   imports. Swift requires such a name to be unambiguous, so this is exact
   for code that compiles. Submodule (`import CommonCrypto.CommonDigest`)
@@ -623,8 +686,8 @@ C++ name lookup and re-parsing macro bodies.
   the field's type.
 - JavaScript: names defined in another file of the project (barrels,
   globals of other scripts), bundler and `tsconfig.json` path aliases,
-  prototype changes and `Object.assign` mixins, computed property names
-  (`obj[name]`), JSX props, Vue and Svelte files, untyped callback
+  prototype changes and `Object.assign` mixins, property names that
+  cannot be resolved to a literal, JSX props, Vue and Svelte files, untyped callback
   parameters (`.then(k => k.export())`) and element types of arrays are
   not followed. `export = Class` typings of a class without a namespace
   are not followed. A function without a return type annotation can have

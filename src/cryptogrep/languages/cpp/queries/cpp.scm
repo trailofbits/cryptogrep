@@ -32,3 +32,8 @@
 (preproc_call
   directive: (preproc_directive) @directive
   argument: (preproc_arg) @argument)
+
+(goto_statement (statement_identifier) @jump)
+(labeled_statement (statement_identifier) @destination)
+[(return_statement) (break_statement) (continue_statement)] @exit
+(throw_statement) @exit

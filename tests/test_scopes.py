@@ -1,7 +1,12 @@
+from collections import UserDict
+
 from cryptogrep.catalog import Catalog
 from cryptogrep.model import Literal, SiteValue, Symbol
 from cryptogrep.scopes import (
     UNKNOWN,
+    Binding,
+    JumpGraph,
+    JumpPaths,
     LocalFunction,
     LocalType,
     Module,
@@ -11,6 +16,7 @@ from cryptogrep.scopes import (
     find_member,
     join_bindings,
     join_types,
+    names_between,
 )
 
 
@@ -288,3 +294,204 @@ def test_deep_block_fork() -> None:
     branch.assign("x", Literal(2))
     inner.join([inner.fork(), branch])
     assert root.lookup("x") == UNKNOWN
+
+
+def test_label_inputs() -> None:
+    scope = Scope()
+    scope.bind("h", Value(HASH, SiteValue(7)))
+    scope.bind("module", HASH)
+    assert not scope.join_incoming([])
+    assert scope.lookup("h") == Value(HASH, SiteValue(7))
+    first = scope.fork()
+    first.assign("h", SiteValue(1))
+    first.bind("inner", UNKNOWN)
+    second = first.fork()
+    assert scope.join_incoming([first])
+    assert scope.names() == {"h": Value(HASH, SiteValue(1)), "module": HASH}
+    assert scope.join_incoming([second, first])
+    assert scope.lookup("h") == Value(HASH, SiteValue(1))
+    second.assign("h", SiteValue(2))
+    for paths in [[first, second], [second, first]]:
+        assert scope.join_incoming(paths)
+        assert scope.lookup("h") == Value(HASH)
+    assert second.lookup("h") == Value(HASH, SiteValue(2))
+
+
+def test_skipped_local() -> None:
+    outer = Scope()
+    outer.bind("n", Value(None, Literal(1)))
+    inner = outer.block()
+    before = inner.fork()
+    inner.bind("n", Value(HASH, Literal(1)))
+    assert inner.join_incoming([before, inner.fork()])
+    assert inner.lookup("n") == Value(HASH)
+    assert outer.lookup("n") == Value(None, Literal(1))
+
+
+def test_jump_snapshot() -> None:
+    scope = Scope()
+    scope.bind("n", Value(None, Literal(1)))
+    paths = JumpPaths()
+    key = (1, "L")
+    paths.jump(key, scope.fork().block())
+    scope.assign("n", Literal(2))
+    assert paths.arrive(key, scope, fallthrough=False)
+    assert scope.lookup("n") == Value(None, Literal(1))
+    assert not paths.arrive(key, scope, fallthrough=False)
+    paths.jump(key, scope)
+    scope.assign("n", Literal(2))
+    assert paths.arrive(key, scope, fallthrough=True)
+    assert scope.lookup("n") == Value(None)
+
+
+def test_skipped_edges() -> None:
+    for edge in [(4, 2), (3, 4)]:
+        for sources in [[4, 6], [6, 4]]:
+            graph = JumpGraph()
+            graph.predecessors = {4: {3}, 6: {5}}
+            graph.skipped[edge] = 1
+            graph.written = {3: 3, 5: 3}
+            graph.targets = {(3, 1): 30, (3, 2): 31, (5, 1): 50, (5, 2): 51}
+            assert graph.search(2, sources, 3) == ({1: {50}, 2: {31, 51}}, 1)
+
+
+def test_late_bit_on_cycle() -> None:
+    graph = JumpGraph()
+    graph.predecessors = {6: {4}, 5: {4}, 4: {3, 6}, 3: {1}}
+    graph.written = {6: 1, 5: 2, 3: 3}
+    graph.targets = {(6, 1): 60, (5, 2): 50, (3, 1): 30, (3, 2): 31}
+    assert graph.search(2, [5, 6], 3) == ({1: {30, 60}, 2: {31, 50}}, 0)
+
+
+class CountEdges(dict[int, set[int]]):
+    visits = 0
+
+    def __getitem__(self, pos: int) -> set[int]:
+        edges = super().__getitem__(pos)
+        self.visits += len(edges)
+        return edges
+
+
+class CountPops(UserDict[int, int]):
+    pops = 0
+
+    def __getitem__(self, key: int) -> int:
+        self.pops += 1
+        return super().__getitem__(key)
+
+
+def test_search_cost() -> None:
+    for n in (100, 200):
+        graph = JumpGraph()
+        scope = Scope()
+        graph.block(5 * n)
+        for i in range(n):
+            graph.edge(i - 1, i)
+            graph.declare(i, str(i), i)
+            scope.bind(str(i), Value(None, Literal(i)))
+            graph.save(scope, str(i), i)
+        prev = n - 1
+        for label in range(n, 4 * n, 3):
+            graph.edge(prev, label)
+            graph.edge(label, label + 1)
+            graph.edge(label + 1, label + 2)
+            graph.jump(label + 2, label)
+            prev = label + 1
+        graph.prepare()
+        pops = CountPops(graph.written)
+        edges = CountEdges(graph.predecessors)
+        graph.written = pops
+        graph.predecessors = edges
+        for label in range(n, 4 * n, 3):
+            assert graph.backward(scope, label) is not None
+        assert pops.pops == edges.visits == 0
+        for label in range(n, 4 * n, 3):
+            definitions, unknown = graph.search(label, [label + 2], (1 << n) - 1)
+            assert not unknown and len(definitions) == n
+        assert 0 < pops.pops <= n * 4 * n
+        assert 0 < edges.visits <= n * 5 * n
+
+
+def test_write_ranges() -> None:
+    start = len("ä".encode())
+    writes = [
+        (1, "before"),
+        (start, "x"),
+        (start, "y"),
+        (start + 1, "x"),
+        (start + 2, "after"),
+    ]
+    assert not names_between([], 0, 1)
+    assert not names_between(writes, start, start)
+    assert names_between(writes, start, start + 1) == {"x", "y"}
+    assert names_between(writes, start, start + 2) == {"x", "y"}
+    assert names_between(writes, start + 1, start + 2) == {"x"}
+
+
+def test_repeated_jumps() -> None:
+    for size in (100, 200):
+        scope = Scope()
+        jumps = JumpPaths()
+        graph = JumpGraph()
+        jumps.graph = graph
+        graph.block(5 * size)
+        for i in range(size):
+            graph.edge(i - 1, i)
+            graph.declare(i, str(i), i)
+            scope.bind(str(i), Value(None, Literal(i)))
+            graph.save(scope, str(i), i)
+        graph.edge(size - 1, size)
+        graph.write(size, "0", size)
+        scope.assign("0", Literal(42))
+        graph.save(scope, "0", size)
+        prev = size
+        for i in range(size):
+            label = size + 1 + i * 3
+            jumps.labels[0, str(i)] = label
+            graph.edge(prev, label)
+            graph.edge(label, label + 1)
+            graph.edge(label + 1, label + 2)
+            graph.jump(label + 2, label)
+            prev = label + 1
+        graph.prepare()
+        edges = CountEdges(graph.predecessors)
+        graph.predecessors = edges
+        original = scope._names
+        copied = merged = 0
+
+        def merge(left: Binding, right: Binding) -> Binding:
+            nonlocal merged
+            merged += 1
+            return join_bindings(left, right)
+
+        scope.merge = merge
+        for i in range(size):
+            assert jumps.arrive((0, str(i)), scope, fallthrough=True)
+            branch = scope.fork()
+            if branch._names is not original:
+                copied += len(branch._names)
+            scope.join([branch])
+        assert copied == merged == 0
+        assert scope.get("0") == Value(None, Literal(42))
+        assert edges.visits <= 5 * size
+        assert scope._names is original
+
+
+def test_merge_work_on_single_write() -> None:
+    merges = 0
+
+    def merge(left: Binding, right: Binding) -> Binding:
+        nonlocal merges
+        merges += 1
+        return join_bindings(left, right)
+
+    scope = Scope(merge=merge)
+    for i in range(400):
+        scope.bind(str(i), Value(None, Literal(i)))
+    taken = scope.fork()
+    taken.assign("0", Literal(42))
+    merges = 0
+    scope.join([scope, taken])
+    assert scope.lookup("0") == Value(None)
+    assert scope.lookup("399") == Value(None, Literal(399))
+    assert merges == 1

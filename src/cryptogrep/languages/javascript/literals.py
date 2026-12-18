@@ -34,17 +34,20 @@ def string_value(text: str) -> str | None:
     """
     if len(text) < 2 or text[0] not in "'\"`" or text[-1] != text[0]:
         return None
+    value = decode_escapes(text[1:-1])
+    return value if value is not None and len(value) <= MAX_LITERAL else None
+
+
+def decode_escapes(body: str) -> str | None:
+    """Decode escapes in an identifier or the contents of a string literal."""
     invalid = False
 
     def unescape(match: re.Match[str]) -> str:
         nonlocal invalid
         hexadecimal, unicode, point, line, other = match.groups()
-        if hexadecimal is not None:
-            return chr(int(hexadecimal, 16))
-        if unicode is not None:
-            return chr(int(unicode, 16))
-        if point is not None:
-            value = int(point, 16)
+        digits = hexadecimal or unicode or point
+        if digits is not None:
+            value = int(digits, 16)
             if value > 0x10FFFF:
                 invalid = True
                 return ""
@@ -59,11 +62,8 @@ def string_value(text: str) -> str | None:
             return ""
         return ESCAPES.get(other, other)
 
-    body = text[1:-1]
     value = ESCAPE.sub(unescape, body)
-    if invalid or len(value) > MAX_LITERAL:
-        return None
-    return value
+    return None if invalid else value
 
 
 def integer_value(text: str) -> int | None:

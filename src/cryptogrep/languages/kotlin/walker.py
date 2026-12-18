@@ -1297,6 +1297,11 @@ class Walker:
         not declared but given by its expression body is walked first, so
         that calls of it have its result.
         """
+        # A local function can run before or after subsequent outer writes.
+        parent = scope
+        if cls is None and self.changed:
+            parent = Scope(scope)
+            parent.hide_changes(self.changed)
         body = _child(node, "function_body")
         name = _child(node, "simple_identifier")
         inferred = (
@@ -1307,7 +1312,7 @@ class Walker:
             and next((c for c in _named(node) if c.type in TYPE_NODES), None) is None
         )
         if not inferred or name is None:
-            self.defer(partial(self.function, node, scope, None))
+            self.defer(partial(self.function, node, parent, None))
             return
         text = self.text(name)
 
@@ -1325,7 +1330,7 @@ class Walker:
                 if isinstance(binding, LocalFunction) and binding.returns == (None,):
                     scope.bind(text, dataclasses.replace(binding, returns=(found,)))
 
-        self.inferred.append(partial(self.function, node, scope, result))
+        self.inferred.append(partial(self.function, node, parent, result))
 
     def function(
         self,

@@ -27,6 +27,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...scopes import (
@@ -469,6 +470,7 @@ class Walker:
         )
         self.sites.append(
             UsageSite(
+                syntax=Syntax.REFERENCE,
                 target=symbol,
                 text=self.data[start.start_byte : end.end_byte].decode(
                     "utf-8", errors="replace"
@@ -486,13 +488,18 @@ class Walker:
             self.sites[site.site], construction=True
         )
 
-    def arguments(self, site: SiteValue, values: list[Argument | None]) -> None:
+    def arguments(
+        self,
+        site: SiteValue,
+        values: list[Argument | None],
+        *,
+        syntax: Syntax = Syntax.CALL,
+    ) -> None:
         while values and values[-1] is None:
             values.pop()
-        if values:
-            self.sites[site.site] = dataclasses.replace(
-                self.sites[site.site], arguments=tuple(values)
-            )
+        self.sites[site.site] = dataclasses.replace(
+            self.sites[site.site], arguments=tuple(values), syntax=syntax
+        )
 
     def hint(self, value: Argument | None) -> str | int | Symbol | None:
         """An argument value as `Catalog.returns` takes it."""
@@ -1667,6 +1674,21 @@ class Walker:
             return
         target, value = children
         parts = _named(target)
+        site = yield from self.assignment_site(target, parts, scope)
+        found = yield from _nested(self.evaluate(value, scope))
+        simple = _tokens(node) == "="
+        if site is not None:
+            values = [self.known(value, scope)] if simple else []
+            self.arguments(site, values, syntax=Syntax.WRITE)
+        if not simple:
+            scope.invalidate(assigned_in(node, self.text))
+        elif len(parts) == 1 and parts[0].type == "simple_identifier":
+            self.assign_local(self.text(parts[0]), value, found, scope)
+
+    def assignment_site(
+        self, target: Node, parts: list[Node], scope: Scope
+    ) -> Steps[SiteValue | None]:
+        """Resolve the destination before evaluating the right-hand side."""
         site = None
         if len(parts) == 2 and parts[1].type == "navigation_suffix":
             owner, suffix = parts
@@ -1681,21 +1703,18 @@ class Walker:
         else:
             for part in parts:
                 yield from _nested(self.evaluate(part, scope))
-        found = yield from _nested(self.evaluate(value, scope))
-        if _tokens(node) != "=":
-            scope.invalidate(assigned_in(node, self.text))
-            return
-        if site is not None:
-            self.arguments(site, [self.known(value, scope)])
-        if len(parts) == 1 and parts[0].type == "simple_identifier":
-            name = self.text(parts[0])
-            declared = scope.lookup(DECLARED + name)
-            if isinstance(self.local(name, scope, Value), Value) and isinstance(
-                declared, Value
-            ):
-                found = _real(found)
-                known = None if name in self.assigned else self.known(value, scope)
-                scope.assign(name, known, inferred=found or declared.type)
+        return site
+
+    def assign_local(
+        self, name: str, value: Node, found: Type | None, scope: Scope
+    ) -> None:
+        """Update a local's known value and smart cast after a plain assignment."""
+        declared = scope.lookup(DECLARED + name)
+        if isinstance(self.local(name, scope, Value), Value) and isinstance(
+            declared, Value
+        ):
+            known = None if name in self.assigned else self.known(value, scope)
+            scope.assign(name, known, inferred=_real(found) or declared.type)
 
     def written(
         self,
@@ -2414,6 +2433,7 @@ class Walker:
             site = None
             if self.catalog.declares(found.symbol):
                 site = self.record(found.symbol, node, receiver=receiver)
+                self.arguments(site, [])
             results = self.catalog.returns(found.symbol, [])
             return Value(results[0] if results else None, site)
         if found.known is not None:

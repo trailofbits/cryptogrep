@@ -374,7 +374,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "remote signer: the Cloud KMS key decides the algorithm"
                 },
                 "NewGRPCVerifier": {
@@ -3322,7 +3322,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "JWT signer; the keyset decides the algorithm",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7020,7 +7020,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the keyset decides the algorithm",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7148,7 +7148,7 @@
                 "NewSigner": {
                     "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -7391,7 +7391,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -7680,7 +7680,7 @@
                 "NewSigner": {
                     "primitive": "signature",
                     "algorithm": "Ed25519",
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -7823,7 +7823,7 @@
                 "NewSigner": {
                     "primitive": "signature",
                     "algorithm": "ML-DSA",
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -8017,7 +8017,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -8327,7 +8327,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -8654,7 +8654,7 @@
                 "NewSigner": {
                     "primitive": "signature",
                     "algorithm": "SLH-DSA",
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewVerifier": {
                     "primitive": "signature",
@@ -8832,7 +8832,7 @@
                 "NewED25519Signer": {
                     "primitive": "signature",
                     "algorithm": "Ed25519",
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "NewED25519Verifier": {
                     "primitive": "signature",
@@ -8872,7 +8872,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "arguments": {
                         "1": {
                             "table": "hash-names"
@@ -8893,7 +8893,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "arguments": {
                         "1": {
                             "table": "hash-names"
@@ -9051,7 +9051,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "signs prehashed messages (ML-DSA external mu); the keyset decides the algorithm",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -9129,7 +9129,7 @@
                 "NewPrehashSigner": {
                     "primitive": "signature",
                     "algorithm": "ML-DSA",
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "signs an ML-DSA external mu"
                 }
             }

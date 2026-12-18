@@ -8097,7 +8097,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_DigestSignInit_ex": {
                     "primitive": "signature",
@@ -8108,7 +8108,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_DigestSignUpdate": {
                     "primitive": "signature",
@@ -9911,14 +9911,14 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_init_ex": {
                     "primitive": "signature",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_init_ex2": {
                     "primitive": "signature",
@@ -9926,7 +9926,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_message_final": {
                     "primitive": "signature",
@@ -9941,7 +9941,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "EVP_PKEY_sign_message_update": {
                     "primitive": "signature",
@@ -10399,7 +10399,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -10411,7 +10411,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -16563,7 +16563,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "PEM_SignUpdate": {
                     "primitive": "signature",
@@ -18085,6 +18085,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_create_cb": {
@@ -18095,6 +18112,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_create_ex2": {
@@ -18102,6 +18136,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_decrypt_skey": {
@@ -27913,7 +27964,8 @@
                         "unknown": "runtime-value"
                     },
                     "operation": "sign",
-                    "note": "creates a certificate from a request and signs it with MD5"
+                    "note": "creates a certificate from a request and signs it with MD5",
+                    "primitive": "signature"
                 },
                 "X509_REQ_verify": {
                     "asset_type": "related-crypto-material",
@@ -28373,14 +28425,16 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "note": "argument 3 selects the hash"
+                    "note": "argument 3 selects the hash",
+                    "primitive": "signature"
                 },
                 "X509_sign_ctx": {
                     "asset_type": "certificate",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_signature_dump": {
                     "note": "hex dump of a signature value"
@@ -29629,7 +29683,8 @@
                         "unknown": "runtime-value"
                     },
                     "note": "an attribute certificate (RFC 5755); argument 3 selects the hash",
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_ACERT_sign_ctx": {
                     "asset_type": "certificate",
@@ -29637,7 +29692,8 @@
                         "unknown": "runtime-value"
                     },
                     "note": "an attribute certificate (RFC 5755)",
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_ACERT_verify": {
                     "asset_type": "certificate",

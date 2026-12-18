@@ -4567,7 +4567,7 @@
                     "hash": {
                         "unknown": "set-elsewhere"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the key (argument 1) selects the algorithm; kSecDigestTypeAttribute the hash"
                 },
                 "SecTransformConnectTransforms": {

@@ -1462,10 +1462,10 @@ mbedtls/x509_crt.h	mbedtls_x509_crt_verify_restartable		certificate	validate		al
 mbedtls/x509_crt.h	mbedtls_x509_crt_verify_with_ca_cb		certificate	validate		algorithm=runtime-value	prefix:mbedtls_x509_crt_verify
 mbedtls/x509_crt.h	mbedtls_x509_crt_verify_with_profile		certificate	validate		algorithm=runtime-value	prefix:mbedtls_x509_crt_verify
 mbedtls/x509_crt.h	mbedtls_x509write_cert		certificate			algorithm=runtime-value	symbol
-mbedtls/x509_crt.h	mbedtls_x509write_crt_der		certificate	serialize or sign		algorithm=runtime-value;hash=set-elsewhere;material_format=der	symbol
+mbedtls/x509_crt.h	mbedtls_x509write_crt_der		certificate	serialize or sign		primitive=signature;algorithm=runtime-value;hash=set-elsewhere;material_format=der	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_free		utility	zeroize			symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_init		library				symbol
-mbedtls/x509_crt.h	mbedtls_x509write_crt_pem		certificate	serialize or sign		algorithm=runtime-value;hash=set-elsewhere;material_format=pem	symbol
+mbedtls/x509_crt.h	mbedtls_x509write_crt_pem		certificate	serialize or sign		primitive=signature;algorithm=runtime-value;hash=set-elsewhere;material_format=pem	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_authority_key_identifier		certificate	configure		algorithm=runtime-value	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_authority_key_identifier	SHA-1	hash	hash		primitive=hash	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_basic_constraints		certificate	configure		algorithm=runtime-value	prefix:mbedtls_x509write_crt_set_
@@ -2305,7 +2305,7 @@ mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_ARIA	ARIA	block cip
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_BLOWFISH	Blowfish	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_CAMELLIA	CAMELLIA	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_CHACHA20	ChaCha20	stream cipher		256	primitive=stream-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
-mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_DES	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
+mbedtls/cipher.h	table mbedtls-cipher-ids: MBEDTLS_CIPHER_ID_DES	DES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;key_bits=selected-by-argument:2;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CBC'	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CCM'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128;basis=symmetric	symbol
 mbedtls/cipher.h	table mbedtls-cipher-names: 'AES-128-CCM*-NO-TAG'	AES-128-CTR	block cipher		128	primitive=block-cipher;key_bits=128;basis=symmetric	symbol

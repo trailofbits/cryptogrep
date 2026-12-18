@@ -496,3 +496,20 @@ def test_cache_stores_type_arguments(tmp_path: Path) -> None:
     with Cache(tmp_path / "cache.db") as cache:
         cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))
         assert cache.get(file, "v1") == sites
+
+
+def test_stale_syntax_is_reparsed(tmp_path: Path) -> None:
+    from cryptogrep.scanner import create_scanner
+
+    source = write(
+        tmp_path / "a.go", 'package a\nimport "crypto/sha256"\nvar f = sha256.New\n'
+    )
+    scanner = create_scanner(["go"])
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(source, "obsolete", scanned(source))
+        (finding,) = scanner.scan([source.path], cache).findings
+        assert cache.get(source, "obsolete") is None
+        assert (finding.module, finding.report_operation) == (
+            "crypto/sha256",
+            "reference",
+        )

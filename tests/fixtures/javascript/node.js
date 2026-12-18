@@ -18,7 +18,7 @@ function streamed(data, key) {
     const h = crypto.createHash("sha256");  // expect: SHA-256 | hash |  |
     h.write(data);  // expect: SHA-256 | hash | hash |
     h.end();  // expect: SHA-256 | hash | hash |
-    const s = crypto.createSign("RSA-SHA256");  // expect:  | signature |  |
+    const s = crypto.createSign("RSA-SHA256");  // expect:  | signature | configure |
     s.write(data);  // expect:  | signature | sign |
     s.end();  // expect:  | signature | sign |
     return s.sign(key);  // expect:  | signature | sign |

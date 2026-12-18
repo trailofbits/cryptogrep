@@ -634,3 +634,63 @@ def test_cpp_constructions_are_marked(tmp_path: Path) -> None:
         ("Botan::Cipher", 9, True),
         ("Botan::HashFunction", 9, True),
     ]
+
+
+@pytest.mark.parametrize(("suffix", "null"), [("c", "NULL"), ("cpp", "nullptr")])
+def test_explicit_null_arguments(tmp_path: Path, suffix: str, null: str) -> None:
+    text = f'void f() {{ EVP_DigestSignInit(ctx, ({null}), "NULL", digest, {null}); }}'
+    (site,) = scan(tmp_path, text, suffix=suffix)
+    assert site.arguments == (None, None, Literal("NULL"))
+    assert site.null_arguments == (2, 5)
+    assert UsageSite.from_dict(site.to_dict(), site.location.file) == site
+
+
+def test_zero_stays_an_integer_and_only_direct_nulls_are_recorded(
+    tmp_path: Path,
+) -> None:
+    text = """
+        void f(void *p) {
+            const int z = 0;
+            EVP_DigestSignInit(0, z, (void *)p, (int)0, (void *)(0));
+        }
+    """
+    (site,) = scan(tmp_path, text)
+    assert site.arguments == (Literal(0), Literal(0))
+    assert site.null_arguments == (1, 5)
+
+
+def test_branch_nulls_require_agreement(tmp_path: Path) -> None:
+    text = """
+        void f(void *p) {
+            EVP_DigestSignInit(p, NULL,
+        #ifdef A
+                NULL
+        #else
+                p
+        #endif
+            );
+        }
+    """
+    (site,) = scan(tmp_path, text)
+    assert site.null_arguments == (2,)
+
+
+def test_zero_selects_a_numeric_rule(tmp_path: Path) -> None:
+    catalog = catalog_of(["cipher"])
+    rule = {
+        "algorithm": "AES",
+        "primitive": "block-cipher",
+        "operation": {"unknown": "selected-by-argument", "argument": 1},
+        "arguments": {"1": {"integers": {"0": {"operation": "decrypt"}}}},
+    }
+    catalog.add_classification(
+        {
+            "library": "test",
+            "version": 3,
+            "modules": {MODULE: {"version": "1", "symbols": {"cipher": rule}}},
+        },
+        "test",
+    )
+    sites = scan(tmp_path, "void f() { cipher(0); }", catalog)
+    [[found]] = resolve(catalog, sites)
+    assert found.columns.operation == "decrypt"

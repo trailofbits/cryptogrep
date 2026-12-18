@@ -3121,7 +3121,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "X509v2AttributeCertificateBuilder": {
                     "note": "a builder of a attribute certificate; the facts come from build"
@@ -3137,7 +3138,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the attribute certificate with the ContentSigner in argument 1"
+                    "note": "signs the attribute certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "X509v2CRLBuilder": {
                     "note": "a builder of a revocation list; the facts come from build"
@@ -3170,7 +3172,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },
@@ -3217,7 +3220,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "BcX509v3CertificateBuilder": {
                     "note": "a builder of a certificate; the facts come from build"
@@ -3233,7 +3237,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },
@@ -3277,7 +3282,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the C509 certificate with the ContentSigner in argument 1"
+                    "note": "signs the C509 certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "C509CertificateHolder": {
                     "asset_type": "certificate",
@@ -3794,7 +3800,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ContentSigner in argument 1 signs the proof of possession when the request is built"
                 },
                 "CertificateResponse": {
@@ -4246,7 +4252,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ContentSigner in argument 1 signs the proof of possession when the request is built"
                 },
                 "JcaEncryptedValueBuilder": {
@@ -4953,7 +4959,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "JcaX509v2CRLBuilder": {
                     "note": "a builder of a revocation list; the facts come from build"
@@ -4986,7 +4993,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },
@@ -35129,7 +35137,7 @@
                 "MLDSAEngine.initSign": {
                     "primitive": "signature",
                     "algorithm": "ML-DSA",
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.initVerify": {
@@ -47103,7 +47111,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcContentSignerBuilder.createSigner": {
@@ -47171,7 +47179,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcDSAContentSignerBuilder.createSigner": {
@@ -47275,7 +47283,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcECContentSignerBuilder.createSigner": {
@@ -47356,7 +47364,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcEdECContentSignerBuilder.createSigner": {
@@ -47390,7 +47398,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcHssLmsContentSignerBuilder.createSigner": {
@@ -47522,7 +47530,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "BcRSAContentSignerBuilder.createSigner": {
@@ -47691,7 +47699,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "a ContentSigner for the private key in argument 1"
                 },
                 "JcaContentSignerBuilder.setProvider": {

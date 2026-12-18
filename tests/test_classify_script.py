@@ -822,3 +822,34 @@ def test_check_stops_at_a_primitive_left_to_the_algorithm(catalogs: Path) -> Non
         "modules.x/k.symbols.One: names no primitive, but RSASSA-PKCS1 has only "
         "the primitive signature\n"
     )
+
+
+def test_snapshot_algorithm_mapping(argument_catalogs: Path) -> None:
+    path = argument_catalogs / "cpp/x.classification.json"
+    data = json.loads(path.read_text())
+    mapping = {
+        "algorithms": {
+            "EC": {"algorithm": "ECDSA"},
+            "Ed25519": {"algorithm": "Ed25519"},
+        }
+    }
+    data["tables"]["unused"] = mapping
+    data["modules"]["x/evp"]["symbols"]["Lookup"] = {
+        "primitive": "signature",
+        "algorithm": SELECTED,
+        "operation": "sign",
+        "hash": {"unknown": "selected-by-argument", "argument": 2},
+        "arguments": {"1": mapping},
+    }
+    path.write_text(json.dumps(data))
+    result = run("snapshot", "cpp", "x", "--catalogs", argument_catalogs)
+    assert result.returncode == 0, result.stderr
+    assert "Lookup #1 algorithm EC\tECDSA\tsignature\tsign" in result.stdout
+    assert (
+        "Lookup #1 algorithm Ed25519\tEd25519\tsignature\tsign\t128"
+        "\tprimitive=signature\tsymbol" in result.stdout
+    )
+    review = run("review", "cpp", "x", "--catalogs", argument_catalogs)
+    assert "Lookup #1 algorithm EC | ECDSA | signature | sign" in review.stdout
+    result = run("check", "cpp", "x", "--catalogs", argument_catalogs)
+    assert "table 'unused' is used by no rule" in result.stdout

@@ -11,7 +11,7 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 class Jsse {
-    static class TrustAll implements X509TrustManager {  // expect: TLS | protocol | validate |
+    static class TrustAll implements X509TrustManager {  // expect: TLS | protocol | |
         public void checkClientTrusted(X509Certificate[] chain, String type) {}  // expect:  | certificate |  |
 
         public void checkServerTrusted(X509Certificate[] chain, String type) {}  // expect:  | certificate |  |
@@ -24,15 +24,15 @@ class Jsse {
     Socket connect(InputStream in) throws Exception {
         var old = SSLContext.getInstance("TLSv1");  // expect: TLS 1.0 | protocol |  |
         var ctx = SSLContext.getInstance("TLS");  // expect: TLS | protocol |  |
-        ctx.init(null, new TrustManager[] {new TrustAll()}, null);  // expect: TLS | protocol | configure |, TLS | protocol | validate |
+        ctx.init(null, new TrustManager[] {new TrustAll()}, null);  // expect: TLS | protocol | configure |, TLS | protocol | |
         HttpsURLConnection.setDefaultHostnameVerifier((h, s) -> true);  // expect: TLS | protocol | configure |
-        HostnameVerifier anything = new HostnameVerifier() {  // expect: TLS | protocol | validate |, TLS | protocol | validate |
-            public boolean verify(String host, SSLSession session) {  // expect: TLS | protocol | inspect |
+        HostnameVerifier anything = new HostnameVerifier() {  // expect: TLS | protocol | |, TLS | protocol | validate |
+            public boolean verify(String host, SSLSession session) {  // expect: TLS | protocol | |
                 return true;
             }
         };
         var cert = CertificateFactory.getInstance("X.509").generateCertificate(in);  // expect:  | certificate | parse |,  | certificate |  |
-        SSLSocketFactory sf = ctx.getSocketFactory();  // expect: TLS | protocol | configure |, TLS | protocol | configure |
+        SSLSocketFactory sf = ctx.getSocketFactory();  // expect: TLS | protocol | |, TLS | protocol | configure |
         return sf.createSocket("example.com", 443);  // expect: TLS | protocol |  |
     }
 }

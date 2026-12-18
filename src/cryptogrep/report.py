@@ -1,9 +1,12 @@
-"""Text reports: a series of tables per report, as in cryptogrep 0.2."""
+"""Text reports of cryptographic API use and policy results."""
 
 from __future__ import annotations
 
+import shutil
+import sys
+import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Callable, Hashable, Sequence
+from collections.abc import Callable, Hashable, Iterator, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
@@ -12,14 +15,11 @@ from typing import TypeVar
 
 import click
 
-from . import vocabulary
-from .classification import Unknown
-from .model import Finding
-from .policy import PolicyResult, Status
+from cryptogrep import vocabulary
+from cryptogrep.classification import Unknown
+from cryptogrep.model import Finding
+from cryptogrep.policy import PolicyResult, Status
 
-HOTSPOT_LIMIT = 10
-# The title of the tables of uses whose algorithm and type, or whose
-# operation, are unknown.
 UNKNOWN = "unknown"
 
 # Whether a finding is highlighted: policies flag it. Nothing is by default.
@@ -44,40 +44,104 @@ class Table:
     rows: list[tuple[list[str], bool]] = field(default_factory=list)
 
 
+def _character_width(char: str) -> int:
+    if unicodedata.category(char) in {"Mn", "Me", "Cf"}:
+        return 0
+    return 2 if unicodedata.east_asian_width(char) in {"W", "F"} else 1
+
+
+def _display_width(text: str) -> int:
+    """Count terminal columns without changing the source spelling."""
+    if text.isascii():
+        return len(text)
+    return sum(_character_width(char) for char in text)
+
+
 def render(tables: Sequence[Table]) -> str:
     """
     Renders tables separated by blank lines. All tables get the same column
-    widths: as wide as the widest header or cell of the column.
+    widths. Only symbols may wrap, and only on a terminal.
     """
     if not tables:
         return ""
-    widths = [len(header) for header in tables[0].headers]
+    widths = [_display_width(header) for header in tables[0].headers]
     for table in tables:
         for cells, _ in table.rows:
-            widths = [max(w, len(cell)) for w, cell in zip(widths, cells, strict=True)]
-    return "\n".join(_render_table(table, widths) for table in tables)
+            widths = [
+                max(w, _display_width(cell))
+                for w, cell in zip(widths, cells, strict=True)
+            ]
+    symbol = _fit_symbols(tables, widths)
+    return "\n".join(_render_table(table, widths, symbol) for table in tables)
 
 
-def _render_table(table: Table, widths: list[int]) -> str:
+def _fit_symbols(tables: Sequence[Table], widths: list[int]) -> int | None:
+    """Shrink the symbol column if necessary and return its index when wrapping."""
+    headers = tables[0].headers
+    if "Symbol" not in headers or not sys.stdout.isatty():
+        return None
+    symbol = headers.index("Symbol")
+    flagged = any(flag for table in tables for _, flag in table.rows)
+    marker = _display_width(" 💥") if flagged else 0
+    total = sum(widths) + 3 * len(widths) + 1 + marker
+    excess = total - shutil.get_terminal_size().columns
+    if excess <= 0:
+        return None
+    widths[symbol] = max(_display_width("Symbol"), widths[symbol] - excess)
+    return symbol
+
+
+def _render_table(table: Table, widths: list[int], symbol: int | None) -> str:
     border = "+" + "-" * (sum(widths) + 3 * len(widths) - 1) + "+"
-
-    def row(cells: list[str], color: str | None) -> str:
-        line = "|"
-        for column, (cell, width) in enumerate(zip(cells, widths, strict=True)):
-            if column in table.right_aligned:
-                padded = cell.rjust(width)
-            else:
-                padded = cell.ljust(width)
-            line += " " + (click.style(padded, fg=color) if color else padded) + " |"
-        return line
 
     title = click.style(f"\n  {table.name}", fg="red" if table.flagged else "blue")
     title += f" ({table.kind})" + (" 💥" if table.flagged else "")
-    lines = [title, border, row(table.headers, "yellow"), border]
+    lines = [title, border, _row(table, widths, table.headers, "yellow"), border]
     for cells, flagged in table.rows:
-        lines.append(row(cells, "red") + " 💥" if flagged else row(cells, None))
+        color = "red" if flagged else None
+        for index, part in enumerate(_wrap(cells, widths, symbol)):
+            marker = " 💥" if flagged and index == 0 else ""
+            lines.append(_row(table, widths, part, color) + marker)
     lines.append(border)
     return "\n".join(lines)
+
+
+def _symbol_parts(symbol: str, width: int) -> Iterator[str]:
+    if symbol.isascii():
+        for start in range(0, len(symbol), width):
+            yield symbol[start : start + width]
+        return
+    start = used = 0
+    for index, char in enumerate(symbol):
+        size = _character_width(char)
+        if used + size > width:
+            yield symbol[start:index]
+            start = index
+            used = 0
+        used += size
+    yield symbol[start:]
+
+
+def _wrap(
+    cells: list[str], widths: list[int], symbol: int | None
+) -> Iterator[list[str]]:
+    if symbol is None or _display_width(cells[symbol]) <= widths[symbol]:
+        yield cells
+        return
+    row = cells.copy()
+    for part in _symbol_parts(cells[symbol], widths[symbol]):
+        row[symbol] = part
+        yield row
+        row = [""] * len(cells)
+
+
+def _row(table: Table, widths: list[int], cells: list[str], color: str | None) -> str:
+    line = "|"
+    for column, (cell, width) in enumerate(zip(cells, widths, strict=True)):
+        padding = " " * (width - _display_width(cell))
+        padded = padding + cell if column in table.right_aligned else cell + padding
+        line += " " + (click.style(padded, fg=color) if color else padded) + " |"
+    return line
 
 
 def _by_count(counts: Counter[K]) -> list[tuple[K, int]]:
@@ -86,18 +150,14 @@ def _by_count(counts: Counter[K]) -> list[tuple[K, int]]:
 
 
 def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
-    """
-    The algorithms used from each library, with their types, operations and
-    bits.
-    """
-    counts: dict[str, Counter[tuple[str, str, str, str]]] = defaultdict(Counter)
-    flagged_rows: set[tuple[str, tuple[str, str, str, str]]] = set()
+    """Count findings by the three displayed cells in each library."""
+    counts: dict[str, Counter[tuple[str, str, str]]] = defaultdict(Counter)
+    flagged_rows: set[tuple[str, tuple[str, str, str]]] = set()
     for finding in findings:
         cells = (
-            finding.columns.algorithm,
-            finding.columns.type,
-            finding.columns.operation,
-            finding.columns.bits,
+            finding.report_algorithm or "",
+            finding.report_operation,
+            finding.columns.key_size,
         )
         counts[finding.library][cells] += 1
         if flagged(finding):
@@ -108,8 +168,8 @@ def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -
             library,
             "API use by library",
             False,
-            ["Algorithm", "Type", "Operation", "Bits", "Calls"],
-            {3, 4},
+            ["Algorithm", "Operation", "Key size", "Calls"],
+            {2, 3},
         )
         for cells, count in _by_count(rows):
             table.rows.append(([*cells, str(count)], (library, cells) in flagged_rows))
@@ -117,57 +177,19 @@ def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -
     return render(tables)
 
 
-def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
-    """The files with the most uses of each algorithm, by type."""
-    counts: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
-    flagged_algorithms: set[str] = set()
-    for finding in findings:
-        row = (str(finding.relative_path), finding.columns.type)
-        counts[_algorithm_title(finding)][row] += 1
-        if flagged(finding):
-            flagged_algorithms.add(_algorithm_title(finding))
-    tables = []
-    for algorithm, rows in sorted(counts.items()):
-        table = Table(
-            algorithm,
-            "Hotspots by algorithm",
-            algorithm in flagged_algorithms,
-            ["Relative path", "Type", "Calls"],
-            {2},
-        )
-        for (path, kind), count in _by_count(rows)[:HOTSPOT_LIMIT]:
-            table.rows.append(([path, kind, str(count)], False))
-        tables.append(table)
-    return render(tables)
-
-
-def _algorithm_title(finding: Finding) -> str:
-    """
-    The title of a finding's algorithm table: its algorithm cell, else its
-    type cell, else `unknown`.
-    """
-    return finding.columns.algorithm or finding.columns.type or UNKNOWN
-
-
 def algorithm_report(
     findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
 ) -> str:
-    """
-    Every use of each algorithm matching `pattern`, a glob, and of each type
-    of the uses without an algorithm.
-    """
+    """Group by displayed algorithm, including unresolved algorithms."""
     selected: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
-        if fnmatchcase(_algorithm_title(finding), pattern):
-            selected[_algorithm_title(finding)].append(finding)
+        title = finding.report_algorithm
+        if title is not None and fnmatchcase(title, pattern):
+            selected[title].append(finding)
     return _matches_by_location(
         sorted(selected.items()),
-        ["Location", "Type", "Operation", "Bits"],
-        lambda finding: [
-            finding.columns.type,
-            finding.columns.operation,
-            finding.columns.bits,
-        ],
+        "Operation",
+        lambda finding: finding.report_operation,
         flagged,
     )
 
@@ -186,21 +208,19 @@ def operation_report(
         for operation in _operations(finding):
             if fnmatchcase(operation, pattern):
                 selected[operation].append(finding)
-    order = [*vocabulary.OPERATIONS, UNKNOWN]
+    order = [*vocabulary.OPERATIONS, "reference", UNKNOWN]
     return _matches_by_location(
         sorted(selected.items(), key=lambda entry: order.index(entry[0])),
-        ["Location", "Algorithm", "Type", "Bits"],
-        lambda finding: [
-            finding.columns.algorithm,
-            finding.columns.type,
-            finding.columns.bits,
-        ],
+        "Algorithm",
+        lambda finding: finding.report_algorithm or "",
         flagged,
     )
 
 
 def _operations(finding: Finding) -> list[str]:
     """The operations a finding may perform, `unknown` if it is not known."""
+    if finding.report_operation == "reference":
+        return ["reference"]
     if finding.classification is None or finding.classification.operation is None:
         return []
     operation = finding.classification.operation
@@ -213,13 +233,13 @@ def _operations(finding: Finding) -> list[str]:
 
 def _matches_by_location(
     groups: Sequence[tuple[str, list[Finding]]],
-    headers: list[str],
-    cells: Callable[[Finding], list[str]],
+    heading: str,
+    value: Callable[[Finding], str],
     flagged: Flagged,
 ) -> str:
     """
     One table per group, titled by its name, listing its findings by
-    location followed by `cells`. The last column is right-aligned.
+    location with the selected operation or algorithm.
     """
     tables = []
     for name, matches in groups:
@@ -227,11 +247,17 @@ def _matches_by_location(
             name,
             "Matches by location",
             any(flagged(finding) for finding in matches),
-            headers,
-            {len(headers) - 1},
+            ["Location", "Symbol", heading, "Key size"],
+            {3},
         )
         for finding in _by_location(matches):
-            table.rows.append(([_location(finding), *cells(finding)], flagged(finding)))
+            cells = [
+                _location(finding),
+                finding.symbol,
+                value(finding),
+                finding.columns.key_size,
+            ]
+            table.rows.append((cells, flagged(finding)))
         tables.append(table)
     return render(tables)
 
@@ -275,42 +301,46 @@ def policy_report(
                     violations[(index, rules.index(rule_result.rule))].append(finding)
             elif result.status is Status.UNKNOWN:
                 undecided[index].append((finding, result))
-    columns = ["Location", "Algorithm", "Type", "Operation", "Bits"]
-    violation_tables = []
+    return render(_policy_tables(policies, violations, undecided))
+
+
+def _policy_tables(
+    policies: Sequence[PolicyResult],
+    violations: dict[tuple[int, int], list[Finding]],
+    undecided: dict[int, list[tuple[Finding, PolicyResult]]],
+) -> list[Table]:
+    tables = []
     for index, rule_index in sorted(violations):
-        rule = policies[index].policy.rules[rule_index]
-        table = Table(
-            f"{policies[index].policy.name} {rule.id}",
-            "Policy violations",
-            True,
-            columns,
-            {4},
-        )
-        for finding in _by_location(violations[(index, rule_index)]):
-            table.rows.append((_policy_cells(finding), False))
-        violation_tables.append(table)
-    unknown_tables = []
+        policy = policies[index].policy
+        name = f"{policy.name} {policy.rules[rule_index].id}"
+        matches = violations[(index, rule_index)]
+        tables.append(_policy_table(name, "Policy violations", True, matches))
     for index in sorted(undecided):
         entries = undecided[index]
-        table = Table(
-            policies[index].policy.name,
-            "Unknown",
-            any(result.flagged for _, result in entries),
-            columns,
-            {4},
-        )
-        for finding, _ in sorted(entries, key=lambda pair: _location_key(pair[0])):
-            table.rows.append((_policy_cells(finding), False))
-        unknown_tables.append(table)
-    return render([*violation_tables, *unknown_tables])
+        flagged = any(result.flagged for _, result in entries)
+        matches = [finding for finding, _ in entries]
+        name = policies[index].policy.name
+        tables.append(_policy_table(name, "Unknown", flagged, matches))
+    return tables
 
 
-def _policy_cells(finding: Finding) -> list[str]:
-    columns = finding.columns
-    return [
-        _location(finding),
-        columns.algorithm,
-        columns.type,
-        columns.operation,
-        columns.bits,
-    ]
+def _policy_table(
+    name: str, kind: str, flagged: bool, findings: Sequence[Finding]
+) -> Table:
+    table = Table(
+        name,
+        kind,
+        flagged,
+        ["Location", "Symbol", "Algorithm", "Operation", "Key size"],
+        {4},
+    )
+    for finding in _by_location(findings):
+        cells = [
+            _location(finding),
+            finding.symbol,
+            finding.report_algorithm or "",
+            finding.report_operation,
+            finding.columns.key_size,
+        ]
+        table.rows.append((cells, False))
+    return table

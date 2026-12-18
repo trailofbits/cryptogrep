@@ -232,6 +232,9 @@
                     "module": "globalThis",
                     "name": "KeyAlgorithm"
                 },
+                "CryptoKey.extractable": null,
+                "CryptoKey.type": null,
+                "CryptoKey.usages": null,
                 "CryptoKeyPair.privateKey": {
                     "module": "globalThis",
                     "name": "CryptoKey"

@@ -597,7 +597,7 @@ sodium/crypto_sign.h	crypto_sign_bytes	Ed25519	signature	inspect	128	primitive=s
 sodium/crypto_sign.h	crypto_sign_detached	Ed25519	signature	sign	128	primitive=signature	symbol
 sodium/crypto_sign.h	crypto_sign_final_create	Ed25519	signature	sign	128	primitive=signature	symbol
 sodium/crypto_sign.h	crypto_sign_final_verify	Ed25519	signature	verify	128	primitive=signature	symbol
-sodium/crypto_sign.h	crypto_sign_init	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign.h	crypto_sign_init	Ed25519	signature	configure	128	primitive=signature	symbol
 sodium/crypto_sign.h	crypto_sign_keypair	Ed25519	signature	generate-key	128	primitive=signature	symbol
 sodium/crypto_sign.h	crypto_sign_messagebytes_max	Ed25519	signature	inspect	128	primitive=signature	default
 sodium/crypto_sign.h	crypto_sign_open	Ed25519	signature	verify	128	primitive=signature	symbol
@@ -627,7 +627,7 @@ sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_sk_to_seed	Ed25519	seed	inspect
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519_verify_detached	Ed25519	signature	verify	128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_final_create	Ed25519	signature	sign	128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_final_verify	Ed25519	signature	verify	128	primitive=signature	symbol
-sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_init	Ed25519	signature	sign	128	primitive=signature	symbol
+sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_init	Ed25519	signature	configure	128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_state	Ed25519	signature		128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_statebytes	Ed25519	signature	inspect	128	primitive=signature	symbol
 sodium/crypto_sign_ed25519.h	crypto_sign_ed25519ph_update	Ed25519	signature	sign	128	primitive=signature	symbol

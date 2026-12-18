@@ -15,7 +15,7 @@ except ImportError:
 
 
 def encrypt(key: bytes, iv: bytes, data: bytes) -> bytes:
-    enc = Cipher(algorithms.AES(key), modes.ECB()).encryptor()  # expect: AES-ECB | block cipher | |, AES-ECB | block cipher | encrypt |, AES | block cipher | |, | block cipher | |
+    enc = Cipher(algorithms.AES(key), modes.ECB()).encryptor()  # expect: AES-ECB | block cipher | |, AES-ECB | block cipher | encrypt |, AES | block cipher | configure |, | block cipher | |
     out = enc.update(data)  # expect: AES-ECB | block cipher | encrypt |
     return out + AESGCM(key).encrypt(iv, data, None)  # expect: AES-GCM | AEAD | |, AES-GCM | AEAD | encrypt |
 

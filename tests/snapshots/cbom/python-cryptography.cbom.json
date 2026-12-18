@@ -23,14 +23,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/AES-128-CBC-HMAC-SHA-256@db24b0bf",
+            "bom-ref": "algorithm/AES-128-CBC-HMAC-SHA-256@7000937d",
             "name": "AES-128-CBC-HMAC-SHA-256",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "ae",
                     "algorithmFamily": "AES",
-                    "parameterSetIdentifier": "128",
+                    "parameterSetIdentifier": "256",
                     "mode": "cbc",
                     "cryptoFunctions": [
                         "encrypt",
@@ -183,7 +183,10 @@
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "block-cipher",
-                    "algorithmFamily": "AES"
+                    "algorithmFamily": "AES",
+                    "cryptoFunctions": [
+                        "other"
+                    ]
                 }
             },
             "evidence": {
@@ -199,12 +202,13 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/DHKEM-X25519@36b8b529",
+            "bom-ref": "algorithm/DHKEM-X25519@e8663967",
             "name": "DHKEM-X25519",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "kem",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "other/Curve25519",
                     "classicalSecurityLevel": 128,
                     "nistQuantumSecurityLevel": 0
@@ -294,13 +298,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/HPKE-Curve25519@019b6f7a",
+            "bom-ref": "algorithm/HPKE-Curve25519@f931d3a4",
             "name": "HPKE-Curve25519",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "pke",
                     "algorithmFamily": "HPKE",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "other/Curve25519",
                     "cryptoFunctions": [
                         "encrypt"
@@ -757,16 +762,16 @@
         {
             "ref": "library/cryptography",
             "provides": [
-                "algorithm/AES-128-CBC-HMAC-SHA-256@db24b0bf",
+                "algorithm/AES-128-CBC-HMAC-SHA-256@7000937d",
                 "algorithm/AES-128-GCM@09a192eb",
                 "algorithm/AES-ECB@2a912704",
                 "algorithm/AES-ECB@9e582791",
                 "algorithm/AES-GCM@54233db7",
                 "algorithm/AES@8ba4abf7",
-                "algorithm/DHKEM-X25519@36b8b529",
+                "algorithm/DHKEM-X25519@e8663967",
                 "algorithm/ECDSA-SHA-256@44a6fd9b",
                 "algorithm/HKDF-SHA-256@f32c26a1",
-                "algorithm/HPKE-Curve25519@019b6f7a",
+                "algorithm/HPKE-Curve25519@f931d3a4",
                 "algorithm/PBKDF2-SHA-1@87ea854f",
                 "algorithm/RSAES-PKCS1@48ec8f81",
                 "algorithm/RSASSA-PKCS1-SHA-1@e7078016",

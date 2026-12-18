@@ -355,7 +355,7 @@ def test_argument_rules(rule: object) -> None:
 ARGUMENTS = "'f.json': modules.m.symbols.S.arguments"
 RULE_ERROR = (
     "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', "
-    "'integers', 'constants', 'integer', 'case', 'split', 'properties', "
+    "'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', "
     "'items' or 'flags'"
 )
 
@@ -368,6 +368,14 @@ RULE_ERROR = (
         (
             {"0": {"integer": "key_bits"}},
             f"{ARGUMENTS}: must be an object of argument rules by position (1, 2, …)",
+        ),
+        (
+            {"1": {"if_null": "unknown"}},
+            f'{ARGUMENTS}.1: must be {{"if_null": "library"}}',
+        ),
+        (
+            {"1": {"if_null": "library", "table": "t"}},
+            f'{ARGUMENTS}.1: must be {{"if_null": "library"}}',
         ),
         ({"1": {}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
         ({"1": {"case": "insensitive"}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),

@@ -123,6 +123,7 @@
         },
         "id": {
             "type": "string",
+            "x-error": "must be a registry identifier",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*( [A-Za-z0-9_.+-]+)*$"
         },
         "unknown": {
@@ -550,9 +551,37 @@
                         "pattern": "^[1-9][0-9]*$"
                     },
                     "additionalProperties": {
-                        "$ref": "#/$defs/argument_rule"
+                        "if": {
+                            "type": "object",
+                            "required": ["if_null"]
+                        },
+                        "then": {
+                            "const": {"if_null": "library"},
+                            "x-error": "must be {\"if_null\": \"library\"}"
+                        },
+                        "else": {
+                            "$ref": "#/$defs/argument_rule"
+                        }
                     },
                     "x-error": "must be an object of argument rules by position (1, 2, …)"
+                }
+            },
+            "if": {
+                "required": [
+                    "asset_type"
+                ],
+                "properties": {
+                    "asset_type": {
+                        "const": "certificate"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "primitive": {
+                        "const": "signature",
+                        "x-error": "must be 'signature' for a certificate"
+                    }
                 }
             }
         },
@@ -587,11 +616,14 @@
                 },
                 "items": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
                 },
                 "flags": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                },
+                "algorithms": {
+                    "$ref": "#/$defs/algorithms"
                 }
             },
             "anyOf": [
@@ -629,9 +661,14 @@
                     "required": [
                         "flags"
                     ]
+                },
+                {
+                    "required": [
+                        "algorithms"
+                    ]
                 }
             ],
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
         },
         "argument_rule": {
             "type": "object",
@@ -667,11 +704,14 @@
                 },
                 "items": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
                 },
                 "flags": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                },
+                "algorithms": {
+                    "$ref": "#/$defs/algorithms"
                 }
             },
             "if": {
@@ -718,10 +758,15 @@
                         "required": [
                             "flags"
                         ]
+                    },
+                    {
+                        "required": [
+                            "algorithms"
+                        ]
                     }
                 ]
             },
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'algorithms', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
         },
         "values": {
             "type": "object",
@@ -874,6 +919,54 @@
                 "$ref": "#/$defs/argument_rule"
             },
             "x-error": "must be a non-empty object of property names and argument rules"
+        },
+        "algorithms": {
+            "description": "Maps the agreed registry algorithm of an argument to facts of the call. Unlisted or ambiguous algorithms select nothing.",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+                "$ref": "#/$defs/id"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "required": [
+                    "algorithm"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "algorithm": {
+                        "$ref": "#/$defs/id"
+                    },
+                    "primitive": {
+                        "$ref": "#/$defs/primitive"
+                    },
+                    "operation": {
+                        "$ref": "#/$defs/operation"
+                    },
+                    "curve": {
+                        "$ref": "#/$defs/id"
+                    },
+                    "group": {
+                        "$ref": "#/$defs/id"
+                    },
+                    "hash": {
+                        "$ref": "#/$defs/id"
+                    },
+                    "mode": {
+                        "$ref": "#/$defs/mode"
+                    },
+                    "padding": {
+                        "$ref": "#/$defs/padding"
+                    },
+                    "key_bits": {
+                        "type": "integer",
+                        "x-error": "must be a positive integer",
+                        "minimum": 1
+                    }
+                },
+                "x-error": "must be an object of facts with a registry algorithm"
+            },
+            "x-error": "must be a non-empty object of facts by registry algorithm"
         }
     },
     "x-error": "must be a JSON object"

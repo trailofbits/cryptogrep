@@ -1833,6 +1833,7 @@
                     "module": "crypto",
                     "name": "Hash"
                 },
+                "OAEPOptions.Label": null,
                 "OAEPOptions.MGFHash": {
                     "module": "crypto",
                     "name": "Hash"
@@ -1841,6 +1842,7 @@
                     "module": "crypto",
                     "name": "Hash"
                 },
+                "PSSOptions.SaltLength": null,
                 "PrecomputedValues.Dp": {
                     "module": "math/big",
                     "name": "Int"
@@ -1865,10 +1867,12 @@
                     "module": "crypto/rsa",
                     "name": "PrecomputedValues"
                 },
+                "PrivateKey.Primes": null,
                 "PrivateKey.PublicKey": {
                     "module": "crypto/rsa",
                     "name": "PublicKey"
                 },
+                "PublicKey.E": null,
                 "PublicKey.N": {
                     "module": "math/big",
                     "name": "Int"
@@ -2488,6 +2492,8 @@
                     "module": "net",
                     "name": "Conn"
                 },
+                "Config.Certificates": null,
+                "Config.CipherSuites": null,
                 "Config.ClientAuth": {
                     "module": "crypto/tls",
                     "name": "ClientAuthType"
@@ -2500,10 +2506,20 @@
                     "module": "crypto/tls",
                     "name": "ClientSessionCache"
                 },
+                "Config.CurvePreferences": null,
+                "Config.EncryptedClientHelloConfigList": null,
+                "Config.EncryptedClientHelloKeys": null,
+                "Config.GetCertificate": null,
+                "Config.GetClientCertificate": null,
+                "Config.GetConfigForClient": null,
+                "Config.InsecureSkipVerify": null,
                 "Config.KeyLogWriter": {
                     "module": "io",
                     "name": "Writer"
                 },
+                "Config.MaxVersion": null,
+                "Config.MinVersion": null,
+                "Config.PreferServerCipherSuites": null,
                 "Config.Rand": {
                     "module": "io",
                     "name": "Reader"
@@ -2516,6 +2532,10 @@
                     "module": "crypto/x509",
                     "name": "CertPool"
                 },
+                "Config.SessionTicketKey": null,
+                "Config.SessionTicketsDisabled": null,
+                "Config.VerifyConnection": null,
+                "Config.VerifyPeerCertificate": null,
                 "ConnectionState.CurveID": {
                     "module": "crypto/tls",
                     "name": "CurveID"
@@ -3035,6 +3055,7 @@
                     "module": "crypto/x509",
                     "name": "InvalidReason"
                 },
+                "Certificate.IsCA": null,
                 "Certificate.Issuer": {
                     "module": "crypto/x509/pkix",
                     "name": "Name"
@@ -3051,6 +3072,7 @@
                     "module": "time",
                     "name": "Time"
                 },
+                "Certificate.PublicKey": null,
                 "Certificate.PublicKeyAlgorithm": {
                     "module": "crypto/x509",
                     "name": "PublicKeyAlgorithm"
@@ -3383,14 +3405,18 @@
                     "module": "crypto/x509",
                     "name": "SignatureAlgorithm"
                 },
+                "VerifyOptions.CertificatePolicies": null,
                 "VerifyOptions.CurrentTime": {
                     "module": "time",
                     "name": "Time"
                 },
+                "VerifyOptions.DNSName": null,
                 "VerifyOptions.Intermediates": {
                     "module": "crypto/x509",
                     "name": "CertPool"
                 },
+                "VerifyOptions.KeyUsages": null,
+                "VerifyOptions.MaxConstraintComparisions": null,
                 "VerifyOptions.Roots": {
                     "module": "crypto/x509",
                     "name": "CertPool"

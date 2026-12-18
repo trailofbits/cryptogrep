@@ -877,7 +877,7 @@ wincrypt.h	CertCreateCTLEntryFromCertificateContextProperties		certificate			alg
 wincrypt.h	CertCreateCertificateChainEngine		certificate			algorithm=runtime-value	default
 wincrypt.h	CertCreateCertificateContext		certificate	parse		algorithm=runtime-value	symbol
 wincrypt.h	CertCreateContext		certificate	parse		algorithm=runtime-value	symbol
-wincrypt.h	CertCreateSelfSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CertCreateSelfSignCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CertDeleteCRLFromStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 wincrypt.h	CertDeleteCTLFromStore		certificate			algorithm=runtime-value	default
 wincrypt.h	CertDeleteCertificateFromStore		certificate			algorithm=runtime-value	default
@@ -1100,9 +1100,9 @@ wincrypt.h	CryptSetProviderEx		library				symbol
 wincrypt.h	CryptSetProviderExA		library				symbol
 wincrypt.h	CryptSetProviderExW		library				symbol
 wincrypt.h	CryptSetProviderW		library				symbol
-wincrypt.h	CryptSignAndEncodeCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignAndEncodeCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CryptSignAndEncryptMessage	CMS	protocol	encrypt or sign		protocol=cms	symbol
-wincrypt.h	CryptSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CryptSignHash		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 wincrypt.h	CryptSignHashA		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 wincrypt.h	CryptSignHashW		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
@@ -1683,7 +1683,7 @@ wincrypt.h	table capi-algorithms: CALG_AES_128	AES-128	block cipher	derive-key	1
 wincrypt.h	table capi-algorithms: CALG_AES_192	AES-192	block cipher	derive-key	192	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_AES_256	AES-256	block cipher	derive-key	256	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_CYLINK_MEK	DES	block cipher	derive-key	40	primitive=block-cipher;key_bits=40	symbol
-wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key	56	primitive=block-cipher	symbol
+wincrypt.h	table capi-algorithms: CALG_DES	DES	block cipher	derive-key		primitive=block-cipher;key_bits=selected-by-argument:2,4	symbol
 wincrypt.h	table capi-algorithms: CALG_DESX	DESX	block cipher	derive-key	80	primitive=block-cipher	symbol
 wincrypt.h	table capi-algorithms: CALG_DH_EPHEM	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol
 wincrypt.h	table capi-algorithms: CALG_DH_SF	FFDH	key agreement	derive-key		primitive=key-agreement;key_bits=selected-by-argument:2,4	symbol

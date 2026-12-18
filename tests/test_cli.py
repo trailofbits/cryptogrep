@@ -33,6 +33,10 @@ FIXTURE = FIXTURES / "go" / "stdlib.go"
 # fixtures and the Java, Kotlin, JavaScript, Swift and Objective-C fixtures,
 # whose TLS versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
+    # Report examples have their own policy and location checks.
+    *("--exclude", "cpp/report_sites.c", "--exclude", "go/report_sites.go"),
+    *("--exclude", "go/report_signer.go", "--exclude", "python/report_aes.py"),
+    *("--exclude", "python/report_certificates.py"),
     *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
     *("--exclude", "windows_*.c", "--exclude", "mbedtls_*.c"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
@@ -64,7 +68,6 @@ def uri_path(uri: str) -> str:
         ["scan"],
         ["report"],
         ["report", "libraries"],
-        ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
         ["report", "policy"],
@@ -177,6 +180,7 @@ def test_scan_ignore_algorithms() -> None:
     "arguments",
     [
         ["scan", "--ignore-api-types", "x", str(FIXTURE)],
+        ["report", "hotspots", str(FIXTURE)],
         ["report", "api-type", str(FIXTURE)],
         ["report", "algorithms", "-t", "x", str(FIXTURE)],
         ["build", "-l", "go", "-n", "x", "--ignore-api-types", "x", str(FIXTURE)],
@@ -254,7 +258,6 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
     [
         ["scan"],
         ["report", "libraries"],
-        ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
     ],
@@ -280,7 +283,6 @@ def test_errors_before_scanning_create_no_cache(
     [
         ["scan"],
         ["report", "libraries"],
-        ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
         ["build", "-l", "go", "-n", "example", "--library-version", "1"],
@@ -306,7 +308,6 @@ def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
     [
         ["scan", str(FIXTURE)],
         ["report", "libraries", str(FIXTURE)],
-        ["report", "hotspots", str(FIXTURE)],
         ["report", "algorithms", str(FIXTURE)],
         ["report", "operations", str(FIXTURE)],
     ],
@@ -440,10 +441,9 @@ def test_scan_continues_without_a_cache_that_is_busy(
     [
         (["libraries"], "OpenSSL (API use by library)"),
         (["libraries"], "| Algorithm "),
-        (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
         (["algorithms", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
         (["operations"], "hash (Matches by location)\n"),
-        (["operations"], "| Location                     | Algorithm "),
+        (["operations"], "| Location                             | Symbol "),
         (["operations", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )
@@ -486,7 +486,8 @@ def test_operation_report_filters_operations() -> None:
 def test_algorithm_report_selects_every_algorithm_by_default() -> None:
     result = CliRunner().invoke(main, ["report", "algorithms", str(FIXTURES)])
     assert result.exit_code == 0, result.output
-    assert "library (Matches by location)" in result.stdout
+    assert "library (Matches by location)" not in result.stdout
+    assert "Unknown (Matches by location)" in result.stdout
     assert "MD5 (Matches by location)" in result.stdout
 
 
@@ -496,11 +497,6 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
         (
             ["report", "libraries"],
             "Report cryptographic use, ordered by library. Scans PATHS (files, "
-            "directories or remote Git repositories, default '.').",
-        ),
-        (
-            ["report", "hotspots"],
-            "Report files containing cryptographic use. Scans PATHS (files, "
             "directories or remote Git repositories, default '.').",
         ),
         (
@@ -548,7 +544,6 @@ def test_report_help_lists_the_reports() -> None:
     commands = result.output.split("Commands:\n", 1)[1]
     assert [" ".join(line.split()) for line in commands.splitlines()] == [
         "algorithms Report cryptographic use, ordered by algorithm.",
-        "hotspots Report files containing cryptographic use.",
         "libraries Report cryptographic use, ordered by library.",
         "operations Report cryptographic use, ordered by operation.",
         "policy Report the findings that violate each policy rule, and those "
@@ -947,9 +942,7 @@ def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     assert "/pkg/main.go" not in result.stdout
 
 
-@pytest.mark.parametrize(
-    "command", [["libraries"], ["hotspots"], ["algorithms"], ["operations"]]
-)
+@pytest.mark.parametrize("command", [["libraries"], ["algorithms"], ["operations"]])
 def test_every_report_scans_remote_repositories(
     github: Path, command: list[str]
 ) -> None:
@@ -1125,7 +1118,6 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
     "command",
     [
         ["report", "libraries"],
-        ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
         ["report", "policy"],
@@ -1374,7 +1366,7 @@ def test_scan_with_two_policies_lists_both() -> None:
 
 @pytest.mark.parametrize(
     "command",
-    [["libraries"], ["hotspots"], ["algorithms"], ["operations"]],
+    [["libraries"], ["algorithms"], ["operations"]],
 )
 def test_reports_take_the_policy_options(command: list[str]) -> None:
     result = CliRunner().invoke(
@@ -1408,7 +1400,7 @@ def test_report_libraries_with_legacy_flags_only_md5() -> None:
 
 @pytest.mark.parametrize(
     "command",
-    [["libraries"], ["hotspots"], ["algorithms"], ["operations"]],
+    [["libraries"], ["algorithms"], ["operations"]],
 )
 def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
     def report(*options: str) -> str:
@@ -1459,7 +1451,10 @@ def test_report_policy_on_fixtures() -> None:
     assert result.exit_code == 0, result.output
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
     assert "never approved by NIST" not in result.stdout
-    assert "| go/stdlib.go#L23          | MD5 " in result.stdout
+    assert (
+        "| go/stdlib.go#L23          | Sum                               | MD5 "
+        in result.stdout
+    )
     assert "\n  legacy (Unknown)\n" in result.stdout
     assert "family: selected-by-argument" not in result.stdout
     # aes.NewCipher(key): a key length known only at run time is no evidence.
@@ -1736,3 +1731,449 @@ def test_scan_help() -> None:
         "--format [json|cbom|sarif] Output format: json (default), cbom "
         "(CycloneDX 1.7) or sarif (SARIF 2.1.0)." in text
     )
+
+
+@pytest.mark.parametrize(
+    ("ignore", "count"), [([], 2), (["^P-256$"], 0), (["^EC-P-256$"], 2)]
+)
+def test_ignore_uses_displayed_curve_name(
+    tmp_path: Path, ignore: list[str], count: int
+) -> None:
+    path = tmp_path / "key.py"
+    path.write_text(
+        "from cryptography.hazmat.primitives.asymmetric import ec\n"
+        "key = ec.generate_private_key(ec.SECP256R1())\n"
+    )
+    policy = FIXTURES.parents[1] / "policies/quantum-vulnerable.json"
+    args = [
+        "scan",
+        "--no-cache",
+        "-l",
+        "python",
+        "--policy",
+        str(policy),
+        "--fail-on",
+        "violations",
+    ]
+    if ignore:
+        args.extend(["--ignore-algorithms", *ignore])
+    result = CliRunner().invoke(main, [*args, "--format", "json", str(path)])
+    assert result.exit_code == (3 if count else 0), result.output
+    rows = json.loads(result.stdout)
+    assert len(rows) == count
+    for row in rows:
+        assert row["policies"][0]["status"] == "violation"
+        assert row["classification"]["key_bits"] == 256
+        assert row["classification"]["security_bits"] == 128
+    if count:
+        assert rows[0]["classification"]["algorithm"] == "EC"
+    for fmt in ("cbom", "sarif"):
+        result = CliRunner().invoke(main, [*args, "--format", fmt, str(path)])
+        assert result.exit_code == (3 if count else 0), result.output
+        document = json.loads(result.stdout)
+        if fmt == "sarif":
+            messages = [r["message"]["text"] for r in document["runs"][0]["results"]]
+            assert len(messages) == count
+            for message in messages:
+                assert "P-256" in message and "EC-P-256" not in message
+        else:
+            names = [c["name"] for c in document.get("components", [])]
+            assert ("P-256" in names) == bool(count)
+            assert "EC-P-256" not in names
+
+
+def test_des_receiver_policy(tmp_path: Path) -> None:
+    path = tmp_path / "block.go"
+    block = (
+        'package sample\nimport "crypto/des"\n'
+        "func encrypt(key, text []byte) {\n"
+        "    b, _ := des.NewCipher(key)\n"
+        "    b.Encrypt(text, text)\n"
+        "}\n"
+    )
+    path.write_text(block)
+    policy = tmp_path / "length.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check the encryption key.",
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "when": {"operation": "encrypt", "key_bits": {"lt": 64}},
+                    }
+                ],
+            }
+        )
+    )
+    code, rows, _ = scan_json(
+        "--policy", str(policy), "--fail-on", "violations", str(path)
+    )
+    assert code == 3
+    assert [(r["symbol"], r["policies"][0]["status"]) for r in rows] == [
+        ("NewCipher", "ok"),
+        ("Block.Encrypt", "violation"),
+    ]
+    for row in rows:
+        c = row["classification"]
+        assert c["key_bits"] == c["security_bits"] == 56
+
+
+def test_des_cbc_receiver_strength(tmp_path: Path) -> None:
+    path = tmp_path / "use.go"
+    path.write_text(
+        'package sample\nimport "crypto/des"\nimport "crypto/cipher"\n'
+        "func encrypt(key, iv, text []byte) {\n"
+        "    b, _ := des.NewCipher(key)\n"
+        "    b.Encrypt(text, text)\n"
+        "    c := cipher.NewCBCEncrypter(b, iv)\n"
+        "    c.CryptBlocks(text, text)\n"
+        "}\n"
+    )
+    code, rows, _ = scan_json("--policy", str(LEGACY), str(path))
+    assert code == 0
+    assert [row["symbol"] for row in rows] == [
+        "NewCipher",
+        "Block.Encrypt",
+        "NewCBCEncrypter",
+        "BlockMode.CryptBlocks",
+    ]
+    for row in rows:
+        c = row["classification"]
+        assert c["key_bits"] == c["security_bits"] == 56
+        rules = {rule["id"] for rule in row["policies"][0]["rules"]}
+        assert {"LOW-STRENGTH", "BROKEN-CIPHER"} <= rules
+
+
+def test_lms_verification_has_an_unknown_key_length(tmp_path: Path) -> None:
+    policy = tmp_path / "length.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check the verification key.",
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "flag_unknown": True,
+                        "when": {
+                            "algorithm": "LMS",
+                            "operation": "verify",
+                            "key_bits": {"lt": 256},
+                        },
+                    }
+                ],
+            }
+        )
+    )
+    code, rows, _ = scan_json(
+        "--policy",
+        str(policy),
+        "--fail-on",
+        "unknown",
+        str(FIXTURES / "cpp/mbedtls_v4.c"),
+    )
+    assert code == 3
+    (verify,) = [row for row in rows if row["symbol"] == "mbedtls_lms_verify"]
+    assert verify["classification"]["key_bits"] == {"unknown": "not-stated"}
+    assert verify["policies"][0]["status"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("fixture", "symbol", "lines"),
+    [
+        ("swift/security.swift", "SecPadding.PKCS1SHA256", ["L46", "L47", "L48"]),
+        ("cpp/apple.m", "kSecPaddingPKCS1SHA256", ["L33"]),
+    ],
+)
+def test_padding_alternatives_preserve_key_length_reason(
+    fixture: str, symbol: str, lines: list[str]
+) -> None:
+    code, rows, _ = scan_json(str(FIXTURES / fixture))
+    assert code == 0
+    padding = [row for row in rows if row["symbol"] == symbol]
+    assert [row["uri"].split("#")[-1] for row in padding] == lines
+    for row in padding:
+        c = row["classification"]
+        assert c["algorithm"] == ["ECDSA", "RSASSA-PKCS1"]
+        assert c["key_bits"] == {"unknown": "set-elsewhere"}
+
+
+@pytest.mark.parametrize("flag_unknown", [True, False])
+def test_aes_type_and_constructor(
+    tmp_path: Path, flag_unknown: bool, in_fixtures: None
+) -> None:
+    policy = tmp_path / "aes.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "name": "size",
+                "description": "Check AES keys.",
+                "flag_unknown": flag_unknown,
+                "rules": [
+                    {
+                        "id": "SHORT",
+                        "message": "Short key.",
+                        "when": {"algorithm": "AES", "key_bits": {"lt": 256}},
+                    }
+                ],
+            }
+        )
+    )
+    source = FIXTURES / "python/report_aes.py"
+    args = ["--policy", str(policy), "--fail-on", "unknown"]
+    bare = tmp_path / "bare.py"
+    bare.write_text("\n".join(source.read_text().splitlines()[:3]))
+    assert scan_json(*args, str(bare))[0] == 0
+    code, rows, _ = scan_json(*args, str(source))
+    assert code == (3 if flag_unknown else 0)
+    assert [(r["symbol"], r["policies"][0]["status"]) for r in rows] == [
+        ("AES", "ok"),
+        ("AES", "unknown" if flag_unknown else "ok"),
+    ]
+    assert "operation" not in rows[0]["classification"]
+    assert rows[1]["classification"]["operation"] == "configure"
+    code, log, _ = scan_sarif(*args, str(source))
+    assert code == (3 if flag_unknown else 0)
+    assert sarif_results(log) == (
+        [("size/unknown", "warning", f"{source.as_uri()}#L7")] if flag_unknown else []
+    )
+    result = CliRunner().invoke(
+        main, ["report", "policy", "--no-cache", *args, str(source)]
+    )
+    assert result.exit_code == code
+    assert "report_aes.py#L3" not in result.stdout
+    assert ("report_aes.py#L7" in result.stdout) == flag_unknown
+    assert ("configure" in result.stdout) == flag_unknown
+
+
+def test_operation_filter_uses_reference_label() -> None:
+    path = FIXTURES / "go/report_sites.go"
+    for operation, lines in [("reference", [12, 17, 17, 20, 21, 24]), ("hash", [25])]:
+        result = CliRunner().invoke(
+            main,
+            [
+                "report",
+                "operations",
+                "--no-cache",
+                "--operation",
+                operation,
+                str(path),
+            ],
+        )
+        assert result.exit_code == 0
+        assert re.findall(r"report_sites.go#L(\d+)", result.stdout) == list(
+            map(str, lines)
+        )
+
+
+@pytest.mark.parametrize(
+    ("command", "options", "shown", "violations"),
+    [
+        ("algorithms", [], 2, 2),
+        ("algorithms", ["--algorithm", "P-256"], 2, 2),
+        ("algorithms", ["--algorithm", "RSA"], 0, 2),
+        ("algorithms", ["--ignore-algorithms", "^P-256$"], 0, 0),
+        ("algorithms", ["--ignore-algorithms", "^EC-P-256$"], 2, 2),
+        ("algorithms", ["--only", "unknown"], 0, 2),
+        ("operations", ["--operation", "generate-*"], 1, 2),
+        ("operations", ["--operation", "sign"], 0, 2),
+    ],
+)
+def test_report_curve_filters(
+    tmp_path: Path, command: str, options: list[str], shown: int, violations: int
+) -> None:
+    path = tmp_path / "key.py"
+    path.write_text(
+        "from cryptography.hazmat.primitives.asymmetric import ec\n"
+        "key = ec.generate_private_key(ec.SECP256R1())\n"
+    )
+    args = ["--no-cache", "--policy", str(QUANTUM), "--fail-on", "violations"]
+    result = CliRunner().invoke(main, ["report", command, *args, *options, str(path)])
+    assert result.exit_code == (3 if violations else 0), result.output
+    assert ("2 findings violate policies" in result.stderr) == bool(violations)
+    assert result.stdout.count("key.py#L2") == shown
+    assert result.stdout.count("|      256 | 💥") == shown
+    if not shown:
+        assert result.stdout == "\n"
+    elif command == "algorithms":
+        assert result.stdout.count("P-256 (Matches by location) 💥") == 1
+        assert "generate_private_key | generate-key" in result.stdout
+        assert "SECP256R1            | reference" in result.stdout
+    else:
+        assert "generate_private_key | P-256" in result.stdout
+
+
+def test_unknown_algorithm_filters() -> None:
+    path = str(FIXTURES / "go/report_signer.go")
+    args = ["--policy", str(QUANTUM), "--fail-on", "unknown"]
+    code, rows, _ = scan_json(*args, path)
+    assert code == 3
+    assert [(r["symbol"], r["policies"][0]["status"]) for r in rows] == [
+        ("ParseRawPrivateKey", "unknown"),
+        ("NewSignerFromKey", "unknown"),
+        ("Signer.Sign", "unknown"),
+        ("Reader", "ok"),
+        ("ConstantTimeCompare", "ok"),
+    ]
+    assert "algorithm" not in rows[-1]["classification"]
+    ignore = ["--ignore-algorithms", "^Unknown$"]
+    code, kept, _ = scan_json(*args, *ignore, path)
+    assert code == 0
+    assert kept == rows[3:]
+    runner = CliRunner()
+    command = ["report", "algorithms", "--no-cache", *args, "--algorithm"]
+    for pattern in ("Unknown", "Unk*"):
+        result = runner.invoke(main, [*command, pattern, path])
+        assert result.exit_code == 3
+        assert result.stderr.endswith("3 findings have an unknown policy status\n")
+        assert re.findall(r"report_signer.go#L(\d+)", result.stdout) == [
+            "11",
+            "12",
+            "13",
+        ]
+    empty = runner.invoke(main, [*command, "Unknown", *ignore, path])
+    assert (empty.exit_code, empty.stdout) == (0, "\n")
+    policy = runner.invoke(main, ["report", "policy", "--no-cache", *args, path])
+    assert policy.exit_code == 3
+    assert policy.stdout.count("| Unknown   |") == 3
+    assert "ConstantTimeCompare" not in policy.stdout
+
+
+def test_unknown_exclusion_applies_to_sarif_and_cbom(in_fixtures: None) -> None:
+    path = FIXTURES / "go/report_signer.go"
+    args = ["--ignore-algorithms", "^Unknown$", str(path)]
+    code, log, _ = scan_sarif(*args)
+    assert code == 0
+    assert [r["message"]["text"] for r in log["runs"][0]["results"]] == [
+        "OS-RNG (RNG, reference).",
+        "utility (compare).",
+    ]
+    code, document, _ = scan_cbom(*args)
+    assert code == 0
+    assert [c["name"] for c in document["components"]] == ["crypto", "OS-RNG"]
+
+
+@pytest.mark.parametrize(
+    ("options", "calls"),
+    [
+        ([], 5),
+        (["--only", "unknown"], 3),
+        (["--ignore-algorithms", "^Unknown$"], 2),
+        (["--ignore-algorithms", "^utility$"], 5),
+        (["--ignore-algorithms", "^Unknown$", "--only", "unknown"], 0),
+    ],
+)
+def test_library_calls_after_filtering(options: list[str], calls: int) -> None:
+    path = str(FIXTURES / "go/report_signer.go")
+    args = ["--policy", str(QUANTUM), *options, path]
+    code, rows, _ = scan_json(*args)
+    result = CliRunner().invoke(main, ["report", "libraries", "--no-cache", *args])
+    assert result.exit_code == code == 0
+    assert (
+        sum(map(int, re.findall(r"\| +(\d+) \|(?: 💥)?$", result.stdout, re.M)))
+        == len(rows)
+        == calls
+    )
+
+
+def test_missing_algorithm_is_not_a_filter_target(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs/go"
+    catalogs.mkdir(parents=True)
+    symbols = {"crypto/subtle": {"version": "1", "symbols": ["ConstantTimeCompare"]}}
+    (catalogs / "x.json").write_text(
+        json.dumps({"library": "x", "version": 3, "modules": symbols})
+    )
+    path = str(FIXTURES / "go/report_signer.go")
+    args = [
+        "--catalog",
+        str(catalogs.parent),
+        "--policy",
+        str(QUANTUM),
+        "--fail-on",
+        "unknown",
+        "--ignore-algorithms",
+        ".*",
+    ]
+    code, rows, _ = scan_json(*args, path)
+    assert code == 3
+    helper, unclassified = rows
+    assert helper["classification"] == {"asset_type": "utility", "operation": "compare"}
+    assert helper["policies"][0]["status"] == "ok"
+    assert "classification" not in unclassified
+    assert unclassified["policies"][0]["status"] == "unknown"
+    for command in ("algorithms", "libraries", "policy"):
+        result = CliRunner().invoke(
+            main, ["report", command, "--no-cache", *args, path]
+        )
+        assert result.exit_code == 3
+        assert result.stderr.endswith("1 finding has an unknown policy status\n")
+        if command == "algorithms":
+            assert result.stdout == "\n"
+        elif command == "libraries":
+            assert "|           | compare   |          |     1 |" in result.stdout
+            assert "|           |           |          |     1 |" in result.stdout
+        else:
+            assert result.stdout.count("ConstantTimeCompare") == 1
+            assert (
+                "ConstantTimeCompare |           |           |          |"
+                in result.stdout
+            )
+
+
+@pytest.mark.parametrize(
+    ("ignore", "count"), [([], 2), (["^Unknown$"], 2), (["^P-256$"], 0)]
+)
+def test_android_curve_configuration_filters(
+    tmp_path: Path, ignore: list[str], count: int
+) -> None:
+    policy = tmp_path / "curve.json"
+    rule = {
+        "id": "P256",
+        "message": "P-256 configured",
+        "when": {"curve": "P-256", "operation": "configure"},
+    }
+    policy.write_text(
+        json.dumps(
+            {"name": "curve", "description": "Curve configuration", "rules": [rule]}
+        )
+    )
+    args = ["--policy", str(policy), "--fail-on", "violations"]
+    if ignore:
+        args.extend(["--ignore-algorithms", *ignore])
+    args.extend(
+        str(FIXTURES / path) for path in ("java/Android.java", "kotlin/Android.kt")
+    )
+    expected_exit = 3 if count else 0
+    code, rows, _ = scan_json(*args)
+    assert code == expected_exit
+    violations = [r for r in rows if r["policies"][0]["status"] == "violation"]
+    assert len(violations) == count
+    symbol = "KeyGenParameterSpec.Builder.setAlgorithmParameterSpec"
+    for row in violations:
+        assert row["symbol"] == symbol
+        facts = row["classification"]
+        assert facts["algorithm"] == {"unknown": "set-elsewhere"}
+        assert (facts["curve"], facts["operation"], facts["key_bits"]) == (
+            "P-256",
+            "configure",
+            256,
+        )
+    for command in (
+        ["policy", "--only", "violations"],
+        ["algorithms", "--algorithm", "P-256"],
+        ["algorithms", "--algorithm", "Unknown"],
+    ):
+        result = CliRunner().invoke(main, ["report", *command, "--no-cache", *args])
+        assert result.exit_code == expected_exit
+        assert ("2 findings violate policies" in result.stderr) == bool(count)
+        shown = count if command[-1] != "Unknown" else 0
+        assert result.stdout.count(symbol) == shown
+        if command[0] == "policy":
+            assert result.stdout.count("| P-256     | configure |      256 |") == count
+        if command[-1] == "P-256":
+            assert result.stdout.count("ECGenParameterSpec") == count
+            assert result.stdout.count("| configure |      256 | 💥") == count

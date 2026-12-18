@@ -17,6 +17,7 @@ from cryptogrep.treesitter import (
     matches,
     node_text,
     run_statements,
+    unparenthesized,
 )
 
 from ...catalog import Catalog
@@ -30,6 +31,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     TypeRef,
     UsageSite,
 )
@@ -283,7 +285,10 @@ def _chained(node: tree_sitter.Node) -> tree_sitter.Node | None:
     `f(x)` or the operand of `x.name`.
     """
     if node.type == "call_expression":
-        return _field(node, "function")
+        function = _field(node, "function")
+        if function is not None:
+            function = unparenthesized(function)
+        return function
     return _field(node, "operand") if _field(node, "field") else None
 
 
@@ -982,7 +987,10 @@ class _Walker:
         right = _field(node, "right")
         targets = left.named_children if left else []
         for target in targets:
-            self.evaluate(target, scope)
+            destination = unparenthesized(target)
+            self.evaluate(destination, scope)
+            if destination.type == "selector_expression":
+                self.written(destination)
         if any(c.type == "=" for c in node.children):
             self.assign_names(targets, right, None, scope, replace=True)
         else:
@@ -1234,10 +1242,7 @@ class _Walker:
                 for child in (arguments.named_children if arguments else [])
                 if child.type != "comment"
             ]
-            site = self.produced.get(_key(operand)) if operand is not None else None
-            if isinstance(callee, Symbol) and site is not None:
-                is_call = not self.catalog.is_type(callee)
-                self.called(link, site.site, values, is_call, scope)
+            self.record_call(link, operand, callee, values, scope)
             referent = None
             if isinstance(callee, LocalFunction):
                 if not values and callee.literal:
@@ -1250,6 +1255,30 @@ class _Walker:
             else:
                 types = ()
         return types
+
+    def record_call(
+        self,
+        link: tree_sitter.Node,
+        operand: tree_sitter.Node | None,
+        callee: Symbol | LocalFunction | None,
+        values: list[tree_sitter.Node],
+        scope: Scope,
+    ) -> None:
+        if operand is None:
+            return
+        if isinstance(callee, Symbol):
+            site = self.produced.get(_key(operand))
+            if site is not None:
+                self.called(
+                    link, site.site, values, not self.catalog.is_type(callee), scope
+                )
+        elif (
+            operand.type == "identifier"
+            and self.text(operand) == "new"
+            and scope.lookup("new") is None
+            and len(values) == 1
+        ):
+            self.construct(values[0])
 
     def selector(
         self,
@@ -1314,9 +1343,11 @@ class _Walker:
                 queue.extend(current.embedded)
         if found is None:
             return None, None
+        field_type = self.catalog.field_type(found)
         if self.catalog.declares(found):
-            self.record(found, node, receiver)
-        return found, self.catalog.field_type(found)
+            syntax = Syntax.READ if self.catalog.is_field(found) else Syntax.REFERENCE
+            self.record(found, node, receiver, syntax=syntax)
+        return found, field_type
 
     def composite_literal(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """
@@ -1346,6 +1377,7 @@ class _Walker:
         type_node = _field(node, "type")
         if type_node is not None:
             self.reference(type_node, scope)
+            self.construct(type_node)
         literal_type = self.type_of(type_node, scope) if type_node else None
         element = _element_type(type_node) if type_node else None
         if body := _field(node, "body"):
@@ -1394,16 +1426,13 @@ class _Walker:
             name = key.named_children[0] if key and key.named_children else None
             if element is None and name is not None and name.type == "identifier":
                 value_type = self.member(owner, self.text(name), name)[1]
+                self.written(name)
             elif key is not None and not (name and name.type == "identifier"):
                 # A bare identifier is a field name, not a value.
                 self.evaluate(key, scope)
         if value is None:
             return
-        inner = value.named_children[0] if value.named_children else None
-        if inner is not None and inner.type == "unary_expression":
-            operand = _field(inner, "operand")
-            if inner.children[0].type == "&" and operand is not None:
-                inner = operand
+        inner = self.literal_body(value)
         if inner is not None and inner.type == "literal_value":
             self.literal_value(inner, value_type, value_element, scope, pending)
         elif inner is not None and inner.type == "composite_literal":
@@ -1411,6 +1440,16 @@ class _Walker:
             self.literal(inner, scope, pending)
         else:
             self.evaluate(value, scope)
+
+    @staticmethod
+    def literal_body(value: tree_sitter.Node) -> tree_sitter.Node | None:
+        """Unwrap the address operator in a nested composite literal."""
+        inner = value.named_children[0] if value.named_children else None
+        if inner is not None and inner.type == "unary_expression":
+            operand = _field(inner, "operand")
+            if inner.children[0].type == "&" and operand is not None:
+                inner = operand
+        return inner
 
     def dot_imported(self, node: tree_sitter.Node) -> Symbol | None:
         """
@@ -1427,10 +1466,13 @@ class _Walker:
         symbol: Symbol,
         node: tree_sitter.Node,
         receiver: SiteValue | None = None,
+        *,
+        syntax: Syntax = Syntax.REFERENCE,
     ) -> int:
         """Records a site at `node`, which then has its value; returns its index."""
         self.sites.append(
             UsageSite(
+                syntax=syntax,
                 target=symbol,
                 text=self.text(node),
                 location=Location.from_node(self.file, self.data, node),
@@ -1440,6 +1482,20 @@ class _Walker:
         index = len(self.sites) - 1
         self.produced[_key(node)] = SiteValue(index)
         return index
+
+    def construct(self, node: tree_sitter.Node) -> None:
+        site = self.produced.get(_key(node))
+        if site is not None:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site], syntax=Syntax.CALL, construction=True
+            )
+
+    def written(self, node: tree_sitter.Node) -> None:
+        site = self.produced.get(_key(node))
+        if site is not None:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site], syntax=Syntax.WRITE
+            )
 
     def called(
         self,
@@ -1459,10 +1515,9 @@ class _Walker:
         values = [self.known(argument, scope) for argument in arguments]
         while values and values[-1] is None:
             values.pop()
-        if values:
-            self.sites[site] = dataclasses.replace(
-                self.sites[site], arguments=tuple(values)
-            )
+        self.sites[site] = dataclasses.replace(
+            self.sites[site], arguments=tuple(values), syntax=Syntax.CALL
+        )
         value = SiteValue(site) if is_call else None
         if not is_call and len(arguments) == 1:
             known = self.known(arguments[0], scope)

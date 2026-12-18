@@ -457,7 +457,7 @@ crypto	createHmac	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	symbol
 crypto	createPrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	createPublicKey		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=selected-by-argument:1	symbol
 crypto	createSecretKey		secret key	parse		algorithm=set-elsewhere;related_material=secret-key	symbol
-crypto	createSign		signature			primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
+crypto	createSign		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
 crypto	createVerify		signature			primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
 crypto	decapsulate		KEM	decapsulate		primitive=kem;algorithm=set-elsewhere	symbol
 crypto	diffieHellman		key agreement	derive-key		primitive=key-agreement;algorithm=set-elsewhere	symbol
@@ -753,7 +753,7 @@ crypto	createHash #1 table evp-digests					primitive=hash,xof;algorithm=selected
 crypto	createHmac #1 table evp-hashes	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	symbol
 crypto	createPrivateKey #1 table node-key-encoding		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	createPublicKey #1 table node-key-encoding		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=selected-by-argument:1	symbol
-crypto	createSign #1 table evp-hashes		signature			primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
+crypto	createSign #1 table evp-hashes		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
 crypto	createVerify #1 table evp-hashes		signature			primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
 crypto	generateKey #1 table node-secret-key-types			generate-key		primitive=aead,block-cipher,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2	symbol
 crypto	generateKey #2 table node-secret-key-options			generate-key		primitive=aead,block-cipher,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2	symbol

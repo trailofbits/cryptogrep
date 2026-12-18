@@ -33,9 +33,9 @@ CI runs `prek run --all-files` on Linux with Python 3.13. It runs
 Run `uv run pytest` locally to include the timing tests. pytest treats
 warnings as errors.
 
-`tests/test_report_golden.py` checks that the reports render exactly as
-cryptogrep 0.2's did, by running 0.2's report code from git history
-(commit `2ff9205`). It needs a clone with full history.
+`tests/test_report_golden.py` checks redirected output against the four
+files in `tests/snapshots/reports/` and checks the
+[filter example](output.md#filters-and-exit-status) against the CLI.
 
 ## How it works
 
@@ -102,7 +102,7 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    (`registry.py`, `data/algorithms.json`). The built-in catalogs skip the
    schema check, the slowest part of loading; the test suite validates
    them instead (`tests/test_classification_data.py`). A finding carries the
-   symbol's classification and the four report columns (`classification.py`). A
+   classification and display values from `classification.py`. A
    symbol with several classifications gives one finding per
    classification at the same site.
 7. `scan` prints findings as JSON, as a CycloneDX CBOM (`cbom.py`), or as
@@ -169,10 +169,22 @@ The plugin visits calls once, even on paths that have already returned.
 ### What a plugin records
 
 [`UsageSite`](../src/cryptogrep/model.py) records what the plugin knows
-at the call. Later assignments leave earlier calls unchanged.
+at each use. Later assignments leave earlier calls unchanged.
 
+- `syntax` distinguishes a reference, a call, a read, a getter, a write,
+  a property assignment and a field supplied as an argument. Leave it
+  unset without evidence. Empty arguments alone cannot distinguish
+  `sha256.New` from `sha256.New()` or a call with unknown arguments.
+- Set `construction` when the code constructs a value. For example,
+  `algorithms.AES(key)` configures AES. Only the bare type
+  `algorithms.AES` gets `Finding.type_reference`.
 - `arguments` holds values in parameter order. Index 0 is argument 1.
   Use `None` for an unknown value and omit trailing unknowns.
+- `null_arguments` records positions that can be null pointers, starting
+  at 1. The C family plugin recognizes `NULL`, `nullptr`, literal zero
+  and direct pointer casts such as `(void *)0`, even at the end of a
+  call. It does not infer nulls from variables. Zero also stays in
+  `arguments` as an integer for rules that read numbers.
 - `Literal` holds a string or integer. A plugin can compute it from an
   expression such as `1024 * 2`. The plugin handles conversions and
   decides which operations are safe to evaluate in its language.
@@ -199,6 +211,11 @@ The plugin records values without reading classification rules.
 [`arguments.py`](../src/cryptogrep/arguments.py) applies the
 [catalog's rules](catalogs.md#argument-rules) to work out what those
 values mean for each finding.
+
+The scanner removes call operations from references. A field read
+can retain `inspect`, and a getter can also retain `serialize`. Reading
+an option that selects a signature does not sign anything. The report
+label `reference` is separate from the operation policies check.
 
 ## What the plugins support
 
@@ -465,8 +482,12 @@ A file is parsed again when:
 - the catalogs change, because they give the types that cryptogrep
   follows.
 
-Classification files and `--ignore-algorithms` are not part of the cache.
-Editing them takes effect without parsing again.
+The cache stores usage sites, including `syntax` and `construction`.
+When adding site data, update both directions of serialization in
+`model.py` and check the plugin fingerprint in `plugin.py`. Adding a
+field to a catalog changes its fingerprint even if the field's type is
+`null`. Classification files and `--ignore-algorithms` take effect
+without parsing again.
 
 Several scans can use one cache at the same time.
 
@@ -506,6 +527,11 @@ How the cache works inside is described under
    `scripts/catalogs/swift-apple.sh` (Apple's SDKs) and
    `swift-cryptoextras.sh` (a Swift package) do.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
+   Check the [field declarations](catalogs.md#types). `build` keeps
+   listed fields with unknown types as `null`. The catalog scripts
+   `edit.py`, `retarget.py` and `merge.py` preserve those entries for
+   retained fields. Dropping a referenced type or retargeting it to a
+   missing type also leaves the retained field's type `null`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
    `scripts/classify_prompt.md`, the vocabulary, the registry and the
@@ -520,10 +546,11 @@ How the cache works inside is described under
    tests/snapshots/<language>/<library>.tsv`.
 5. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
    library's functions. End each line that should match with
-   `// expect: <algorithm> | <type> | <operation> | <bits>, ...`, the report
-   cells of each finding (empty cells, including unknown values, stay empty,
-   as in `SHA-256 | hash | hash |` and `AES | block cipher | |`). Lines
-   without an annotation must not match.
+   `// expect: <algorithm> | <type> | <operation> | <bits>, ...`.
+   These are classification values. The last value is security strength
+   in bits. Leave unknown cells empty, as in `SHA-256 | hash | hash |`.
+   Lines without an annotation must not match. The fixture test also
+   compares the report's key size with JSON's `key_bits`.
 6. Run `uv run pytest tests/test_fixtures.py`.
 
 ### Android catalogs
@@ -604,7 +631,8 @@ To update to a newer API level:
      path checked, found or not, is recorded in `FileScan.dependencies`, so
      the cache notices when it appears. For `build`, `Definition`
      can mark a re-export (`reexport_of`), a private definition (`private`)
-     and parameter names (`parameters`).
+     and parameter names (`parameters`). Set `is_field` for a field even
+     when its `value_type` is unknown.
      Implement `definitions(path, root, grammar)` to support `build`,
      returning `Definition`s with their type facts, and `module_files(root,
      module)` to support `build --types-from`. A plugin can also implement

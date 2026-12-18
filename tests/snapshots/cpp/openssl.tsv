@@ -4617,8 +4617,8 @@ openssl/evp.h	EVP_DigestInit_ex		hash	hash		primitive=hash;algorithm=selected-by
 openssl/evp.h	EVP_DigestInit_ex2		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 openssl/evp.h	EVP_DigestSign		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_DigestSignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/evp.h	EVP_DigestSignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
-openssl/evp.h	EVP_DigestSignInit_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/evp.h	EVP_DigestSignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/evp.h	EVP_DigestSignInit_ex		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:3	symbol
 openssl/evp.h	EVP_DigestSignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_DigestSqueeze		XOF	hash		primitive=xof;algorithm=set-elsewhere;basis=symmetric	symbol
 openssl/evp.h	EVP_DigestUpdate		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
@@ -5096,11 +5096,11 @@ openssl/evp.h	EVP_PKEY_set_type_str		key			algorithm=selected-by-argument:2;rela
 openssl/evp.h	EVP_PKEY_set_utf8_string_param		key			algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_
 openssl/evp.h	EVP_PKEY_settable_params		key			algorithm=set-elsewhere;related_material=key	prefix:EVP_PKEY_
 openssl/evp.h	EVP_PKEY_sign		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init_ex		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_init_ex2		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_PKEY_sign_init		signature	configure		primitive=signature;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_sign_init_ex		signature	configure		primitive=signature;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_sign_init_ex2		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_PKEY_sign_message_final		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_sign_message_init		signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_PKEY_sign_message_init		signature	configure		primitive=signature;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_PKEY_sign_message_update		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_size		key	inspect		algorithm=set-elsewhere;related_material=key	symbol
 openssl/evp.h	EVP_PKEY_todata		key	serialize		algorithm=set-elsewhere;related_material=key	symbol
@@ -5190,8 +5190,8 @@ openssl/evp.h	EVP_SealInit			encrypt		primitive=aead,block-cipher,stream-cipher;
 openssl/evp.h	EVP_SealUpdate			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/evp.h	EVP_SignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
-openssl/evp.h	EVP_SignInit_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/evp.h	EVP_SignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/evp.h	EVP_SignInit_ex		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
 openssl/evp.h	EVP_SignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_VerifyFinal		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_VerifyFinal_ex		signature	verify		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
@@ -6716,7 +6716,7 @@ openssl/pem.h	PEM_ASN1_write		library				default
 openssl/pem.h	PEM_ASN1_write_bio		library				default
 openssl/pem.h	PEM_ASN1_write_bio_ctx		library				default
 openssl/pem.h	PEM_SignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
-openssl/pem.h	PEM_SignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
+openssl/pem.h	PEM_SignInit		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
 openssl/pem.h	PEM_SignUpdate		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/pem.h	PEM_X509_INFO_read		certificate	parse		algorithm=runtime-value	symbol
 openssl/pem.h	PEM_X509_INFO_read_bio		certificate	parse		algorithm=runtime-value	symbol
@@ -6930,10 +6930,10 @@ openssl/pkcs12.h	PKCS12_bag_type		private key			algorithm=runtime-value;related_
 openssl/pkcs12.h	PKCS12_cert_bag_type		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_certbag2scrl		CRL	inspect		related_material=certificate-revocation-list;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_certbag2x509		certificate	inspect		algorithm=runtime-value	symbol
-openssl/pkcs12.h	PKCS12_create		private key	serialize		related_material=private-key;material_format=pkcs12	symbol
+openssl/pkcs12.h	PKCS12_create		private key	serialize		algorithm=selected-by-argument:3;key_bits=selected-by-argument:3;curve=selected-by-argument:3;related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_create_cb		library				symbol
-openssl/pkcs12.h	PKCS12_create_ex		private key	serialize		related_material=private-key;material_format=pkcs12	symbol
-openssl/pkcs12.h	PKCS12_create_ex2		private key	serialize		related_material=private-key;material_format=pkcs12	symbol
+openssl/pkcs12.h	PKCS12_create_ex		private key	serialize		algorithm=selected-by-argument:3;key_bits=selected-by-argument:3;curve=selected-by-argument:3;related_material=private-key;material_format=pkcs12	symbol
+openssl/pkcs12.h	PKCS12_create_ex2		private key	serialize		algorithm=selected-by-argument:3;key_bits=selected-by-argument:3;curve=selected-by-argument:3;related_material=private-key;material_format=pkcs12	symbol
 openssl/pkcs12.h	PKCS12_decrypt_skey		private key	decrypt		related_material=private-key;material_format=pkcs8	symbol
 openssl/pkcs12.h	PKCS12_decrypt_skey_ex		private key	decrypt		related_material=private-key;material_format=pkcs8	symbol
 openssl/pkcs12.h	PKCS12_free		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
@@ -9708,7 +9708,7 @@ openssl/x509.h	X509_REQ_set_subject_name		CSR	configure		algorithm=runtime-value
 openssl/x509.h	X509_REQ_set_version		CSR	configure		algorithm=runtime-value;related_material=certificate-signing-request	prefix:X509_REQ_set
 openssl/x509.h	X509_REQ_sign		CSR	sign		algorithm=runtime-value;hash=selected-by-argument:3;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REQ_sign_ctx		CSR	sign		algorithm=runtime-value;hash=set-elsewhere;related_material=certificate-signing-request	symbol
-openssl/x509.h	X509_REQ_to_X509		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509.h	X509_REQ_to_X509		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509.h	X509_REQ_verify		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REQ_verify_ex		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REVOKED_add1_ext_i2d		library				prefix:X509_REVOKED
@@ -9835,8 +9835,8 @@ openssl/x509.h	X509_set_pubkey		certificate	configure		algorithm=runtime-value	s
 openssl/x509.h	X509_set_serialNumber		certificate	configure		algorithm=runtime-value	prefix:X509_set
 openssl/x509.h	X509_set_subject_name		certificate	configure		algorithm=runtime-value	prefix:X509_set
 openssl/x509.h	X509_set_version		certificate	configure		algorithm=runtime-value	prefix:X509_set
-openssl/x509.h	X509_sign		certificate	sign		algorithm=runtime-value;hash=selected-by-argument:3	symbol
-openssl/x509.h	X509_sign_ctx		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509.h	X509_sign		certificate	sign		primitive=signature;algorithm=runtime-value;hash=selected-by-argument:3	symbol
+openssl/x509.h	X509_sign_ctx		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509.h	X509_signature_dump		library				symbol
 openssl/x509.h	X509_signature_print		certificate	inspect		algorithm=runtime-value	symbol
 openssl/x509.h	X509_subject_name_cmp		certificate	compare		algorithm=runtime-value	symbol
@@ -10376,8 +10376,8 @@ openssl/x509_acert.h	X509_ACERT_set1_notAfter		certificate	configure		algorithm=
 openssl/x509_acert.h	X509_ACERT_set1_notBefore		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
 openssl/x509_acert.h	X509_ACERT_set1_serialNumber		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
 openssl/x509_acert.h	X509_ACERT_set_version		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
-openssl/x509_acert.h	X509_ACERT_sign		certificate	sign		algorithm=runtime-value	symbol
-openssl/x509_acert.h	X509_ACERT_sign_ctx		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509_acert.h	X509_ACERT_sign		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
+openssl/x509_acert.h	X509_ACERT_sign_ctx		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509_acert.h	X509_ACERT_verify		certificate	verify		algorithm=runtime-value	symbol
 openssl/x509_acert.h	d2i_OSSL_AUTHORITY_ATTRIBUTE_ID_SYNTAX		library				symbol
 openssl/x509_acert.h	d2i_OSSL_IETF_ATTR_SYNTAX		library				symbol
@@ -12674,6 +12674,9 @@ openssl/modes.h	CRYPTO_cfb128_encrypt #7 0		block cipher	decrypt		primitive=bloc
 openssl/modes.h	CRYPTO_cfb128_encrypt #7 1		block cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:8;mode=cfb	symbol
 openssl/modes.h	CRYPTO_xts128_encrypt #6 0		block cipher	decrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
 openssl/modes.h	CRYPTO_xts128_encrypt #6 1		block cipher	encrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+openssl/pkcs12.h	PKCS12_create #3 null		library				symbol
+openssl/pkcs12.h	PKCS12_create_ex #3 null		library				symbol
+openssl/pkcs12.h	PKCS12_create_ex2 #3 null		library				symbol
 openssl/pkcs12.h	PKCS12_pbe_crypt #8 0		block cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:1	symbol
 openssl/pkcs12.h	PKCS12_pbe_crypt #8 1		block cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:1	symbol
 openssl/pkcs12.h	PKCS12_pbe_crypt_ex #8 0		block cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:1	symbol
@@ -13058,53 +13061,53 @@ openssl/evp.h	table evp-ciphers: 'sm4-gcm'	SM4-GCM	AEAD		128	primitive=aead;mode
 openssl/evp.h	table evp-ciphers: 'sm4-ofb'	SM4-OFB	block cipher		128	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'sm4-ofb128'	SM4-OFB	block cipher		128	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'sm4-xts'	SM4-XTS	block cipher		128	primitive=block-cipher;mode=xts;key_bits=128	symbol
-openssl/ec.h	table evp-curves: 'B-163'	EC-B-163		generate-key	80	primitive=key-agreement,signature;curve=B-163	symbol
-openssl/ec.h	table evp-curves: 'B-233'	EC-B-233		generate-key	112	primitive=key-agreement,signature;curve=B-233	symbol
-openssl/ec.h	table evp-curves: 'B-283'	EC-B-283		generate-key	128	primitive=key-agreement,signature;curve=B-283	symbol
-openssl/ec.h	table evp-curves: 'B-409'	EC-B-409		generate-key	192	primitive=key-agreement,signature;curve=B-409	symbol
-openssl/ec.h	table evp-curves: 'B-571'	EC-B-571		generate-key	256	primitive=key-agreement,signature;curve=B-571	symbol
-openssl/ec.h	table evp-curves: 'K-163'	EC-K-163		generate-key	80	primitive=key-agreement,signature;curve=K-163	symbol
-openssl/ec.h	table evp-curves: 'K-233'	EC-K-233		generate-key	112	primitive=key-agreement,signature;curve=K-233	symbol
-openssl/ec.h	table evp-curves: 'K-283'	EC-K-283		generate-key	128	primitive=key-agreement,signature;curve=K-283	symbol
-openssl/ec.h	table evp-curves: 'K-409'	EC-K-409		generate-key	192	primitive=key-agreement,signature;curve=K-409	symbol
-openssl/ec.h	table evp-curves: 'K-571'	EC-K-571		generate-key	256	primitive=key-agreement,signature;curve=K-571	symbol
-openssl/ec.h	table evp-curves: 'P-192'	EC-P-192		generate-key	80	primitive=key-agreement,signature;curve=P-192	symbol
-openssl/ec.h	table evp-curves: 'P-224'	EC-P-224		generate-key	112	primitive=key-agreement,signature;curve=P-224	symbol
-openssl/ec.h	table evp-curves: 'P-256'	EC-P-256		generate-key	128	primitive=key-agreement,signature;curve=P-256	symbol
-openssl/ec.h	table evp-curves: 'P-384'	EC-P-384		generate-key	192	primitive=key-agreement,signature;curve=P-384	symbol
-openssl/ec.h	table evp-curves: 'P-521'	EC-P-521		generate-key	256	primitive=key-agreement,signature;curve=P-521	symbol
-openssl/ec.h	table evp-curves: 'SM2'	EC-SM2-P256		generate-key	128	primitive=key-agreement,signature;curve=SM2-P256	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP160r1'	EC-brainpoolP160r1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP160r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP160t1'	EC-brainpoolP160t1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP160t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP192r1'	EC-brainpoolP192r1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP192r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP192t1'	EC-brainpoolP192t1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP192t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP224r1'	EC-brainpoolP224r1		generate-key	112	primitive=key-agreement,signature;curve=brainpoolP224r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP224t1'	EC-brainpoolP224t1		generate-key	112	primitive=key-agreement,signature;curve=brainpoolP224t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP256r1'	EC-brainpoolP256r1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP256r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP256t1'	EC-brainpoolP256t1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP256t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP320r1'	EC-brainpoolP320r1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP320r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP320t1'	EC-brainpoolP320t1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP320t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP384r1'	EC-brainpoolP384r1		generate-key	192	primitive=key-agreement,signature;curve=brainpoolP384r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP384t1'	EC-brainpoolP384t1		generate-key	192	primitive=key-agreement,signature;curve=brainpoolP384t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP512r1'	EC-brainpoolP512r1		generate-key	256	primitive=key-agreement,signature;curve=brainpoolP512r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP512t1'	EC-brainpoolP512t1		generate-key	256	primitive=key-agreement,signature;curve=brainpoolP512t1	symbol
-openssl/ec.h	table evp-curves: 'prime192v1'	EC-P-192		generate-key	80	primitive=key-agreement,signature;curve=P-192	symbol
-openssl/ec.h	table evp-curves: 'prime256v1'	EC-P-256		generate-key	128	primitive=key-agreement,signature;curve=P-256	symbol
-openssl/ec.h	table evp-curves: 'secp160r1'	EC-secp160r1		generate-key	80	primitive=key-agreement,signature;curve=secp160r1	symbol
-openssl/ec.h	table evp-curves: 'secp224r1'	EC-P-224		generate-key	112	primitive=key-agreement,signature;curve=P-224	symbol
-openssl/ec.h	table evp-curves: 'secp256k1'	EC-secp256k1		generate-key	128	primitive=key-agreement,signature;curve=secp256k1	symbol
-openssl/ec.h	table evp-curves: 'secp384r1'	EC-P-384		generate-key	192	primitive=key-agreement,signature;curve=P-384	symbol
-openssl/ec.h	table evp-curves: 'secp521r1'	EC-P-521		generate-key	256	primitive=key-agreement,signature;curve=P-521	symbol
-openssl/ec.h	table evp-curves: 'sect163k1'	EC-K-163		generate-key	80	primitive=key-agreement,signature;curve=K-163	symbol
-openssl/ec.h	table evp-curves: 'sect163r2'	EC-B-163		generate-key	80	primitive=key-agreement,signature;curve=B-163	symbol
-openssl/ec.h	table evp-curves: 'sect233k1'	EC-K-233		generate-key	112	primitive=key-agreement,signature;curve=K-233	symbol
-openssl/ec.h	table evp-curves: 'sect233r1'	EC-B-233		generate-key	112	primitive=key-agreement,signature;curve=B-233	symbol
-openssl/ec.h	table evp-curves: 'sect283k1'	EC-K-283		generate-key	128	primitive=key-agreement,signature;curve=K-283	symbol
-openssl/ec.h	table evp-curves: 'sect283r1'	EC-B-283		generate-key	128	primitive=key-agreement,signature;curve=B-283	symbol
-openssl/ec.h	table evp-curves: 'sect409k1'	EC-K-409		generate-key	192	primitive=key-agreement,signature;curve=K-409	symbol
-openssl/ec.h	table evp-curves: 'sect409r1'	EC-B-409		generate-key	192	primitive=key-agreement,signature;curve=B-409	symbol
-openssl/ec.h	table evp-curves: 'sect571k1'	EC-K-571		generate-key	256	primitive=key-agreement,signature;curve=K-571	symbol
-openssl/ec.h	table evp-curves: 'sect571r1'	EC-B-571		generate-key	256	primitive=key-agreement,signature;curve=B-571	symbol
+openssl/ec.h	table evp-curves: 'B-163'	B-163		generate-key	80	primitive=key-agreement,signature;curve=B-163	symbol
+openssl/ec.h	table evp-curves: 'B-233'	B-233		generate-key	112	primitive=key-agreement,signature;curve=B-233	symbol
+openssl/ec.h	table evp-curves: 'B-283'	B-283		generate-key	128	primitive=key-agreement,signature;curve=B-283	symbol
+openssl/ec.h	table evp-curves: 'B-409'	B-409		generate-key	192	primitive=key-agreement,signature;curve=B-409	symbol
+openssl/ec.h	table evp-curves: 'B-571'	B-571		generate-key	256	primitive=key-agreement,signature;curve=B-571	symbol
+openssl/ec.h	table evp-curves: 'K-163'	K-163		generate-key	80	primitive=key-agreement,signature;curve=K-163	symbol
+openssl/ec.h	table evp-curves: 'K-233'	K-233		generate-key	112	primitive=key-agreement,signature;curve=K-233	symbol
+openssl/ec.h	table evp-curves: 'K-283'	K-283		generate-key	128	primitive=key-agreement,signature;curve=K-283	symbol
+openssl/ec.h	table evp-curves: 'K-409'	K-409		generate-key	192	primitive=key-agreement,signature;curve=K-409	symbol
+openssl/ec.h	table evp-curves: 'K-571'	K-571		generate-key	256	primitive=key-agreement,signature;curve=K-571	symbol
+openssl/ec.h	table evp-curves: 'P-192'	P-192		generate-key	80	primitive=key-agreement,signature;curve=P-192	symbol
+openssl/ec.h	table evp-curves: 'P-224'	P-224		generate-key	112	primitive=key-agreement,signature;curve=P-224	symbol
+openssl/ec.h	table evp-curves: 'P-256'	P-256		generate-key	128	primitive=key-agreement,signature;curve=P-256	symbol
+openssl/ec.h	table evp-curves: 'P-384'	P-384		generate-key	192	primitive=key-agreement,signature;curve=P-384	symbol
+openssl/ec.h	table evp-curves: 'P-521'	P-521		generate-key	256	primitive=key-agreement,signature;curve=P-521	symbol
+openssl/ec.h	table evp-curves: 'SM2'	SM2-P256		generate-key	128	primitive=key-agreement,signature;curve=SM2-P256	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP160r1'	brainpoolP160r1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP160r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP160t1'	brainpoolP160t1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP160t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP192r1'	brainpoolP192r1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP192r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP192t1'	brainpoolP192t1		generate-key	80	primitive=key-agreement,signature;curve=brainpoolP192t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP224r1'	brainpoolP224r1		generate-key	112	primitive=key-agreement,signature;curve=brainpoolP224r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP224t1'	brainpoolP224t1		generate-key	112	primitive=key-agreement,signature;curve=brainpoolP224t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP256r1'	brainpoolP256r1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP256r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP256t1'	brainpoolP256t1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP256t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP320r1'	brainpoolP320r1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP320r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP320t1'	brainpoolP320t1		generate-key	128	primitive=key-agreement,signature;curve=brainpoolP320t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP384r1'	brainpoolP384r1		generate-key	192	primitive=key-agreement,signature;curve=brainpoolP384r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP384t1'	brainpoolP384t1		generate-key	192	primitive=key-agreement,signature;curve=brainpoolP384t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP512r1'	brainpoolP512r1		generate-key	256	primitive=key-agreement,signature;curve=brainpoolP512r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP512t1'	brainpoolP512t1		generate-key	256	primitive=key-agreement,signature;curve=brainpoolP512t1	symbol
+openssl/ec.h	table evp-curves: 'prime192v1'	P-192		generate-key	80	primitive=key-agreement,signature;curve=P-192	symbol
+openssl/ec.h	table evp-curves: 'prime256v1'	P-256		generate-key	128	primitive=key-agreement,signature;curve=P-256	symbol
+openssl/ec.h	table evp-curves: 'secp160r1'	secp160r1		generate-key	80	primitive=key-agreement,signature;curve=secp160r1	symbol
+openssl/ec.h	table evp-curves: 'secp224r1'	P-224		generate-key	112	primitive=key-agreement,signature;curve=P-224	symbol
+openssl/ec.h	table evp-curves: 'secp256k1'	secp256k1		generate-key	128	primitive=key-agreement,signature;curve=secp256k1	symbol
+openssl/ec.h	table evp-curves: 'secp384r1'	P-384		generate-key	192	primitive=key-agreement,signature;curve=P-384	symbol
+openssl/ec.h	table evp-curves: 'secp521r1'	P-521		generate-key	256	primitive=key-agreement,signature;curve=P-521	symbol
+openssl/ec.h	table evp-curves: 'sect163k1'	K-163		generate-key	80	primitive=key-agreement,signature;curve=K-163	symbol
+openssl/ec.h	table evp-curves: 'sect163r2'	B-163		generate-key	80	primitive=key-agreement,signature;curve=B-163	symbol
+openssl/ec.h	table evp-curves: 'sect233k1'	K-233		generate-key	112	primitive=key-agreement,signature;curve=K-233	symbol
+openssl/ec.h	table evp-curves: 'sect233r1'	B-233		generate-key	112	primitive=key-agreement,signature;curve=B-233	symbol
+openssl/ec.h	table evp-curves: 'sect283k1'	K-283		generate-key	128	primitive=key-agreement,signature;curve=K-283	symbol
+openssl/ec.h	table evp-curves: 'sect283r1'	B-283		generate-key	128	primitive=key-agreement,signature;curve=B-283	symbol
+openssl/ec.h	table evp-curves: 'sect409k1'	K-409		generate-key	192	primitive=key-agreement,signature;curve=K-409	symbol
+openssl/ec.h	table evp-curves: 'sect409r1'	B-409		generate-key	192	primitive=key-agreement,signature;curve=B-409	symbol
+openssl/ec.h	table evp-curves: 'sect571k1'	K-571		generate-key	256	primitive=key-agreement,signature;curve=K-571	symbol
+openssl/ec.h	table evp-curves: 'sect571r1'	B-571		generate-key	256	primitive=key-agreement,signature;curve=B-571	symbol
 openssl/evp.h	table evp-digests: '1.0.10118.3.0.55'	Whirlpool	hash			primitive=hash;basis=symmetric	symbol
 openssl/evp.h	table evp-digests: '1.2.156.10197.1.401'	SM3	hash			primitive=hash;basis=symmetric	symbol
 openssl/evp.h	table evp-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash;basis=symmetric	symbol

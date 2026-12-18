@@ -341,7 +341,8 @@ def candidates(
     For a finding whose algorithm is unknown and whose primitive is known,
     its facts with each algorithm it may be in place of the unknown one:
     every algorithm with one of its primitives, and with its basis if the
-    classification states one. A family whose bases mean one of its
+    classification states one. An explicit size rules out algorithms that
+    cannot use that length. A family whose bases mean one of its
     variants, which is when each variant's basis is a proper subset of the
     family's, is replaced by those variants that have the primitive (the
     GOST block ciphers are symmetric). Any other family stays, since its
@@ -357,6 +358,10 @@ def candidates(
         return None
 
     def possible(algorithm: Algorithm) -> bool:
+        if isinstance(c.key_bits, int) and not registry.is_key_length(
+            algorithm.id, c.key_bits
+        ):
+            return False
         return bool(algorithm.primitives & primitives) and (
             not isinstance(c.basis, str) or c.basis in algorithm.basis
         )
@@ -395,6 +400,8 @@ def _fact(c: Classification, name: str, registry: Registry) -> Fact:
             return c.family(registry)
         case "basis":
             return c.resolved_basis(registry)
+        case "key_bits":
+            return c.key_lengths(registry)
         case "security_bits":
             return c.security_bits(registry)
         case "quantum_safe":

@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from cryptogrep.catalog import ModuleEntry, dump_catalog
 from cryptogrep.model import TypeRef
 
@@ -34,10 +36,10 @@ def test_merges_modules_in_the_catalog_format(tmp_path: Path) -> None:
             "x/b": {
                 "version": "1.0",
                 "commit": "abc",
-                "symbols": ["T", "T.F", "New"],
+                "symbols": ["T", "T.F", "T.X", "New"],
                 "types": {"T": [{"module": "io", "name": "Reader"}]},
                 "returns": {"New": [{"module": "x/b", "name": "T"}, None]},
-                "fields": {"T.F": {"module": "x/b", "name": "T"}},
+                "fields": {"T.X": None, "T.F": {"module": "x/b", "name": "T"}},
             }
         },
     )
@@ -47,10 +49,10 @@ def test_merges_modules_in_the_catalog_format(tmp_path: Path) -> None:
         "x/b": {
             "version": "1.0",
             "commit": "abc",
-            "symbols": ["New", "T", "T.F"],
+            "symbols": ["New", "T", "T.F", "T.X"],
             "types": {"T": [TypeRef("io", "Reader")]},
             "returns": {"New": [TypeRef("x/b", "T"), None]},
-            "fields": {"T.F": TypeRef("x/b", "T")},
+            "fields": {"T.X": None, "T.F": TypeRef("x/b", "T")},
         },
     }
     result = run("x", a, b)
@@ -71,18 +73,20 @@ def test_shipped_catalogs_merge_to_themselves(tmp_path: Path) -> None:
 
 
 def test_catalogs_of_another_library_are_rejected(tmp_path: Path) -> None:
-    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
-    b = write(tmp_path / "b.json", "y", {"x/b": {"version": "1", "symbols": []}})
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": ["T"]}})
+    b = write(tmp_path / "b.json", "y", {"x/b": {"version": "1", "symbols": ["T"]}})
     result = run("x", a, b)
     assert result.returncode != 0
+    assert f"ValueError: {b}" in result.stderr
     assert result.stdout == ""
 
 
 def test_shared_modules_are_rejected(tmp_path: Path) -> None:
-    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
-    b = write(tmp_path / "b.json", "x", {"x/a": {"version": "2", "symbols": []}})
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": ["T"]}})
+    b = write(tmp_path / "b.json", "x", {"x/a": {"version": "2", "symbols": ["T"]}})
     result = run("x", a, b)
     assert result.returncode != 0
+    assert "ValueError: x/a" in result.stderr
     assert result.stdout == ""
 
 
@@ -161,8 +165,21 @@ def test_union_joins_releases_of_one_library(tmp_path: Path) -> None:
 
 
 def test_union_rejects_another_library(tmp_path: Path) -> None:
-    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
-    b = write(tmp_path / "b.json", "y", {"x/a": {"version": "2", "symbols": []}})
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": ["T"]}})
+    b = write(tmp_path / "b.json", "y", {"x/a": {"version": "2", "symbols": ["T"]}})
     result = run("--union", "x", a, b)
     assert result.returncode != 0
+    assert f"ValueError: {b}" in result.stderr
     assert result.stdout == ""
+
+
+@pytest.mark.parametrize(
+    "bad", [False, 0, "", [], {}, {"module": "m"}, {"module": "m", "name": ""}]
+)
+def test_merge_rejects_malformed_field_types(tmp_path: Path, bad: object) -> None:
+    entry = {"version": "1", "symbols": ["T.a"], "fields": {"T.a": bad}}
+    path = write(tmp_path / "invalid.json", "x", {"m": entry})
+    result = run("x", path)
+    assert result.returncode != 0
+    assert result.stdout == ""
+    assert "modules.m.fields.T.a: must be a type or null" in result.stderr

@@ -64,9 +64,12 @@ follow values through method calls and fields.
   interfaces it embeds.
 - `returns`: the result types of functions and methods, by position. `null`
   is a type that no catalog describes.
-- `fields`: the types of fields, variables and constants. A field that has
-  a type here but is not one of the module's `symbols` is followed, as in
-  `cert.PublicKey.N`. Reading or setting it is not reported.
+- `fields`: the types of fields, variables and constants. In Go's
+  `crypto/tls` module, `"Config.MinVersion": null` identifies a field
+  even though the catalog has no type for its value. This lets the plugin
+  distinguish a field read from a method reference. A typed field outside
+  `symbols` can help resolve a chain such as `cert.PublicKey.N`, but reading
+  or setting that field produces no finding of its own.
 - `parameters`: the parameter names of functions, methods and types (for
   their constructors), in order. Cryptogrep uses them to match keyword
   arguments to positions. Example: `"new": ["key", "msg", "digestmod"]`.
@@ -360,7 +363,8 @@ classification. Example: the TLS cipher suite constant
 
 A classification is an object of facts:
 
-- `asset_type`: `algorithm` when an algorithm fact is given.
+- `asset_type`: the kind of asset, such as `algorithm`, `certificate`
+  or `related-crypto-material`.
 - `primitive`
 - `algorithm`: a name from cryptogrep's algorithm list in
   `src/cryptogrep/data/algorithms.json`.
@@ -376,8 +380,8 @@ Rules for facts:
 
 - `primitive`, `algorithm` and `operation` can be a list of two or more
   values.
-- A classification that names an algorithm gives its `primitive`, or a
-  list when the library allows several uses
+- An algorithm use gives its `primitive`, or a list when the library
+  allows several uses
   (`["public-key-encryption", "signature"]` for an RSA key generator).
 - Leave out facts that do not apply.
 - A fact that applies but that the symbol does not fix is unknown. Give it
@@ -388,6 +392,19 @@ Rules for facts:
   overloads pass the value at different ones (`keySize:` and
   `unsafeKeySize:`).
 - `{}` means the symbol is not a cryptographic asset.
+
+### Key lengths
+
+In the algorithm registry, `key_bits` is a fixed length in bits or a list
+of distinct permitted lengths. AES allows `[128, 192, 256]`. DES allows
+`[40, 56]` and has `default_key_bits` set to 56. The default applies when
+the selection is omitted. A selection with an unresolved value stays
+unknown. A bound such as Blowfish's `max_key_bits` of 448 gives no default.
+
+In a classification, give one size or its unknown reason when the use
+selects a length. Leave fixed sizes to the algorithm, variant, curve or
+group that determines them. A component's size cannot establish the
+length of a hybrid key.
 
 ### Argument rules
 
@@ -423,6 +440,16 @@ The rules:
 
 - `"integer"`: read an integer as a fact. For lengths in bytes, use
   `{"fact": "key_bits", "unit": "bytes"}`.
+- Use `{"if_null": "library"}` alone on a direct argument when an explicit
+  null leaves only a library match. For example, `PKCS12_create` takes
+  the private key in argument 3. Its algorithm, size and curve come from
+  that key. With `NULL` there, the call exports no private key. A supplied
+  key whose algorithm cannot be resolved appears under `Unknown`.
+  Arguments 6 and 7 select the container encryption.
+- `"algorithms"`: map the algorithm of a direct argument to facts of
+  the call. Use registry IDs on both sides. Only that argument may select
+  the algorithm. This mapping must be the only rule in its table.
+  An ambiguous or unlisted source leaves the algorithm unresolved.
 - `"strings"`, `"integers"` and `"constants"`: map a string, an
   integer, or a constant of the same library to the facts it
   selects. If the value names several algorithms that are each used, map it
@@ -485,6 +512,33 @@ Some arguments need no rule:
 - A hash function argument (`crypto.SHA256`, `sha256.New`) fills `hash`.
 - A type argument fills the facts marked `selected-by-type-argument` the
   same way. Example: `HMAC<SHA256>` fills `hash` from `SHA256`.
+
+For a method, `selected-by-receiver` can carry a parameter from the call
+that created the object. In Go, `m := hmac.New(sha256.New, key)` and
+`m.Sum(nil)` both use HMAC-SHA-256. A plain SHA-256 receiver has no
+separate hash parameter.
+
+### Signing a certificate
+
+In the Python cryptography catalog, `CertificateBuilder.sign` uses
+`asset_type` of `certificate`, `primitive` of `signature` and `operation`
+of `sign`. Argument 1 selects the signing algorithm through
+`{"table": "signing-keys"}`. Here are two entries from that table.
+
+```json
+{
+    "algorithms": {
+        "EC": {"algorithm": "ECDSA"},
+        "RSA": {"algorithm": "RSA"}
+    }
+}
+```
+
+The call takes the curve or key length from the signing key and a
+separate hash from argument 2 when needed. For RSA, argument 4 can
+select padding. An RSA key alone cannot tell which padding was used.
+`CertificateBuilder.public_key` configures the subject's public key.
+It supplies no evidence about the issuer's signing algorithm.
 
 ## Using your own catalogs
 

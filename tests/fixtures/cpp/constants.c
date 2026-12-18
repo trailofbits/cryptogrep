@@ -24,7 +24,7 @@ int constants(const EVP_CIPHER *c) {  // expect: | | |
 
 void transfers(SSL_CTX *s) {  // expect: TLS | protocol | |
   EVP_get_digestbynid(NID_md5);  // expect: MD5 | hash | |, MD5 | hash | |
-  EC_KEY_new_by_curve_name(NID_secp384r1);  // expect: EC-P-384 | | | 192, P-384 | domain parameters | | 192
+  EC_KEY_new_by_curve_name(NID_secp384r1);  // expect: P-384 | | | 192, P-384 | domain parameters | | 192
   EVP_PKEY_CTX_new_id(EVP_PKEY_ED25519, NULL);  // expect: Ed25519 | key | | 128, Ed25519 | signature | | 128
   SSL_CTX_set_min_proto_version(s, TLS1_VERSION);  // expect: TLS 1.0 | protocol | configure |, TLS 1.0 | protocol | |
 }

@@ -80,7 +80,17 @@
                 },
                 "basis": {"$ref": "#/$defs/bases"},
                 "strength": {"$ref": "#/$defs/strength"},
-                "key_bits": {"$ref": "#/$defs/bits"},
+                "key_bits": {
+                    "description": "A fixed length or the permitted lengths of the entire key. A variant that sets this replaces the family lengths and default.",
+                    "oneOf": [
+                        {"$ref": "#/$defs/bits"},
+                        {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/bits"}}
+                    ]
+                },
+                "default_key_bits": {
+                    "description": "One of the permitted lengths, used only when no selection is made.",
+                    "$ref": "#/$defs/bits"
+                },
                 "curve": {"type": "string"},
                 "mode": {"$ref": "#/$defs/mode"},
                 "padding": {"$ref": "#/$defs/padding"},
@@ -103,13 +113,6 @@
             "unevaluatedProperties": false,
             "properties": {
                 "primitives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}},
-                "key_sizes": {
-                    "description": "The effective key lengths of a family that has several. A family with one fixes it in key_bits; a family with both uses key_bits unless a use states another of key_sizes (DES: 56, or 40 for a 40-bit key).",
-                    "type": "array",
-                    "minItems": 2,
-                    "uniqueItems": true,
-                    "items": {"$ref": "#/$defs/bits"}
-                },
                 "max_key_bits": {
                     "description": "The longest key of a family that takes any key length up to it.",
                     "$ref": "#/$defs/bits"
@@ -142,22 +145,19 @@
                         {"$ref": "#/$defs/primitive"},
                         {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}}
                     ]
-                },
-                "key_sizes": {
-                    "description": "The key lengths of a variant whose keys differ from its family's (AES-SIV's are twice as long).",
-                    "type": "array",
-                    "minItems": 2,
-                    "uniqueItems": true,
-                    "items": {"$ref": "#/$defs/bits"}
                 }
             }
         },
         "curve": {
             "type": "object",
-            "required": ["security_bits", "field_bits", "basis", "source"],
+            "required": ["security_bits", "key_bits", "field_bits", "basis", "source"],
             "additionalProperties": false,
             "properties": {
                 "security_bits": {"$ref": "#/$defs/bits"},
+                "key_bits": {
+                    "description": "Bit length of the base point order. A scheme with a specified private input length (X25519 scalar input or Ed25519 seed) records it on the algorithm instead.",
+                    "$ref": "#/$defs/bits"
+                },
                 "field_bits": {"$ref": "#/$defs/bits"},
                 "basis": {"enum": ["elliptic-curve", "pairing"]},
                 "aliases": {"$ref": "#/$defs/names"},

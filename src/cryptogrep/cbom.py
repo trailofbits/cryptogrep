@@ -13,7 +13,6 @@ A fact that does not apply is left out.
 from __future__ import annotations
 
 import copy
-import dataclasses
 import hashlib
 import json
 from collections.abc import Iterable, Mapping
@@ -23,9 +22,9 @@ from typing import Any
 from uuid import UUID
 
 from . import vocabulary
-from .classification import PARAMETERS, Classification, Unknown, columns
+from .classification import Classification, Unknown, columns
 from .model import Finding
-from .registry import Algorithm, Registry
+from .registry import Registry
 
 SPEC_VERSION = "1.7"
 
@@ -173,11 +172,7 @@ def document(
     def add(
         classification: Classification, linked: Classification | None
     ) -> _Component:
-        """
-        The component of `classification`, whose key has the facts of its
-        linked algorithm and not the component the link goes to, which
-        depends on the other findings.
-        """
+        """Identify the asset by the link's facts, independent of other findings."""
         data = asset(classification, registry)
         facts = None if linked is None else _linked_facts(linked, registry)
         key = json.dumps([data, facts], sort_keys=True)
@@ -187,14 +182,15 @@ def document(
         return components[key]
 
     def link(linked: Classification) -> _Component:
-        """
-        The component of the algorithm of related material or a certificate:
-        the one findings gave that algorithm with its facts if there is
-        exactly one, else one of its own.
-        """
+        """Reuse only an unambiguous algorithm with a compatible primitive."""
         matches = found.get(_linked_facts(linked, registry), {})
         if len(matches) == 1:
-            return next(iter(matches.values()))
+            match = next(iter(matches.values()))
+            properties = match.asset["cryptoProperties"]["algorithmProperties"]
+            if linked.primitive is None or properties.get("primitive") == _enum(
+                linked.primitive, PRIMITIVES
+            ):
+                return match
         return add(linked, None)
 
     uses = [
@@ -337,27 +333,9 @@ def split(classification: Classification, registry: Registry) -> list[Classifica
     if not isinstance(classification.algorithm, frozenset):
         return [classification]
     return [
-        _only(classification, registry.algorithm(id))
+        classification.for_algorithm(registry.algorithm(id))
         for id in sorted(classification.algorithm)
     ]
-
-
-def _only(classification: Classification, algorithm: Algorithm) -> Classification:
-    """`classification` for `algorithm` alone, one of the set it names."""
-    primitive = classification.primitive
-    if isinstance(primitive, frozenset):
-        own = primitive & algorithm.primitives
-        if own:
-            primitive = next(iter(own)) if len(own) == 1 else own
-    cleared = {
-        name: None
-        for name in PARAMETERS
-        if getattr(classification, name) is not None
-        and name not in algorithm.parameters
-    }
-    return dataclasses.replace(
-        classification, algorithm=algorithm.id, primitive=primitive, **cleared
-    )
 
 
 def asset(classification: Classification, registry: Registry) -> dict[str, Any]:
@@ -401,24 +379,27 @@ def linked_algorithm(
     """
     The algorithm of related material, or the signing algorithm of a
     certificate, as an algorithm with the facts of the key (algorithm, key
-    length, curve, group and hash) and its primitive if the registry gives
-    it only one, or None if it is not known or the classification is
-    neither.
+    length, curve, group, hash and padding). Keep the signature primitive
+    for schemes with multiple uses. Return None for a subject configuration
+    or an unknown algorithm.
     """
     c = classification
     if c.asset_type not in ("related-crypto-material", "certificate"):
+        return None
+    if c.asset_type == "certificate" and c.operation == "configure":
         return None
     if not isinstance(c.algorithm, str):
         return None
     primitives = registry.algorithm(c.algorithm).primitives
     return Classification(
         asset_type="algorithm",
-        primitive=next(iter(primitives)) if len(primitives) == 1 else None,
+        primitive=next(iter(primitives)) if len(primitives) == 1 else c.primitive,
         algorithm=c.algorithm,
         key_bits=c.key_bits,
         curve=c.curve,
         group=c.group,
         hash=c.hash,
+        padding=c.padding,
     )
 
 
@@ -430,11 +411,10 @@ def _linked_facts(c: Classification, registry: Registry) -> tuple[object, ...]:
     """
     facts = (
         c.algorithm,
-        *(
-            c.given_or_fixed(name, registry)
-            for name in ("key_bits", "curve", "group", "hash")
-        ),
+        *(c.setting(name, registry) for name in ("key_bits", "curve", "group", "hash")),
     )
+    if isinstance(c.padding, str):
+        facts += (c.padding,)
     return tuple(
         UNKNOWN if fact is None or isinstance(fact, Unknown) else fact for fact in facts
     )
@@ -492,7 +472,17 @@ def _algorithm(c: Classification, registry: Registry) -> dict[str, Any]:
 
 
 def _material(c: Classification, registry: Registry) -> dict[str, Any]:
-    key_bits = c.setting("key_bits", registry)
+    # A key length describes the key, not the signature or ciphertext it produces.
+    key_bits = None
+    if c.related_material in (
+        "key",
+        "key-pair",
+        "private-key",
+        "public-key",
+        "secret-key",
+        "domain-parameters",
+    ):
+        key_bits = c.setting("key_bits", registry)
     return _present(
         {
             "type": _enum(c.related_material, MATERIALS),

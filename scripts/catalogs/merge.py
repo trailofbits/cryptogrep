@@ -18,10 +18,15 @@ from typing import Any
 
 from cryptogrep.catalog import ArgumentReturns, ModuleEntry, dump_catalog
 from cryptogrep.model import TypeRef
+from cryptogrep.validate import validate
 
 
 def ref(data: dict[str, str]) -> TypeRef:
     return TypeRef(data["module"], data["name"])
+
+
+def optional_ref(data: dict[str, str] | None) -> TypeRef | None:
+    return None if data is None else ref(data)
 
 
 def module_entry(data: dict[str, Any]) -> ModuleEntry:
@@ -37,11 +42,11 @@ def module_entry(data: dict[str, Any]) -> ModuleEntry:
         }
     if "returns" in data:
         entry["returns"] = {
-            name: [None if result is None else ref(result) for result in results]
+            name: [optional_ref(result) for result in results]
             for name, results in data["returns"].items()
         }
     if "fields" in data:
-        entry["fields"] = {name: ref(t) for name, t in data["fields"].items()}
+        entry["fields"] = {n: optional_ref(t) for n, t in data["fields"].items()}
     if "parameters" in data:
         entry["parameters"] = data["parameters"]
     if "parameter_types" in data:
@@ -55,7 +60,7 @@ def module_entry(data: dict[str, Any]) -> ModuleEntry:
                 argument=table["argument"],
                 **{
                     kind: {
-                        value: [None if r is None else ref(r) for r in results]
+                        value: [optional_ref(r) for r in results]
                         for value, results in table[kind].items()
                     }
                     for kind in ("strings", "integers", "constants")
@@ -117,6 +122,7 @@ def main(arguments: list[str]) -> None:
     for path in paths:
         with open(path, encoding="utf-8") as file:
             catalog = json.load(file)
+        validate("catalog", catalog, f"'{path}'")
         if catalog["library"] != library:
             raise ValueError(path)
         for module, data in catalog["modules"].items():

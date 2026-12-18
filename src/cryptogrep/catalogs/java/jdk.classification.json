@@ -7994,7 +7994,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "Signature.initVerify": {
                     "primitive": "signature",
@@ -8079,7 +8079,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "Signature.engineInitVerify": {
                     "primitive": "signature",
@@ -8164,7 +8164,7 @@
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "sign"
+                    "operation": "configure"
                 },
                 "SignatureSpi.engineInitVerify": {
                     "primitive": "signature",

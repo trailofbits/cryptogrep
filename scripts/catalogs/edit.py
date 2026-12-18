@@ -60,9 +60,7 @@ def _entry(data: dict[str, Any]) -> ModuleEntry:
             n: [_ref(r) for r in rs] for n, rs in data["returns"].items()
         }
     if "fields" in data:
-        entry["fields"] = {
-            n: t for n, t in ((n, _ref(t)) for n, t in data["fields"].items()) if t
-        }
+        entry["fields"] = {n: _ref(t) for n, t in data["fields"].items()}
     if "parameters" in data:
         entry["parameters"] = {n: list(p) for n, p in data["parameters"].items()}
     if "parameter_types" in data:
@@ -131,7 +129,7 @@ def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
             entry["returns"] = {n: r for n, r in returns.items() if any(r)}
         if "fields" in entry:
             entry["fields"] = {
-                n: t for n, t in entry["fields"].items() if n not in gone and kept(t)
+                n: kept(t) for n, t in entry["fields"].items() if n not in gone
             }
         if "parameters" in entry:
             entry["parameters"] = {

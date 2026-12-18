@@ -117,13 +117,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/ECDH-P-384@e42fd4a4",
+            "bom-ref": "algorithm/ECDH-P-384@21a573e3",
             "name": "ECDH-P-384",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "key-agree",
                     "algorithmFamily": "ECDH",
+                    "parameterSetIdentifier": "384",
                     "ellipticCurve": "nist/P-384",
                     "cryptoFunctions": [
                         "keyderive"
@@ -145,13 +146,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/ECDSA-P-256-SHA-256@96269259",
+            "bom-ref": "algorithm/ECDSA-P-256-SHA-256@27e58642",
             "name": "ECDSA-P-256-SHA-256",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "signature",
                     "algorithmFamily": "ECDSA",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "nist/P-256",
                     "cryptoFunctions": [
                         "sign"
@@ -173,13 +175,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/ECDSA-P-256@3c354d0a",
+            "bom-ref": "algorithm/ECDSA-P-256@2599d058",
             "name": "ECDSA-P-256",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "signature",
                     "algorithmFamily": "ECDSA",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "nist/P-256",
                     "cryptoFunctions": [
                         "sign"
@@ -201,13 +204,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/Ed25519@8ab801bc",
+            "bom-ref": "algorithm/Ed25519@57ea63dc",
             "name": "Ed25519",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "signature",
                     "algorithmFamily": "EdDSA",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "other/Ed25519",
                     "classicalSecurityLevel": 128,
                     "nistQuantumSecurityLevel": 0
@@ -335,13 +339,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+            "bom-ref": "algorithm/HPKE-Curve25519-SHA-256@c0315ca1",
             "name": "HPKE-Curve25519-SHA-256",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "pke",
                     "algorithmFamily": "HPKE",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "other/Curve25519",
                     "cryptoFunctions": [
                         "encapsulate",
@@ -554,13 +559,14 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "algorithm/X25519@ece83b06",
+            "bom-ref": "algorithm/X25519@f1bf5f20",
             "name": "X25519",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "key-agree",
                     "algorithmFamily": "ECDH",
+                    "parameterSetIdentifier": "256",
                     "ellipticCurve": "other/Curve25519",
                     "classicalSecurityLevel": 128,
                     "nistQuantumSecurityLevel": 0
@@ -596,16 +602,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDH-P-384 private key@1416cb0f",
+            "bom-ref": "related-crypto-material/ECDH-P-384 private key@ac6ccc42",
             "name": "ECDH-P-384 private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "private-key",
+                    "size": 384,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ECDH-P-384@e42fd4a4"
+                            "ref": "algorithm/ECDH-P-384@21a573e3"
                         }
                     ]
                 }
@@ -623,16 +630,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDH-P-384 public key@539a1542",
+            "bom-ref": "related-crypto-material/ECDH-P-384 public key@0b1a2279",
             "name": "ECDH-P-384 public key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "public-key",
+                    "size": 384,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ECDH-P-384@e42fd4a4"
+                            "ref": "algorithm/ECDH-P-384@21a573e3"
                         }
                     ]
                 }
@@ -650,16 +658,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDSA-P-256 private key@cc79922c",
+            "bom-ref": "related-crypto-material/ECDSA-P-256 private key@17613b6d",
             "name": "ECDSA-P-256 private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "private-key",
+                    "size": 256,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ECDSA-P-256@3c354d0a"
+                            "ref": "algorithm/ECDSA-P-256@2599d058"
                         }
                     ]
                 }
@@ -689,7 +698,7 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/ECDSA-P-256 signature value@24cb37a0",
+            "bom-ref": "related-crypto-material/ECDSA-P-256 signature value@dbb51917",
             "name": "ECDSA-P-256 signature value",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
@@ -699,7 +708,7 @@
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/ECDSA-P-256@3c354d0a"
+                            "ref": "algorithm/ECDSA-P-256@2599d058"
                         }
                     ]
                 }
@@ -717,16 +726,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/Ed25519 private key@4adfba97",
+            "bom-ref": "related-crypto-material/Ed25519 private key@ed916520",
             "name": "Ed25519 private key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "private-key",
+                    "size": 256,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/Ed25519@8ab801bc"
+                            "ref": "algorithm/Ed25519@57ea63dc"
                         }
                     ]
                 }
@@ -744,16 +754,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/Ed25519 public key@43bd30e3",
+            "bom-ref": "related-crypto-material/Ed25519 public key@4b3f9364",
             "name": "Ed25519 public key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "public-key",
+                    "size": 256,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/Ed25519@8ab801bc"
+                            "ref": "algorithm/Ed25519@57ea63dc"
                         }
                     ]
                 }
@@ -771,17 +782,18 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/Ed25519 public key@c071203f",
+            "bom-ref": "related-crypto-material/Ed25519 public key@a1e6c235",
             "name": "Ed25519 public key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "public-key",
+                    "size": 256,
                     "format": "raw",
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/Ed25519@8ab801bc"
+                            "ref": "algorithm/Ed25519@57ea63dc"
                         }
                     ]
                 }
@@ -913,16 +925,17 @@
         },
         {
             "type": "cryptographic-asset",
-            "bom-ref": "related-crypto-material/X25519 public key@abda1524",
+            "bom-ref": "related-crypto-material/X25519 public key@36d2c19d",
             "name": "X25519 public key",
             "cryptoProperties": {
                 "assetType": "related-crypto-material",
                 "relatedCryptoMaterialProperties": {
                     "type": "public-key",
+                    "size": 256,
                     "relatedCryptographicAssets": [
                         {
                             "type": "algorithm",
-                            "ref": "algorithm/X25519@ece83b06"
+                            "ref": "algorithm/X25519@f1bf5f20"
                         }
                     ]
                 }
@@ -1047,32 +1060,32 @@
                 "algorithm/AES-128-GCM@09a192eb",
                 "algorithm/AES-KW@8619841e",
                 "algorithm/ChaCha20-Poly1305@9dccb21a",
-                "algorithm/ECDH-P-384@e42fd4a4",
-                "algorithm/ECDSA-P-256-SHA-256@96269259",
-                "algorithm/ECDSA-P-256@3c354d0a",
+                "algorithm/ECDH-P-384@21a573e3",
+                "algorithm/ECDSA-P-256-SHA-256@27e58642",
+                "algorithm/ECDSA-P-256@2599d058",
                 "algorithm/HKDF-SHA-384@5d4d2599",
                 "algorithm/HMAC-SHA-1@c9b8bf85",
                 "algorithm/HMAC-SHA-256@36642f9b",
                 "algorithm/HMAC-SHA-384@4053afc1",
-                "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+                "algorithm/HPKE-Curve25519-SHA-256@c0315ca1",
                 "algorithm/MD5@ddb08b5a",
                 "algorithm/ML-KEM-768@28fe476c",
                 "algorithm/SHA-1@a8ffd28b",
                 "algorithm/SHA-256@63d2187c",
                 "algorithm/SHA-384@e82774e2",
                 "related-crypto-material/AES-GCM ciphertext@63798867",
-                "related-crypto-material/ECDH-P-384 private key@1416cb0f",
-                "related-crypto-material/ECDH-P-384 public key@539a1542",
-                "related-crypto-material/ECDSA-P-256 private key@cc79922c",
-                "related-crypto-material/ECDSA-P-256 signature value@24cb37a0",
-                "related-crypto-material/Ed25519 private key@4adfba97",
-                "related-crypto-material/Ed25519 public key@43bd30e3",
-                "related-crypto-material/Ed25519 public key@c071203f",
+                "related-crypto-material/ECDH-P-384 private key@ac6ccc42",
+                "related-crypto-material/ECDH-P-384 public key@0b1a2279",
+                "related-crypto-material/ECDSA-P-256 private key@17613b6d",
+                "related-crypto-material/ECDSA-P-256 signature value@dbb51917",
+                "related-crypto-material/Ed25519 private key@ed916520",
+                "related-crypto-material/Ed25519 public key@4b3f9364",
+                "related-crypto-material/Ed25519 public key@a1e6c235",
                 "related-crypto-material/HMAC-SHA-384 tag@eb7f3ba1",
                 "related-crypto-material/MD5 digest@b3c1339a",
                 "related-crypto-material/ML-KEM-768 private key@dfc82599",
                 "related-crypto-material/ML-KEM-768 public key@17dcd4a7",
-                "related-crypto-material/X25519 public key@abda1524",
+                "related-crypto-material/X25519 public key@36d2c19d",
                 "related-crypto-material/secret key@a27ce47b",
                 "related-crypto-material/secret key@d68c4428",
                 "related-crypto-material/secret key@d998ce9e"

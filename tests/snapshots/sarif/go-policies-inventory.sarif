@@ -227,7 +227,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "RSA (public key)."
+                        "text": "RSA (public key, reference)."
                     },
                     "locations": [
                         {
@@ -250,7 +250,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "RSA (private key)."
+                        "text": "RSA (private key, reference)."
                     },
                     "locations": [
                         {
@@ -273,7 +273,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "DSA (private key)."
+                        "text": "DSA (private key, reference)."
                     },
                     "locations": [
                         {
@@ -296,7 +296,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "ECDSA (private key)."
+                        "text": "ECDSA (private key, reference)."
                     },
                     "locations": [
                         {
@@ -319,7 +319,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "Ed25519 (private key)."
+                        "text": "Ed25519 (private key, reference)."
                     },
                     "locations": [
                         {
@@ -365,7 +365,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "OS-RNG (RNG, generate-random)."
+                        "text": "OS-RNG (RNG, reference)."
                     },
                     "locations": [
                         {
@@ -430,7 +430,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "OS-RNG (RNG, generate-random)."
+                        "text": "OS-RNG (RNG, reference)."
                     },
                     "locations": [
                         {
@@ -453,7 +453,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "SHA-256 (hash)."
+                        "text": "SHA-256 (hash, reference)."
                     },
                     "locations": [
                         {
@@ -499,7 +499,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "OS-RNG (RNG, generate-random)."
+                        "text": "OS-RNG (RNG, reference)."
                     },
                     "locations": [
                         {
@@ -568,7 +568,7 @@
                     "ruleIndex": 0,
                     "level": "note",
                     "message": {
-                        "text": "OS-RNG (RNG, generate-random)."
+                        "text": "OS-RNG (RNG, reference)."
                     },
                     "locations": [
                         {

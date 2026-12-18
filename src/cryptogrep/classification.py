@@ -1,7 +1,6 @@
 """
 What a catalog symbol is and does: its classification, the facts that follow
-from it through the registry, and how findings show it (the algorithm,
-type, operation and bits columns).
+from it through the registry, and how findings show it.
 
 A fact is absent (None) when it does not apply, such as the curve of AES, and
 `Unknown` when it applies but is not known. `primitive`, `algorithm` and
@@ -24,7 +23,7 @@ from dataclasses import dataclass
 from typing import Any, TypeAlias, TypeVar
 
 from . import vocabulary
-from .registry import Algorithm, Registry
+from .registry import CLASSICAL_BASES, POST_QUANTUM_BASES, Algorithm, Registry
 
 NOT_AN_ASSET = "library"
 
@@ -303,6 +302,11 @@ class Classification:
             if strengths - {None}:
                 return Unknown("runtime-value")
             return None
+        if (
+            isinstance(self.key_bits, Unknown)
+            and algorithm.default_key_bits is not None
+        ):
+            return self.key_bits
         key_bits = self.key_bits if isinstance(self.key_bits, int) else None
         curve = self.curve if isinstance(self.curve, str) else None
         group = self.group if isinstance(self.group, str) else None
@@ -330,15 +334,110 @@ class Classification:
         if value is not None or name not in FIXED:
             return value
         if isinstance(self.algorithm, str):
-            return getattr(registry.algorithm(self.algorithm), name)
+            return registry.algorithm(self.algorithm).fixed(name)
         if isinstance(self.algorithm, frozenset):
             values: frozenset[str | int | None] = frozenset(
-                getattr(registry.algorithm(a), name) for a in self.algorithm
+                registry.algorithm(a).fixed(name) for a in self.algorithm
             )
             if values == {None}:
                 return None
             return _single(values)
         return None
+
+    def for_algorithm(self, algorithm: Algorithm) -> Classification:
+        """Keep the parameters and primitives of one algorithm alternative."""
+        primitive = self.primitive
+        if isinstance(primitive, frozenset):
+            own = primitive & algorithm.primitives
+            if own:
+                primitive = next(iter(own)) if len(own) == 1 else own
+        cleared = {
+            name: None
+            for name in PARAMETERS
+            if getattr(self, name) is not None and name not in algorithm.parameters
+        }
+        return dataclasses.replace(
+            self, algorithm=algorithm.id, primitive=primitive, **cleared
+        )
+
+    def key_lengths(self, registry: Registry) -> Derived[int | None]:
+        """Resolve whole-key lengths for policy evaluation, one per alternative."""
+        if isinstance(self.algorithm, str):
+            return self._key_length(registry, registry.algorithm(self.algorithm))
+        if not isinstance(self.algorithm, frozenset):
+            return self._key_length(registry, None)
+        sizes: set[int | None] = set()
+        unknown = None
+        for id in sorted(self.algorithm):
+            algorithm = registry.algorithm(id)
+            size = self.for_algorithm(algorithm)._key_length(registry, algorithm)
+            if isinstance(size, Unknown):
+                # A stated reason takes precedence over a missing parameter.
+                if unknown is None or unknown == NOT_STATED:
+                    unknown = size
+            else:
+                sizes.add(size)
+        return unknown if unknown is not None else _single(frozenset(sizes))
+
+    def _key_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        if isinstance(self.key_bits, Unknown):
+            return self.key_bits
+        if isinstance(self.curve, str) and isinstance(self.group, str):
+            return Unknown("runtime-value")
+        if algorithm is not None and algorithm.curve is not None:
+            if isinstance(self.curve, str) and self.curve != algorithm.curve:
+                return Unknown("runtime-value")
+        size = self._registry_length(registry, algorithm)
+        if self.key_bits is None:
+            return size
+        if algorithm is not None and not registry.is_key_length(
+            algorithm.id, self.key_bits
+        ):
+            return Unknown("runtime-value")
+        if isinstance(size, int) and size != self.key_bits:
+            return Unknown("runtime-value")
+        return self.key_bits
+
+    def _registry_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        if algorithm is None:
+            return self._parameter_length(registry, None)
+        if algorithm.fixed_key_bits is not None:
+            return algorithm.fixed_key_bits
+        parameter = self._parameter_length(registry, algorithm)
+        if parameter is not None:
+            return parameter
+        if self.key_bits is None and algorithm.default_key_bits is not None:
+            return algorithm.default_key_bits
+        return NOT_STATED if "key_bits" in algorithm.parameters else None
+
+    def _parameter_length(
+        self, registry: Registry, algorithm: Algorithm | None
+    ) -> int | Unknown | None:
+        """A curve or group determines the length only for keys that use it."""
+        if algorithm is not None:
+            # A hybrid's curve describes only one component of the key.
+            if (
+                algorithm.basis & POST_QUANTUM_BASES
+                and algorithm.basis & CLASSICAL_BASES
+            ):
+                return None
+            if algorithm.curve is not None:
+                return registry.curve(algorithm.curve).key_bits
+        takes_curve = algorithm is None or "curve" in algorithm.parameters
+        takes_group = algorithm is None or "group" in algorithm.parameters
+        if takes_curve and isinstance(self.curve, str):
+            return registry.curve_key_bits(self.curve, algorithm)
+        if takes_group and isinstance(self.group, str):
+            return registry.group(self.group).key_bits
+        if takes_curve and isinstance(self.curve, Unknown):
+            return self.curve
+        if takes_group and isinstance(self.group, Unknown):
+            return self.group
+        return NOT_STATED if algorithm is not None and takes_curve else None
 
     def setting(
         self, name: str, registry: Registry
@@ -348,6 +447,11 @@ class Classification:
         setting (`PARAMETERS`) that the use takes and the classification
         does not state is unknown: an RSA signature whose hash is not named.
         """
+        if name == "key_bits":
+            lengths = self.key_lengths(registry)
+            return (
+                Unknown("runtime-value") if isinstance(lengths, frozenset) else lengths
+            )
         value = self.given_or_fixed(name, registry)
         if name not in PARAMETERS or getattr(self, name) is not None:
             return value
@@ -362,10 +466,6 @@ class Classification:
         fixes the key length and excludes the other. The registry cannot say
         what an unknown algorithm takes.
         """
-        if name == "key_bits" and (
-            isinstance(self.curve, str) or isinstance(self.group, str)
-        ):
-            return False
         if (name, isinstance(self.group, str), isinstance(self.curve, str)) in (
             ("curve", True, False),
             ("group", False, True),
@@ -402,11 +502,10 @@ class Classification:
             variants = [
                 v
                 for v in registry.members(id)
-                if not v.is_family and getattr(v, fact) == stated
+                if not v.is_family and v.fixed(fact) == stated
             ]
             if variants and not any(
-                name in v.parameters or getattr(v, name, None) is not None
-                for v in variants
+                name in v.parameters or v.fixed(name) is not None for v in variants
             ):
                 return False
         return True
@@ -474,12 +573,15 @@ class ValueTable:
     the facts; `items` is the rule for each element of an array argument,
     each element that it finds a use of its own. `flags` is the rule for
     each flag of a set of flags (an array, or a single value), whose
-    results together fill the facts.
+    results together fill the facts. `algorithms` maps the agreed algorithm
+    of another site to facts before its remaining parameters carry over.
+    `library_if_null` leaves only the library match for an explicit null.
     """
 
     strings: Mapping[str, Outcome]
     integers: Mapping[int, Outcome]
     constants: Mapping[str, Outcome]
+    algorithms: Mapping[str, Facts] = dataclasses.field(default_factory=dict)
     key_bits_unit: int | None = None
     case_insensitive: bool = False
     separator: str | None = None
@@ -489,6 +591,7 @@ class ValueTable:
     properties: Mapping[str, Rule] = dataclasses.field(default_factory=dict)
     items: Rule | None = None
     flags: Rule | None = None
+    library_if_null: bool = False
 
     @staticmethod
     def from_data(
@@ -520,6 +623,10 @@ class ValueTable:
             constants={
                 key: _outcome(value) for key, value in data.get("constants", {}).items()
             },
+            algorithms={
+                key: Facts.from_data(value)
+                for key, value in data.get("algorithms", {}).items()
+            },
             key_bits_unit=unit,
             case_insensitive=insensitive,
             separator=None if split is None else split["separator"],
@@ -537,6 +644,7 @@ class ValueTable:
             },
             items=None if items is None else _rule(items, tables),
             flags=None if flags is None else _rule(flags, tables),
+            library_if_null=data.get("if_null") == "library",
         )
 
     def string(self, text: str) -> Outcome | None:
@@ -575,10 +683,13 @@ def _rule(data: Mapping[str, Any], tables: Mapping[str, ValueTable]) -> Rule:
     return ValueTable.from_data(data, tables)
 
 
-def value_tables(data: Mapping[str, Any]) -> dict[str, ValueTable]:
+def value_tables(
+    data: Mapping[str, Any], registry: Registry, source: str
+) -> dict[str, ValueTable]:
     """The value tables of a schema-valid classification file, by name."""
     tables: dict[str, ValueTable] = {}
     for name, table in data.get("tables", {}).items():
+        _check_algorithm_table(table, registry, f"{source}: tables.{name}")
         tables[name] = ValueTable.from_data(table, tables)
     return tables
 
@@ -755,9 +866,11 @@ def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
 # The asset types a fact belongs to; the first is named in errors.
 FACT_ASSET_TYPES = {
     **{fact: ("algorithm",) for fact in ALGORITHM_FACTS},
+    "primitive": ("algorithm", "certificate"),
+    "padding": ("algorithm", "certificate"),
     "algorithm": ("algorithm", "related-crypto-material", "certificate"),
-    "key_bits": ("algorithm", "related-crypto-material"),
-    "curve": ("algorithm", "related-crypto-material"),
+    "key_bits": ("algorithm", "related-crypto-material", "certificate"),
+    "curve": ("algorithm", "related-crypto-material", "certificate"),
     "hash": ("algorithm", "related-crypto-material", "certificate"),
     "group": ("algorithm", "related-crypto-material"),
     "basis": ("algorithm",),
@@ -767,6 +880,24 @@ FACT_ASSET_TYPES = {
     "related_material": ("related-crypto-material",),
 }
 _FACT_ORDER = {fact: index for index, fact in enumerate(FACT_ASSET_TYPES)}
+
+
+def _check_algorithm_table(
+    table: Mapping[str, Any], registry: Registry, where: str
+) -> None:
+    """Validate an algorithm table even if no classification uses it."""
+    if "algorithms" not in table:
+        return
+    if len(table) != 1:
+        raise CatalogError(
+            f"{where}.algorithms: cannot be combined with other value rules"
+        )
+    for source, facts in table["algorithms"].items():
+        for name in (source, facts["algorithm"]):
+            if name not in registry:
+                raise CatalogError(
+                    f"{where}.algorithms.{source}: unknown algorithm '{name}'"
+                )
 
 
 def check_rules(
@@ -878,41 +1009,52 @@ class _Arguments:
                     f"{source}: {where}: argument {position} selects no fact "
                     "of this classification"
                 )
-            self.check_table(table, path, rule, data, position, selected, seen)
+            self.check_table(
+                table, path, rule, data, position, selected, seen, direct=True
+            )
 
-    def check_table(
+    def check_mapping(
         self,
         table: Mapping[str, Any],
         path: str,
-        rule: str,
         data: Mapping[str, Any],
         position: int,
-        selected: set[str],
-        seen: frozenset[str],
     ) -> None:
-        """
-        Checks a rule of argument `position` of the classification `data` at
-        `rule`, and the rules of its properties and items; `seen` are the
-        named tables being checked, which a rule may name again.
-        """
-        source = self.source
-        if path.startswith("tables.") and not self.gives_values(table, seen):
+        """A mapping owns the algorithm selection for exactly one argument."""
+        where = f"{self.source}: {path}.algorithms"
+        _check_algorithm_table(table, self.registry, f"{self.source}: {path}")
+        selector = data.get("algorithm")
+        if (
+            not isinstance(selector, dict)
+            or selector.get("unknown") != "selected-by-argument"
+            or _positions(selector.get("argument")) != (position,)
+        ):
             raise CatalogError(
-                f"{source}: {path}: gives no values, only rules that refer "
-                "to this table"
+                f"{where}: algorithm must be selected by argument {position} alone"
             )
-        integer = table.get("integer")
-        if integer is not None:
-            fact = integer if isinstance(integer, str) else integer["fact"]
-            if fact != "key_bits":
-                raise CatalogError(
-                    f"{source}: {path}.integer: '{fact}' cannot be read from an integer"
-                )
-            if fact not in selected:
-                raise CatalogError(
-                    f"{source}: {path}.integer: '{fact}' is not selected by "
-                    f"argument {position} of {rule}"
-                )
+        stated = {k for k in PARAMETERS if isinstance(data.get(k), str | int)}
+        for name, facts in table["algorithms"].items():
+            _check_parameters(
+                data, [facts["algorithm"]], self.registry, f"{where}.{name}", stated
+            )
+
+    def mapping_context(
+        self, data: Mapping[str, Any], value: Mapping[str, Any]
+    ) -> Mapping[str, Any]:
+        """A fixed digest replaces a separate hash selector, as for Ed25519."""
+        algorithm = value["algorithm"]
+        digest = data.get("hash")
+        if (
+            isinstance(digest, dict)
+            and digest.get("unknown") == "selected-by-argument"
+            and self.registry.algorithm(algorithm).hash is not None
+        ):
+            return {k: v for k, v in data.items() if k != "hash"}
+        return data
+
+    def check_options(self, table: Mapping[str, Any], path: str) -> None:
+        """Reject conflicting or unused rules in the same table."""
+        source = self.source
         if "whole" in table and "split" not in table:
             raise CatalogError(
                 f"{source}: {path}.whole: only used together with 'split'"
@@ -932,6 +1074,49 @@ class _Arguments:
         if table.get("case") == "insensitive":
             for kind in ("strings", "whole"):
                 _check_folded(table.get(kind, {}), f"{source}: {path}.{kind}")
+
+    def check_table(
+        self,
+        table: Mapping[str, Any],
+        path: str,
+        rule: str,
+        data: Mapping[str, Any],
+        position: int,
+        selected: set[str],
+        seen: frozenset[str],
+        *,
+        direct: bool = False,
+    ) -> None:
+        """
+        Checks a rule of argument `position` of the classification `data` at
+        `rule`, and the rules of its properties and items; `seen` are the
+        named tables being checked, which a rule may name again.
+        """
+        source = self.source
+        if "algorithms" in table:
+            if not direct:
+                raise CatalogError(
+                    f"{source}: {path}.algorithms: only valid on a direct argument"
+                )
+            self.check_mapping(table, path, data, position)
+        if path.startswith("tables.") and not self.gives_values(table, seen):
+            raise CatalogError(
+                f"{source}: {path}: gives no values, only rules that refer "
+                "to this table"
+            )
+        integer = table.get("integer")
+        if integer is not None:
+            fact = integer if isinstance(integer, str) else integer["fact"]
+            if fact != "key_bits":
+                raise CatalogError(
+                    f"{source}: {path}.integer: '{fact}' cannot be read from an integer"
+                )
+            if fact not in selected:
+                raise CatalogError(
+                    f"{source}: {path}.integer: '{fact}' is not selected by "
+                    f"argument {position} of {rule}"
+                )
+        self.check_options(table, path)
         for kind in VALUE_KINDS:
             for name, value in table.get(kind, {}).items():
                 if kind == "constants" and name not in self.library_symbols:
@@ -940,7 +1125,12 @@ class _Arguments:
                         f"of library '{self.library}'"
                     )
                 self.check_value(
-                    f"{path}.{kind}.{name}", value, rule, data, position, selected
+                    f"{path}.{kind}.{name}",
+                    value,
+                    rule,
+                    self.mapping_context(data, value) if kind == "algorithms" else data,
+                    position,
+                    selected,
                 )
         rules = [
             (f"{path}.properties.{name}", inner)
@@ -1066,10 +1256,8 @@ class _Arguments:
                 if name not in selected and name not in ("arguments", "note")
             }
             facts |= {name: fact for name, fact in value.items() if name != "note"}
-            # The hash of the classification, stated or read from another
-            # argument, stays on the algorithm that the value names: PKCS #1
-            # v1.5 encryption with a hash is a mistake.
-            checked = set(value.keys())
+            # A separate hash selector still has to fit the chosen algorithm.
+            checked = set(value)
             if "algorithm" in value and "hash" in facts:
                 checked.add("hash")
             _check_facts(facts, self.registry, f"{source}: {path}", checked)
@@ -1090,7 +1278,7 @@ FLAGS_EXCLUDE = (
 )
 
 # The parts of a value table that map values to facts.
-VALUE_KINDS = ("strings", "whole", "integers", "constants")
+VALUE_KINDS = ("strings", "whole", "integers", "constants", "algorithms")
 
 
 def _check_folded(names: Mapping[str, Any], where: str) -> None:
@@ -1102,6 +1290,20 @@ def _check_folded(names: Mapping[str, Any], where: str) -> None:
             raise CatalogError(
                 f"{where}.{name}: the same name as '{other}' when case is ignored"
             )
+
+
+def _check_asset_type(data: Mapping[str, Any], asset_type: object, where: str) -> None:
+    # In the order of FACT_ASSET_TYPES, so that the first problem is reported.
+    for fact in sorted(
+        data.keys() & FACT_ASSET_TYPES.keys(), key=_FACT_ORDER.__getitem__
+    ):
+        asset_types = FACT_ASSET_TYPES[fact]
+        if asset_type not in asset_types or (
+            asset_type == "certificate"
+            and fact in ("key_bits", "curve", "padding")
+            and data.get("primitive") != "signature"
+        ):
+            raise CatalogError(f"{where}: '{fact}' needs asset_type '{asset_types[0]}'")
 
 
 def _check_facts(
@@ -1119,13 +1321,7 @@ def _check_facts(
     asset_type = data.get("asset_type")
     if asset_type is None and not data.keys().isdisjoint(ALGORITHM_FACTS):
         asset_type = "algorithm"
-    # In the order of FACT_ASSET_TYPES, so that the first problem is reported.
-    for fact in sorted(
-        data.keys() & FACT_ASSET_TYPES.keys(), key=_FACT_ORDER.__getitem__
-    ):
-        asset_types = FACT_ASSET_TYPES[fact]
-        if asset_type not in asset_types:
-            raise CatalogError(f"{where}: '{fact}' needs asset_type '{asset_types[0]}'")
+    _check_asset_type(data, asset_type, where)
     algorithms = _values(data.get("algorithm"))
     for id in algorithms:
         if id not in registry:
@@ -1164,6 +1360,16 @@ def _check_facts(
                 raise CatalogError(f"{where}.basis: '{basis}' is not a basis of '{id}'")
 
 
+def _uses_primitive(data: Mapping[str, Any], asset_type: object, where: str) -> bool:
+    if asset_type != "certificate":
+        return asset_type == "algorithm"
+    if "primitive" not in data and "sign" not in _values(data.get("operation")):
+        return False
+    if data.get("primitive") != "signature":
+        raise CatalogError(f"{where}.primitive: a certificate requires 'signature'")
+    return True
+
+
 def _check_primitive(
     data: Mapping[str, Any],
     asset_type: object,
@@ -1176,7 +1382,7 @@ def _check_primitive(
     primitives and algorithms fit: each primitive is one of some algorithm,
     and each algorithm has one of the primitives.
     """
-    if asset_type != "algorithm" or not algorithms:
+    if not _uses_primitive(data, asset_type, where) or not algorithms:
         return
     if "primitive" not in data:
         # Facts known before a scan are written down, not derived at run time.
@@ -1217,8 +1423,7 @@ def _check_parameters(
 ) -> None:
     """
     Checks that a fact given or selected for known algorithms is a parameter
-    one of them takes, or the value one of them fixes (X25519's curve), or a
-    key length one of them lists besides its own (DES's 40 bits). Of
+    one of them takes, or the value one of them fixes (X25519's curve). Of
     an argument value merged with its classification, only the facts the
     `value` gives are checked: the algorithm the value picks may leave out
     a fact of the classification (a key size is not a fact of EC keys).
@@ -1231,8 +1436,7 @@ def _check_parameters(
         given = data[fact]
         if any(
             fact in registry.algorithm(id).parameters
-            or getattr(registry.algorithm(id), fact, None) == given
-            or (fact == "key_bits" and given in registry.algorithm(id).key_sizes)
+            or registry.algorithm(id).fixed(fact) == given
             for id in algorithms
         ):
             continue
@@ -1253,14 +1457,16 @@ def _values(value: object) -> list[str]:
 @dataclass(frozen=True)
 class Columns:
     """
-    How a finding is shown in text reports. A cell is empty when its fact
-    does not apply or is unknown.
+    Display values for a classification. A cell is empty when its fact
+    does not apply or is unknown. Catalog checks use security strength
+    (bits). Reports show the whole key length (key_size).
     """
 
     algorithm: str
     type: str
     operation: str
     bits: str
+    key_size: str = ""
 
 
 def columns(classification: Classification | None, registry: Registry) -> Columns:
@@ -1270,13 +1476,19 @@ def columns(classification: Classification | None, registry: Registry) -> Column
     if classification.asset_type is None:
         return Columns("", NOT_AN_ASSET, operation, "")
     bits = ""
-    if classification.asset_type in ("algorithm", "related-crypto-material"):
+    if classification.asset_type in (
+        "algorithm",
+        "related-crypto-material",
+        "certificate",
+    ):
         bits = _show(classification.security_bits(registry))
+    size = classification.setting("key_bits", registry)
     return Columns(
         _algorithm_column(classification, registry),
         _type_column(classification),
         operation,
         bits,
+        str(size) if isinstance(size, int) else "",
     )
 
 
@@ -1337,7 +1549,11 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
     """
     algorithm = registry.algorithm(id)
     name = id
-    if isinstance(c.key_bits, int) and algorithm.key_bits is None:
+    if (
+        isinstance(c.key_bits, int)
+        and algorithm.fixed_key_bits is None
+        and algorithm.default_key_bits is None
+    ):
         if algorithm.strength in ("symmetric", "tdea") and id.startswith(
             algorithm.family
         ):
@@ -1354,7 +1570,7 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
     if algorithm.curve is None and algorithm.strength in ("curve", "modulus"):
         parameter = c.curve if algorithm.strength == "curve" else c.group
         if isinstance(parameter, str):
-            name = f"{name}-{parameter}"
+            name = parameter if id == "EC" else f"{name}-{parameter}"
     if isinstance(c.hash, str) and algorithm.hash is None:
         name = f"{name}-{c.hash}"
     return name

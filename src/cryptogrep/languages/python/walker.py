@@ -26,6 +26,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...scopes import (
@@ -617,7 +618,12 @@ class Walker:
                 self.annotated_fields[self.text(name)] = value.type
             elif not none:
                 self.assigned_fields.setdefault(self.text(name), []).append(value.type)
-        self.member(owner, self.text(name), target)
+        field = self.member(owner, self.text(name), target)
+        if isinstance(field.known, SiteValue):
+            index = field.known.site
+            self.sites[index] = dataclasses.replace(
+                self.sites[index], syntax=Syntax.WRITE
+            )
 
     def binding(self, value: Evaluated) -> Binding:
         """What a name assigned `value` refers to."""
@@ -638,7 +644,7 @@ class Walker:
         if left is not None and left.type == "identifier":
             scope.bind(self.text(left), UNKNOWN)
         elif left is not None:
-            yield from self.evaluate(left, scope)
+            yield from self.assign(left, NOTHING, scope)
 
     def delete_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         pending = list(node.named_children)
@@ -1593,21 +1599,38 @@ class Walker:
             known = yield from self.arguments(arguments, callee, scope)
         if _single_path(referent) == "importlib.import_module":
             return self.imported(values, top=False)
-        results: tuple[Type | None, ...] = ()
         if isinstance(referent, Symbol):
-            # A call's (or a construction's) value is the callee's site.
-            site = callee.known if isinstance(callee.known, SiteValue) else None
-            if site is not None and known:
-                self.sites[site.site] = dataclasses.replace(
-                    self.sites[site.site], arguments=tuple(known)
-                )
-            if self.catalog.is_type(referent):
-                return Evaluated(None, referent, known=site)
-            results = self.catalog.returns(referent, self.hints(known))
-            if len(results) == 1:
-                return Evaluated(None, results[0], known=site)
-            return Evaluated(known=site)
-        elif isinstance(referent, LocalType):
+            return self.catalog_call(referent, callee.known, known)
+        return (yield from self.local_call(referent, values))
+
+    def catalog_call(
+        self,
+        referent: Symbol,
+        callee: Argument | None,
+        known: list[Argument | None],
+    ) -> Evaluated:
+        # A call's (or a construction's) value is the callee's site.
+        site = callee if isinstance(callee, SiteValue) else None
+        construction = self.catalog.is_type(referent)
+        if site is not None:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site],
+                arguments=tuple(known),
+                syntax=Syntax.CALL,
+                construction=construction,
+            )
+        if construction:
+            return Evaluated(None, referent, known=site)
+        results = self.catalog.returns(referent, self.hints(known))
+        if len(results) == 1:
+            return Evaluated(None, results[0], known=site)
+        return Evaluated(known=site)
+
+    def local_call(
+        self, referent: Referent, values: list[tree_sitter.Node]
+    ) -> Steps[Evaluated]:
+        results: tuple[Type | None, ...] = ()
+        if isinstance(referent, LocalType):
             return Evaluated(None, referent)
         elif isinstance(referent, Function) and referent.infer is not None:
             results = ((yield from _nested(referent.infer())),)
@@ -1948,6 +1971,7 @@ class Walker:
             return None
         self.sites.append(
             UsageSite(
+                syntax=Syntax.REFERENCE,
                 target=symbol,
                 text=self.text(node),
                 location=Location.from_node(

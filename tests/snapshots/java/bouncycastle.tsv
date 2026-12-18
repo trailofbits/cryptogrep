@@ -139,11 +139,11 @@ org.bouncycastle.cert	X509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash
 org.bouncycastle.cert	X509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
 org.bouncycastle.cert	X509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
 org.bouncycastle.cert	X509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert	X509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder		library				symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.addAttribute		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.addExtension		library				prefix:X509v2AttributeCertificateBuilder.
-org.bouncycastle.cert	X509v2AttributeCertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v2AttributeCertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.getExtension		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.hasExtension		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.removeExtension		library				prefix:X509v2AttributeCertificateBuilder.
@@ -162,7 +162,7 @@ org.bouncycastle.cert	X509v2CRLBuilder.setNextUpdate		library				prefix:X509v2CR
 org.bouncycastle.cert	X509v2CRLBuilder.setThisUpdate		library				prefix:X509v2CRLBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert	X509v3CertificateBuilder.addExtension		library				prefix:X509v3CertificateBuilder.
-org.bouncycastle.cert	X509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v3CertificateBuilder.copyAndAddExtension		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.getExtension		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.hasExtension		library				prefix:X509v3CertificateBuilder.
@@ -181,10 +181,10 @@ org.bouncycastle.cert.bc	BcX509ExtensionUtils.createAuthorityKeyIdentifier		hash
 org.bouncycastle.cert.bc	BcX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
 org.bouncycastle.cert.bc	BcX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
 org.bouncycastle.cert.bc	BcX509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert.bc	BcX509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.bc	BcX509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.addExtension		library				prefix:BcX509v3CertificateBuilder.
-org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.copyAndAddExtension		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.getExtension		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.hasExtension		library				prefix:BcX509v3CertificateBuilder.
@@ -200,7 +200,7 @@ org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.setSubjectPublicKeyInfo		lib
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.setSubjectUniqueID		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.c509	C509CertificateBuilder		library				symbol
 org.bouncycastle.cert.c509	C509CertificateBuilder.addExtension		library				prefix:C509CertificateBuilder.
-org.bouncycastle.cert.c509	C509CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.c509	C509CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.c509	C509CertificateBuilder.setConversionOptions		library				prefix:C509CertificateBuilder.
 org.bouncycastle.cert.c509	C509CertificateHolder		certificate			algorithm=runtime-value	symbol
 org.bouncycastle.cert.c509	C509CertificateHolder.equals		certificate	compare		algorithm=runtime-value	symbol
@@ -359,7 +359,7 @@ org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setAuthInfoSender		l
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setIssuer		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionAgreeMAC	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionRaVerified		library				prefix:CertificateRequestMessageBuilder.
-org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setProofOfPossessionSubsequentMessage		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setPublicKey		library				prefix:CertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf	CertificateRequestMessageBuilder.setRegInfo		library				prefix:CertificateRequestMessageBuilder.
@@ -472,7 +472,7 @@ org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setAuthInf
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setIssuer		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionAgreeMAC	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionRaVerified		library				prefix:JcaCertificateRequestMessageBuilder.
-org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSigningKeySigner		signature	configure		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setProofOfPossessionSubsequentMessage		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setPublicKey		library				prefix:JcaCertificateRequestMessageBuilder.
 org.bouncycastle.cert.crmf.jcajce	JcaCertificateRequestMessageBuilder.setRegInfo		library				prefix:JcaCertificateRequestMessageBuilder.
@@ -669,7 +669,7 @@ org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getIssuerAlternativeNames		ce
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getSubjectAlternativeNames		certificate	inspect		algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.parseExtensionValue		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.addCRL		library				prefix:JcaX509v2CRLBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.addCRLEntry		library				prefix:JcaX509v2CRLBuilder.
@@ -683,7 +683,7 @@ org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.setNextUpdate		library				prefi
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.setThisUpdate		library				prefix:JcaX509v2CRLBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.addExtension		library				prefix:JcaX509v3CertificateBuilder.
-org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.copyAndAddExtension		library				prefix:JcaX509v3CertificateBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.getExtension		library				prefix:JcaX509v3CertificateBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.hasExtension		library				prefix:JcaX509v3CertificateBuilder.
@@ -6731,7 +6731,7 @@ org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumL	ML-DSA	signature
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumPolyEtaPackedBytes	ML-DSA	signature	inspect		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getInstance	ML-DSA	signature			primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getShake256Digest	SHAKE256	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	sign		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	configure		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initVerify	ML-DSA	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.signInternal	ML-DSA	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternal	ML-DSA	signature	verify		primitive=signature	symbol
@@ -9338,7 +9338,7 @@ org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.generateWrappedKey		public-k
 org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.getAlgorithmIdentifier		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcAsymmetricKeyWrapper.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol
@@ -9346,7 +9346,7 @@ org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.build		signature	v
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.createSigner		signature			primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.operator.bc	BcContentVerifierProviderBuilder.extractKeyParameters		public key	parse		algorithm=runtime-value;related_material=public-key	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder	DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcDSAContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcDSAContentVerifierProviderBuilder	DSA	signature			primitive=signature	symbol
@@ -9361,7 +9361,7 @@ org.bouncycastle.operator.bc	BcDigestCalculatorProvider.get		hash			primitive=ha
 org.bouncycastle.operator.bc	BcDigestProvider		library				symbol
 org.bouncycastle.operator.bc	BcDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder	ECDSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcECContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcECContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcECContentVerifierProviderBuilder	ECDSA	signature			primitive=signature	symbol
@@ -9374,11 +9374,11 @@ org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.build	EdDSA	s
 org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.createSigner	EdDSA	signature			primitive=signature	symbol
 org.bouncycastle.operator.bc	BcEdDSAContentVerifierProviderBuilder.extractKeyParameters	EdDSA	public key	parse		related_material=public-key	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder	EdDSA	signature			primitive=signature	symbol
-org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcEdECContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder	LMS	signature			primitive=signature	symbol
-org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcHssLmsContentVerifierProviderBuilder	LMS	signature			primitive=signature	symbol
@@ -9395,7 +9395,7 @@ org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.generateWrappedKey	RSAES-
 org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.getAlgorithmIdentifier	RSAES-OAEP or RSAES-PKCS1	public-key encryption	inspect		primitive=public-key-encryption	symbol
 org.bouncycastle.operator.bc	BcRSAAsymmetricKeyWrapper.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder	RSASSA-PKCS1	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcRSAContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcRSAContentVerifierProviderBuilder	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature	symbol
@@ -9415,7 +9415,7 @@ org.bouncycastle.operator.bc	BcSymmetricKeyWrapper.setSecureRandom		RNG	configur
 org.bouncycastle.operator.jcajce	JcaAlgorithmParametersConverter		library				symbol
 org.bouncycastle.operator.jcajce	JcaAlgorithmParametersConverter.getAlgorithmIdentifier		library				symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.build		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.setProvider		library				symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol
@@ -9828,113 +9828,113 @@ org.bouncycastle.operator	MacAlgorithmIdentifierFinder.find #1 table bc-macs		MA
 org.bouncycastle.operator	SignatureAlgorithmIdentifierFinder.find #1 table bc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder #1 table jca-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder #1 table bc-pbmac1-hmacs	PBMAC1	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.156.10197.1.301'	EC-SM2-P256	domain parameters		128	curve=SM2-P256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.1'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.2'	EC-CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.3'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.36.0'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.36.1'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.1'	EC-TC26-256-A	domain parameters		112	curve=TC26-256-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.2'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.3'	EC-CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.4'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.1'	EC-TC26-512-A	domain parameters		256	curve=TC26-512-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.2'	EC-TC26-512-B	domain parameters		256	curve=TC26-512-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.3'	EC-TC26-512-C	domain parameters		192	curve=TC26-512-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.840.10045.3.1.1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.2.840.10045.3.1.7'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.1'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.10'	EC-secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.15'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.16'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.17'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.26'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.27'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.33'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.34'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.35'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.36'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.37'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.38'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.39'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.132.0.8'	EC-secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.1'	EC-brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.10'	EC-brainpoolP320t1	domain parameters		128	curve=brainpoolP320t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.11'	EC-brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.12'	EC-brainpoolP384t1	domain parameters		192	curve=brainpoolP384t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.13'	EC-brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.14'	EC-brainpoolP512t1	domain parameters		256	curve=brainpoolP512t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.2'	EC-brainpoolP160t1	domain parameters		80	curve=brainpoolP160t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.3'	EC-brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.4'	EC-brainpoolP192t1	domain parameters		80	curve=brainpoolP192t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.5'	EC-brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.6'	EC-brainpoolP224t1	domain parameters		112	curve=brainpoolP224t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.7'	EC-brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.8'	EC-brainpoolP256t1	domain parameters		128	curve=brainpoolP256t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.9'	EC-brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: '1.3.6.1.4.1.3029.1.5.1'	EC-Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'b-163'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'b-233'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'b-283'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'b-409'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'b-571'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp160r1'	EC-brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp160t1'	EC-brainpoolP160t1	domain parameters		80	curve=brainpoolP160t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp192r1'	EC-brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp192t1'	EC-brainpoolP192t1	domain parameters		80	curve=brainpoolP192t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp224r1'	EC-brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp224t1'	EC-brainpoolP224t1	domain parameters		112	curve=brainpoolP224t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp256r1'	EC-brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp256t1'	EC-brainpoolP256t1	domain parameters		128	curve=brainpoolP256t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp320r1'	EC-brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp320t1'	EC-brainpoolP320t1	domain parameters		128	curve=brainpoolP320t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp384r1'	EC-brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp384t1'	EC-brainpoolP384t1	domain parameters		192	curve=brainpoolP384t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp512r1'	EC-brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'brainpoolp512t1'	EC-brainpoolP512t1	domain parameters		256	curve=brainpoolP512t1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'curve25519'	EC-Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-a'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-b'	EC-CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-c'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-xcha'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-xchb'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'k-163'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'k-233'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'k-283'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'k-409'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'k-571'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'p-192'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'p-224'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'p-256'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'p-384'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'p-521'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'prime192v1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'prime256v1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp160r1'	EC-secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp192r1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp224r1'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp256k1'	EC-secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp256r1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp384r1'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'secp521r1'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect163k1'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect163r2'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect233k1'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect233r1'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect283k1'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect283r1'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect409k1'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect409r1'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect571k1'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sect571r1'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'sm2p256v1'	EC-SM2-P256	domain parameters		128	curve=SM2-P256;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramseta'	EC-TC26-256-A	domain parameters		112	curve=TC26-256-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetb'	EC-CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetc'	EC-CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetd'	EC-CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramseta'	EC-TC26-512-A	domain parameters		256	curve=TC26-512-A;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramsetb'	EC-TC26-512-B	domain parameters		256	curve=TC26-512-B;related_material=domain-parameters	symbol
-org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramsetc'	EC-TC26-512-C	domain parameters		192	curve=TC26-512-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.156.10197.1.301'	SM2-P256	domain parameters		128	curve=SM2-P256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.1'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.2'	CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.35.3'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.36.0'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.2.2.36.1'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.1'	TC26-256-A	domain parameters		112	curve=TC26-256-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.2'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.3'	CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.1.4'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.1'	TC26-512-A	domain parameters		256	curve=TC26-512-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.2'	TC26-512-B	domain parameters		256	curve=TC26-512-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.643.7.1.2.1.2.3'	TC26-512-C	domain parameters		192	curve=TC26-512-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.840.10045.3.1.1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.2.840.10045.3.1.7'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.1'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.10'	secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.15'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.16'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.17'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.26'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.27'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.33'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.34'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.35'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.36'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.37'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.38'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.39'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.132.0.8'	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.1'	brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.10'	brainpoolP320t1	domain parameters		128	curve=brainpoolP320t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.11'	brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.12'	brainpoolP384t1	domain parameters		192	curve=brainpoolP384t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.13'	brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.14'	brainpoolP512t1	domain parameters		256	curve=brainpoolP512t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.2'	brainpoolP160t1	domain parameters		80	curve=brainpoolP160t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.3'	brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.4'	brainpoolP192t1	domain parameters		80	curve=brainpoolP192t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.5'	brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.6'	brainpoolP224t1	domain parameters		112	curve=brainpoolP224t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.7'	brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.8'	brainpoolP256t1	domain parameters		128	curve=brainpoolP256t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.36.3.3.2.8.1.1.9'	brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: '1.3.6.1.4.1.3029.1.5.1'	Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'b-163'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'b-233'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'b-283'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'b-409'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'b-571'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp160r1'	brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp160t1'	brainpoolP160t1	domain parameters		80	curve=brainpoolP160t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp192r1'	brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp192t1'	brainpoolP192t1	domain parameters		80	curve=brainpoolP192t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp224r1'	brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp224t1'	brainpoolP224t1	domain parameters		112	curve=brainpoolP224t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp256r1'	brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp256t1'	brainpoolP256t1	domain parameters		128	curve=brainpoolP256t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp320r1'	brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp320t1'	brainpoolP320t1	domain parameters		128	curve=brainpoolP320t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp384r1'	brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp384t1'	brainpoolP384t1	domain parameters		192	curve=brainpoolP384t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp512r1'	brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'brainpoolp512t1'	brainpoolP512t1	domain parameters		256	curve=brainpoolP512t1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'curve25519'	Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-a'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-b'	CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-c'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-xcha'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'gostr3410-2001-cryptopro-xchb'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'k-163'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'k-233'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'k-283'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'k-409'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'k-571'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'p-192'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'p-224'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'p-256'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'p-384'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'p-521'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'prime192v1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'prime256v1'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp160r1'	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp192r1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp224r1'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp256k1'	secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp256r1'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp384r1'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'secp521r1'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect163k1'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect163r2'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect233k1'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect233r1'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect283k1'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect283r1'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect409k1'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect409r1'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect571k1'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sect571r1'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'sm2p256v1'	SM2-P256	domain parameters		128	curve=SM2-P256;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramseta'	TC26-256-A	domain parameters		112	curve=TC26-256-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetb'	CryptoPro-A	domain parameters		128	curve=CryptoPro-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetc'	CryptoPro-B	domain parameters		128	curve=CryptoPro-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-256-paramsetd'	CryptoPro-C	domain parameters		128	curve=CryptoPro-C;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramseta'	TC26-512-A	domain parameters		256	curve=TC26-512-A;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramsetb'	TC26-512-B	domain parameters		256	curve=TC26-512-B;related_material=domain-parameters	symbol
+org.bouncycastle.jce	table bc-curves: 'tc26-gost-3410-12-512-paramsetc'	TC26-512-C	domain parameters		192	curve=TC26-512-C;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.ec	table bc-custom-curves: 'b-163'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.ec	table bc-custom-curves: 'b-233'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.ec	table bc-custom-curves: 'b-283'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol

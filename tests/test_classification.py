@@ -419,7 +419,12 @@ def found(data: dict[str, Any]) -> Classification:
     ],
 )
 def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> None:
-    assert columns(found(data), default_registry()) == Columns(*expected)
+    registry = default_registry()
+    classification = found(data)
+    size = classification.to_dict(registry).get("key_bits")
+    assert columns(classification, registry) == Columns(
+        *expected, key_size=str(size) if isinstance(size, int) else ""
+    )
 
 
 @pytest.mark.parametrize(
@@ -737,7 +742,9 @@ def test_to_dict_round_trips_the_facts() -> None:
         for k, v in Classification.from_data(data).to_dict(registry).items()
         if k not in derived and v != {"unknown": "not-stated"}
     }
-    assert Classification.from_data(facts) == Classification.from_data(data)
+    assert Classification.from_data(facts) == Classification.from_data(
+        data | {"key_bits": 256}
+    )
 
 
 D = {"primitive": "block-cipher", "algorithm": "AES"}
@@ -991,10 +998,10 @@ def test_check_primitives_of_several_algorithms(
         (
             {
                 "primitive": "block-cipher",
-                "algorithm": "DES",
+                "algorithm": "DESX",
                 "key_bits": unknown("selected-by-argument", 1),
             },
-            "key_bits: 'DES' takes no key_bits",
+            "key_bits: 'DESX' takes no key_bits",
         ),
     ],
 )
@@ -1021,7 +1028,11 @@ def test_check_parameter_the_algorithm_does_not_take(
             "algorithm": "J-PAKE",
             "curve": unknown("selected-by-argument", 1),
         },
-        # A key length the algorithm lists besides its own.
+        {
+            "primitive": "block-cipher",
+            "algorithm": "DES",
+            "key_bits": unknown("selected-by-argument", 1),
+        },
         {"primitive": "block-cipher", "algorithm": "DES", "key_bits": 40},
     ],
 )
@@ -1243,3 +1254,129 @@ def test_other_material_without_algorithm_shows_no_bits() -> None:
         }
     )
     assert columns(c, default_registry()).bits == ""
+
+
+@pytest.mark.parametrize(
+    ("data", "bits", "strength"),
+    [
+        ({"algorithm": "AES-128"}, 128, 128),
+        ({"algorithm": "AES"}, unknown("not-stated"), unknown("not-stated")),
+        ({"algorithm": "AES-XTS", "key_bits": 512}, 512, 256),
+        ({"algorithm": "DES"}, 56, 56),
+        ({"algorithm": "DES", "key_bits": 40}, 40, 40),
+        ({"algorithm": "RSA", "key_bits": 2048}, 2048, 112),
+        ({"algorithm": "ECDH", "curve": "P-256"}, 256, 128),
+        ({"algorithm": "EC", "curve": "P-521"}, 521, 256),
+        ({"algorithm": "FFDH", "group": "ffdhe2048"}, 2048, 112),
+        ({"algorithm": "X25519"}, 256, 128),
+        ({"algorithm": "Ed25519"}, 256, 128),
+        ({"algorithm": "HMAC", "key_bits": 384}, 384, None),
+        ({"algorithm": "HMAC"}, unknown("not-stated"), None),
+        ({"algorithm": "SHA-256"}, None, None),
+        ({"algorithm": "ML-KEM-768"}, None, 192),
+        ({"algorithm": "SecP256r1MLKEM768"}, None, None),
+        ({"algorithm": ["X25519", "Ed25519"]}, 256, 128),
+        ({"algorithm": ["AES-128", "AES-256"]}, unknown("runtime-value"), [128, 256]),
+        (
+            {"algorithm": ["AES-128", "AES-GCM"]},
+            unknown("not-stated"),
+            unknown("not-stated"),
+        ),
+    ],
+)
+def test_whole_key_and_strength(
+    data: dict[str, Any], bits: object, strength: object
+) -> None:
+    registry = default_registry()
+    c = found(data)
+    facts = c.to_dict(registry)
+    assert ("key_bits" in facts) == (bits is not None)
+    assert facts.get("key_bits") == bits
+    assert facts.get("security_bits") == strength
+    if isinstance(bits, int):
+        assert c.setting("key_bits", registry) == bits
+
+
+def test_des_selection_is_not_a_default() -> None:
+    selection = unknown("selected-by-argument", 2)
+    c = found({"algorithm": "DES", "key_bits": selection})
+    facts = c.to_dict(default_registry())
+    assert facts["key_bits"] == facts["security_bits"] == selection
+
+
+def test_curve_display_keeps_scheme_and_hash() -> None:
+    registry = default_registry()
+    for name, title in [("EC", "P-384"), ("ECDSA", "ECDSA-P-384")]:
+        c = found({"algorithm": name, "curve": "P-384", "hash": "SHA-256"})
+        assert columns(c, registry).algorithm == f"{title}-SHA-256"
+        assert c.to_dict(registry)["algorithm"] == name
+        assert c.setting("key_bits", registry) == 384
+
+
+def test_curve_conflict_cannot_establish_one_size() -> None:
+    c = found({"algorithm": "J-PAKE", "key_bits": 384, "curve": "P-256"})
+    assert isinstance(c.setting("key_bits", default_registry()), Unknown)
+
+
+def test_key_parameters_apply_to_their_own_alternatives() -> None:
+    c = found({"algorithm": ["ECDSA", "RSA"], "curve": "P-256", "key_bits": 2048})
+    assert c.key_lengths(default_registry()) == {256, 2048}
+    assert c.setting("key_bits", default_registry()) == Unknown("runtime-value")
+
+
+@pytest.mark.parametrize(
+    ("name", "curve", "bits"),
+    [
+        ("HPKE", "Curve25519", 256),
+        ("DHKEM", "Curve448", 448),
+        ("ECDH", "Curve25519", 256),
+        ("EdDSA", "Edwards448", 456),
+        ("EC", "Curve25519", 253),
+    ],
+)
+def test_scheme_input_size_precedes_scalar_size(
+    name: str, curve: str, bits: int
+) -> None:
+    c = found({"algorithm": name, "curve": curve})
+    assert c.setting("key_bits", default_registry()) == bits
+
+
+def test_key_parameter_uncertainty_survives_resolution() -> None:
+    registry = default_registry()
+    c = found(
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "key-pair",
+            "curve": unknown("selected-by-argument", 1),
+        }
+    )
+    assert c.setting("key_bits", registry) == Unknown("selected-by-argument", 1)
+    for conflict in (
+        {"algorithm": "X25519", "curve": "P-384"},
+        {"algorithm": "J-PAKE", "group": "ffdhe2048", "curve": "P-256"},
+    ):
+        assert isinstance(found(conflict).setting("key_bits", registry), Unknown)
+
+
+def test_certificate_signature_parameters() -> None:
+    signature = {
+        "asset_type": "certificate",
+        "operation": "sign",
+        "primitive": "signature",
+    }
+    for params in (
+        {"algorithm": "RSA", "key_bits": 2048},
+        {"algorithm": "ECDSA", "curve": "P-256"},
+    ):
+        check_rules(
+            {"default": signature | params},
+            DECLARED,
+            default_registry(),
+            "'f.json'",
+            "m",
+        )
+    assert "signature" in check({"default": signature | {"primitive": "hash"}})
+    assert "not a primitive" in check({"default": signature | {"algorithm": "AES"}})
+    assert "signature" in check(
+        {"default": {"asset_type": "certificate", "operation": "sign"}}
+    )

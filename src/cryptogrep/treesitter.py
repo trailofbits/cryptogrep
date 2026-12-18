@@ -51,6 +51,16 @@ def matches(query: tree_sitter.Query, node: tree_sitter.Node) -> list[Captures]:
     return [captures for _, captures in tree_sitter.QueryCursor(query).matches(node)]
 
 
+def unparenthesized(node: tree_sitter.Node) -> tree_sitter.Node:
+    """Return the expression inside parentheses, leaving other operators intact."""
+    while node.type == "parenthesized_expression":
+        children = [c for c in node.named_children if c.type != "comment"]
+        if len(children) != 1:
+            break
+        node = children[0]
+    return node
+
+
 def node_text(data: bytes, node: tree_sitter.Node) -> str:
     return data[node.start_byte : node.end_byte].decode("utf-8", errors="replace")
 

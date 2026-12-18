@@ -778,7 +778,7 @@ Security	SecProtocolType.telnet		library				prefix:SecProtocolType.
 Security	SecProtocolType.telnetS		library				prefix:SecProtocolType.
 Security	SecRandomCopyBytes	OS-RNG	RNG	generate-random		primitive=rng	symbol
 Security	SecRequestSharedWebCredential		credential			related_material=credential	symbol
-Security	SecSignTransformCreate		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=set-elsewhere	symbol
+Security	SecSignTransformCreate		signature	configure		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=set-elsewhere	symbol
 Security	SecTransformConnectTransforms		library				prefix:SecTransform
 Security	SecTransformCopyExternalRepresentation		library				prefix:SecTransform
 Security	SecTransformCreate		library				prefix:SecTransform

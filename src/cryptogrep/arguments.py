@@ -130,6 +130,18 @@ class _Resolver:
         c = hit.classification
         if c is None:
             return [self.unresolved(hit)]
+        site = self.sites[index]
+        if any(
+            rule.library_if_null and position in site.null_arguments
+            for position, rule in hit.arguments.items()
+        ):
+            empty = Classification()
+            return [Resolved(hit, empty, columns(empty, self.registry), ())]
+        return self.with_arguments(site, hit, c)
+
+    def with_arguments(
+        self, site: UsageSite, hit: Hit, c: Classification
+    ) -> list[Resolved]:
         positions = sorted(
             {
                 position
@@ -151,7 +163,6 @@ class _Resolver:
         )
         if not positions and not by_receiver and not by_type:
             return [self.unresolved(hit)]
-        site = self.sites[index]
         effects: list[Effect] = []
         # Key lengths are applied last, to the algorithm the other
         # arguments select.
@@ -179,6 +190,23 @@ class _Resolver:
             if effect is not None:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
+        self.type_arguments(site, c, by_type, effects, evidence)
+        found = [c]
+        for effect in effects + keys + key_lengths:
+            found = [result for one in found for result in effect(one)]
+        found = [self.settled(one, c) for one in found]
+        shown = tuple(evidence)
+        return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
+
+    def type_arguments(
+        self,
+        site: UsageSite,
+        c: Classification,
+        by_type: list[int],
+        effects: list[Effect],
+        evidence: list[Evidence],
+    ) -> None:
+        """Add the facts selected by known type arguments and their sources."""
         for position in by_type:
             offset = position - 1
             types = site.type_arguments
@@ -196,12 +224,6 @@ class _Resolver:
                         self.evidence(position, type_argument), type_argument=True
                     )
                 )
-        found = [c]
-        for effect in effects + keys + key_lengths:
-            found = [result for one in found for result in effect(one)]
-        found = [self.settled(one, c) for one in found]
-        shown = tuple(evidence)
-        return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
 
     def settled(self, c: Classification, given: Classification) -> Classification:
         """
@@ -211,8 +233,6 @@ class _Resolver:
         a curve, group or key length that a value set (`given` is the
         classification before) where the algorithm cannot have it: a size
         that picks a curve for EC keys is only a key length for RSA keys.
-        A key length the algorithm lists besides its own applies (a 40-bit
-        DES key).
         A cipher and a mode, or an algorithm and a curve, that its family
         has a variant for name that variant (see `_named_by_mode` and
         `_named_by_curve`), and a key of symmetric algorithms is a secret
@@ -235,7 +255,6 @@ class _Resolver:
                 and not isinstance(value, Unknown)
                 and value != getattr(given, name)
                 and _cannot_have(self.registry, c, name)
-                and not (name == "key_bits" and _listed_key_length(self.registry, c))
             ):
                 c = dataclasses.replace(c, **{name: None})
         return c
@@ -262,31 +281,15 @@ class _Resolver:
         elif isinstance(value, Literal):
             self.literal(table, position, value, found, path)
         elif isinstance(value, SiteValue):
+            if table is not None and table.algorithms:
+                self.mapped(table, value, position, selected, found)
+                return
             outcome = None
             if table is not None:
                 outcome = self.constant(hit, table, value)
                 if outcome is None:
                     outcome = self.constant_value(table, value)
-            effect = None
-            # A listed call gives the facts the rule lists for it, and its
-            # own facts the rest (PSA_KEY_TYPE_ECC_KEY_PAIR(family): the
-            # primitives from the rule, the algorithm from the family).
-            rest = selected
-            if isinstance(outcome, Facts):
-                listed = {name for name, _ in outcome.facts}
-                rest = [name for name in selected if name not in listed]
-            if outcome is None or isinstance(outcome, Facts):
-                effect = self.transfer(
-                    rest, value.site, "selected-by-argument", position
-                )
-                # An argument that gives the key length or curve is the key:
-                # its algorithm narrows a set of algorithms.
-                if outcome is None and {"key_bits", "curve"} & set(selected):
-                    narrowing = self.key_narrowing(value.site)
-                    if narrowing is not None:
-                        found.keys.append(narrowing)
-            if outcome is not None or effect is not None:
-                found.add(outcome, effect, self.evidence(position, value, path))
+            self.site_value(value, position, selected, outcome, found, path=path)
         elif table is None or depth >= MAX_DEPTH:
             return
         elif isinstance(value, ObjectValue):
@@ -328,6 +331,61 @@ class _Resolver:
                     found.evidence += one.evidence
             if uses:
                 found.effects.append(_each(uses))
+
+    def mapped(
+        self,
+        table: ValueTable,
+        value: SiteValue,
+        position: int,
+        selected: list[str],
+        found: _Found,
+    ) -> None:
+        """Only an agreed, explicitly listed algorithm selects facts."""
+        sources = []
+        for hit in self.site(value.site):
+            if hit.classification is None:
+                return
+            sources.append(hit.classification)
+        algorithm = self.agreed(sources, "algorithm")
+        if not isinstance(algorithm, str) or algorithm not in table.algorithms:
+            return
+        facts = table.algorithms[algorithm]
+        found.effects.append(
+            lambda c: [apply_mapping(facts, c, position, self.registry)]
+        )
+        # Transfer rechecks which selectors remain after the mapped facts apply.
+        effect = self.transfer(selected, value.site, "selected-by-argument", position)
+        found.add(None, effect, self.evidence(position, value))
+
+    def site_value(
+        self,
+        value: SiteValue,
+        position: int,
+        selected: list[str],
+        outcome: Outcome | None,
+        found: _Found,
+        *,
+        path: str | None,
+    ) -> None:
+        """Fill listed facts first, then transfer remaining facts from the site."""
+        effect = None
+        # A listed call gives the facts the rule lists for it, and its
+        # own facts the rest (PSA_KEY_TYPE_ECC_KEY_PAIR(family): the
+        # primitives from the rule, the algorithm from the family).
+        rest = selected
+        if isinstance(outcome, Facts):
+            listed = {name for name, _ in outcome.facts}
+            rest = [name for name in selected if name not in listed]
+        if outcome is None or isinstance(outcome, Facts):
+            effect = self.transfer(rest, value.site, "selected-by-argument", position)
+            # An argument that gives the key length or curve is the key:
+            # its algorithm narrows a set of algorithms.
+            if outcome is None and {"key_bits", "curve"} & set(selected):
+                narrowing = self.key_narrowing(value.site)
+                if narrowing is not None:
+                    found.keys.append(narrowing)
+        if outcome is not None or effect is not None:
+            found.add(outcome, effect, self.evidence(position, value, path))
 
     def flags(
         self,
@@ -445,6 +503,18 @@ class _Resolver:
 
         return effect
 
+    def transferred(
+        self, sources: list[Classification], reason: str
+    ) -> dict[str, object]:
+        """Collect agreed parameters, including those fixed by the registry."""
+        given = {}
+        hash_argument = reason != "selected-by-receiver"
+        for name in TRANSFERRED:
+            value = self.agreed(sources, name, hash_argument=hash_argument)
+            if value is not None:
+                given[name] = value
+        return given
+
     def transfer(
         self, selected: list[str], index: int, reason: str, position: int | None
     ) -> Effect | None:
@@ -461,17 +531,13 @@ class _Resolver:
         sources = [
             r.classification for r in self.site(index) if r.classification is not None
         ]
-        given: dict[str, object] = {}
-        for name in TRANSFERRED:
-            value = self.agreed(sources, name)
-            if value is not None:
-                given[name] = value
+        given = self.transferred(sources, reason)
         if given.keys().isdisjoint(selected):
             return None
         narrowed = {
             name: value
             for name in ("primitive", "operation")
-            if isinstance(value := self.agreed(sources, name), str)
+            if isinstance(value := given.get(name), str)
         }
 
         def effect(c: Classification) -> list[Classification]:
@@ -533,20 +599,30 @@ class _Resolver:
 
         return effect
 
-    def agreed(self, sources: list[Classification], name: str) -> object | None:
+    def agreed(
+        self, sources: list[Classification], name: str, *, hash_argument: bool = False
+    ) -> object | None:
         """
         The value of fact `name` that every source gives, None if one does
-        not or they disagree. A fact the source does not state is the one
-        its algorithm fixes (X25519's curve), and `hash` is else its
-        algorithm if that is a hash function. A source's fact that is itself
-        still selected by an argument or receiver is no value.
+        not or they disagree. An omitted fact can come from the algorithm
+        (X25519's fixed curve, HMAC-SHA-256's digest or DES's default length).
+        A hash function can itself select the digest when passed as an argument.
+        A fact still selected by an argument or receiver is no value.
         """
         values = []
         for source in sources:
             value = getattr(source, name)
-            if value is None and name in FIXED:
-                value = self.fixed(source.algorithm, name)
-            if name == "hash" and value is None:
+            if (
+                value is None
+                and name in FIXED
+                and isinstance(source.algorithm, str)
+                and source.algorithm in self.registry
+            ):
+                algorithm = self.registry.algorithm(source.algorithm)
+                value = algorithm.fixed(name)
+                if name == "key_bits" and value is None:
+                    value = algorithm.default_key_bits
+            if hash_argument and name == "hash" and value is None:
                 value = self.hash_algorithm(source)
             if value is None or (
                 isinstance(value, Unknown) and value.reason in UNRESOLVED
@@ -561,7 +637,7 @@ class _Resolver:
         """The value of fact `name` that `algorithm` fixes, if it is known."""
         if not isinstance(algorithm, str) or algorithm not in self.registry:
             return None
-        return getattr(self.registry.algorithm(algorithm), name)
+        return self.registry.algorithm(algorithm).fixed(name)
 
     def hash_algorithm(self, source: Classification) -> str | None:
         """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""
@@ -710,6 +786,17 @@ def _as_set(value: object) -> frozenset[object]:
     return frozenset()
 
 
+def apply_mapping(
+    facts: Facts, c: Classification, position: int, registry: Registry
+) -> Classification:
+    """Apply the mapped scheme and keep only parameters it takes."""
+    if "algorithm" not in _selected(c, "selected-by-argument", position):
+        return c
+    result = _fill(c, position, facts, registry, transfer_parameters=True)
+    assert isinstance(result.algorithm, str)
+    return result.for_algorithm(registry.algorithm(result.algorithm))
+
+
 def apply(
     outcome: Outcome, c: Classification, position: int, registry: Registry
 ) -> list[Classification]:
@@ -724,7 +811,12 @@ def _outcome(outcome: Outcome, position: int, registry: Registry) -> Effect:
 
 
 def _fill(
-    c: Classification, position: int, facts: Facts, registry: Registry
+    c: Classification,
+    position: int,
+    facts: Facts,
+    registry: Registry,
+    *,
+    transfer_parameters: bool = False,
 ) -> Classification:
     """
     `c` with the facts that argument `position` selects taken from `facts`,
@@ -737,6 +829,17 @@ def _fill(
         c, **{n: v for n, v in given.items() if n in _FIELDS and v is not KEEP}
     )
     changes: dict[str, object] = {}
+    # A name such as DES-CBC can omit the length. When mapping a site,
+    # leave the selector for transfer to distinguish omitted and unknown.
+    algorithm = given.get("algorithm")
+    if (
+        not transfer_parameters
+        and isinstance(algorithm, str)
+        and c.key_bits == Unknown("selected-by-argument", position)
+        and "key_bits" not in given
+        and registry.algorithm(algorithm).default_key_bits is not None
+    ):
+        changes["key_bits"] = None
     for name in _selected(c, "selected-by-argument", position):
         value = given.get(name)
         if value is None and not _cannot_have(registry, result, name):
@@ -779,7 +882,7 @@ def _named_by_mode(registry: Registry, c: Classification) -> Classification:
     # A variant for a key length (AES-256) gives its length to the use.
     key_bits = c.key_bits
     if key_bits is None:
-        key_bits = registry.algorithm(algorithm).key_bits
+        key_bits = registry.algorithm(algorithm).fixed_key_bits
     padding = c.padding
     if padding == "none" and "padding" not in variant.parameters:
         padding = None
@@ -875,16 +978,6 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     return fact in PARAMETERS and fact not in registry.algorithm(algorithm).parameters
 
 
-def _listed_key_length(registry: Registry, c: Classification) -> bool:
-    """Whether the key length of `c` is one its algorithm lists (DES's 40)."""
-    algorithm = c.algorithm
-    return (
-        isinstance(algorithm, str)
-        and algorithm in registry
-        and c.key_bits in registry.algorithm(algorithm).key_sizes
-    )
-
-
 _FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))
 
-__all__ = ["Resolved", "apply", "resolve"]
+__all__ = ["Resolved", "apply", "apply_mapping", "resolve"]

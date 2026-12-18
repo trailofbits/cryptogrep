@@ -49,6 +49,34 @@
                     "material_format": "sec1"
                 }
             }
+        },
+        "signing-keys": {
+            "algorithms": {
+                "DSA": {
+                    "algorithm": "DSA"
+                },
+                "EC": {
+                    "algorithm": "ECDSA"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519"
+                },
+                "Ed448": {
+                    "algorithm": "Ed448"
+                },
+                "ML-DSA-44": {
+                    "algorithm": "ML-DSA-44"
+                },
+                "ML-DSA-65": {
+                    "algorithm": "ML-DSA-65"
+                },
+                "ML-DSA-87": {
+                    "algorithm": "ML-DSA-87"
+                },
+                "RSA": {
+                    "algorithm": "RSA"
+                }
+            }
         }
     },
     "modules": {
@@ -4029,15 +4057,18 @@
                     "primitive": "block-cipher",
                     "key_bits": {
                         "unknown": "runtime-value"
-                    }
+                    },
+                    "operation": "configure"
                 },
                 "AES128": {
                     "algorithm": "AES-128",
-                    "primitive": "block-cipher"
+                    "primitive": "block-cipher",
+                    "operation": "configure"
                 },
                 "AES256": {
                     "algorithm": "AES-256",
-                    "primitive": "block-cipher"
+                    "primitive": "block-cipher",
+                    "operation": "configure"
                 },
                 "ChaCha20": {
                     "algorithm": "ChaCha20",
@@ -5551,7 +5582,8 @@
                         "unknown": "library-default"
                     },
                     "operation": "sign",
-                    "note": "signs with the private key of argument 1; the library picks the hash from the key type"
+                    "note": "signs with the private key of argument 1; the library picks the hash from the key type",
+                    "primitive": "signature"
                 },
                 "SSHCertificateType": {
                     "note": "the enum type of SSH certificate types (user or host)"
@@ -6158,13 +6190,22 @@
                     "note": "sets a field of a certificate being built; the signature's facts come from CertificateBuilder.sign"
                 },
                 "CertificateBuilder.public_key": {
-                    "asset_type": "certificate",
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
                     "operation": "configure",
-                    "note": "sets the public key the certificate will hold (argument 1)"
+                    "note": "Sets the subject public key."
                 },
                 "CertificateBuilder.serial_number": {
                     "note": "sets a field of a certificate being built; the signature's facts come from CertificateBuilder.sign"
@@ -6180,7 +6221,35 @@
                         "argument": 2
                     },
                     "operation": "sign",
-                    "note": "signs with the private key in argument 1 and the hash object in argument 2 (None for Ed25519, Ed448 and ML-DSA keys); argument 4 is the RSA padding (PKCS #1 v1.5 when absent; not recorded, as certificate rows cannot carry padding), argument 5 asks for deterministic ECDSA"
+                    "note": "The private key selects the signing algorithm. Argument 2 supplies a separate message hash when required.",
+                    "primitive": "signature",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "signing-keys"
+                        },
+                        "4": {
+                            "constants": {
+                                "PSS": {
+                                    "padding": "pss"
+                                },
+                                "PKCS1v15": {
+                                    "padding": "pkcs1v15"
+                                }
+                            }
+                        }
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
                 },
                 "CertificateBuilder.subject_name": {
                     "note": "sets a field of a certificate being built; the signature's facts come from CertificateBuilder.sign"
@@ -6276,7 +6345,20 @@
                         "argument": 2
                     },
                     "operation": "sign",
-                    "note": "signs with the private key in argument 1 and the hash object in argument 2 (None for Ed25519, Ed448 and ML-DSA keys); argument 4 is the RSA padding (PKCS #1 v1.5 when absent; not recorded, as certificate rows cannot carry padding), argument 5 asks for deterministic ECDSA"
+                    "note": "The private key selects the signing algorithm. Argument 2 supplies a separate message hash when required.",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "signing-keys"
+                        }
+                    }
                 },
                 "CertificateSigningRequest": {
                     "asset_type": "related-crypto-material",
@@ -6326,7 +6408,20 @@
                         "argument": 2
                     },
                     "operation": "sign",
-                    "note": "signs with the private key in argument 1 and the hash object in argument 2 (None for Ed25519, Ed448 and ML-DSA keys); argument 4 is the RSA padding (PKCS #1 v1.5 when absent; not recorded, as certificate rows cannot carry padding), argument 5 asks for deterministic ECDSA"
+                    "note": "The private key selects the signing algorithm. Argument 2 supplies a separate message hash when required.",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "signing-keys"
+                        }
+                    }
                 },
                 "CertificateSigningRequestBuilder.subject_name": {
                     "note": "sets a field of a certificate signing request being built; the signature's facts come from CertificateSigningRequestBuilder.sign"
@@ -7323,7 +7418,12 @@
                         "argument": 2
                     },
                     "operation": "sign",
-                    "note": "UNSURE: signs an OCSP response with the private key in argument 1 and the hash object in argument 2 (None for Ed25519 and Ed448 keys); a signature row, not protocol ocsp, because protocol rows cannot carry the algorithm or hash"
+                    "note": "The private key selects the signing algorithm. Argument 2 supplies a separate message hash when required.",
+                    "arguments": {
+                        "1": {
+                            "table": "signing-keys"
+                        }
+                    }
                 },
                 "OCSPResponseStatus": {
                     "asset_type": "protocol",

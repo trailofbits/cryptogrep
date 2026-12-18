@@ -2105,14 +2105,25 @@
                 ]
             },
             "fields": {
+                "AES.GCM.Nonce.bytes": null,
+                "AES.GCM.Nonce.count": null,
+                "AES.GCM.SealedBox.ciphertext": null,
+                "AES.GCM.SealedBox.combined": null,
                 "AES.GCM.SealedBox.nonce": {
                     "module": "CryptoKit",
                     "name": "AES.GCM.Nonce"
                 },
+                "AES.GCM.SealedBox.tag": null,
+                "ChaChaPoly.Nonce.bytes": null,
+                "ChaChaPoly.Nonce.count": null,
+                "ChaChaPoly.SealedBox.ciphertext": null,
+                "ChaChaPoly.SealedBox.combined": null,
                 "ChaChaPoly.SealedBox.nonce": {
                     "module": "CryptoKit",
                     "name": "ChaChaPoly.Nonce"
                 },
+                "ChaChaPoly.SealedBox.tag": null,
+                "CryptoKitASN1Error.hashValue": null,
                 "CryptoKitASN1Error.invalidASN1IntegerEncoding": {
                     "module": "CryptoKit",
                     "name": "CryptoKitASN1Error"
@@ -2149,6 +2160,7 @@
                     "module": "CryptoKit",
                     "name": "CryptoKitError"
                 },
+                "CryptoKitError.hashValue": null,
                 "CryptoKitError.incorrectKeySize": {
                     "module": "CryptoKit",
                     "name": "CryptoKitError"
@@ -2173,22 +2185,36 @@
                     "module": "CryptoKit",
                     "name": "CryptoKitError"
                 },
+                "Curve25519.KeyAgreement.PrivateKey.PublicKey.rawRepresentation": null,
                 "Curve25519.KeyAgreement.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "Curve25519.KeyAgreement.PublicKey"
                 },
+                "Curve25519.KeyAgreement.PrivateKey.rawRepresentation": null,
                 "Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "Curve25519.KeyAgreement.PublicKey"
                 },
+                "Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation": null,
                 "Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "Curve25519.KeyAgreement.PublicKey"
                 },
+                "Curve25519.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation": null,
+                "Curve25519.KeyAgreement.PublicKey.rawRepresentation": null,
                 "Curve25519.Signing.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "Curve25519.Signing.PublicKey"
                 },
+                "Curve25519.Signing.PrivateKey.rawRepresentation": null,
+                "Curve25519.Signing.PublicKey.rawRepresentation": null,
+                "DiffieHellmanKeyAgreement.publicKey": null,
+                "Digest.description": null,
+                "HMAC.Key.bitCount": null,
+                "HMAC.Key.bytes": null,
+                "HMAC.MAC.byteCount": null,
+                "HMAC.MAC.description": null,
+                "HMAC.MAC.hashValue": null,
                 "HPKE.AEAD.AES_GCM_128": {
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
@@ -2205,6 +2231,7 @@
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
                 },
+                "HPKE.AEAD.hashValue": null,
                 "HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly": {
                     "module": "CryptoKit",
                     "name": "HPKE.Ciphersuite"
@@ -2249,6 +2276,7 @@
                     "module": "CryptoKit",
                     "name": "HPKE.Errors"
                 },
+                "HPKE.Errors.hashValue": null,
                 "HPKE.Errors.inconsistentCiphersuiteAndKey": {
                     "module": "CryptoKit",
                     "name": "HPKE.Errors"
@@ -2281,6 +2309,7 @@
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
                 },
+                "HPKE.KDF.hashValue": null,
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
                     "module": "CryptoKit",
                     "name": "HPKE.KEM"
@@ -2301,10 +2330,29 @@
                     "module": "CryptoKit",
                     "name": "HPKE.KEM"
                 },
+                "HPKE.KEM.hashValue": null,
+                "HPKE.Sender.encapsulatedKey": null,
+                "HPKEDiffieHellmanPrivateKey.publicKey": null,
+                "HPKEDiffieHellmanPrivateKeyGeneration.publicKey": null,
+                "HPKEKEMPrivateKey.publicKey": null,
+                "HPKEKEMPrivateKeyGeneration.publicKey": null,
+                "HashedAuthenticationCode.byteCount": null,
+                "HashedAuthenticationCode.description": null,
+                "HashedAuthenticationCode.hashValue": null,
+                "Insecure.MD5.Digest.description": null,
+                "Insecure.MD5.Digest.hashValue": null,
+                "Insecure.MD5Digest.description": null,
+                "Insecure.MD5Digest.hashValue": null,
+                "Insecure.SHA1.Digest.description": null,
+                "Insecure.SHA1.Digest.hashValue": null,
+                "Insecure.SHA1Digest.description": null,
+                "Insecure.SHA1Digest.hashValue": null,
+                "KEM.EncapsulationResult.encapsulated": null,
                 "KEM.EncapsulationResult.sharedSecret": {
                     "module": "CryptoKit",
                     "name": "SymmetricKey"
                 },
+                "KEM.Errors.hashValue": null,
                 "KEM.Errors.invalidSeed": {
                     "module": "CryptoKit",
                     "name": "KEM.Errors"
@@ -2313,98 +2361,265 @@
                     "module": "CryptoKit",
                     "name": "KEM.Errors"
                 },
+                "KEMOneTimePrivateKey.publicKey": null,
+                "KEMPrivateKey.publicKey": null,
+                "MLDSA65.PrivateKey.integrityCheckedRepresentation": null,
                 "MLDSA65.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLDSA65.PublicKey"
                 },
+                "MLDSA65.PrivateKey.seedRepresentation": null,
+                "MLDSA65.PublicKey.rawRepresentation": null,
+                "MLDSA87.PrivateKey.integrityCheckedRepresentation": null,
                 "MLDSA87.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLDSA87.PublicKey"
                 },
+                "MLDSA87.PrivateKey.seedRepresentation": null,
+                "MLDSA87.PublicKey.rawRepresentation": null,
+                "MLKEM1024.OneTimePrivateKey.PublicKey.rawRepresentation": null,
                 "MLKEM1024.OneTimePrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM1024.PublicKey"
                 },
+                "MLKEM1024.PrivateKey.PublicKey.rawRepresentation": null,
+                "MLKEM1024.PrivateKey.integrityCheckedRepresentation": null,
                 "MLKEM1024.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM1024.PublicKey"
                 },
+                "MLKEM1024.PrivateKey.seedRepresentation": null,
+                "MLKEM1024.PublicKey.rawRepresentation": null,
+                "MLKEM768.OneTimePrivateKey.PublicKey.rawRepresentation": null,
                 "MLKEM768.OneTimePrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM768.PublicKey"
                 },
+                "MLKEM768.PrivateKey.PublicKey.rawRepresentation": null,
+                "MLKEM768.PrivateKey.integrityCheckedRepresentation": null,
                 "MLKEM768.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM768.PublicKey"
                 },
+                "MLKEM768.PrivateKey.seedRepresentation": null,
+                "MLKEM768.PublicKey.rawRepresentation": null,
+                "MessageAuthenticationCode.byteCount": null,
+                "MessageAuthenticationCode.description": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.compactRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.compressedRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.derRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.pemRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.rawRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.PublicKey.x963Representation": null,
+                "P256.KeyAgreement.PrivateKey.derRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.pemRepresentation": null,
                 "P256.KeyAgreement.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.KeyAgreement.PublicKey"
                 },
+                "P256.KeyAgreement.PrivateKey.rawRepresentation": null,
+                "P256.KeyAgreement.PrivateKey.x963Representation": null,
+                "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation": null,
+                "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation": null,
                 "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.KeyAgreement.PublicKey"
                 },
+                "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation": null,
+                "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation": null,
+                "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.derRepresentation": null,
+                "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.pemRepresentation": null,
                 "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.KeyAgreement.PublicKey"
                 },
+                "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation": null,
+                "P256.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.x963Representation": null,
+                "P256.KeyAgreement.PublicKey.compactRepresentation": null,
+                "P256.KeyAgreement.PublicKey.compressedRepresentation": null,
+                "P256.KeyAgreement.PublicKey.derRepresentation": null,
+                "P256.KeyAgreement.PublicKey.pemRepresentation": null,
+                "P256.KeyAgreement.PublicKey.rawRepresentation": null,
+                "P256.KeyAgreement.PublicKey.x963Representation": null,
+                "P256.Signing.ECDSASignature.derRepresentation": null,
+                "P256.Signing.ECDSASignature.rawRepresentation": null,
+                "P256.Signing.PrivateKey.derRepresentation": null,
+                "P256.Signing.PrivateKey.pemRepresentation": null,
                 "P256.Signing.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.Signing.PublicKey"
                 },
+                "P256.Signing.PrivateKey.rawRepresentation": null,
+                "P256.Signing.PrivateKey.x963Representation": null,
+                "P256.Signing.PublicKey.compactRepresentation": null,
+                "P256.Signing.PublicKey.compressedRepresentation": null,
+                "P256.Signing.PublicKey.derRepresentation": null,
+                "P256.Signing.PublicKey.pemRepresentation": null,
+                "P256.Signing.PublicKey.rawRepresentation": null,
+                "P256.Signing.PublicKey.x963Representation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.compactRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.compressedRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.derRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.pemRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.rawRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.PublicKey.x963Representation": null,
+                "P384.KeyAgreement.PrivateKey.derRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.pemRepresentation": null,
                 "P384.KeyAgreement.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P384.KeyAgreement.PublicKey"
                 },
+                "P384.KeyAgreement.PrivateKey.rawRepresentation": null,
+                "P384.KeyAgreement.PrivateKey.x963Representation": null,
+                "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation": null,
+                "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation": null,
                 "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P384.KeyAgreement.PublicKey"
                 },
+                "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation": null,
+                "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation": null,
+                "P384.KeyAgreement.PublicKey.compactRepresentation": null,
+                "P384.KeyAgreement.PublicKey.compressedRepresentation": null,
+                "P384.KeyAgreement.PublicKey.derRepresentation": null,
+                "P384.KeyAgreement.PublicKey.pemRepresentation": null,
+                "P384.KeyAgreement.PublicKey.rawRepresentation": null,
+                "P384.KeyAgreement.PublicKey.x963Representation": null,
+                "P384.Signing.ECDSASignature.derRepresentation": null,
+                "P384.Signing.ECDSASignature.rawRepresentation": null,
+                "P384.Signing.PrivateKey.derRepresentation": null,
+                "P384.Signing.PrivateKey.pemRepresentation": null,
                 "P384.Signing.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P384.Signing.PublicKey"
                 },
+                "P384.Signing.PrivateKey.rawRepresentation": null,
+                "P384.Signing.PrivateKey.x963Representation": null,
+                "P384.Signing.PublicKey.compactRepresentation": null,
+                "P384.Signing.PublicKey.compressedRepresentation": null,
+                "P384.Signing.PublicKey.derRepresentation": null,
+                "P384.Signing.PublicKey.pemRepresentation": null,
+                "P384.Signing.PublicKey.rawRepresentation": null,
+                "P384.Signing.PublicKey.x963Representation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.compactRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.compressedRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.derRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.pemRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.rawRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.PublicKey.x963Representation": null,
+                "P521.KeyAgreement.PrivateKey.derRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.pemRepresentation": null,
                 "P521.KeyAgreement.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P521.KeyAgreement.PublicKey"
                 },
+                "P521.KeyAgreement.PrivateKey.rawRepresentation": null,
+                "P521.KeyAgreement.PrivateKey.x963Representation": null,
+                "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.derRepresentation": null,
+                "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.pemRepresentation": null,
                 "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P521.KeyAgreement.PublicKey"
                 },
+                "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.rawRepresentation": null,
+                "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.x963Representation": null,
+                "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.derRepresentation": null,
+                "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.pemRepresentation": null,
                 "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P521.KeyAgreement.PublicKey"
                 },
+                "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.rawRepresentation": null,
+                "P521.KeyAgreement.PublicKey.HPKEEphemeralPrivateKey.x963Representation": null,
+                "P521.KeyAgreement.PublicKey.compactRepresentation": null,
+                "P521.KeyAgreement.PublicKey.compressedRepresentation": null,
+                "P521.KeyAgreement.PublicKey.derRepresentation": null,
+                "P521.KeyAgreement.PublicKey.pemRepresentation": null,
+                "P521.KeyAgreement.PublicKey.rawRepresentation": null,
+                "P521.KeyAgreement.PublicKey.x963Representation": null,
+                "P521.Signing.ECDSASignature.derRepresentation": null,
+                "P521.Signing.ECDSASignature.rawRepresentation": null,
+                "P521.Signing.PrivateKey.derRepresentation": null,
+                "P521.Signing.PrivateKey.pemRepresentation": null,
                 "P521.Signing.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P521.Signing.PublicKey"
                 },
+                "P521.Signing.PrivateKey.rawRepresentation": null,
+                "P521.Signing.PrivateKey.x963Representation": null,
+                "P521.Signing.PublicKey.compactRepresentation": null,
+                "P521.Signing.PublicKey.compressedRepresentation": null,
+                "P521.Signing.PublicKey.derRepresentation": null,
+                "P521.Signing.PublicKey.pemRepresentation": null,
+                "P521.Signing.PublicKey.rawRepresentation": null,
+                "P521.Signing.PublicKey.x963Representation": null,
+                "SHA256.Digest.description": null,
+                "SHA256.Digest.hashValue": null,
+                "SHA256Digest.description": null,
+                "SHA256Digest.hashValue": null,
+                "SHA384.Digest.description": null,
+                "SHA384.Digest.hashValue": null,
+                "SHA384Digest.description": null,
+                "SHA384Digest.hashValue": null,
+                "SHA3_256.Digest.description": null,
+                "SHA3_256.Digest.hashValue": null,
+                "SHA3_256Digest.description": null,
+                "SHA3_256Digest.hashValue": null,
+                "SHA3_384.Digest.description": null,
+                "SHA3_384.Digest.hashValue": null,
+                "SHA3_384Digest.description": null,
+                "SHA3_384Digest.hashValue": null,
+                "SHA3_512.Digest.description": null,
+                "SHA3_512.Digest.hashValue": null,
+                "SHA3_512Digest.description": null,
+                "SHA3_512Digest.hashValue": null,
+                "SHA512.Digest.description": null,
+                "SHA512.Digest.hashValue": null,
+                "SHA512Digest.description": null,
+                "SHA512Digest.hashValue": null,
+                "SecureEnclave.MLDSA65.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.MLDSA65.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLDSA65.PublicKey"
                 },
+                "SecureEnclave.MLDSA87.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.MLDSA87.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLDSA87.PublicKey"
                 },
+                "SecureEnclave.MLKEM1024.PrivateKey.PublicKey.rawRepresentation": null,
+                "SecureEnclave.MLKEM1024.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.MLKEM1024.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM1024.PublicKey"
                 },
+                "SecureEnclave.MLKEM768.PrivateKey.PublicKey.rawRepresentation": null,
+                "SecureEnclave.MLKEM768.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.MLKEM768.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "MLKEM768.PublicKey"
                 },
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.compactRepresentation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.compressedRepresentation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.derRepresentation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.pemRepresentation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.rawRepresentation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.x963Representation": null,
+                "SecureEnclave.P256.KeyAgreement.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.P256.KeyAgreement.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.KeyAgreement.PublicKey"
                 },
+                "SecureEnclave.P256.Signing.PrivateKey.dataRepresentation": null,
                 "SecureEnclave.P256.Signing.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "P256.Signing.PublicKey"
                 },
+                "SharedSecret.description": null,
+                "SharedSecret.hashValue": null,
+                "SymmetricKey.bitCount": null,
+                "SymmetricKey.bytes": null,
+                "SymmetricKeySize.bitCount": null,
                 "SymmetricKeySize.bits128": {
                     "module": "CryptoKit",
                     "name": "SymmetricKeySize"
@@ -2417,22 +2632,31 @@
                     "module": "CryptoKit",
                     "name": "SymmetricKeySize"
                 },
+                "XWingMLKEM768X25519.OneTimePrivateKey.PublicKey.rawRepresentation": null,
                 "XWingMLKEM768X25519.OneTimePrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "XWingMLKEM768X25519.PublicKey"
                 },
+                "XWingMLKEM768X25519.PrivateKey.PublicKey.rawRepresentation": null,
+                "XWingMLKEM768X25519.PrivateKey.integrityCheckedRepresentation": null,
                 "XWingMLKEM768X25519.PrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "XWingMLKEM768X25519.PublicKey"
                 },
+                "XWingMLKEM768X25519.PrivateKey.seedRepresentation": null,
+                "XWingMLKEM768X25519.PublicKey.EphemeralPrivateKey.integrityCheckedRepresentation": null,
                 "XWingMLKEM768X25519.PublicKey.EphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "XWingMLKEM768X25519.PublicKey"
                 },
+                "XWingMLKEM768X25519.PublicKey.EphemeralPrivateKey.seedRepresentation": null,
+                "XWingMLKEM768X25519.PublicKey.HPKEEphemeralPrivateKey.integrityCheckedRepresentation": null,
                 "XWingMLKEM768X25519.PublicKey.HPKEEphemeralPrivateKey.publicKey": {
                     "module": "CryptoKit",
                     "name": "XWingMLKEM768X25519.PublicKey"
-                }
+                },
+                "XWingMLKEM768X25519.PublicKey.HPKEEphemeralPrivateKey.seedRepresentation": null,
+                "XWingMLKEM768X25519.PublicKey.rawRepresentation": null
             },
             "parameters": {
                 "AES.GCM.Nonce": [

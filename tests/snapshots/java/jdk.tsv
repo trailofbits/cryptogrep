@@ -425,7 +425,7 @@ java.security	Signature.VERIFY		library				symbol
 java.security	Signature.clone		library				symbol
 java.security	Signature.engineGetParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineGetParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	Signature.engineInitSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	Signature.engineInitSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineInitVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.engineSetParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	Signature.engineSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -436,7 +436,7 @@ java.security	Signature.getInstance		signature			primitive=signature;algorithm=s
 java.security	Signature.getParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.getParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.getProvider		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	Signature.initSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	Signature.initSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.initVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	Signature.setParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	Signature.sign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -447,7 +447,7 @@ java.security	SignatureSpi		signature			primitive=signature;algorithm=selected-b
 java.security	SignatureSpi.clone		library				symbol
 java.security	SignatureSpi.engineGetParameter		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineGetParameters		signature	inspect		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SignatureSpi.engineInitSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	SignatureSpi.engineInitSign		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineInitVerify		signature	verify		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 java.security	SignatureSpi.engineSetParameter		signature	configure		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-argument:1	symbol
 java.security	SignatureSpi.engineSign		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -1980,41 +1980,41 @@ java.security	table jca-algorithm-parameters: 'tripledes'	3DES	IV			related_mate
 java.security.cert	table jca-cert-paths: 'pkix'		certificate			algorithm=runtime-value	symbol
 java.security.cert	table jca-certificate-factories: 'x.509'		certificate			algorithm=runtime-value;material_format=x509	symbol
 java.security.cert	table jca-certificate-factories: 'x509'		certificate			algorithm=runtime-value;material_format=x509	symbol
-java.security.spec	table jca-curves: '1.2.840.10045.3.1.1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.2.840.10045.3.1.7'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.2.840.10045.3.1.1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.2.840.10045.3.1.7'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: '1.3.101.110'	X25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: '1.3.101.111'	X448	domain parameters		224	curve=Curve448;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: '1.3.101.112'	Ed25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: '1.3.101.113'	Ed448	domain parameters		224	curve=Edwards448;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.1'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.10'	EC-secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.15'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.16'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.17'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.26'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.27'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.33'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.34'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.35'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.36'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.37'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.38'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.39'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.132.0.8'	EC-secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.1'	EC-brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.11'	EC-brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.13'	EC-brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.3'	EC-brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.5'	EC-brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.7'	EC-brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.9'	EC-brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp160r1'	EC-brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp192r1'	EC-brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp224r1'	EC-brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp256r1'	EC-brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp320r1'	EC-brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp384r1'	EC-brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'brainpoolp512r1'	EC-brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.1'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.10'	secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.15'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.16'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.17'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.26'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.27'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.33'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.34'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.35'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.36'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.37'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.38'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.39'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.132.0.8'	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.1'	brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.11'	brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.13'	brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.3'	brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.5'	brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.7'	brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: '1.3.36.3.3.2.8.1.1.9'	brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp160r1'	brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp192r1'	brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp224r1'	brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp256r1'	brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp320r1'	brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp384r1'	brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'brainpoolp512r1'	brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'ed25519'	Ed25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'ed448'	Ed448	domain parameters		224	curve=Edwards448;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'ml-dsa-44'	ML-DSA-44	domain parameters		128	related_material=domain-parameters	symbol
@@ -2023,75 +2023,75 @@ java.security.spec	table jca-curves: 'ml-dsa-87'	ML-DSA-87	domain parameters		25
 java.security.spec	table jca-curves: 'ml-kem-1024'	ML-KEM-1024	domain parameters		256	related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'ml-kem-512'	ML-KEM-512	domain parameters		128	related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'ml-kem-768'	ML-KEM-768	domain parameters		192	related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist b-163'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist b-233'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist b-283'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist b-409'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist b-571'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist k-163'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist k-233'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist k-283'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist k-409'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist k-571'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist p-192'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist p-224'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist p-256'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist p-384'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'nist p-521'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.2.840.10045.3.1.1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.2.840.10045.3.1.7'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist b-163'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist b-233'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist b-283'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist b-409'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist b-571'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist k-163'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist k-233'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist k-283'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist k-409'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist k-571'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist p-192'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist p-224'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist p-256'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist p-384'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'nist p-521'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.2.840.10045.3.1.1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.2.840.10045.3.1.7'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'oid.1.3.101.110'	X25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'oid.1.3.101.111'	X448	domain parameters		224	curve=Curve448;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'oid.1.3.101.112'	Ed25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'oid.1.3.101.113'	Ed448	domain parameters		224	curve=Edwards448;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.1'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.10'	EC-secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.15'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.16'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.17'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.26'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.27'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.33'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.34'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.35'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.36'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.37'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.38'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.39'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.132.0.8'	EC-secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.1'	EC-brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.11'	EC-brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.13'	EC-brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.3'	EC-brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.5'	EC-brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.7'	EC-brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.9'	EC-brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'p-256'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'p-384'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'p-521'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'prime192v1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'prime256v1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp160r1'	EC-secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp192r1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp224r1'	EC-P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp256k1'	EC-secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp256r1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp384r1'	EC-P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'secp521r1'	EC-P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect163k1'	EC-K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect163r2'	EC-B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect233k1'	EC-K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect233r1'	EC-B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect283k1'	EC-K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect283r1'	EC-B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect409k1'	EC-K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect409r1'	EC-B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect571k1'	EC-K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'sect571r1'	EC-B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.1'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.10'	secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.15'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.16'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.17'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.26'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.27'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.33'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.34'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.35'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.36'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.37'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.38'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.39'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.132.0.8'	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.1'	brainpoolP160r1	domain parameters		80	curve=brainpoolP160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.11'	brainpoolP384r1	domain parameters		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.13'	brainpoolP512r1	domain parameters		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.3'	brainpoolP192r1	domain parameters		80	curve=brainpoolP192r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.5'	brainpoolP224r1	domain parameters		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.7'	brainpoolP256r1	domain parameters		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'oid.1.3.36.3.3.2.8.1.1.9'	brainpoolP320r1	domain parameters		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'p-256'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'p-384'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'p-521'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'prime192v1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'prime256v1'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp160r1'	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp192r1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp224r1'	P-224	domain parameters		112	curve=P-224;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp256k1'	secp256k1	domain parameters		128	curve=secp256k1;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp256r1'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp384r1'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'secp521r1'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect163k1'	K-163	domain parameters		80	curve=K-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect163r2'	B-163	domain parameters		80	curve=B-163;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect233k1'	K-233	domain parameters		112	curve=K-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect233r1'	B-233	domain parameters		112	curve=B-233;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect283k1'	K-283	domain parameters		128	curve=K-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect283r1'	B-283	domain parameters		128	curve=B-283;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect409k1'	K-409	domain parameters		192	curve=K-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect409r1'	B-409	domain parameters		192	curve=B-409;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect571k1'	K-571	domain parameters		256	curve=K-571;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'sect571r1'	B-571	domain parameters		256	curve=B-571;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x25519'	X25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x448'	X448	domain parameters		224	curve=Curve448;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'x9.62 prime192v1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
-java.security.spec	table jca-curves: 'x9.62 prime256v1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'x9.62 prime192v1'	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
+java.security.spec	table jca-curves: 'x9.62 prime256v1'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD2	symbol
 java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD5	symbol
 java.security.spec	table jca-digest-hashes: '1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
@@ -2363,7 +2363,7 @@ javax.crypto	table jca-key-generators: 'aes'	AES				primitive=aead,block-cipher,
 javax.crypto	table jca-key-generators: 'arcfour'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'blowfish'	Blowfish	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'chacha20'	ChaCha20			256	primitive=aead,stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: 'des'	DES	block cipher		56	primitive=block-cipher;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-key-generators: 'des'	DES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'desede'	3DES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'hmacmd5'	HMAC-MD5	MAC			primitive=mac;key_bits=set-elsewhere;hash=MD5	symbol
 javax.crypto	table jca-key-generators: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-1	symbol
@@ -2466,7 +2466,7 @@ javax.crypto.spec	table jca-secret-key-algorithms: 'arcfour'	RC4	secret key			ke
 javax.crypto.spec	table jca-secret-key-algorithms: 'blowfish'	Blowfish	secret key			key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'chacha20'	ChaCha20	secret key		256	key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'chacha20-poly1305'	ChaCha20-Poly1305	secret key		256	key_bits=runtime-value;related_material=secret-key	symbol
-javax.crypto.spec	table jca-secret-key-algorithms: 'des'	DES	secret key		56	key_bits=runtime-value;related_material=secret-key	symbol
+javax.crypto.spec	table jca-secret-key-algorithms: 'des'	DES	secret key			key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'desede'	3DES	secret key			key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'hmacmd5'	HMAC-MD5	secret key			key_bits=runtime-value;hash=MD5;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'hmacsha1'	HMAC-SHA-1	secret key			key_bits=runtime-value;hash=SHA-1;related_material=secret-key	symbol

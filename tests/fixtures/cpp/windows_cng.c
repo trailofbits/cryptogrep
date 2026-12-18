@@ -23,7 +23,7 @@ void pages(void *alg, void *a, void *h, void *key, void *priv, void *pub, void *
   BCryptGenerateKeyPair(alg, &key, 1024, 0);  // expect:  | key pair | generate-key |
   BCryptGenerateKeyPair(alg, &key, 0, 0);  // expect:  | key pair | generate-key |
   BCryptGenerateSymmetricKey(alg, &key, NULL, 0, in, 16, 0);  // expect:  | secret key | parse |
-  BCRYPT_PKCS11_RSA_AES_WRAP_BLOB b;  // expect: AES-KWP or RSAES-OAEP | key | unwrap-key |
+  BCRYPT_PKCS11_RSA_AES_WRAP_BLOB b;  // expect: AES-KWP or RSAES-OAEP | key | |
   NCryptCreatePersistedKey(prov, &nkey, NCRYPT_KEY_STORAGE_ALGORITHM, NULL, 0, 0);  // expect:  |  | generate-key |,  | key storage |  |
   NCryptCreateClaim(nkey, NULL, type, NULL, out, n, &len, 0);  // expect:  | signature | sign |
   BCryptOpenAlgorithmProvider(&a, BCRYPT_ECDSA_P256_ALGORITHM, NULL, 0);  // expect: ECDSA-P-256 | signature |  | 128, ECDSA-P-256 | signature |  | 128

@@ -963,10 +963,13 @@
                     "module": "jose",
                     "name": "CompactJWEHeaderParameters"
                 },
+                "CompactJWEHeaderParameters.alg": null,
+                "CompactJWEHeaderParameters.enc": null,
                 "CompactJWEHeaderParameters.jwk": {
                     "module": "jose",
                     "name": "JWK"
                 },
+                "CompactJWSHeaderParameters.alg": null,
                 "CompactJWSHeaderParameters.jwk": {
                     "module": "jose",
                     "name": "JWK"
@@ -979,6 +982,8 @@
                     "module": "jose",
                     "name": "CompactJWSHeaderParameters"
                 },
+                "DecryptOptions.contentEncryptionAlgorithms": null,
+                "DecryptOptions.keyManagementAlgorithms": null,
                 "ExportedJWKSCache.jwks": {
                     "module": "jose",
                     "name": "JSONWebKeySet"
@@ -1067,6 +1072,9 @@
                     "module": "jose",
                     "name": "JWSHeaderParameters"
                 },
+                "GenerateKeyPairOptions.crv": null,
+                "GenerateKeyPairOptions.extractable": null,
+                "GenerateKeyPairOptions.modulusLength": null,
                 "GenerateKeyPairResult.privateKey": {
                     "module": "jose",
                     "name": "CryptoKey"
@@ -1075,6 +1083,9 @@
                     "module": "jose",
                     "name": "CryptoKey"
                 },
+                "GenerateSecretOptions.extractable": null,
+                "JWEHeaderParameters.alg": null,
+                "JWEHeaderParameters.enc": null,
                 "JWEHeaderParameters.jwk": {
                     "module": "jose",
                     "name": "JWK"
@@ -1099,6 +1110,7 @@
                     "module": "globalThis",
                     "name": "Array"
                 },
+                "JWSHeaderParameters.alg": null,
                 "JWSHeaderParameters.jwk": {
                     "module": "jose",
                     "name": "JWK"
@@ -1107,18 +1119,22 @@
                     "module": "globalThis",
                     "name": "Date"
                 },
+                "JWTDecryptOptions.contentEncryptionAlgorithms": null,
                 "JWTDecryptOptions.currentDate": {
                     "module": "globalThis",
                     "name": "Date"
                 },
+                "JWTDecryptOptions.keyManagementAlgorithms": null,
                 "JWTDecryptResult.protectedHeader": {
                     "module": "jose",
                     "name": "CompactJWEHeaderParameters"
                 },
+                "JWTHeaderParameters.alg": null,
                 "JWTHeaderParameters.jwk": {
                     "module": "jose",
                     "name": "JWK"
                 },
+                "JWTVerifyOptions.algorithms": null,
                 "JWTVerifyOptions.currentDate": {
                     "module": "globalThis",
                     "name": "Date"
@@ -1138,7 +1154,8 @@
                 "UnsecuredResult.header": {
                     "module": "jose",
                     "name": "JWSHeaderParameters"
-                }
+                },
+                "VerifyOptions.algorithms": null
             },
             "parameter_types": {
                 "CompactEncrypt.encrypt": {

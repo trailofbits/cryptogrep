@@ -58,7 +58,7 @@ def module(entry: dict[str, Any]) -> dict[str, Any]:
             {"fields": {}},
             "modules.m.fields: must be a non-empty object of fields and their types",
         ),
-        ({"fields": {"f": 1}}, f"modules.m.fields.f: {TYPE}"),
+        ({"fields": {"f": 1}}, "modules.m.fields.f: must be a type or null"),
         ({"types": {"g": []}}, "modules.m.types.g: not a symbol of this module"),
         (
             {"returns": {"g": [ref("m", "T")]}},
@@ -663,3 +663,15 @@ def test_dump_catalog_writes_varargs() -> None:
     dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
     assert list(dumped["varargs"].items()) == [("T", 2), ("f", 1)]
     Catalog().add_symbols(json.loads(dump_catalog("x", modules)), "x")
+
+
+def test_field_identity_is_independent_of_type_and_affects_cache() -> None:
+    method = Catalog()
+    method.add_symbols(module({}), "method")
+    field = Catalog()
+    field.add_symbols(module({"fields": {"f": None}}), "field")
+    member = symbol("f", "m")
+    assert method.field_type(member) is field.field_type(member) is None
+    assert field.is_field(member)
+    assert not method.is_field(member)
+    assert field.fingerprint != method.fingerprint

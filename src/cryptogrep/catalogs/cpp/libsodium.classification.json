@@ -2706,7 +2706,7 @@
                 "crypto_sign_init": {
                     "primitive": "signature",
                     "algorithm": "Ed25519",
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
                 },
                 "crypto_sign_keypair": {
@@ -2853,7 +2853,7 @@
                 "crypto_sign_ed25519ph_init": {
                     "primitive": "signature",
                     "algorithm": "Ed25519",
-                    "operation": "sign",
+                    "operation": "configure",
                     "note": "Ed25519ph: the message is hashed with SHA-512 first (RFC 8032)"
                 },
                 "crypto_sign_ed25519ph_state": {

@@ -321,3 +321,90 @@ def test_tls_1_0_and_1_1_prfs_state_their_hash() -> None:
             if OLD_TLS_PRF_NAME.search(name) and use.get("hash") != "MD5-SHA1":
                 wrong.append(f"{language}/{path.name} {name}")
     assert wrong == []
+
+
+def test_parsed_and_serialized_keys_state_an_algorithm_or_unknown_reason() -> None:
+    missing = []
+    for language, path in catalog_files():
+        if language not in {"go", "python", "cpp"} or not path.name.endswith(
+            ".classification.json"
+        ):
+            continue
+        for module, entry in json.loads(path.read_bytes())["modules"].items():
+            for name, c in _classifications(entry):
+                if (
+                    c.get("related_material") in ("private-key", "public-key")
+                    and c.get("operation") in ("parse", "serialize")
+                    and not c.keys() & {"algorithm", "curve", "group"}
+                ):
+                    missing.append((module, name))
+    assert missing == []
+
+
+def test_signer_setup_is_configuration() -> None:
+    for name, symbols in [
+        (
+            "go/x-crypto",
+            {
+                "NewCertSigner",
+                "NewSignerFromKey",
+                "NewSignerFromSigner",
+                "NewSignerWithAlgorithms",
+            },
+        ),
+        (
+            "go/tink",
+            {
+                "NewSigner",
+                "NewPrehashSigner",
+                "NewGRPCSigner",
+                "NewED25519Signer",
+                "NewECDSASigner",
+                "NewECDSASignerFromPrivateKey",
+            },
+        ),
+        (
+            "cpp/openssl",
+            {
+                "EVP_SignInit",
+                "EVP_SignInit_ex",
+                "EVP_DigestSignInit",
+                "EVP_DigestSignInit_ex",
+                "EVP_PKEY_sign_init",
+                "EVP_PKEY_sign_init_ex",
+                "EVP_PKEY_sign_init_ex2",
+                "EVP_PKEY_sign_message_init",
+                "PEM_SignInit",
+            },
+        ),
+        ("cpp/libsodium", {"crypto_sign_init", "crypto_sign_ed25519ph_init"}),
+        ("cpp/security", {"SecSignTransformCreate"}),
+        ("swift/security", {"SecSignTransformCreate"}),
+        (
+            "java/jdk",
+            {
+                "Signature.initSign",
+                "Signature.engineInitSign",
+                "SignatureSpi.engineInitSign",
+            },
+        ),
+        (
+            "java/bouncycastle",
+            {
+                "JcaContentSignerBuilder.build",
+                "BcContentSignerBuilder.build",
+                "MLDSAEngine.initSign",
+            },
+        ),
+        ("javascript/node", {"createSign"}),
+    ]:
+        data = json.loads(
+            (BUILTIN_CATALOGS / f"{name}.classification.json").read_bytes()
+        )
+        found = set()
+        for entry in data["modules"].values():
+            for symbol, rule in _classifications(entry):
+                if symbol in symbols:
+                    assert rule.get("operation") == "configure", symbol
+                    found.add(symbol)
+        assert found == symbols

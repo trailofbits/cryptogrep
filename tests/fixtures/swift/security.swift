@@ -12,7 +12,7 @@ func makeKey() -> SecKey? {  // expect:  | key |  |
 
 func makeECKey() -> SecKey? {  // expect:  | key |  |
     let attributes: [String: Any] = [kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom, kSecAttrKeySizeInBits as String: 256]  // expect:  | library |  |, EC | key |  |,  | library |  |
-    return SecKeyCreateRandomKey(attributes as CFDictionary, nil)  // expect: EC-P-256 |  | generate-key | 128
+    return SecKeyCreateRandomKey(attributes as CFDictionary, nil)  // expect: P-256 |  | generate-key | 128
 }
 
 func sign(_ key: SecKey, _ data: Data) -> CFData? {  // expect:  | key |  |
@@ -39,7 +39,7 @@ func random() {
 
 // SecKeyRawSign takes the scheme from the key: ECDSA for an EC key, RSASSA-PKCS1 for an RSA key, either for an unknown one.
 func rawSign(_ digest: [UInt8], _ unknown: SecKey) {  // expect:  | key |  |
-    let ec = SecKeyCreateRandomKey([kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom, kSecAttrKeySizeInBits: 256] as CFDictionary, nil)!  // expect: EC-P-256 |  | generate-key | 128,  | library |  |, EC | key |  |,  | library |  |
+    let ec = SecKeyCreateRandomKey([kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom, kSecAttrKeySizeInBits: 256] as CFDictionary, nil)!  // expect: P-256 |  | generate-key | 128,  | library |  |, EC | key |  |,  | library |  |
     let rsa = SecKeyCreateRandomKey([kSecAttrKeyType: kSecAttrKeyTypeRSA, kSecAttrKeySizeInBits: 2048] as CFDictionary, nil)!  // expect: RSA-2048 |  | generate-key | 112,  | library |  |, RSA | key |  |,  | library |  |
     var signature = [UInt8](repeating: 0, count: 512)
     var length = signature.count

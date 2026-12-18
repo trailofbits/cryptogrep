@@ -34,10 +34,10 @@ void ids(void) {
 
 void certs(unsigned long msg, void *para, void *store, void *chain, void *st, BYTE *der, DWORD n,
            BYTE *out, DWORD len, CERT_PUBLIC_KEY_INFO *info, CERT_INFO *ci) {  // expect:  | public key |  |,  | certificate |  |
-  CERT_CHAIN_POLICY_PARA policy;  // expect:  | certificate | validate |
+  CERT_CHAIN_POLICY_PARA policy;  // expect:  | certificate | |
   CMC_DATA_INFO request;  // expect:  | CSR |  |
-  policy.dwFlags = CERT_CHAIN_POLICY_IGNORE_ALL_NOT_TIME_VALID_FLAGS;  // expect:  | certificate | validate |
-  CertVerifyCertificateChainPolicy(CERT_CHAIN_POLICY_SSL, chain, &policy, st);  // expect:  | certificate | validate |,  | certificate | validate |, TLS | protocol | validate |
+  policy.dwFlags = CERT_CHAIN_POLICY_IGNORE_ALL_NOT_TIME_VALID_FLAGS;  // expect:  | certificate | |
+  CertVerifyCertificateChainPolicy(CERT_CHAIN_POLICY_SSL, chain, &policy, st);  // expect:  | certificate | |,  | certificate | validate |, TLS | protocol | |
   CertFindCertificateInStore(store, X509_ASN_ENCODING, 0, CERT_FIND_ANY, NULL, NULL);  // expect:  | certificate |  |
   CryptHashPublicKeyInfo(0, 0, 0, X509_ASN_ENCODING, info, out, &n);  // expect: MD5 | hash | hash |
   CryptHashCertificate(0, 0, 0, der, n, out, &len);  // expect: SHA-1 | hash | hash |
@@ -50,11 +50,11 @@ void certs(unsigned long msg, void *para, void *store, void *chain, void *st, BY
 }
 
 void tls(BYTE *buf, DWORD n) {
-  SCHANNEL_CRED cred;  // expect: TLS | protocol | configure |
+  SCHANNEL_CRED cred;  // expect: TLS | protocol | |
   cred.grbitEnabledProtocols = SP_PROT_TLS1_0_CLIENT;  // expect: TLS | protocol | configure |, TLS 1.0 | protocol |  |
   cred.grbitEnabledProtocols = SP_PROT_TLS1_1PLUS;  // expect: TLS | protocol | configure |, TLS 1.1 | protocol |  |, TLS 1.2 | protocol |  |, TLS 1.3 | protocol |  |
   cred.grbitEnabledProtocols = SP_PROT_PCT1_CLIENT;  // expect: TLS | protocol | configure |,  | library |  |
-  cred.dwFlags = SCH_CRED_MANUAL_CRED_VALIDATION;  // expect: TLS | protocol | configure |, TLS | protocol | validate |
+  cred.dwFlags = SCH_CRED_MANUAL_CRED_VALIDATION;  // expect: TLS | protocol | configure |, TLS | protocol | |
   SslGenerateRandomBits(buf, n);  // expect:  | RNG | generate-random |
 }
 
@@ -80,11 +80,11 @@ void placeholders(void) {
 void redraft(void *h, unsigned long p, unsigned long hash, unsigned long k, LPCWSTR url, BYTE *data, DWORD n, void *ctx) {
   CertCloseServerOcspResponse(h, 0);  // expect:  | library |  |
   CryptDeriveKey(p, CALG_AES_128, hash, 0, &k);  // expect: CAPI-KDF | KDF | derive-key |, AES-128 | block cipher | derive-key | 128, AES-128 | block cipher |  | 128
-  TLS_PARAMETERS tp;  // expect: TLS | protocol | configure |
+  TLS_PARAMETERS tp;  // expect: TLS | protocol | |
   tp.grbitDisabledProtocols = SP_PROT_TLS1_0;  // expect: TLS | protocol | configure |, TLS 1.0 | protocol |  |
-  SCHANNEL_CRED cred;  // expect: TLS | protocol | configure |
+  SCHANNEL_CRED cred;  // expect: TLS | protocol | |
   cred.dwFlags = SCH_CRED_REVOCATION_CHECK_CHAIN;  // expect: TLS | protocol | configure |,  | library |  |
-  SSL_EXTRA_CERT_CHAIN_POLICY_PARA x;  // expect:  | certificate | validate |, TLS | protocol | validate |
+  SSL_EXTRA_CERT_CHAIN_POLICY_PARA x;  // expect:  | certificate | |, TLS | protocol | |
   ALG_ID rc4 = CALG_RC4;  // expect:  | library |  |, RC4 | stream cipher |  |
   CRYPT_ALGORITHM_IDENTIFIER alg;  // expect:  |  |  |
   CRYPT_AES_256_KEY_STATE s;  // expect: AES-256 | secret key |  | 256
@@ -92,7 +92,7 @@ void redraft(void *h, unsigned long p, unsigned long hash, unsigned long k, LPCW
   CRYPT_PKCS12_PBE_PARAMS pbe;  // expect: PKCS12-KDF | password hash |  |
   ALG_ID mek = CALG_CYLINK_MEK;  // expect:  | library |  |, DES | block cipher |  | 40
   ALG_ID third = CALG_THIRDPARTY_HASH;  // expect:  | library |  |,  | hash |  |
-  SCHANNEL_ALG sa;  // expect:  |  | configure |
+  SCHANNEL_ALG sa;  // expect:  |  | |
   TEKPUBKEY t;  // expect: Skipjack | secret key |  | 80
   CryptRetrieveTimeStamp(url, 0, 0, NULL, data, n, NULL, NULL, NULL, &ctx, NULL, NULL);  // expect: CMS | protocol | verify |
   WintrustSetRegPolicyFlags(WTPF_IGNOREREVOKATION);  // expect:  | signature | configure |

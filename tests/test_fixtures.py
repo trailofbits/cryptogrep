@@ -4,7 +4,7 @@ built-in catalogs and checks the findings against annotations in the file.
 
 A line annotated `// expect: <finding>, <finding>` (or with `#` comments)
 must produce exactly those findings, each once per listing; every other line
-must produce none. A finding is written as its four report cells,
+must produce none. A finding is written as its four classification cells,
 `<algorithm> | <type> | <operation> | <bits>`, where empty cells, including
 unknown values, stay empty (for example `SHA-256 | hash | hash |` and
 `AES | block cipher | |`).
@@ -18,6 +18,7 @@ import pytest
 
 from cryptogrep.classification import Columns
 from cryptogrep.languages import available_languages
+from cryptogrep.registry import default_registry
 from cryptogrep.scanner import create_scanner
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -77,5 +78,10 @@ def test_fixture(language: str, path: Path) -> None:
     scanner = create_scanner([language])
     actual: defaultdict[int, Counter[Columns]] = defaultdict(Counter)
     for finding in scanner.scan([path]).findings:
-        actual[finding.location.start_line][finding.columns] += 1
+        cells = finding.columns
+        annotated = Columns(cells.algorithm, cells.type, cells.operation, cells.bits)
+        actual[finding.location.start_line][annotated] += 1
+        data = finding.to_dict(default_registry()).get("classification", {})
+        size = data.get("key_bits")
+        assert cells.key_size == (str(size) if isinstance(size, int) else "")
     assert dict(actual) == expected_findings(path.read_text(encoding="utf-8"))

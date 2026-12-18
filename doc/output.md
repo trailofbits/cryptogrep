@@ -1,71 +1,105 @@
 # Output
 
-This page explains what cryptogrep prints: the report columns, unknown
-values, how policies treat them, the JSON that `cryptogrep scan` prints,
-the CycloneDX CBOM it prints with `--format cbom`, and the SARIF it prints
-with `--format sarif`.
-
 ## Report columns
 
-Reports show each finding in four columns.
+| Command | Columns in order |
+|---|---|
+| `report algorithms` | Location, Symbol, Operation, Key size |
+| `report operations` | Location, Symbol, Algorithm, Key size |
+| `report libraries` | Algorithm, Operation, Key size, Calls |
+| `report policy` | Location, Symbol, Algorithm, Operation, Key size |
+
+**Location** gives the file and lines, such as `cert.py#L42-L51`.
+**Symbol** is the matched catalog name, such as `CertificateBuilder.sign`.
+Two matches on the same line get separate rows. Long symbols can wrap
+on a terminal. Redirect output to a file to keep each row on one line.
 
 ### Algorithm
 
-The algorithm, curve or protocol, when it is known.
+`report algorithms` groups findings by the name shown in the other reports.
+The name includes known parameters, as in `AES-256-GCM` and `HMAC-SHA-256`.
+Generic EC on P-256 appears under **P-256**. A known scheme keeps its name,
+as in **ECDSA-P-256-SHA-256**. Alternatives stay together, as in
+`ECDSA or RSA`.
 
-- An algorithm is written as its name in cryptogrep's algorithm list, plus
-  the parameters that the call fixes. The order is: key length, mode, curve
-  or group, hash. Examples: `AES-256-GCM`, `RSA-2048`,
-  `ECDSA-P-256-SHA-256`, `HMAC-SHA-256`.
-- Several possible algorithms read `ECDSA or RSA`.
-- Keys and domain parameters show their algorithm. If that is not known,
-  they show their curve or group, such as `P-256`.
-- Certificates show the algorithm that signs them.
-- Protocols show their name and version, such as `TLS 1.2`.
-- The cell is empty when none is known.
-
-### Type
-
-What kind of thing the call uses.
-
-- For an algorithm: its primitive, such as `AEAD`, `block cipher`, `hash`
-  or `signature`.
-- For related material: its kind, such as `private key`,
-  `domain parameters` or `IV`.
-- Otherwise: `certificate`, `protocol`, `key storage`, `encoding` or
-  `utility`.
-- The cell is empty when several values are possible, such as a cipher
-  object that could be `AEAD` or `block cipher`.
-- `library`: the call is not a cryptographic asset, such as initialisation
-  or a KMS client.
-
-`report hotspots` and `report algorithms` title each use by its algorithm. If
-the algorithm is not known, they use its type. Uses with neither are listed
-under `unknown`.
+A known curve, group or protocol can also name a table. **Unknown** means
+a name applies but the code leaves it unresolved, as when a parser reads
+a key at run time. Helpers such as `ConstantTimeCompare` and unclassified
+symbols have no algorithm name. They stay in JSON and the library report.
+The algorithm report omits them.
 
 ### Operation
 
-What the call does, such as `encrypt`, `sign or verify` or `generate-key`.
-The cell is empty when the operation is not known or does not apply.
+`reference` means the code names something. For example, `sha256.New`
+names a function and `sha256.New()` calls it. Creating a signer is
+`configure`. Signing a message is `sign`.
 
-`report operations` lists operations in the order of cryptogrep's
-vocabulary.
+`report operations` lists a finding under each possible operation.
+The last two groups are `reference` and explicitly `unknown` operations.
+It omits findings with no operation or reference. Other reports
+combine alternatives such as `sign or verify` and leave the cell blank
+for unknown or absent operations.
 
-### Bits
+### Key size
 
-The security strength in bits. It comes from NIST where NIST gives one
-(SP 800-57, SP 800-186). A secret key that names no algorithm, such as
-CryptoKit's `SymmetricKey(size: .bits256)`, has its length: `256`.
-An AES-SIV key is two AES keys of equal length, so a 512-bit key shows
-as `AES-256-SIV` with `256` (RFC 5297, section 2.2).
-So is an AES-XTS key: a 512-bit key shows as `AES-256-XTS` with `256`
-(SP 800-38E).
+**Key size** is the length of the whole key in bits. It matches the number
+in JSON's `key_bits`. Policies can also check `security_bits`, the classical
+security strength. RSA-2048 has 2048 key bits and 112 security bits.
+P-256 has 256 key bits and 128 security bits. AES-256-XTS uses two
+256-bit keys, so the cell shows 512.
 
-The cell is empty:
+The cell stays blank for an unresolved length, a hash such as SHA-256,
+or a hybrid where the curve describes only part of the key. A finding
+with several possible algorithms shows a size only if all have the same
+known size. Policies check each alternative separately.
 
-- when the strength depends on a value cryptogrep does not know, such as a
-  key length chosen at run time, or an algorithm passed as an argument.
-- for things without a security strength, such as hash functions.
+### Calls
+
+`report libraries` counts each included finding once in its library,
+including references. It combines findings with the same displayed
+algorithm, operation and key size. One symbol can yield several findings
+if its catalog describes distinct uses. A constant shared by two
+possible algorithms contributes just one finding per occurrence.
+
+### Filters and exit status
+
+Consider this Python file, `key.py`.
+
+```text
+from cryptography.hazmat.primitives.asymmetric import ec
+key = ec.generate_private_key(ec.SECP256R1())
+```
+
+`cryptogrep report algorithms key.py` shows both matches.
+
+```text
+  P-256 (Matches by location)
++------------------------------------------------------------+
+| Location  | Symbol               | Operation    | Key size |
++------------------------------------------------------------+
+| key.py#L2 | generate_private_key | generate-key |      256 |
+| key.py#L2 | SECP256R1            | reference    |      256 |
++------------------------------------------------------------+
+```
+
+With `--policy policies/quantum-vulnerable.json --fail-on violations`,
+both findings violate the policy. JSON keeps `EC` and its curve `P-256`
+on the generated key.
+
+1. `--ignore-algorithms` searches the displayed name with a case-insensitive
+   regular expression before policy evaluation. Ignoring `^P-256$`
+   drops both matches, so CI exits 0. Ignoring `^EC-P-256$` drops neither.
+   Neither expression matches `ECDH-P-256`.
+2. `--fail-on` counts all remaining findings with the requested policy
+   status. A match gives exit code 3.
+3. `--only` limits output by policy status. The case-sensitive globs
+   `--algorithm` and `--operation` select tables in their respective reports.
+   Here `--algorithm RSA` shows no rows and the command still exits 3.
+
+`--algorithm Unknown` shows unresolved names. Ignoring `^Unknown$` removes
+those findings. Neither matches a blank name or an unresolved algorithm
+displayed under a known curve. `--only unknown` selects undecided policy
+results, which can include a known algorithm.
 
 ## Unknown values
 
@@ -106,14 +140,15 @@ state is unknown (`not-stated`) when both are true:
   the key, so every use needs it. A finding with no operation (a key, or an
   algorithm only named) needs no mode, padding or hash.
 
-Otherwise it does not apply. Examples:
+For example:
 
 - An RSA signature without a hash: the hash is unknown.
 - RSA key generation without a hash: the hash does not apply.
 - AES with mode GCM: the padding does not apply, because GCM has none.
-- A known curve or group: the key length does not apply.
-- An unknown algorithm (without `flag_unknown`): no setting applies,
-  because cryptogrep cannot tell what the algorithm takes.
+- A known curve or group can fix the key length, as for P-256.
+- Even with an unresolved signing algorithm, a call can supply a known
+  hash. For example, a certificate signed with SHA-1 can violate
+  `SHA1-SIGNATURE` when the issuer key is unknown.
 
 ### Argument values
 
@@ -172,18 +207,6 @@ context across calls. After
 
 See [Tracking values at calls](developing.md#tracking-values-at-calls)
 for how the plugins handle assignments and branches.
-
-### Unknown values in reports
-
-Reports show an unknown value as an empty cell, the same as a fact that does
-not apply. Examples:
-
-- `cipher.NewGCM` has an empty Algorithm cell, the type `AEAD`, and empty
-  Operation and Bits cells.
-- `aes.NewCipher(key)` shows `AES` with an empty Bits cell.
-
-`scan` keeps the two apart. It leaves out facts that do not apply. It gives
-each unknown fact with its reason (see [JSON output](#json-output)).
 
 ## How policies treat unknown facts
 
@@ -274,20 +297,26 @@ is true for all of them, and unknown otherwise. Examples:
 - A finding *violates* a policy if one of the policy's rules holds.
 - Otherwise its status is *unknown* if a rule is unknown, and *ok* if not.
 - An unclassified finding is unknown under every rule.
-- A type that is only named, in a declaration, a parameter or a composite
-  literal, is never undecided. It can violate a rule through what is known
-  about it. An unknown fact of a named type does not make it undecided.
+- A bare type reference, as in a parameter declaration, can violate a
+  rule through known facts. Unknown facts alone leave its status `ok`.
 - `"flag_unknown": true`, on a policy or a rule, flags findings that are
   unknown under it like violations. A rule's setting overrides the
   policy's.
+
+The report label `reference` is separate from the policy operation. Only
+a bare type gets the exception for unknown facts. Constructing
+`algorithms.AES(key)` can leave a key length rule undecided with
+`flag_unknown`. A reference to `SSL3_VERSION` in debug output still
+violates `OLD-TLS` because that rule checks the protocol and version.
+It does not prove SSL 3.0 is enabled.
 
 ### Flagged findings in reports
 
 Reports highlight flagged findings in red with 💥. These parts are
 highlighted:
 
-- the rows of `report libraries`
-- the titles of `report hotspots`
+- the rows of `report libraries` if any contributing finding is flagged
+- the violation titles and flagged unknown titles of `report policy`
 - the titles and rows of `report algorithms` and `report operations`
 
 ## JSON output
@@ -398,14 +427,18 @@ Example: a `cipher.NewGCM(block)` whose `block` is a parameter, with
   output.
 - Each library is a component too. It `provides` the components that
   were found through it.
-- A component is named like the Algorithm column of the reports, such as
-  `AES-256-GCM`. Keys and other material add their kind: `RSA private
-  key`.
+- A component can use a known algorithm name such as `AES-256-GCM`.
+  Keys and other material add their kind, as in `RSA private key`.
+  Without an algorithm name, the kind alone can name the component.
 - A use with several possible algorithms, such as `ECDSA or RSA`, is
   listed under each of them.
 - A fact that is not known is `unknown` where CycloneDX has that value,
   such as `"mode": "unknown"`, and left out otherwise. The reason is
   only in the JSON output.
+- For a certificate, the signing key determines the signature link.
+  Setting the subject's public key adds no signature link.
+- A known key size can appear as an algorithm's `parameterSetIdentifier`
+  or a key's `size`. `classicalSecurityLevel` gives the strength in bits.
 - Left out: calls that are not cryptographic assets, key storage,
   encodings and utilities, and policy results.
 
@@ -456,7 +489,8 @@ What becomes a result:
   - `--only` works as for JSON: `--only violations` leaves out the
     unknown results.
 - Without `--policy`: every finding, under the rule `crypto-use`, at
-  level `note`.
+  level `note`. The message includes the type and operation when known,
+  as in `SHA-256 (hash, reference).`.
 
 Example: `des.NewTripleDESCipher(key)` with `--policy
 policies/legacy.json`:
@@ -482,8 +516,9 @@ policies/legacy.json`:
 
 Locations:
 
-- A local file is its absolute `file://` URI. GitHub turns it into a path
-  in the repository.
+- A local file is its absolute `file://` URI. For GitHub code scanning,
+  run cryptogrep from the repository root so the files are under the
+  working directory recorded in the log.
 - A file of a remote repository is its path in the repository, relative
   to a base (`REPO1`) that is the permalink of the scanned commit. Viewers
   combine the two into the file's permalink.

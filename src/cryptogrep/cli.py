@@ -499,18 +499,6 @@ def libraries(options: ScanOptions) -> None:
     run.exit()
 
 
-@report.command("hotspots")
-@scan_options
-def hotspots(options: ScanOptions) -> None:
-    """
-    Report files containing cryptographic use. Scans PATHS (files,
-    directories or remote Git repositories, default '.').
-    """
-    run = options.run()
-    click.echo(reports.hotspots_report(run.findings, run.flagged))
-    run.exit()
-
-
 @report.command("algorithms")
 @scan_options
 @click.option(

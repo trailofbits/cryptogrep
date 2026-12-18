@@ -29,6 +29,7 @@ from ...model import (
     SiteValue,
     SourceFile,
     Symbol,
+    Syntax,
     UsageSite,
 )
 from ...scopes import (
@@ -197,6 +198,7 @@ class Member:
 
     symbol: Symbol
     receiver: SiteValue | None = None
+    instance: bool = False
     type_arguments: tuple[SiteValue | None, ...] = ()
 
 
@@ -450,6 +452,7 @@ class Walker:
         )
         self.sites.append(
             UsageSite(
+                syntax=Syntax.REFERENCE,
                 target=symbol,
                 text=self.data[start.start_byte : end.end_byte].decode(
                     "utf-8", errors="replace"
@@ -467,13 +470,18 @@ class Walker:
             self.sites[site.site], construction=True
         )
 
-    def arguments(self, site: SiteValue, values: list[Argument | None]) -> None:
+    def arguments(
+        self,
+        site: SiteValue,
+        values: list[Argument | None],
+        *,
+        syntax: Syntax = Syntax.CALL,
+    ) -> None:
         while values and values[-1] is None:
             values.pop()
-        if values:
-            self.sites[site.site] = dataclasses.replace(
-                self.sites[site.site], arguments=tuple(values)
-            )
+        self.sites[site.site] = dataclasses.replace(
+            self.sites[site.site], arguments=tuple(values), syntax=syntax
+        )
 
     def type_arguments(
         self, site: SiteValue, arguments: tuple[SiteValue | None, ...]
@@ -1499,6 +1507,11 @@ class Walker:
             symbol = ref.symbol
             if self.catalog.declares(symbol):
                 site = self.record(symbol, node, receiver=ref.receiver)
+                field = self.catalog.field_type(symbol)
+                if ref.instance and self.catalog.is_field(symbol):
+                    self.sites[site.site] = dataclasses.replace(
+                        self.sites[site.site], syntax=Syntax.GETTER
+                    )
                 arguments = ref.type_arguments
                 if ref.receiver is not None:
                     # A property of a value of a generic type has its type
@@ -1506,7 +1519,7 @@ class Walker:
                     owner = self.sites[ref.receiver.site]
                     arguments = owner.type_arguments or arguments
                 self.type_arguments(site, arguments)
-                return Value(self.catalog.field_type(symbol), site)
+                return Value(field, site)
         return UNKNOWN
 
     def expression(
@@ -1671,7 +1684,7 @@ class Walker:
                 simple = operator and operator.type == "=" and name not in self.assigned
                 scope.assign(name, self.known(result, scope) if simple else None)
             if site is not None and operator is not None and operator.type == "=":
-                self.arguments(site, [self.known(result, scope)])
+                self.arguments(site, [self.known(result, scope)], syntax=Syntax.WRITE)
 
     def prefix(
         self, node: Node, scope: Scope, expected: Type | None
@@ -1857,7 +1870,7 @@ class Walker:
                 known = ref.known or self.values.get(_key(owner))
                 receiver = known if isinstance(known, SiteValue) else None
                 declared = ref.type_arguments if isinstance(ref, GenericValue) else ()
-                return Member(found, receiver, declared)
+                return Member(found, receiver, instance=True, type_arguments=declared)
             return self.local_value(found, node)
         return None
 

@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from cryptogrep import vocabulary
-from cryptogrep.arguments import apply
+from cryptogrep.arguments import apply, apply_mapping
 from cryptogrep.catalog import CLASSIFICATION_SUFFIX, Catalog, CatalogError
 from cryptogrep.classification import (
     Classification,
@@ -115,7 +115,7 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
         result.errors.append(str(e))
         return result
     classification = json.loads(path.read_text())
-    result.tables = value_tables(classification)
+    result.tables = value_tables(classification, registry, f"'{path}'")
     for module, entry in classification["modules"].items():
         result.rules[module] = Rules.from_data(entry, result.tables)
         result.reviewed[module] = entry.get("version")
@@ -259,7 +259,8 @@ class ArgumentRow:
     An argument rule or one of its values, with the classifications it
     gives: `label` is `<symbol> #<n> '<string>'`, `<symbol> #<n> <integer>`,
     `<symbol> #<n> <CONSTANT>`, `<symbol> #<n> integer → key_bits`,
-    `<symbol> #<n> table <name>` or `table <name>: '<string>'`.
+    `<symbol> #<n> algorithm <id>`, `<symbol> #<n> table <name>` or
+    `table <name>: '<string>'`.
     """
 
     module: str
@@ -324,6 +325,10 @@ def _table_rows(
     rows += [
         (key, tuple(apply(outcome, c, position, registry)))
         for key, outcome in sorted(table.constants.items())
+    ]
+    rows += [
+        (f"algorithm {key}", (apply_mapping(outcome, c, position, registry),))
+        for key, outcome in sorted(table.algorithms.items())
     ]
     if table.key_bits_unit is not None:
         rows.append(("integer → key_bits", (c,)))
@@ -576,6 +581,7 @@ def _table_variants(
     outcomes += [(f"'{k}'", o) for k, o in sorted(table.strings.items())]
     outcomes += [(str(k), o) for k, o in sorted(table.integers.items())]
     outcomes += sorted(table.constants.items())
+    outcomes += [(f"algorithm {k}", o) for k, o in sorted(table.algorithms.items())]
     hits = []
     for key, outcome in outcomes:
         if isinstance(outcome, Facts):

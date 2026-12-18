@@ -2723,7 +2723,8 @@
                         "argument": 2
                     },
                     "operation": "sign",
-                    "note": "signs the certificate with the CA signer in argument 2"
+                    "note": "signs the certificate with the CA signer in argument 2",
+                    "primitive": "signature"
                 },
                 "Certificate.SignatureKey": {
                     "asset_type": "related-crypto-material",

@@ -3121,7 +3121,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "X509v2AttributeCertificateBuilder": {
                     "note": "a builder of a attribute certificate; the facts come from build"
@@ -3137,7 +3138,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the attribute certificate with the ContentSigner in argument 1"
+                    "note": "signs the attribute certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "X509v2CRLBuilder": {
                     "note": "a builder of a revocation list; the facts come from build"
@@ -3170,7 +3172,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },
@@ -3217,7 +3220,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "BcX509v3CertificateBuilder": {
                     "note": "a builder of a certificate; the facts come from build"
@@ -3233,7 +3237,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },
@@ -3277,7 +3282,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the C509 certificate with the ContentSigner in argument 1"
+                    "note": "signs the C509 certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "C509CertificateHolder": {
                     "asset_type": "certificate",
@@ -4953,7 +4959,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 },
                 "JcaX509v2CRLBuilder": {
                     "note": "a builder of a revocation list; the facts come from build"
@@ -4986,7 +4993,8 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "signs the certificate with the ContentSigner in argument 1"
+                    "note": "signs the certificate with the ContentSigner in argument 1",
+                    "primitive": "signature"
                 }
             }
         },

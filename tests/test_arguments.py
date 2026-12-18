@@ -1391,8 +1391,9 @@ def test_items_with_split_is_an_error() -> None:
         (
             {"case": "insensitive"},
             'modules.m.symbols.Get.arguments.1: must be {"table": "<name>"} or '
-            "an object with 'strings', 'whole', 'integers', 'constants', 'integer', "
-            "'case', 'split', 'properties', 'items' or 'flags'",
+            "an object with 'strings', 'whole', 'integers', 'constants', "
+            "'algorithms', 'integer', 'case', 'split', 'properties', "
+            "'items' or 'flags'",
         ),
     ],
 )
@@ -1913,3 +1914,195 @@ def test_des_receiver_uses_default_only_if_omitted(
     assert c is not None
     assert c.setting("key_bits", default_registry()) == expected
     assert c.security_bits(default_registry()) == expected
+
+
+def signing_rule(table: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "asset_type": "certificate",
+        "primitive": "signature",
+        "algorithm": unknown(1),
+        "curve": unknown(1),
+        "key_bits": unknown(1),
+        "hash": unknown(2),
+        "operation": "sign",
+        "arguments": {"1": table},
+    }
+
+
+SCHEMES = {"algorithms": {"EC": {"algorithm": "ECDSA"}}}
+
+
+@pytest.mark.parametrize(
+    ("table", "message"),
+    [
+        ({"algorithms": {}}, "non-empty"),
+        ({"algorithms": {"Bad": {"algorithm": "ECDSA"}}}, "unknown algorithm 'Bad'"),
+        ({"algorithms": {"EC": {"algorithm": "Bad"}}}, "unknown algorithm 'Bad'"),
+        ({"algorithms": {"EC": {"algorithm": "ECDH"}}}, "not a primitive"),
+        (
+            {"algorithms": {"EC": {"algorithm": "ECDSA", "hash": "SHA-1"}}},
+            "'hash' is not selected by argument 1",
+        ),
+        (
+            {"algorithms": {"EC": {"algorithm": "ECDSA", "key_bits": 256}}},
+            "takes no key_bits",
+        ),
+        ({"algorithms": {"EC": {}}}, "missing 'algorithm'"),
+        ({"algorithms": {"EC": [{"algorithm": "ECDSA"}]}}, "object"),
+        ({"algorithms": {"EC": {"algorithm": unknown(2)}}}, "algorithm"),
+        ({**SCHEMES, "constants": {"Pad": {"algorithm": "RSA"}}}, "cannot be combined"),
+        ({"flags": SCHEMES}, "only"),
+    ],
+)
+def test_invalid_algorithm_mapping(table: dict[str, Any], message: str) -> None:
+    assert message in error({"Get": signing_rule(table)})
+
+
+def test_mapping_must_select_the_algorithm_at_its_position() -> None:
+    for position in (2, [1, 2]):
+        rule = signing_rule({"table": "schemes"})
+        rule["algorithm"] = unknown(position)
+        assert "argument 1" in error({"Get": rule}, {"schemes": SCHEMES})
+
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ({"algorithm": "EC", "curve": "P-256"}, "ECDSA-P-256-SHA-256"),
+        ({"algorithm": "RSA", "key_bits": 2048}, ""),
+        ({"algorithm": ["EC", "RSA"]}, ""),
+        ([{"algorithm": "EC"}, {"algorithm": "RSA"}], ""),
+        ([{"algorithm": "EC"}, {"algorithm": "EC", "curve": "P-256"}], "ECDSA-SHA-256"),
+    ],
+)
+def test_map_only_an_agreed_algorithm(
+    source: dict[str, Any] | list[dict[str, Any]], expected: str
+) -> None:
+    keys = [
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "private-key",
+            **s,
+        }
+        for s in (source if isinstance(source, list) else [source])
+    ]
+    catalog = catalog_with(
+        {
+            "Generate": keys if len(keys) > 1 else keys[0],
+            "Pad": {"primitive": "hash", "algorithm": "SHA-256"},
+            "Get": signing_rule({"table": "schemes"}),
+        },
+        {"schemes": SCHEMES},
+    )
+    sites = [call("Generate"), call("Pad"), call("Get", SiteValue(0), SiteValue(1))]
+    (found,) = resolve(catalog, sites)[-1]
+    assert found.columns.algorithm == expected
+    assert found.classification is not None
+    assert found.classification.hash == "SHA-256"
+    if not expected:
+        assert found.classification.algorithm == Unknown("selected-by-argument", 1)
+
+
+def test_mapped_scheme_must_allow_stated_parameters() -> None:
+    rule = signing_rule({"algorithms": {"RSA": {"algorithm": "RSA"}}})
+    rule["curve"] = "P-256"
+    assert "'RSA' takes no curve" in error({"Get": rule})
+
+
+@pytest.mark.parametrize(("key", "scheme"), [("Bogus", "RSA"), ("RSA", "Bogus")])
+def test_registry_ids_in_unused_mappings(key: str, scheme: str) -> None:
+    table = {"algorithms": {key: {"algorithm": scheme}}}
+    assert "unknown algorithm 'Bogus'" in error({"Get": {}}, {"unused": table})
+
+
+def test_mapping_respects_an_earlier_replacement() -> None:
+    catalog = catalog_with(
+        {
+            "Generate": {"asset_type": "related-crypto-material", "algorithm": "EC"},
+            "Get": {
+                "primitive": "signature",
+                "algorithm": unknown(2),
+                "arguments": {
+                    "1": {"strings": {"skip": [{"asset_type": "utility"}]}},
+                    "2": SCHEMES,
+                },
+            },
+        }
+    )
+    sites = [call("Generate"), call("Get", Literal("skip"), SiteValue(0))]
+    (found,) = resolve(catalog, sites)[-1]
+    assert found.classification == Classification(asset_type="utility")
+
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ({}, 56),
+        ({"key_bits": 40}, 40),
+        ({"key_bits": 56}, 56),
+        ({"key_bits": unknown(1)}, Unknown("selected-by-argument", 1)),
+        ({"key_bits": {"unknown": "runtime-value"}}, Unknown("runtime-value")),
+    ],
+)
+def test_des_mapping_preserves_key_size_evidence(
+    source: dict[str, Any], expected: int | Unknown
+) -> None:
+    use = {"primitive": "block-cipher", "algorithm": unknown(1), "key_bits": unknown(1)}
+    mapping = {"algorithms": {"DES": {"algorithm": "DES"}}}
+    catalog = catalog_with(
+        {
+            "Generate": {"primitive": "block-cipher", "algorithm": "DES", **source},
+            "Get": use,
+            "Encrypt": {**use, "arguments": {"1": mapping}},
+        }
+    )
+    sites = [call("Generate"), call("Get", SiteValue(0)), call("Encrypt", SiteValue(0))]
+    _, [direct], [mapped] = resolve(catalog, sites)
+    assert mapped.classification == direct.classification
+    c = mapped.classification
+    assert c is not None
+    assert c.setting("key_bits", default_registry()) == expected
+    assert c.security_bits(default_registry()) == expected
+
+
+FIXED_MAC_256 = {"primitive": "mac", "algorithm": "HMAC-SHA-256"}
+FIXED_MAC_512 = {"primitive": "mac", "algorithm": "HMAC-SHA-512"}
+EXPLICIT_MAC_256 = {"primitive": "mac", "algorithm": "HMAC", "hash": "SHA-256"}
+
+
+@pytest.mark.parametrize(
+    ("source", "digest"),
+    [
+        (FIXED_MAC_256, "SHA-256"),
+        (FIXED_MAC_512, "SHA-512"),
+        (EXPLICIT_MAC_256, "SHA-256"),
+        ([FIXED_MAC_256, EXPLICIT_MAC_256], "SHA-256"),
+        ([FIXED_MAC_256, FIXED_MAC_512], None),
+        ({"primitive": "hash", "algorithm": "SHA-256"}, None),
+    ],
+)
+def test_receiver_digest_requires_agreed_parameter(
+    source: dict[str, str] | list[dict[str, str]], digest: str | None
+) -> None:
+    catalog = catalog_with(
+        {
+            "Generate": source,
+            "Get": {
+                "primitive": "mac",
+                "algorithm": "HMAC",
+                "hash": RECEIVER,
+                "operation": "authenticate",
+            },
+        }
+    )
+    sites = [call("Generate"), call("Get", receiver=SiteValue(0))]
+    _, [use] = resolve(catalog, sites)
+    assert use.classification is not None
+    if digest is None:
+        assert use.classification.hash == Unknown("selected-by-receiver")
+        assert use.columns.algorithm == "HMAC"
+        assert use.evidence == ()
+    else:
+        assert use.classification.hash == digest
+        assert use.columns.algorithm == f"HMAC-{digest}"
+        assert use.evidence == (Evidence(None, None, sites[0].location, "m.Generate"),)

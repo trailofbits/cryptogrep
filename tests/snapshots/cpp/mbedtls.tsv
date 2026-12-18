@@ -1462,10 +1462,10 @@ mbedtls/x509_crt.h	mbedtls_x509_crt_verify_restartable		certificate	validate		al
 mbedtls/x509_crt.h	mbedtls_x509_crt_verify_with_ca_cb		certificate	validate		algorithm=runtime-value	prefix:mbedtls_x509_crt_verify
 mbedtls/x509_crt.h	mbedtls_x509_crt_verify_with_profile		certificate	validate		algorithm=runtime-value	prefix:mbedtls_x509_crt_verify
 mbedtls/x509_crt.h	mbedtls_x509write_cert		certificate			algorithm=runtime-value	symbol
-mbedtls/x509_crt.h	mbedtls_x509write_crt_der		certificate	serialize or sign		algorithm=runtime-value;hash=set-elsewhere;material_format=der	symbol
+mbedtls/x509_crt.h	mbedtls_x509write_crt_der		certificate	serialize or sign		primitive=signature;algorithm=runtime-value;hash=set-elsewhere;material_format=der	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_free		utility	zeroize			symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_init		library				symbol
-mbedtls/x509_crt.h	mbedtls_x509write_crt_pem		certificate	serialize or sign		algorithm=runtime-value;hash=set-elsewhere;material_format=pem	symbol
+mbedtls/x509_crt.h	mbedtls_x509write_crt_pem		certificate	serialize or sign		primitive=signature;algorithm=runtime-value;hash=set-elsewhere;material_format=pem	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_authority_key_identifier		certificate	configure		algorithm=runtime-value	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_authority_key_identifier	SHA-1	hash	hash		primitive=hash	symbol
 mbedtls/x509_crt.h	mbedtls_x509write_crt_set_basic_constraints		certificate	configure		algorithm=runtime-value	prefix:mbedtls_x509write_crt_set_

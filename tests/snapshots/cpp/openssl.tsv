@@ -9708,7 +9708,7 @@ openssl/x509.h	X509_REQ_set_subject_name		CSR	configure		algorithm=runtime-value
 openssl/x509.h	X509_REQ_set_version		CSR	configure		algorithm=runtime-value;related_material=certificate-signing-request	prefix:X509_REQ_set
 openssl/x509.h	X509_REQ_sign		CSR	sign		algorithm=runtime-value;hash=selected-by-argument:3;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REQ_sign_ctx		CSR	sign		algorithm=runtime-value;hash=set-elsewhere;related_material=certificate-signing-request	symbol
-openssl/x509.h	X509_REQ_to_X509		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509.h	X509_REQ_to_X509		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509.h	X509_REQ_verify		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REQ_verify_ex		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	X509_REVOKED_add1_ext_i2d		library				prefix:X509_REVOKED
@@ -9835,8 +9835,8 @@ openssl/x509.h	X509_set_pubkey		certificate	configure		algorithm=runtime-value	s
 openssl/x509.h	X509_set_serialNumber		certificate	configure		algorithm=runtime-value	prefix:X509_set
 openssl/x509.h	X509_set_subject_name		certificate	configure		algorithm=runtime-value	prefix:X509_set
 openssl/x509.h	X509_set_version		certificate	configure		algorithm=runtime-value	prefix:X509_set
-openssl/x509.h	X509_sign		certificate	sign		algorithm=runtime-value;hash=selected-by-argument:3	symbol
-openssl/x509.h	X509_sign_ctx		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509.h	X509_sign		certificate	sign		primitive=signature;algorithm=runtime-value;hash=selected-by-argument:3	symbol
+openssl/x509.h	X509_sign_ctx		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509.h	X509_signature_dump		library				symbol
 openssl/x509.h	X509_signature_print		certificate	inspect		algorithm=runtime-value	symbol
 openssl/x509.h	X509_subject_name_cmp		certificate	compare		algorithm=runtime-value	symbol
@@ -10376,8 +10376,8 @@ openssl/x509_acert.h	X509_ACERT_set1_notAfter		certificate	configure		algorithm=
 openssl/x509_acert.h	X509_ACERT_set1_notBefore		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
 openssl/x509_acert.h	X509_ACERT_set1_serialNumber		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
 openssl/x509_acert.h	X509_ACERT_set_version		certificate	configure		algorithm=runtime-value	prefix:X509_ACERT_set
-openssl/x509_acert.h	X509_ACERT_sign		certificate	sign		algorithm=runtime-value	symbol
-openssl/x509_acert.h	X509_ACERT_sign_ctx		certificate	sign		algorithm=runtime-value	symbol
+openssl/x509_acert.h	X509_ACERT_sign		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
+openssl/x509_acert.h	X509_ACERT_sign_ctx		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 openssl/x509_acert.h	X509_ACERT_verify		certificate	verify		algorithm=runtime-value	symbol
 openssl/x509_acert.h	d2i_OSSL_AUTHORITY_ATTRIBUTE_ID_SYNTAX		library				symbol
 openssl/x509_acert.h	d2i_OSSL_IETF_ATTR_SYNTAX		library				symbol

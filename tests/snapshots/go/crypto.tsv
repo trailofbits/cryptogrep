@@ -878,18 +878,18 @@ crypto/x509/pkix	RelativeDistinguishedNameSET		library				default
 crypto/x509/pkix	RevokedCertificate		library				default
 crypto/x509/pkix	TBSCertificateList		library				default
 hash	Cloner		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Cloner.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Cloner.Clone		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Cloner.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Cloner.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Cloner.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Cloner.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
+hash	Cloner.BlockSize			inspect		primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+hash	Cloner.Clone					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+hash	Cloner.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+hash	Cloner.Size			inspect		primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+hash	Cloner.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+hash	Cloner.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 hash	Hash		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Hash.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Hash.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
-hash	Hash.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Hash.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
+hash	Hash.BlockSize			inspect		primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+hash	Hash.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+hash	Hash.Size			inspect		primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+hash	Hash.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+hash	Hash.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 hash	Hash32		non-cryptographic hash			primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash32.BlockSize		non-cryptographic hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash32.Reset		non-cryptographic hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol

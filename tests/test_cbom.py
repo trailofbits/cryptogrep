@@ -903,3 +903,10 @@ def test_signature_material_has_no_key_size_of_its_own() -> None:
     linked = cbom.linked_algorithm(signature, REGISTRY)
     assert linked is not None
     assert algorithm_properties(linked)["parameterSetIdentifier"] == "256"
+
+
+def test_configuring_a_certificate_does_not_identify_its_signature() -> None:
+    config = Classification(
+        asset_type="certificate", operation="configure", algorithm="RSA"
+    )
+    assert cbom.linked_algorithm(config, REGISTRY) is None

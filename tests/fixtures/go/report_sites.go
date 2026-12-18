@@ -10,7 +10,7 @@ import (
 
 func headerMAC(hmacKey []byte) []byte {
 	hh := hmac.New(sha256.New, hmacKey)  // expect: HMAC-SHA-256 | MAC | authenticate |, SHA-256 | hash | |
-	return hh.Sum(nil)  // expect: HMAC | MAC | authenticate |
+	return hh.Sum(nil)  // expect: HMAC-SHA-256 | MAC | authenticate |
 }
 
 func extraBytes() int {

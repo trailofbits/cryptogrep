@@ -307,7 +307,7 @@ class Catalog:
                     raise CatalogError(
                         f"{source}: modules.{module}.{rule}: also classified in {other}"
                     )
-        tables = value_tables(data)
+        tables = value_tables(data, self._registry, source)
         for module, entry in modules.items():
             key = (library, module)
             for rule in _rule_names(entry):

@@ -5848,12 +5848,17 @@
                     "basis": "symmetric"
                 },
                 "Hash.BlockSize": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "basis": "symmetric",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Hash.Reset": {
                     "primitive": {
@@ -5864,15 +5869,23 @@
                     },
                     "operation": {
                         "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
                     }
                 },
                 "Hash.Size": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "basis": "symmetric",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Hash.Sum": {
                     "primitive": {
@@ -5882,6 +5895,9 @@
                         "unknown": "selected-by-receiver"
                     },
                     "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     }
                 },
@@ -5894,6 +5910,9 @@
                     },
                     "operation": {
                         "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
                     }
                 },
                 "Cloner": {
@@ -5904,20 +5923,30 @@
                     "basis": "symmetric"
                 },
                 "Cloner.Clone": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "basis": "symmetric",
-                    "note": "copies the hash state"
+                    "note": "copies the hash state",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner.BlockSize": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "basis": "symmetric",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner.Reset": {
                     "primitive": {
@@ -5928,15 +5957,23 @@
                     },
                     "operation": {
                         "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
                     }
                 },
                 "Cloner.Size": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
                     "basis": "symmetric",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner.Sum": {
                     "primitive": {
@@ -5946,6 +5983,9 @@
                         "unknown": "selected-by-receiver"
                     },
                     "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     }
                 },
@@ -5957,6 +5997,9 @@
                         "unknown": "selected-by-receiver"
                     },
                     "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     }
                 },

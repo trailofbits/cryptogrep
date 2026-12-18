@@ -534,7 +534,7 @@ golang.org/x/crypto/ssh	CertTimeInfinity		library				symbol
 golang.org/x/crypto/ssh	Certificate		certificate			algorithm=runtime-value	symbol
 golang.org/x/crypto/ssh	Certificate.Key		public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
 golang.org/x/crypto/ssh	Certificate.Marshal		certificate	serialize		algorithm=runtime-value	symbol
-golang.org/x/crypto/ssh	Certificate.SignCert		certificate	sign		algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/ssh	Certificate.SignCert		certificate	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	Certificate.SignatureKey		public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
 golang.org/x/crypto/ssh	Certificate.Type		certificate	inspect		algorithm=runtime-value	symbol
 golang.org/x/crypto/ssh	Certificate.Verify		signature	verify		primitive=signature;algorithm=selected-by-receiver	symbol

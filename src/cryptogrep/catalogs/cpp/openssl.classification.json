@@ -27913,7 +27913,8 @@
                         "unknown": "runtime-value"
                     },
                     "operation": "sign",
-                    "note": "creates a certificate from a request and signs it with MD5"
+                    "note": "creates a certificate from a request and signs it with MD5",
+                    "primitive": "signature"
                 },
                 "X509_REQ_verify": {
                     "asset_type": "related-crypto-material",
@@ -28373,14 +28374,16 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "note": "argument 3 selects the hash"
+                    "note": "argument 3 selects the hash",
+                    "primitive": "signature"
                 },
                 "X509_sign_ctx": {
                     "asset_type": "certificate",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_signature_dump": {
                     "note": "hex dump of a signature value"
@@ -29629,7 +29632,8 @@
                         "unknown": "runtime-value"
                     },
                     "note": "an attribute certificate (RFC 5755); argument 3 selects the hash",
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_ACERT_sign_ctx": {
                     "asset_type": "certificate",
@@ -29637,7 +29641,8 @@
                         "unknown": "runtime-value"
                     },
                     "note": "an attribute certificate (RFC 5755)",
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "X509_ACERT_verify": {
                     "asset_type": "certificate",

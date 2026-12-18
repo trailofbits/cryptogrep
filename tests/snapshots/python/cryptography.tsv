@@ -682,7 +682,7 @@ cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.add_extension
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.key_id		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.public_key		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.serial		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
-cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.sign		certificate	sign		algorithm=selected-by-argument:1;hash=library-default	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.sign		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=library-default	symbol
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.type		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_after		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
 cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_before		certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
@@ -792,9 +792,9 @@ cryptography.x509	CertificateBuilder.create_unsigned		certificate			algorithm=se
 cryptography.x509	CertificateBuilder.issuer_name		library				symbol
 cryptography.x509	CertificateBuilder.not_valid_after		library				symbol
 cryptography.x509	CertificateBuilder.not_valid_before		library				symbol
-cryptography.x509	CertificateBuilder.public_key		certificate	configure		algorithm=selected-by-argument:1	symbol
+cryptography.x509	CertificateBuilder.public_key		public key	configure		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;related_material=public-key	symbol
 cryptography.x509	CertificateBuilder.serial_number		library				symbol
-cryptography.x509	CertificateBuilder.sign		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	CertificateBuilder.sign		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:4;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 cryptography.x509	CertificateBuilder.subject_name		library				symbol
 cryptography.x509	CertificateIssuer		library				symbol
 cryptography.x509	CertificateIssuer.get_values_for_type		library				symbol
@@ -812,14 +812,14 @@ cryptography.x509	CertificateRevocationListBuilder.add_revoked_certificate		libr
 cryptography.x509	CertificateRevocationListBuilder.issuer_name		library				symbol
 cryptography.x509	CertificateRevocationListBuilder.last_update		library				symbol
 cryptography.x509	CertificateRevocationListBuilder.next_update		library				symbol
-cryptography.x509	CertificateRevocationListBuilder.sign		CRL	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateRevocationListBuilder.sign		CRL	sign		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-revocation-list	symbol
 cryptography.x509	CertificateSigningRequest		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
 cryptography.x509	CertificateSigningRequest.public_bytes		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=selected-by-argument:1	symbol
 cryptography.x509	CertificateSigningRequest.public_key		public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
 cryptography.x509	CertificateSigningRequestBuilder		library				symbol
 cryptography.x509	CertificateSigningRequestBuilder.add_attribute		library				symbol
 cryptography.x509	CertificateSigningRequestBuilder.add_extension		library				symbol
-cryptography.x509	CertificateSigningRequestBuilder.sign		CSR	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-signing-request	symbol
+cryptography.x509	CertificateSigningRequestBuilder.sign		CSR	sign		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-signing-request	symbol
 cryptography.x509	CertificateSigningRequestBuilder.subject_name		library				symbol
 cryptography.x509	CustomExtensionType		library				symbol
 cryptography.x509	CustomExtensionType.public_bytes		library				symbol
@@ -1134,6 +1134,12 @@ cryptography.hazmat.primitives.cmac	CMAC #1 AES256	AES-256-CMAC	MAC	authenticate
 cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey.private_bytes #2 table private-formats	Composite-ML-DSA	private key	serialize		related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PublicKey.public_bytes #2 table public-formats	Composite-ML-DSA	public key	serialize		related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.serialization.pkcs7	serialize_certificates #2 table encodings		certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:2	symbol
+cryptography.x509	CertificateBuilder.sign #1 table signing-keys		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:4;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	CertificateBuilder.sign #4 PKCS1v15		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	CertificateBuilder.sign #4 PSS		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;padding=pss;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	CertificateRevocationListBuilder.sign #1 table signing-keys		CRL	sign		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateSigningRequestBuilder.sign #1 table signing-keys		CSR	sign		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-signing-request	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.sign #1 table signing-keys		signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dh	table encodings: Encoding.DER	FFDH	domain parameters	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=der	symbol
 cryptography.hazmat.primitives.asymmetric.dh	table encodings: Encoding.PEM	FFDH	domain parameters	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=pem	symbol
 cryptography.hazmat.primitives.asymmetric.dh	table private-formats: PrivateFormat.OpenSSH	FFDH	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=openssh	symbol
@@ -1146,3 +1152,11 @@ cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.
 cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.Raw	FFDH	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.SubjectPublicKeyInfo	FFDH	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=spki	symbol
 cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.UncompressedPoint	FFDH	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=sec1	symbol
+cryptography.x509	table signing-keys: algorithm DSA	DSA	certificate	sign		primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	table signing-keys: algorithm EC	ECDSA	certificate	sign		primitive=signature;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	table signing-keys: algorithm Ed25519	Ed25519	certificate	sign	128	primitive=signature	symbol
+cryptography.x509	table signing-keys: algorithm Ed448	Ed448	certificate	sign	224	primitive=signature	symbol
+cryptography.x509	table signing-keys: algorithm ML-DSA-44	ML-DSA-44	certificate	sign	128	primitive=signature;hash=selected-by-argument:2	symbol
+cryptography.x509	table signing-keys: algorithm ML-DSA-65	ML-DSA-65	certificate	sign	192	primitive=signature;hash=selected-by-argument:2	symbol
+cryptography.x509	table signing-keys: algorithm ML-DSA-87	ML-DSA-87	certificate	sign	256	primitive=signature;hash=selected-by-argument:2	symbol
+cryptography.x509	table signing-keys: algorithm RSA	RSA	certificate	sign		primitive=signature;padding=selected-by-argument:4;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol

@@ -203,7 +203,7 @@ def test_function_references_and_constants() -> None:
     assert [f.columns.algorithm for f in findings] == [
         "HMAC-SHA-256",
         "SHA-256",
-        "HMAC",
+        "HMAC-SHA-256",
         *(["ChaCha20-Poly1305 or XChaCha20-Poly1305"] * 3),
         "SecP256r1MLKEM768",
         "SHA-256",

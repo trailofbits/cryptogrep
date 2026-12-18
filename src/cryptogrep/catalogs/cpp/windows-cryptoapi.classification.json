@@ -3158,7 +3158,8 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "CertDeleteCRLFromStore": {
                     "asset_type": "related-crypto-material",
@@ -4182,7 +4183,8 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "CryptSignAndEncryptMessage": {
                     "asset_type": "protocol",
@@ -4197,7 +4199,8 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
-                    "operation": "sign"
+                    "operation": "sign",
+                    "primitive": "signature"
                 },
                 "CryptSignHash": {
                     "primitive": "signature",

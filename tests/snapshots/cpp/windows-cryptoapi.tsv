@@ -877,7 +877,7 @@ wincrypt.h	CertCreateCTLEntryFromCertificateContextProperties		certificate			alg
 wincrypt.h	CertCreateCertificateChainEngine		certificate			algorithm=runtime-value	default
 wincrypt.h	CertCreateCertificateContext		certificate	parse		algorithm=runtime-value	symbol
 wincrypt.h	CertCreateContext		certificate	parse		algorithm=runtime-value	symbol
-wincrypt.h	CertCreateSelfSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CertCreateSelfSignCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CertDeleteCRLFromStore		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 wincrypt.h	CertDeleteCTLFromStore		certificate			algorithm=runtime-value	default
 wincrypt.h	CertDeleteCertificateFromStore		certificate			algorithm=runtime-value	default
@@ -1100,9 +1100,9 @@ wincrypt.h	CryptSetProviderEx		library				symbol
 wincrypt.h	CryptSetProviderExA		library				symbol
 wincrypt.h	CryptSetProviderExW		library				symbol
 wincrypt.h	CryptSetProviderW		library				symbol
-wincrypt.h	CryptSignAndEncodeCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignAndEncodeCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CryptSignAndEncryptMessage	CMS	protocol	encrypt or sign		protocol=cms	symbol
-wincrypt.h	CryptSignCertificate		certificate	sign		algorithm=runtime-value	symbol
+wincrypt.h	CryptSignCertificate		certificate	sign		primitive=signature;algorithm=runtime-value	symbol
 wincrypt.h	CryptSignHash		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 wincrypt.h	CryptSignHashA		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 wincrypt.h	CryptSignHashW		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol

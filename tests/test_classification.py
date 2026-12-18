@@ -1351,3 +1351,27 @@ def test_key_parameter_uncertainty_survives_resolution() -> None:
         {"algorithm": "J-PAKE", "group": "ffdhe2048", "curve": "P-256"},
     ):
         assert isinstance(found(conflict).setting("key_bits", registry), Unknown)
+
+
+def test_certificate_signature_parameters() -> None:
+    signature = {
+        "asset_type": "certificate",
+        "operation": "sign",
+        "primitive": "signature",
+    }
+    for params in (
+        {"algorithm": "RSA", "key_bits": 2048},
+        {"algorithm": "ECDSA", "curve": "P-256"},
+    ):
+        check_rules(
+            {"default": signature | params},
+            DECLARED,
+            default_registry(),
+            "'f.json'",
+            "m",
+        )
+    assert "signature" in check({"default": signature | {"primitive": "hash"}})
+    assert "not a primitive" in check({"default": signature | {"algorithm": "AES"}})
+    assert "signature" in check(
+        {"default": {"asset_type": "certificate", "operation": "sign"}}
+    )

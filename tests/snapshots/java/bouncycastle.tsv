@@ -139,11 +139,11 @@ org.bouncycastle.cert	X509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash
 org.bouncycastle.cert	X509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
 org.bouncycastle.cert	X509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
 org.bouncycastle.cert	X509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert	X509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder		library				symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.addAttribute		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.addExtension		library				prefix:X509v2AttributeCertificateBuilder.
-org.bouncycastle.cert	X509v2AttributeCertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v2AttributeCertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.getExtension		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.hasExtension		library				prefix:X509v2AttributeCertificateBuilder.
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder.removeExtension		library				prefix:X509v2AttributeCertificateBuilder.
@@ -162,7 +162,7 @@ org.bouncycastle.cert	X509v2CRLBuilder.setNextUpdate		library				prefix:X509v2CR
 org.bouncycastle.cert	X509v2CRLBuilder.setThisUpdate		library				prefix:X509v2CRLBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert	X509v3CertificateBuilder.addExtension		library				prefix:X509v3CertificateBuilder.
-org.bouncycastle.cert	X509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert	X509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v3CertificateBuilder.copyAndAddExtension		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.getExtension		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.hasExtension		library				prefix:X509v3CertificateBuilder.
@@ -181,10 +181,10 @@ org.bouncycastle.cert.bc	BcX509ExtensionUtils.createAuthorityKeyIdentifier		hash
 org.bouncycastle.cert.bc	BcX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
 org.bouncycastle.cert.bc	BcX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
 org.bouncycastle.cert.bc	BcX509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert.bc	BcX509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.bc	BcX509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.addExtension		library				prefix:BcX509v3CertificateBuilder.
-org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.copyAndAddExtension		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.getExtension		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.hasExtension		library				prefix:BcX509v3CertificateBuilder.
@@ -200,7 +200,7 @@ org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.setSubjectPublicKeyInfo		lib
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder.setSubjectUniqueID		library				prefix:BcX509v3CertificateBuilder.
 org.bouncycastle.cert.c509	C509CertificateBuilder		library				symbol
 org.bouncycastle.cert.c509	C509CertificateBuilder.addExtension		library				prefix:C509CertificateBuilder.
-org.bouncycastle.cert.c509	C509CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.c509	C509CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.c509	C509CertificateBuilder.setConversionOptions		library				prefix:C509CertificateBuilder.
 org.bouncycastle.cert.c509	C509CertificateHolder		certificate			algorithm=runtime-value	symbol
 org.bouncycastle.cert.c509	C509CertificateHolder.equals		certificate	compare		algorithm=runtime-value	symbol
@@ -669,7 +669,7 @@ org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getIssuerAlternativeNames		ce
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getSubjectAlternativeNames		certificate	inspect		algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.parseExtensionValue		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder		library				symbol
-org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.jcajce	JcaX509v1CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.addCRL		library				prefix:JcaX509v2CRLBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.addCRLEntry		library				prefix:JcaX509v2CRLBuilder.
@@ -683,7 +683,7 @@ org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.setNextUpdate		library				prefi
 org.bouncycastle.cert.jcajce	JcaX509v2CRLBuilder.setThisUpdate		library				prefix:JcaX509v2CRLBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder		library				symbol
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.addExtension		library				prefix:JcaX509v3CertificateBuilder.
-org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.build		certificate	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.copyAndAddExtension		library				prefix:JcaX509v3CertificateBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.getExtension		library				prefix:JcaX509v3CertificateBuilder.
 org.bouncycastle.cert.jcajce	JcaX509v3CertificateBuilder.hasExtension		library				prefix:JcaX509v3CertificateBuilder.

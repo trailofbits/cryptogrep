@@ -277,6 +277,23 @@ def _span(location: Location) -> tuple[Point, Point]:
     )
 
 
+def _record_site(
+    site: UsageSite, merged: list[UsageSite], index: dict[UsageSite, int]
+) -> int:
+    # A null in one branch must neither duplicate a call nor hide a key
+    # supplied in another branch. Keep only the nulls all copies share.
+    key = dataclasses.replace(site, null_arguments=()) if site.null_arguments else site
+    if key not in index:
+        index[key] = len(merged)
+        merged.append(site)
+    else:
+        previous = merged[index[key]]
+        common = tuple(i for i in previous.null_arguments if i in site.null_arguments)
+        if common != previous.null_arguments:
+            merged[index[key]] = dataclasses.replace(previous, null_arguments=common)
+    return index[key]
+
+
 def _merge(
     original: list[UsageSite],
     regions: list[tuple[Point, Point]],
@@ -341,10 +358,7 @@ def _merge(
             receiver=site_value(site.receiver),
             type_arguments=tuple(site_value(t) for t in site.type_arguments),
         )
-        if renumbered not in index:
-            index[renumbered] = len(merged)
-            merged.append(renumbered)
-        done[number] = index[renumbered]
+        done[number] = _record_site(renumbered, merged, index)
         return done[number]
 
     from_original: dict[int, int | None] = {}

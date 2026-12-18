@@ -323,7 +323,7 @@ def test_tls_1_0_and_1_1_prfs_state_their_hash() -> None:
     assert wrong == []
 
 
-def test_parsed_keys_state_an_algorithm_or_unknown_reason() -> None:
+def test_parsed_and_serialized_keys_state_an_algorithm_or_unknown_reason() -> None:
     missing = []
     for language, path in catalog_files():
         if language not in {"go", "python", "cpp"} or not path.name.endswith(
@@ -334,7 +334,7 @@ def test_parsed_keys_state_an_algorithm_or_unknown_reason() -> None:
             for name, c in _classifications(entry):
                 if (
                     c.get("related_material") in ("private-key", "public-key")
-                    and c.get("operation") == "parse"
+                    and c.get("operation") in ("parse", "serialize")
                     and not c.keys() & {"algorithm", "curve", "group"}
                 ):
                     missing.append((module, name))

@@ -369,6 +369,14 @@ RULE_ERROR = (
             {"0": {"integer": "key_bits"}},
             f"{ARGUMENTS}: must be an object of argument rules by position (1, 2, …)",
         ),
+        (
+            {"1": {"if_null": "unknown"}},
+            f'{ARGUMENTS}.1: must be {{"if_null": "library"}}',
+        ),
+        (
+            {"1": {"if_null": "library", "table": "t"}},
+            f'{ARGUMENTS}.1: must be {{"if_null": "library"}}',
+        ),
         ({"1": {}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
         ({"1": {"case": "insensitive"}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
         ({"1": {"table": "t", "integer": "key_bits"}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),

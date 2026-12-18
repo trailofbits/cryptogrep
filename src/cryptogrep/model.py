@@ -223,7 +223,9 @@ class UsageSite:
     naming the type. `type_arguments` holds the type arguments of a generic
     type or function that the site names (`HMAC<SHA256>`): the value of the
     site of each catalog type given, None where an argument names no
-    catalog type, without trailing Nones.
+    catalog type, without trailing Nones. `null_arguments` records the
+    one-based positions of direct null pointer constants, including trailing
+    ones. Zero can also appear in `arguments` as an integer literal.
     """
 
     target: Symbol
@@ -234,6 +236,7 @@ class UsageSite:
     construction: bool = False
     syntax: Syntax | None = None
     type_arguments: tuple[SiteValue | None, ...] = ()
+    null_arguments: tuple[int, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         """
@@ -256,6 +259,8 @@ class UsageSite:
         }
         if self.arguments:
             data["arguments"] = [_argument_data(a) for a in self.arguments]
+        if self.null_arguments:
+            data["null_arguments"] = list(self.null_arguments)
         if self.receiver is not None:
             data["receiver"] = self.receiver.site
         if self.construction:
@@ -281,6 +286,7 @@ class UsageSite:
                 end_column=data["end_column"],
             ),
             arguments=tuple(map(_argument, data.get("arguments", ()))),
+            null_arguments=tuple(data.get("null_arguments", ())),
             receiver=SiteValue(data["receiver"]) if "receiver" in data else None,
             construction=data.get("construction", False),
             syntax=Syntax(data["syntax"]) if data["syntax"] is not None else None,

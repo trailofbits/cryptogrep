@@ -1920,7 +1920,13 @@ class Walker:
         """Attach arguments to the callee and carry the result through casts."""
         site = self.produced.get(_key(function)) if function is not None else None
         if site is not None:
-            self.arguments(site.site, [self.known(v, scope) for v in values])
+            self.arguments(
+                site.site,
+                [self.known(v, scope) for v in values],
+                null_arguments=tuple(
+                    i for i, v in enumerate(values, 1) if self.null_pointer(v)
+                ),
+            )
             if self.catalog.is_type(self.sites[site.site].target):
                 self.construct(site.site)
             self.produced[_key(node)] = site
@@ -1932,6 +1938,23 @@ class Walker:
             and isinstance(cast := self.known(values[0], scope), SiteValue)
         ):
             self.produced[_key(node)] = cast
+
+    def null_pointer(self, node: tree_sitter.Node) -> bool:
+        """Recognize direct null pointer constants without following variables."""
+        node = unparenthesized(node)
+        while node.type == "cast_expression":
+            target = node.child_by_field_name("type")
+            value = node.child_by_field_name("value")
+            if target is None or value is None:
+                return False
+            declarator = target.child_by_field_name("declarator")
+            if declarator is None or declarator.type != "abstract_pointer_declarator":
+                return False
+            node = unparenthesized(value)
+        if node.type == "number_literal":
+            # Zero still supplies a normal integer to rules that read numbers.
+            return c_int(self.text(node)) == 0
+        return node.type == "null"
 
     def call_result(
         self,
@@ -2292,12 +2315,21 @@ class Walker:
         )
         self.produced[_key(node)] = SiteValue(len(self.sites) - 1)
 
-    def arguments(self, site: int, values: list[Argument | None]) -> None:
+    def arguments(
+        self,
+        site: int,
+        values: list[Argument | None],
+        *,
+        null_arguments: tuple[int, ...] = (),
+    ) -> None:
         """Records the known values of the arguments of site number `site`."""
         while values and values[-1] is None:
             values.pop()
         self.sites[site] = dataclasses.replace(
-            self.sites[site], arguments=tuple(values), syntax=Syntax.CALL
+            self.sites[site],
+            arguments=tuple(values),
+            null_arguments=null_arguments,
+            syntax=Syntax.CALL,
         )
 
     def construct(self, site: int) -> None:

@@ -551,7 +551,17 @@
                         "pattern": "^[1-9][0-9]*$"
                     },
                     "additionalProperties": {
-                        "$ref": "#/$defs/argument_rule"
+                        "if": {
+                            "type": "object",
+                            "required": ["if_null"]
+                        },
+                        "then": {
+                            "const": {"if_null": "library"},
+                            "x-error": "must be {\"if_null\": \"library\"}"
+                        },
+                        "else": {
+                            "$ref": "#/$defs/argument_rule"
+                        }
                     },
                     "x-error": "must be an object of argument rules by position (1, 2, …)"
                 }

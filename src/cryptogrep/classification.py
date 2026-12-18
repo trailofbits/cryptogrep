@@ -575,6 +575,7 @@ class ValueTable:
     each flag of a set of flags (an array, or a single value), whose
     results together fill the facts. `algorithms` maps the agreed algorithm
     of another site to facts before its remaining parameters carry over.
+    `library_if_null` leaves only the library match for an explicit null.
     """
 
     strings: Mapping[str, Outcome]
@@ -590,6 +591,7 @@ class ValueTable:
     properties: Mapping[str, Rule] = dataclasses.field(default_factory=dict)
     items: Rule | None = None
     flags: Rule | None = None
+    library_if_null: bool = False
 
     @staticmethod
     def from_data(
@@ -642,6 +644,7 @@ class ValueTable:
             },
             items=None if items is None else _rule(items, tables),
             flags=None if flags is None else _rule(flags, tables),
+            library_if_null=data.get("if_null") == "library",
         )
 
     def string(self, text: str) -> Outcome | None:

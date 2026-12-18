@@ -330,6 +330,8 @@ def _table_rows(
         (f"algorithm {key}", (apply_mapping(outcome, c, position, registry),))
         for key, outcome in sorted(table.algorithms.items())
     ]
+    if table.library_if_null:
+        rows.append(("null", (Classification(),)))
     if table.key_bits_unit is not None:
         rows.append(("integer → key_bits", (c,)))
     return rows

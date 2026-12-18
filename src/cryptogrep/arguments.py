@@ -130,6 +130,18 @@ class _Resolver:
         c = hit.classification
         if c is None:
             return [self.unresolved(hit)]
+        site = self.sites[index]
+        if any(
+            rule.library_if_null and position in site.null_arguments
+            for position, rule in hit.arguments.items()
+        ):
+            empty = Classification()
+            return [Resolved(hit, empty, columns(empty, self.registry), ())]
+        return self.with_arguments(site, hit, c)
+
+    def with_arguments(
+        self, site: UsageSite, hit: Hit, c: Classification
+    ) -> list[Resolved]:
         positions = sorted(
             {
                 position
@@ -151,7 +163,6 @@ class _Resolver:
         )
         if not positions and not by_receiver and not by_type:
             return [self.unresolved(hit)]
-        site = self.sites[index]
         effects: list[Effect] = []
         # Key lengths are applied last, to the algorithm the other
         # arguments select.
@@ -179,6 +190,23 @@ class _Resolver:
             if effect is not None:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
+        self.type_arguments(site, c, by_type, effects, evidence)
+        found = [c]
+        for effect in effects + keys + key_lengths:
+            found = [result for one in found for result in effect(one)]
+        found = [self.settled(one, c) for one in found]
+        shown = tuple(evidence)
+        return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
+
+    def type_arguments(
+        self,
+        site: UsageSite,
+        c: Classification,
+        by_type: list[int],
+        effects: list[Effect],
+        evidence: list[Evidence],
+    ) -> None:
+        """Add the facts selected by known type arguments and their sources."""
         for position in by_type:
             offset = position - 1
             types = site.type_arguments
@@ -196,12 +224,6 @@ class _Resolver:
                         self.evidence(position, type_argument), type_argument=True
                     )
                 )
-        found = [c]
-        for effect in effects + keys + key_lengths:
-            found = [result for one in found for result in effect(one)]
-        found = [self.settled(one, c) for one in found]
-        shown = tuple(evidence)
-        return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
 
     def settled(self, c: Classification, given: Classification) -> Classification:
         """

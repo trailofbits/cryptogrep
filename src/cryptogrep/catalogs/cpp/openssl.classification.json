@@ -18085,6 +18085,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_create_cb": {
@@ -18095,6 +18112,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_create_ex2": {
@@ -18102,6 +18136,23 @@
                     "related_material": "private-key",
                     "material_format": "pkcs12",
                     "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "if_null": "library"
+                        }
+                    },
                     "note": "arguments 6 and 7 select the key and certificate encryption; 0 is the library default"
                 },
                 "PKCS12_decrypt_skey": {

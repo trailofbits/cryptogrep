@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import getopt
 import os
 import re
 import shlex
 import subprocess
 import tempfile
-from collections.abc import Generator
+import unicodedata
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
@@ -96,6 +98,8 @@ class Remote:
 
 def is_remote(argument: str) -> bool:
     """Returns whether `argument` names a remote repository, not a path."""
+    if os.name == "nt" and re.match(r"[A-Za-z]://", argument):
+        return False
     return REMOTE_LIKE.match(argument) is not None
 
 
@@ -208,12 +212,60 @@ class GitNotFoundError(Exception):
 
 
 class CloneError(Exception):
-    """git could not clone a repository. `stderr` is what git printed."""
+    """A clone failure. Git's diagnostics are kept out of the CLI message."""
 
-    def __init__(self, url: str, stderr: str) -> None:
-        super().__init__(url, stderr)
+    def __init__(
+        self, url: str, stderr: bytes = b"", *, conflict: tuple[str, str] | None = None
+    ) -> None:
+        message = f"cannot clone '{url}'"
+        if conflict:
+            first, second = conflict
+            message += f": conflicting paths {first!r} and {second!r}"
+        super().__init__(message)
         self.url = url
-        self.stderr = stderr
+        self.stderr = stderr.decode("utf-8", errors="replace").strip()
+
+
+def _check_paths(url: str, root: Path, tree: bytes) -> None:
+    """Check tracked names even when git silently overwrote a file."""
+    groups: dict[str, list[str]] = {}
+    for entry in tree.removesuffix(b"\0").split(b"\0"):
+        try:
+            name = os.fsdecode(entry)
+        except UnicodeDecodeError:
+            raise CloneError(url) from None
+        # Decompose before folding so combining marks are in canonical order.
+        decomposed = unicodedata.normalize("NFD", name)
+        key = unicodedata.normalize("NFD", decomposed.casefold())
+        groups.setdefault(key, []).append(name)
+
+    for names in groups.values():
+        if len(names) > 1:
+            _check_candidates(url, root, names)
+
+
+def _check_candidates(url: str, root: Path, names: list[str]) -> None:
+    # Path equality matters to the scanner even on case-sensitive NTFS.
+    paths: dict[Path, str] = {}
+    for name in names:
+        path = Path(name)
+        # Git may have rejected these names. Never stat outside the checkout.
+        if path.anchor or ".." in path.parts:
+            raise CloneError(url)
+        if path in paths:
+            raise CloneError(url, conflict=(paths[path], name))
+        paths[path] = name
+
+    files: dict[tuple[int, int], str] = {}
+    for path, name in paths.items():
+        try:
+            info = (root / path).stat()
+        except OSError:
+            raise CloneError(url) from None
+        identity = (info.st_dev, info.st_ino)
+        if identity in files:
+            raise CloneError(url, conflict=(files[identity], name))
+        files[identity] = name
 
 
 @dataclass(frozen=True)
@@ -226,25 +278,19 @@ class Checkout:
 
 def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     """
-    Checks out `ref` (default: the remote's HEAD) of the repository at `url`
-    into `directory`, which must not exist or be empty, e.g. a new
-    temporary directory; anything else is a ValueError. Only that
-    commit is fetched, without history. An abbreviated commit ID cannot be
-    fetched on its own, so for one the whole repository is fetched instead.
-    `url` is anything git accepts, including `file://` URLs and paths.
+    Checks out `ref` (default HEAD) from any URL or path accepted by git.
+    `directory` must be empty or absent. The bare repository lives in
+    `directory/git` and the files in `directory/checkout`. Only abbreviated
+    commit IDs require a full fetch.
 
-    The files are checked out to `directory/checkout`, which has no `.git`;
-    the repository is in `directory/git`. Symlinks are checked out as plain
-    files that contain the link's target. git never prompts: a repository
-    that needs credentials, or an ssh host whose key is unknown, fails
-    unless a credential helper or ssh agent answers. The user's ssh command
-    (`GIT_SSH_COMMAND`, `core.sshCommand` or `GIT_SSH`) is kept; only
-    OpenSSH is told not to prompt, so another client, such as plink, may
-    still prompt. Git LFS files stay
-    pointer files and submodules are not fetched. Raises `GitNotFoundError` if git
-    is not installed and `CloneError` if git fails.
+    Symlinks become plain files, LFS pointers stay pointers and submodules
+    are not fetched. Git and OpenSSH prompts are disabled. Other configured
+    ssh clients such as plink may still prompt.
+
+    Raises `GitNotFoundError` if git is missing, `ValueError` for a nonempty
+    directory and `CloneError` if git fails or tracked paths conflict.
     """
-    directory = Path(os.path.normpath(directory.absolute()))
+    directory = Path(os.path.abspath(directory))
     if directory.exists() and any(directory.iterdir()):
         raise ValueError(f"'{directory}' is not empty")
     git_dir = directory / "git"
@@ -263,90 +309,123 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
         "GIT_LFS_SKIP_SMUDGE": "1",
     }
 
-    def run(*args: str) -> subprocess.CompletedProcess[str]:
+    # Check out links as plain files so they cannot point outside the checkout.
+    git = ["git", "-c", "core.symlinks=false", "--git-dir", str(git_dir)]
+
+    def run(*args: str) -> subprocess.CompletedProcess[bytes]:
         try:
             return subprocess.run(
-                # Symlinks are checked out as plain files holding the link's
-                # target, so that the repository cannot point the scan at
-                # files outside the checkout.
-                ["git", "-c", "core.symlinks=false", "--git-dir", str(git_dir), *args],
+                [*git, *args],
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
-                text=True,
                 check=False,
                 env=environment,
             )
         except FileNotFoundError as e:
             raise GitNotFoundError() from e
 
-    def check(result: subprocess.CompletedProcess[str]) -> str:
+    def check(result: subprocess.CompletedProcess[bytes]) -> bytes:
         if result.returncode != 0:
-            raise CloneError(url, result.stderr.strip())
-        return result.stdout.strip()
+            raise CloneError(url, result.stderr)
+        return result.stdout
 
-    def check_config(name: str) -> str:
-        # The new repository has no configuration of its own, so this is the
-        # user's and the system's.
-        result = run("config", "--get", name)
-        return result.stdout.strip() if result.returncode == 0 else ""
+    def ssh_config() -> str:
+        result = run("config", "--null", "--get", "core.sshCommand")
+        if result.returncode == 1:  # No value configured.
+            return ""
+        try:
+            return check(result).removesuffix(b"\0").decode("utf-8")
+        except UnicodeDecodeError:
+            raise CloneError(url) from None
 
     check(run("init", "--quiet", "--bare", str(git_dir)))
-    ssh = environment.get("GIT_SSH_COMMAND") or check_config("core.sshCommand")
+    ssh = environment.get("GIT_SSH_COMMAND") or ssh_config()
     if not ssh and environment.get("GIT_SSH"):
         ssh = shlex.quote(environment["GIT_SSH"])
     ssh = ssh or "ssh"
-    if _is_openssh(ssh):
-        environment["GIT_SSH_COMMAND"] = f"{ssh} -o BatchMode=yes"
+    _configure_ssh(ssh, environment, git)
+    commit = _fetch_commit(url, ref, run)
+    tree = check(run("ls-tree", "-r", "-t", "-z", "--name-only", commit))
+    checkout = run(
+        "--work-tree", str(root), "checkout", "--quiet", "--force", commit, "--", "."
+    )
+    _check_paths(url, root, tree)
+    check(checkout)
+    return Checkout(root, commit)
+
+
+def _fetch_commit(
+    url: str, ref: str | None, run: Callable[..., subprocess.CompletedProcess[bytes]]
+) -> str:
+    """Fetch the requested revision and return its full commit ID."""
     # `--` keeps git from reading the URL or ref as an option.
     fetched = run("fetch", "--quiet", "--depth", "1", "--", url, ref or "HEAD")
     if fetched.returncode == 0:
         revision = "FETCH_HEAD^{commit}"
     elif ref is not None and ABBREVIATED_COMMIT.fullmatch(ref):
         logger.info(f"cannot fetch '{ref}' alone; fetching the whole repository")
-        check(
-            run(
-                "fetch",
-                "--quiet",
-                "--",
-                url,
-                "+refs/heads/*:refs/heads/*",
-                "+refs/tags/*:refs/tags/*",
-            )
+        full = run(
+            "fetch",
+            "--quiet",
+            "--",
+            url,
+            "+refs/heads/*:refs/heads/*",
+            "+refs/tags/*:refs/tags/*",
         )
+        if full.returncode != 0:
+            raise CloneError(url, full.stderr)
         revision = f"{ref}^{{commit}}"
     else:
-        raise CloneError(url, fetched.stderr.strip())
+        raise CloneError(url, fetched.stderr)
     resolved = run("rev-parse", "--verify", "--quiet", "--end-of-options", revision)
     if resolved.returncode != 0:
         # Most likely an abbreviated commit that is not in the repository:
         # the first fetch says so better than rev-parse.
-        raise CloneError(url, fetched.stderr.strip())
-    commit = resolved.stdout.strip()
-    check(
-        run(
-            "--work-tree",
-            str(root),
-            "checkout",
-            "--quiet",
-            "--force",
-            commit,
-            "--",
-            ".",
-        )
-    )
-    return Checkout(root, commit)
-
-
-def _is_openssh(command: str) -> bool:
-    """
-    Returns whether the ssh `command` runs OpenSSH, judging, like git, by
-    the name of its program.
-    """
+        raise CloneError(url, fetched.stderr)
     try:
-        program = shlex.split(command)[0]
-    except (ValueError, IndexError):
-        return False
-    return os.path.basename(program) in ("ssh", "ssh.exe")
+        return resolved.stdout.decode("ascii").strip()
+    except UnicodeDecodeError:
+        raise CloneError(url) from None
+
+
+def _configure_ssh(command: str, environment: dict[str, str], git: list[str]) -> None:
+    """Keep the original command and enforce batch mode only for OpenSSH."""
+    try:
+        program, *args = shlex.split(command)
+    except ValueError:
+        return
+    if os.path.basename(program) not in ("ssh", "ssh.exe"):
+        return
+    # In particular, an identity filename after -i can look like an -o option.
+    flags = "46AaCfGgKkMNnqsTtVvXxYy"
+    operands = "B:b:c:D:E:e:F:I:i:J:L:l:m:O:o:P:p:Q:R:S:W:w:"
+    try:
+        options, _ = getopt.getopt(args, flags + operands)
+    except getopt.GetoptError:
+        options = []
+    for option, value in options:
+        if option != "-o":
+            continue
+        setting = value.partition("#")[0].strip().lower()
+        if not re.match(r"batchmode\b", setting):
+            continue
+        # OpenSSH uses the first setting. Appending yes cannot override it.
+        if not re.fullmatch(
+            r'batchmode(?:\s*=\s*|\s+)(yes|true|"yes"|"true")', setting
+        ):
+            _block_ssh(environment, git)
+        return
+    environment["GIT_SSH_COMMAND"] = f"{command} -o BatchMode=yes"
+
+
+def _block_ssh(environment: dict[str, str], git: list[str]) -> None:
+    # Let Git apply URL rewrites before deciding whether this fetch uses SSH.
+    # GIT_ALLOW_PROTOCOL takes precedence over protocol.ssh.allow.
+    if "GIT_ALLOW_PROTOCOL" in environment:
+        allowed = environment["GIT_ALLOW_PROTOCOL"].split(":")
+        environment["GIT_ALLOW_PROTOCOL"] = ":".join(p for p in allowed if p != "ssh")
+    else:
+        git.extend(["-c", "protocol.ssh.allow=never"])
 
 
 @contextmanager

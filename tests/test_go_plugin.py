@@ -2,6 +2,7 @@ import hashlib
 from pathlib import Path
 
 import pytest
+from filesystem import symlink
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
@@ -87,7 +88,8 @@ def test_generic_calls(tmp_path: Path) -> None:
 def test_columns_count_characters(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
-        'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n'
+        'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n',
+        encoding="utf-8",
     )
     file = local(source)
     [site] = load_plugin("go").scan_file(file, Catalog()).sites
@@ -101,7 +103,7 @@ def test_scan_file_keeps_the_given_path(tmp_path: Path) -> None:
         'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     )
     link = tmp_path / "link.go"
-    link.symlink_to(source)
+    symlink(link, source)
     [site] = load_plugin("go").scan_file(local(link), Catalog()).sites
     assert site.location.path == link
 
@@ -134,7 +136,8 @@ def test_dot_imports_only_provide_exported_names(tmp_path: Path) -> None:
     source.write_text(
         "package main\n"
         'import . "crypto/md5"\n'
-        "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n"
+        "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n",
+        encoding="utf-8",
     )
     sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [s.text for s in sites] == ["Sum", "Énorme"]

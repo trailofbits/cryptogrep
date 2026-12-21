@@ -8,6 +8,11 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+import pytest
+
+posix_recipe = pytest.mark.skipif(
+    os.name != "posix", reason="requires POSIX sh and tools"
+)
 COMMON = Path(__file__).parent.parent / "scripts" / "catalogs" / "common.sh"
 
 
@@ -45,6 +50,7 @@ def checkout(src: Path, tag: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@posix_recipe
 def test_checkout_accepts_any_tag_of_the_commit(tmp_path: Path) -> None:
     # Monorepos tag several modules on one commit.
     commit(repository(tmp_path), "a/v1.0.0", "b/v2.0.0")
@@ -53,6 +59,7 @@ def test_checkout_accepts_any_tag_of_the_commit(tmp_path: Path) -> None:
         assert result.returncode == 0, result.stderr
 
 
+@posix_recipe
 def test_checkout_rejects_another_commit(tmp_path: Path) -> None:
     lib = repository(tmp_path)
     commit(lib, "v1")
@@ -61,6 +68,7 @@ def test_checkout_rejects_another_commit(tmp_path: Path) -> None:
     assert checkout(tmp_path, "v1").returncode != 0
 
 
+@posix_recipe
 def test_checkouts_make_a_relative_src_absolute(tmp_path: Path) -> None:
     # Recipes link files of the checkout from elsewhere, so a relative SRC
     # would make broken links.
@@ -89,7 +97,7 @@ def test_recipes_replace_catalogs_only_after_a_build() -> None:
     # A recipe writes its catalogs to $tmp and moves them into place when
     # every build has succeeded, so a failed build leaves them as they were.
     for recipe in COMMON.parent.glob("*.sh"):
-        text = recipe.read_text()
+        text = recipe.read_text(encoding="utf-8")
         assert not re.search(r">\s*\"?src/", text), recipe.name
         assert "out=src/" not in text, recipe.name
 
@@ -108,6 +116,7 @@ def checkout_commit(src: Path, sha: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@posix_recipe
 def test_checkout_commit_rejects_another_commit(tmp_path: Path) -> None:
     lib = repository(tmp_path)
     commit(lib)
@@ -139,6 +148,7 @@ def maven_sources(src: Path, digest: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@posix_recipe
 def test_maven_sources_checks_the_digest(tmp_path: Path) -> None:
     jar = tmp_path / "lib-1.0-sources.jar"
     with zipfile.ZipFile(jar, "w") as archive:
@@ -245,6 +255,7 @@ def npm_package(src: Path, integrity: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@posix_recipe
 def test_npm_package_checks_the_integrity(tmp_path: Path) -> None:
     import base64
     import tarfile
@@ -283,6 +294,7 @@ def nuget_package(src: Path, digest: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@posix_recipe
 def test_nuget_package_checks_the_digest(tmp_path: Path) -> None:
     import base64
 
@@ -851,6 +863,7 @@ def android_platform(sdk: Path, digest: str) -> subprocess.CompletedProcess[str]
     )
 
 
+@posix_recipe
 def test_android_platform_checks_the_digest_and_revision(tmp_path: Path) -> None:
     platform = tmp_path / "platforms" / "android-9"
     platform.mkdir(parents=True)
@@ -871,6 +884,7 @@ def test_android_platform_checks_the_digest_and_revision(tmp_path: Path) -> None
     assert result.stdout == ""
 
 
+@posix_recipe
 def test_google_maven_sources_checks_the_digest(tmp_path: Path) -> None:
     jar = tmp_path / "lib-1.0-sources.jar"
     with zipfile.ZipFile(jar, "w") as archive:
@@ -980,6 +994,17 @@ def test_edit_prefix_paths_adds_a_renamed_path(tmp_path: Path) -> None:
 
 def flatten(tmp_path: Path, *options: str) -> subprocess.CompletedProcess[str]:
     """Runs flatten_headers.py on a tree whose 'lib/config.h' stops with #error."""
+    if os.name == "nt":
+        try:
+            probe = subprocess.run(
+                ["cc", "-E", "-undef", "-nostdinc", "-dD", "-dI", "-std=c11", "-"],
+                input=b"",
+                capture_output=True,
+            )
+        except FileNotFoundError:
+            pytest.skip("cc is not installed")
+        if probe.returncode:
+            pytest.skip(f"cc lacks the required preprocessor flags: {probe.stderr!r}")
     include = tmp_path / "include"
     (include / "lib").mkdir(parents=True, exist_ok=True)
     (include / "lib" / "a.h").write_text("int a(void);\n")
@@ -1022,6 +1047,7 @@ def test_flatten_headers_only_the_named_headers(tmp_path: Path) -> None:
     ]
 
 
+@posix_recipe
 def test_checkout_submodules_checks_the_submodules(tmp_path: Path) -> None:
     # SRC holds 'lib', a release with the submodule 'sub' at the commit that
     # the release records; moving the submodule is refused.

@@ -7,6 +7,7 @@ from typing import Any
 
 from cryptogrep.build import build_catalog
 from cryptogrep.languages import load_plugin
+from cryptogrep.languages.swift import Plugin
 
 CK = "s:9CryptoKit"
 
@@ -279,6 +280,15 @@ def cryptokit(tmp_path: Path, fields: list[str] | None = None) -> dict[str, Any]
     return build(tmp_path, ("CryptoKit.symbols.json", CRYPTOKIT), fields=fields)[
         "CryptoKit"
     ]
+
+
+def test_library_types_matches_graph_suffix_exactly(tmp_path: Path) -> None:
+    valid = graph("CryptoKit", [symbol("swift.struct", ["SHA256"], SHA256)])
+    extra = graph("Extra", [symbol("swift.struct", ["AES"], AES)])
+    (tmp_path / "valid.symbols.json").write_text(json.dumps(valid))
+    (tmp_path / "extra.symbols.JSON").write_text(json.dumps(extra))
+    types, _ = Plugin().library_types(tmp_path)
+    assert set(types) == {SHA256}
 
 
 def test_names_and_kinds(tmp_path: Path) -> None:

@@ -43,4 +43,7 @@ class Plugin(LanguagePlugin):
 
     def module_files(self, root: Path, module: str) -> list[Path]:
         """The `.java` files of package `module` under `root`."""
-        return sorted(root.joinpath(*module.split(".")).glob("*.java"))
+        directory = root.joinpath(*module.split("."))
+        return sorted(
+            path for path in directory.glob("*.java") if path.name.endswith(".java")
+        )

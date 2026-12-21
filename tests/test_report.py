@@ -1,11 +1,11 @@
 import sys
 from collections.abc import Callable
 from dataclasses import replace
-from pathlib import Path
 from typing import Any
 
 import click
 import pytest
+from source_paths import SRC
 
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
@@ -44,11 +44,11 @@ P256 = {
 def finding(
     path: str, line: int, data: dict[str, Any] | None, library: str = "crypto"
 ) -> Finding:
-    file = SourceFile(Path("/src") / path, LocalOrigin())
+    file = SourceFile(SRC / path, LocalOrigin())
     classification = None if data is None else Classification.from_data(data)
     return Finding(
         location=Location(file, line, 2, line, 9),
-        root=Path("/src"),
+        root=SRC,
         text="md5.Sum",
         library=library,
         module="crypto/md5",

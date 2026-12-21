@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from cryptogrep.traversal import matching_files
+
 from ...catalog import Catalog
 from ...model import Definition, FileScan, SourceFile
 from ...plugin import LanguagePlugin
@@ -51,7 +53,9 @@ class Plugin(LanguagePlugin):
         if root not in self._types:
             types: dict[str, GraphType] = {}
             extended: set[str] = set()
-            for path in sorted(root.rglob("*.symbols.json")):
+            for path in sorted(matching_files(root, "*.symbols.json")):
+                if not path.name.endswith(".symbols.json"):
+                    continue
                 try:
                     data = read_graph(path)
                 except OSError:

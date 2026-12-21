@@ -27,7 +27,7 @@ REFERENCED = (
 
 
 def schema(name: str) -> dict[str, Any]:
-    return json.loads((SCHEMAS / name).read_text())
+    return json.loads((SCHEMAS / name).read_bytes())
 
 
 def enum(definition: str) -> frozenset[str]:

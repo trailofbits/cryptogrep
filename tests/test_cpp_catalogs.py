@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from source_paths import ANCHOR
 
 from cryptogrep.arguments import resolve
 from cryptogrep.catalog import Catalog
@@ -123,7 +124,7 @@ def test_openssl_cipher_names_with_a_fixed_key_length(name: str, bits: int) -> N
     site = UsageSite(
         target=symbol("EVP_get_cipherbyname", "openssl/evp.h"),
         text="EVP_get_cipherbyname",
-        location=Location(SourceFile(Path("/a.c"), LocalOrigin()), 1, 1, 1, 2),
+        location=Location(SourceFile(ANCHOR / "a.c", LocalOrigin()), 1, 1, 1, 2),
         arguments=(Literal(name),),
     )
     [[found]] = resolve(catalog, [site])

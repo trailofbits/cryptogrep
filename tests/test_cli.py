@@ -10,12 +10,15 @@ import sys
 import tempfile
 import time
 from collections.abc import Iterator
+from functools import partial
 from pathlib import Path
 from typing import Any
+from unittest.mock import DEFAULT, Mock
 
 import pytest
 from click.testing import CliRunner
 from cyclonedx import validate_cbom
+from filesystem import deny_listing
 from sarif import validate_sarif
 from test_languages import make_plugin_package
 
@@ -290,7 +293,9 @@ def test_errors_before_scanning_create_no_cache(
         ["build", "-l", "go", "-n", "example", "--library-version", "1"],
     ],
 )
-@pytest.mark.parametrize("kind", ["device", "fifo"])
+@pytest.mark.parametrize(
+    "kind", ["device", "fifo"] if hasattr(os, "mkfifo") else ["device"]
+)
 def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
     command: list[str], kind: str, isolated: Path, tmp_path: Path
 ) -> None:
@@ -301,7 +306,10 @@ def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
         os.mkfifo(path)
     result = CliRunner().invoke(main, [*command, str(path)])
     assert result.exit_code == 2
-    assert f"Error: '{path}' is not a file or directory\n" in result.output
+    assert (
+        f"Error: '{Path(os.path.abspath(path))}' is not a file or directory\n"
+        in result.output
+    )
     assert list(isolated.iterdir()) == []
 
 
@@ -365,18 +373,15 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     assert len(json.loads(result.stdout)) == 1
 
 
-def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+def test_scan_reports_unreadable_paths_and_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)
     locked = tmp_path / "locked"
     locked.mkdir()
-    locked.chmod(0)
-    try:
-        if os.access(locked, os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
-    finally:
-        locked.chmod(0o755)
+    deny_listing(monkeypatch, locked)
+    result = CliRunner().invoke(main, ["scan", str(tmp_path)])
     assert result.exit_code == 1
     [finding] = json.loads(result.stdout)
     assert uri_path(finding["uri"]) == (tmp_path / "a.go").as_uri()
@@ -398,10 +403,20 @@ def test_scan_writes_cache_unless_disabled(isolated: Path) -> None:
 
 
 def test_scan_cache_path(tmp_path: Path) -> None:
-    cache = tmp_path / "elsewhere.db"
-    result = CliRunner().invoke(main, ["scan", str(FIXTURE), "-c", str(cache)])
-    assert result.exit_code == 0, result.output
+    cache = tmp_path / "résultats 工具.db"
+    args = ["scan", str(FIXTURE), "-c", str(cache)]
+    runner = CliRunner()
+    disabled = runner.invoke(main, [*args, "--no-cache"])
+    assert disabled.exit_code == 0, disabled.output
+    assert not cache.exists()
+    cold = runner.invoke(main, args)
+    assert cold.exit_code == 0, cold.output
     assert cache.exists()
+    warm = runner.invoke(main, args)
+    assert warm.exit_code == 0, warm.output
+    assert "using cached results for 'stdlib.go'" in warm.stderr
+    assert warm.stdout == cold.stdout == disabled.stdout
+    cache.rename(tmp_path / "closed.db").unlink()
 
 
 def test_scan_rejects_a_cache_that_is_not_a_cache(tmp_path: Path) -> None:
@@ -553,21 +568,19 @@ def test_report_help_lists_the_reports() -> None:
     ]
 
 
-def test_report_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+def test_report_reports_unreadable_paths_and_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)
     locked = tmp_path / "locked"
     locked.mkdir()
-    locked.chmod(0)
-    try:
-        if os.access(locked, os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        result = CliRunner().invoke(main, ["report", "libraries", str(tmp_path)])
-    finally:
-        locked.chmod(0o755)
+    deny_listing(monkeypatch, locked)
+    result = CliRunner().invoke(main, ["report", "libraries", str(tmp_path)])
     assert result.exit_code == 1
     assert "crypto (API use by library)" in result.stdout
     assert "could not read 1 path" in result.stderr
+    assert f"cannot read '{locked}'\n" in result.stderr
 
 
 def test_build(tmp_path: Path) -> None:
@@ -731,23 +744,21 @@ def test_type_source_and_field_help() -> None:
     )
 
 
-def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+def test_build_reports_unreadable_paths_and_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     (tmp_path / "a.h").write_text("int a_sha256(void);\n")
     locked = tmp_path / "locked"
     locked.mkdir()
-    locked.chmod(0)
-    try:
-        if os.access(locked, os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        result = CliRunner().invoke(
-            main,
-            ["build", "-l", "cpp", "-n", "a", "--library-version", "1", str(tmp_path)],
-        )
-    finally:
-        locked.chmod(0o755)
+    deny_listing(monkeypatch, locked)
+    result = CliRunner().invoke(
+        main,
+        ["build", "-l", "cpp", "-n", "a", "--library-version", "1", str(tmp_path)],
+    )
     assert result.exit_code == 1
     assert "a.h" in json.loads(result.stdout)["modules"]
     assert "could not read 1 path" in result.stderr
+    assert f"cannot read '{locked}'\n" in result.stderr
 
 
 def test_exclude_help() -> None:
@@ -757,19 +768,17 @@ def test_exclude_help() -> None:
     ) in result.output
 
 
-def test_the_summary_counts_unreadable_paths(tmp_path: Path) -> None:
-    for name in ("a", "b"):
-        locked = tmp_path / name
-        locked.mkdir()
-        locked.chmod(0)
-    try:
-        if os.access(tmp_path / "a", os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
-    finally:
-        for name in ("a", "b"):
-            (tmp_path / name).chmod(0o755)
+def test_the_summary_counts_unreadable_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    directories = (tmp_path / "a", tmp_path / "b")
+    for directory in directories:
+        directory.mkdir()
+    deny_listing(monkeypatch, *directories)
+    result = CliRunner().invoke(main, ["scan", str(tmp_path)])
     assert result.exit_code == 1
+    for directory in directories:
+        assert f"cannot read '{directory}'\n" in result.stderr
     assert result.stderr.endswith("could not read 2 paths (see warnings above)\n")
 
 
@@ -782,9 +791,8 @@ def git(*args: str, cwd: Path) -> str:
         cwd=cwd,
         check=True,
         capture_output=True,
-        text=True,
     )
-    return result.stdout.strip()
+    return result.stdout.decode("ascii").strip()
 
 
 @pytest.fixture
@@ -794,6 +802,8 @@ def github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     `git@github.com:o/r` from `<returned directory>/o/r`. It holds `o/r`,
     with `pkg/main.go` using MD5 on `main` and a tag `v1` one commit earlier.
     """
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+    monkeypatch.setattr(subprocess, "run", partial(subprocess.run, timeout=15))
     hosts = tmp_path / "github"
     config = tmp_path / "gitconfig"
     config.write_text(
@@ -935,6 +945,26 @@ def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
     assert "using cached results for 'pkg/main.go'" not in result.stderr
 
 
+def test_nested_local_report_and_cache_logs(isolated: Path) -> None:
+    source = isolated / "pkg" / "main.go"
+    source.parent.mkdir()
+    source.write_text(MD5_SOURCE)
+    excluded = isolated / "pkg" / "testdata"
+    excluded.mkdir()
+    (excluded / "skip.go").write_text(MD5_SOURCE)
+    args = ["report", "algorithms", "-a", "MD5", "--exclude", "pkg/testdata"]
+    runner = CliRunner()
+    cold = runner.invoke(main, args)
+    assert cold.exit_code == 0, cold.output
+    assert f"parsing '{source}'" in cold.stderr
+    assert "pkg/main.go#L3" in cold.stdout
+    assert "skip.go" not in cold.stdout
+    warm = runner.invoke(main, args)
+    assert warm.exit_code == 0, warm.output
+    assert "using cached results for 'pkg/main.go'" in warm.stderr
+    assert warm.stdout == cold.stdout
+
+
 def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     result = CliRunner().invoke(
         main, ["report", "algorithms", "-a", "MD5", "https://github.com/o/r"]
@@ -973,6 +1003,20 @@ def test_a_bad_remote_spec_is_a_usage_error(
     result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", spec])
     assert result.exit_code == 2
     assert f"Error: {message}\n" in result.stderr
+    assert "cloning" not in result.stderr
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows drive paths")
+def test_double_slash_after_drive_is_local(isolated: Path, github: Path) -> None:
+    source = isolated / "a.go"
+    source.write_text(MD5_SOURCE)
+    path = source.as_posix().replace(":/", "://", 1)
+    assert cli_module.PathOrRemote().convert(path, None, None) == source
+    missing = path + ".missing"
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", missing])
+    assert result.exit_code == 2
+    assert f"'{missing}' does not exist" in result.stderr
     assert "cloning" not in result.stderr
     assert not (isolated / "cryptogrep.db").exists()
 
@@ -1022,6 +1066,33 @@ def test_checkouts_are_removed_when_interrupted(
     assert list(temporary.iterdir()) == []
 
 
+def test_checkouts_are_removed_when_fetch_is_interrupted(
+    github: Path, temporary: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def interrupt(args: list[str], **kwargs: object) -> object:
+        if "fetch" in args:
+            assert list(temporary.iterdir())
+            raise KeyboardInterrupt
+        return DEFAULT
+
+    run = Mock(wraps=subprocess.run, side_effect=interrupt)
+    monkeypatch.setattr(subprocess, "run", run)
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert "Aborted!" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert result.stdout == ""
+    assert list(temporary.iterdir()) == []
+
+
+def test_windows_leaves_ctrl_c_to_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(cli_module, "signal", object())
+    with pytest.raises(KeyboardInterrupt), exiting_on_termination():
+        raise KeyboardInterrupt
+
+
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX signal handlers")
 def test_signal_handlers_are_restored_and_ignored_signals_stay_ignored() -> None:
     previous = {
         signal.SIGTERM: signal.signal(signal.SIGTERM, signal.SIG_DFL),
@@ -1050,6 +1121,8 @@ def wait_for(path: Path) -> None:
 
 
 def is_running(pid: int) -> bool:
+    if os.name != "posix":
+        raise RuntimeError("os.kill(pid, 0) can terminate a process on Windows")
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -1057,6 +1130,7 @@ def is_running(pid: int) -> bool:
     return True
 
 
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX signals and sh")
 @pytest.mark.parametrize(
     ("signum", "status"),
     [
@@ -1064,7 +1138,9 @@ def is_running(pid: int) -> bool:
         (signal.SIGHUP, 128 + signal.SIGHUP),
         # Ctrl-C: click prints "Aborted!" and exits with 1.
         (signal.SIGINT, 1),
-    ],
+    ]
+    if os.name == "posix"
+    else [],
 )
 def test_checkouts_are_removed_when_signalled_during_a_fetch(
     github: Path, tmp_path: Path, signum: signal.Signals, status: int
@@ -1167,10 +1243,15 @@ def test_policy_missing_file() -> None:
 
 
 def test_policy_that_is_a_directory(tmp_path: Path) -> None:
-    result = CliRunner().invoke(main, ["scan", "--policy", str(tmp_path), str(FIXTURE)])
+    directory = tmp_path / "user's policies"
+    directory.mkdir()
+    result = CliRunner().invoke(
+        main, ["scan", "--policy", str(directory), str(FIXTURE)]
+    )
     assert result.exit_code == 2
     assert result.output.endswith(
-        f"Error: Invalid value for '--policy': File '{tmp_path}' is a directory.\n"
+        "Error: Invalid value for '--policy': "
+        f"File {str(directory)!r} is a directory.\n"
     )
 
 
@@ -1306,24 +1387,22 @@ def test_fail_on_unknown_summary() -> None:
     )
 
 
-def test_fail_on_and_unreadable_paths(tmp_path: Path) -> None:
+def test_fail_on_and_unreadable_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)
     locked = tmp_path / "locked"
     locked.mkdir()
-    locked.chmod(0)
-    try:
-        if os.access(locked, os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        code, _, stderr = scan_json(
-            "--policy", str(LEGACY), "--fail-on", "violations", str(tmp_path)
-        )
-    finally:
-        locked.chmod(0o755)
+    deny_listing(monkeypatch, locked)
+    code, _, stderr = scan_json(
+        "--policy", str(LEGACY), "--fail-on", "violations", str(tmp_path)
+    )
     assert code == 3
     assert stderr.endswith(
         "could not read 1 path (see warnings above)\n1 finding violates policies\n"
     )
+    assert f"cannot read '{locked}'\n" in stderr
 
 
 def test_fail_on_without_matches_exits_0() -> None:

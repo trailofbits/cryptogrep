@@ -2,8 +2,10 @@ import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
 import pytest
 
@@ -12,6 +14,7 @@ from cryptogrep.build import (
     _alias_values,
     _merge_parameters,
     build_catalog,
+    library_commit,
 )
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
@@ -77,15 +80,19 @@ def git(directory: Path, *arguments: str) -> str:
     # variables inherited from an outer process, so the test always commits
     # to `directory` regardless of the machine or environment it runs on.
     environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    environment["GIT_CONFIG_GLOBAL"] = "/dev/null"
+    environment["GIT_CONFIG_GLOBAL"] = os.devnull
     environment["GIT_CONFIG_NOSYSTEM"] = "1"
-    return subprocess.run(
-        ["git", "-C", str(directory), *arguments],
-        check=True,
-        capture_output=True,
-        text=True,
-        env=environment,
-    ).stdout.strip()
+    return (
+        subprocess.run(
+            ["git", "-C", str(directory), *arguments],
+            check=True,
+            capture_output=True,
+            timeout=15,
+            env=environment,
+        )
+        .stdout.decode("ascii")
+        .strip()
+    )
 
 
 def commit(directory: Path) -> str:
@@ -113,6 +120,35 @@ def test_build_records_the_commit_of_the_library_checkout(tmp_path: Path) -> Non
         result = build_catalog(load_plugin("cpp"), root, "lib", "1.0")
         [entry] = json.loads(result.catalog)["modules"].values()
         assert entry == {"version": "1.0", "commit": sha, "symbols": ["lib_sha256"]}
+
+
+def test_library_commit_in_unicode_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "工具 dir"
+    write(root / "file", "content")
+    git(root, "init", "-q")
+    git(root, "add", ".")
+    sha = commit(root)
+    assert library_commit(root) == sha
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    assert library_commit(root) is None
+
+
+def test_library_commit_ignores_non_utf8_diagnostics(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run = Mock(wraps=subprocess.run)
+    sha = "a" * 40
+
+    def noisy_git(
+        args: list[str], **kwargs: object
+    ) -> subprocess.CompletedProcess[bytes]:
+        script = f"import sys; sys.stderr.buffer.write(bytes([255])); print('{sha}')"
+        return run([sys.executable, "-c", script], timeout=15, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", noisy_git)
+    assert library_commit(tmp_path) == sha
 
 
 def test_build_records_no_commit_outside_a_git_repository(tmp_path: Path) -> None:
@@ -331,6 +367,7 @@ def test_go_definitions_skip_commands(tmp_path: Path) -> None:
 
 def test_go_module_files(tmp_path: Path) -> None:
     io_file = write(tmp_path / "io" / "io.go", "package io\n")
+    write(tmp_path / "io" / "source.GO", "package io\n")
     write(tmp_path / "io" / "io_test.go", "package io\n")
     write(tmp_path / "io" / "fs" / "fs.go", "package fs\n")
     assert load_plugin("go").module_files(tmp_path, "io") == [io_file]
@@ -410,6 +447,10 @@ def test_build_go_catalog_with_types(tmp_path: Path) -> None:
 
 
 def test_build_copies_members_inherited_from_type_sources(tmp_path: Path) -> None:
+    write(
+        tmp_path / "std" / "crypto" / "cipher" / "source.GO",
+        "package cipher\ntype AEAD interface { Seal() }\n",
+    )
     write(
         tmp_path / "std" / "io" / "io.go",
         "package io\n"

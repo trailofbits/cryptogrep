@@ -76,9 +76,9 @@ def test_every_classification_file_passes_the_full_checks() -> None:
 
 @pytest.mark.parametrize(("language", "library"), sorted(COMPLETE))
 def test_completeness(language: str, library: str) -> None:
-    symbols = json.loads((BUILTIN_CATALOGS / language / f"{library}.json").read_text())
+    symbols = json.loads((BUILTIN_CATALOGS / language / f"{library}.json").read_bytes())
     classification = json.loads(
-        (BUILTIN_CATALOGS / language / f"{library}.classification.json").read_text()
+        (BUILTIN_CATALOGS / language / f"{library}.classification.json").read_bytes()
     )
     unclassified = []
     for module, entry in symbols["modules"].items():
@@ -111,7 +111,7 @@ def test_uses_whose_algorithm_another_site_gives_take_its_primitive() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_bytes())
         for module, entry in data["modules"].items():
             for name, c in _classifications(entry):
                 algorithm = c.get("algorithm")
@@ -147,7 +147,7 @@ def test_uses_name_the_variant_when_a_familys_variants_differ() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_bytes())
         for module, entry in data["modules"].items():
             for name, c in _classifications(entry):
                 algorithm = c.get("algorithm")
@@ -176,7 +176,7 @@ def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        for c in _rules(json.loads(path.read_text())):
+        for c in _rules(json.loads(path.read_bytes())):
             primitive = c.get("primitive")
             if (
                 isinstance(primitive, list)
@@ -193,7 +193,7 @@ def test_uses_of_known_algorithms_are_not_both_kdf_and_password_hash() -> None:
 def test_go_blake2_xofs_are_blake2x(module: str, xof: str) -> None:
     # blake2b.NewXOF and its XOF type are BLAKE2Xb, not BLAKE2b.
     path = BUILTIN_CATALOGS / "go" / "x-crypto.classification.json"
-    symbols = json.loads(path.read_text())["modules"][f"golang.org/x/crypto/{module}"]
+    symbols = json.loads(path.read_bytes())["modules"][f"golang.org/x/crypto/{module}"]
     wrong = [
         name
         for name, use in symbols["symbols"].items()
@@ -210,7 +210,7 @@ def test_uses_with_a_mode_name_the_variant_with_that_mode() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        for c in _rules(json.loads(path.read_text())):
+        for c in _rules(json.loads(path.read_bytes())):
             algorithm, mode = c.get("algorithm"), c.get("mode")
             if (
                 isinstance(algorithm, str)
@@ -230,7 +230,7 @@ def test_keys_of_symmetric_algorithms_are_secret_keys() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        for c in _rules(json.loads(path.read_text())):
+        for c in _rules(json.loads(path.read_bytes())):
             algorithm = c.get("algorithm")
             given = algorithm if isinstance(algorithm, list) else [algorithm]
             ids = [id for id in given if isinstance(id, str) and id in registry]
@@ -275,7 +275,7 @@ def test_key_wrap_algorithms_are_key_wrap() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        for name, use in _named_uses(json.loads(path.read_text())):
+        for name, use in _named_uses(json.loads(path.read_bytes())):
             if KEY_WRAP_NAME.search(name.split(".")[0]) and (
                 "primitive" in use or "algorithm" in use
             ):
@@ -286,7 +286,7 @@ def test_key_wrap_algorithms_are_key_wrap() -> None:
 
 def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:
     for _, path in catalog_files():
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         assert text == json.dumps(json.loads(text), indent=4, ensure_ascii=False) + "\n"
 
 
@@ -314,7 +314,7 @@ def test_tls_1_0_and_1_1_prfs_state_their_hash() -> None:
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
             continue
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_bytes())
         tables = [t.get("constants", {}) for t in data.get("tables", {}).values()]
         named = [*_named_uses(data), *(i for t in tables for i in t.items())]
         for name, use in named:

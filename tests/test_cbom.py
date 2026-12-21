@@ -10,6 +10,7 @@ from uuid import UUID
 
 import pytest
 from cyclonedx import crypto_enum, errors, validate_cbom
+from source_paths import CHECKOUT, SRC, SRC_URI
 
 from cryptogrep import cbom, vocabulary
 from cryptogrep.classification import Classification, Unknown, columns
@@ -508,10 +509,10 @@ def finding(
     file: SourceFile | None = None,
 ) -> Finding:
     classification = None if facts is None else Classification.from_data(facts)
-    file = file or SourceFile(Path("/src/a.go"), LocalOrigin())
+    file = file or SourceFile(SRC / "a.go", LocalOrigin())
     return Finding(
         location=Location(file, line, 3, line, 20),
-        root=Path("/src"),
+        root=SRC,
         text=f"{module.rsplit('/', 1)[-1]}.{symbol}",
         library=library,
         module=module,
@@ -576,7 +577,7 @@ def test_the_document() -> None:
                 "evidence": {
                     "occurrences": [
                         {
-                            "location": "file:///src/a.go#L15",
+                            "location": f"{SRC_URI}/a.go#L15",
                             "line": 15,
                             "symbol": "crypto/aes.NewCipher",
                             "additionalContext": "aes.NewCipher",
@@ -866,13 +867,21 @@ def test_keys_whose_facts_the_cbom_writes_alike_are_one_component() -> None:
     assert len(material["evidence"]["occurrences"]) == 2
 
 
-def test_a_remote_file_has_a_permalink() -> None:
-    root = Path("/tmp/checkout")
-    origin = GitOrigin("https://github.com/o/r", "a" * 40, root, Host.GITHUB)
-    file = SourceFile(root / "a.go", origin)
+def test_local_occurrence_escapes_the_path() -> None:
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
     result = document([finding({**AES_GCM}, line=3, file=file)])
     (occurrence,) = assets(result)["AES-256-GCM"]["evidence"]["occurrences"]
-    assert occurrence["location"] == f"https://github.com/o/r/blob/{'a' * 40}/a.go#L3"
+    assert occurrence["location"] == f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L3"
+
+
+def test_a_remote_file_has_a_permalink() -> None:
+    origin = GitOrigin("https://github.com/o/r", "a" * 40, CHECKOUT, Host.GITHUB)
+    file = SourceFile(CHECKOUT / "my dir/é#%.go", origin)
+    result = document([finding({**AES_GCM}, line=3, file=file)])
+    (occurrence,) = assets(result)["AES-256-GCM"]["evidence"]["occurrences"]
+    assert occurrence["location"] == (
+        f"https://github.com/o/r/blob/{'a' * 40}/my%20dir/%C3%A9%23%25.go#L3"
+    )
 
 
 def test_the_cbom_of_every_fixture_is_valid() -> None:

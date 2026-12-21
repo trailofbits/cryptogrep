@@ -3,6 +3,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from source_paths import ANCHOR, SRC, SRC_URI
+
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import (
     ArrayValue,
@@ -35,12 +37,12 @@ def site(file: SourceFile) -> UsageSite:
 
 
 def test_usage_site_round_trips() -> None:
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     assert UsageSite.from_dict(site(file).to_dict(), file) == site(file)
 
 
 def test_object_and_array_values_round_trip() -> None:
-    file = SourceFile(Path("/src/a.ts"), LocalOrigin())
+    file = SourceFile(SRC / "a.ts", LocalOrigin())
     value = ObjectValue(
         (
             ("name", Literal("RSA-OAEP")),
@@ -67,8 +69,8 @@ def test_object_and_array_values_round_trip() -> None:
 
 
 def test_serialized_usage_site_does_not_depend_on_the_file() -> None:
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
-    moved = SourceFile(Path("/elsewhere/main.go"), OtherOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
+    moved = SourceFile(ANCHOR / "elsewhere/main.go", OtherOrigin())
     data = site(file).to_dict()
     assert data == site(moved).to_dict()
     assert UsageSite.from_dict(data, moved) == site(moved)
@@ -76,7 +78,7 @@ def test_serialized_usage_site_does_not_depend_on_the_file() -> None:
 
 NEW_GCM = """\
 {
-    "uri": "file:///src/main.go#L15",
+    "uri": "{src}/main.go#L15",
     "text": "cipher.NewGCM",
     "library": "crypto",
     "module": "crypto/cipher",
@@ -99,11 +101,11 @@ NEW_GCM = """\
     "arguments": [
         {
             "position": 1,
-            "uri": "file:///src/main.go#L14",
+            "uri": "{src}/main.go#L14",
             "text": "aes.NewCipher"
         }
     ]
-}"""
+}""".replace("{src}", SRC_URI)
 
 
 def test_finding_serialization() -> None:
@@ -111,10 +113,10 @@ def test_finding_serialization() -> None:
     classification = Classification.from_data(
         {"primitive": "aead", "mode": "gcm", "algorithm": "AES"}
     )
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     finding = Finding(
         location=Location(file, 15, 11, 15, 24),
-        root=Path("/src"),
+        root=SRC,
         text="cipher.NewGCM",
         library="crypto",
         module="crypto/cipher",
@@ -128,10 +130,10 @@ def test_finding_serialization() -> None:
 
 def test_evidence_serialization() -> None:
     registry = default_registry()
-    file = SourceFile(Path("/src/k.go"), LocalOrigin())
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
     finding = Finding(
         location=Location(file, 3, 1, 3, 16),
-        root=Path("/src"),
+        root=SRC,
         text="rsa.GenerateKey",
         library="crypto",
         module="crypto/rsa",
@@ -145,14 +147,18 @@ def test_evidence_serialization() -> None:
     )
     data = finding.to_dict(registry)
     assert data["arguments"] == [{"position": 2, "value": 1024}]
-    assert data["receiver"] == {"uri": "file:///src/k.go#L2", "text": "x.New"}
+    assert data["uri"] == f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L3"
+    assert data["receiver"] == {
+        "uri": f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L2",
+        "text": "x.New",
+    }
     plain = dataclasses.replace(finding, evidence=())
     assert "arguments" not in plain.to_dict(registry)
     assert "receiver" not in plain.to_dict(registry)
 
 
 def test_usage_site_arguments_round_trip() -> None:
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     with_arguments = dataclasses.replace(
         site(file),
         arguments=(Literal("aes-128-gcm"), None, Literal(1024), SiteValue(0)),
@@ -170,7 +176,7 @@ def test_usage_site_arguments_round_trip() -> None:
 
 
 def test_usage_site_constructions_round_trip() -> None:
-    file = SourceFile(Path("/src/main.cpp"), LocalOrigin())
+    file = SourceFile(SRC / "main.cpp", LocalOrigin())
     construction = dataclasses.replace(site(file), construction=True)
     data = construction.to_dict()
     assert data["construction"] is True
@@ -179,7 +185,7 @@ def test_usage_site_constructions_round_trip() -> None:
 
 
 def test_integer_and_string_literals_stay_distinct() -> None:
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     one = dataclasses.replace(site(file), arguments=(Literal(1),))
     text = dataclasses.replace(site(file), arguments=(Literal("1"),))
     assert UsageSite.from_dict(json.loads(json.dumps(one.to_dict())), file) == one
@@ -188,14 +194,14 @@ def test_integer_and_string_literals_stay_distinct() -> None:
 
 
 def test_a_site_without_arguments_has_no_argument_keys() -> None:
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     data = site(file).to_dict()
     assert "arguments" not in data
     assert "receiver" not in data
 
 
 def test_type_arguments_round_trip() -> None:
-    file = SourceFile(Path("/src/a.swift"), LocalOrigin())
+    file = SourceFile(SRC / "a.swift", LocalOrigin())
     site = UsageSite(
         Symbol("HMAC.authenticationCode", frozenset({"CryptoKit"})),
         "HMAC<SHA256>.authenticationCode",
@@ -212,7 +218,7 @@ def test_type_arguments_round_trip() -> None:
 def test_site_syntax_round_trip_without_argument_evidence() -> None:
     from cryptogrep.model import Syntax
 
-    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    file = SourceFile(SRC / "main.go", LocalOrigin())
     for syntax in Syntax:
         use = dataclasses.replace(site(file), syntax=syntax)
         data = json.loads(json.dumps(use.to_dict()))

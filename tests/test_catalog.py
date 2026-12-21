@@ -1,11 +1,11 @@
 import json
-import os
 import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
+from filesystem import deny_read
 
 from cryptogrep.catalog import Catalog, CatalogError, Hit, ModuleEntry, dump_catalog
 from cryptogrep.classification import Classification, Columns, columns
@@ -149,6 +149,15 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     assert shown(found) == Columns("SHA-512", "hash", "hash", "")
 
 
+def test_add_dirs_matches_suffixes_exactly(tmp_path: Path) -> None:
+    write(tmp_path / "crypto.json", CATALOG)
+    write(tmp_path / "x.classification.JSON", CLASSIFICATION)
+    loaded = Catalog()
+    loaded.add_dirs([tmp_path])
+    [found] = loaded.lookup(symbol("Sum512", "crypto/sha512"))
+    assert found.classification is None
+
+
 def test_add_dirs_checks_schemas_except_in_prevalidated_directories(
     tmp_path: Path,
 ) -> None:
@@ -287,16 +296,14 @@ def test_unreadable_catalog_files_are_rejected(
     assert str(e.value).startswith(f"'{path}': {message}")
 
 
-def test_unreadable_catalog_file_is_rejected(tmp_path: Path) -> None:
+def test_unreadable_catalog_file_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     path = write(tmp_path / "bad.json", CATALOG)
-    path.chmod(0)
-    try:
-        if os.access(path, os.R_OK):
-            pytest.skip("permissions are not enforced (running as root?)")
-        with pytest.raises(CatalogError, match=re.escape(f"'{path}': ")):
-            Catalog().add_symbols_file(path)
-    finally:
-        path.chmod(0o644)
+    deny_read(monkeypatch, path)
+    with pytest.raises(CatalogError) as error:
+        Catalog().add_symbols_file(path)
+    assert str(error.value) == f"'{path}': Permission denied"
 
 
 def test_catalog_file_that_is_a_directory_is_rejected(tmp_path: Path) -> None:

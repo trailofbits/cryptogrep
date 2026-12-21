@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from sarif import errors, github_errors, validate_sarif
+from source_paths import ANCHOR, SRC, SRC_URI
 
 from cryptogrep import sarif
 from cryptogrep.classification import Classification, Unknown, columns
@@ -192,7 +193,6 @@ AES_GCM = Classification(
     key_bits=256,
     operation="encrypt",
 )
-ROOT = Path("/src")
 
 
 def finding(
@@ -201,10 +201,10 @@ def finding(
     file: SourceFile | None = None,
     evidence: tuple[Evidence, ...] = (),
 ) -> Finding:
-    file = file or SourceFile(ROOT / "a.go", LocalOrigin())
+    file = file or SourceFile(SRC / "a.go", LocalOrigin())
     return Finding(
         location=Location(file, 3, 2, 3, 15),
-        root=ROOT,
+        root=SRC,
         text=text,
         library="Go",
         module="crypto/des",
@@ -363,7 +363,7 @@ def test_without_policies_every_finding_is_a_note() -> None:
 
 
 def test_related_locations_come_from_evidence() -> None:
-    file = SourceFile(ROOT / "a.go", LocalOrigin())
+    file = SourceFile(SRC / "a.go", LocalOrigin())
     at = [Location(file, line, 1, line, 5) for line in range(10, 14)]
     evidence = (
         Evidence(1, None, at[0], "aes.NewCipher(k)"),
@@ -388,7 +388,7 @@ def document(
     findings: list[Finding],
     policies: tuple[Policy, ...] = (P, Q),
     shown: frozenset[Status] = ALL,
-    working_directory: Path = ROOT,
+    working_directory: Path = SRC,
 ) -> dict[str, Any]:
     checker = Checker(policies, REGISTRY) if policies else None
     log = sarif.document(
@@ -403,7 +403,7 @@ def document(
 
 
 def remote(name: str) -> SourceFile:
-    root = Path(f"/tmp/{name}")
+    root = ANCHOR / "tmp" / name
     origin = GitOrigin(f"https://github.com/o/{name}", SHA, root, Host.GITHUB)
     return SourceFile(root / "dir name" / "a.go", origin)
 
@@ -423,7 +423,7 @@ def test_the_log() -> None:
         }
     }
     assert run["invocations"] == [
-        {"executionSuccessful": True, "workingDirectory": {"uri": "file:///src/"}}
+        {"executionSuccessful": True, "workingDirectory": {"uri": f"{SRC_URI}/"}}
     ]
     assert run["columnKind"] == "unicodeCodePoints"
     assert "originalUriBaseIds" not in run
@@ -436,7 +436,7 @@ def test_the_log() -> None:
         "locations": [
             {
                 "physicalLocation": {
-                    "artifactLocation": {"uri": "file:///src/a.go"},
+                    "artifactLocation": {"uri": f"{SRC_URI}/a.go"},
                     "region": {
                         "startLine": 3,
                         "startColumn": 2,
@@ -454,9 +454,9 @@ def test_the_log() -> None:
 
 
 def test_the_root_directory_as_working_directory() -> None:
-    log = document([finding(DES)], working_directory=Path("/"))
+    log = document([finding(DES)], working_directory=ANCHOR)
     (invocation,) = log["runs"][0]["invocations"]
-    assert invocation["workingDirectory"] == {"uri": "file:///"}
+    assert invocation["workingDirectory"] == {"uri": ANCHOR.as_uri()}
 
 
 def test_an_inventory_log() -> None:
@@ -519,8 +519,8 @@ def test_local_and_remote_files() -> None:
     assert artifacts == [
         {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
         {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
-        {"uri": "file:///src/a.go"},
-        {"uri": "file:///src/a.go"},
+        {"uri": f"{SRC_URI}/a.go"},
+        {"uri": f"{SRC_URI}/a.go"},
         {"uri": "dir%20name/a.go", "uriBaseId": "REPO2"},
         {"uri": "dir%20name/a.go", "uriBaseId": "REPO2"},
         {"uri": "dir%20name/a.go", "uriBaseId": "REPO1"},
@@ -536,19 +536,24 @@ def test_local_and_remote_files() -> None:
 
 
 def test_related_locations() -> None:
-    file = SourceFile(ROOT / "b.go", LocalOrigin())
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
+    artifact = {"uri": f"{SRC_URI}/my%20dir/%C3%A9%23%25.go"}
     evidence = (
         Evidence(1, None, Location(file, 1, 5, 1, 21), "aes.NewCipher(k)"),
         Evidence(None, None, Location(file, 2, 1, 2, 6), "block"),
     )
-    (run,) = document([finding(DES, evidence=evidence)], (P,))["runs"]
+    source = SourceFile(SRC / "my dir/a.go", LocalOrigin())
+    (run,) = document([finding(DES, file=source, evidence=evidence)], (P,))["runs"]
     result = run["results"][0]
+    assert result["locations"][0]["physicalLocation"]["artifactLocation"] == {
+        "uri": f"{SRC_URI}/my%20dir/a.go"
+    }
     assert result["relatedLocations"] == [
         {
             "id": 1,
             "message": {"text": "argument 1"},
             "physicalLocation": {
-                "artifactLocation": {"uri": "file:///src/b.go"},
+                "artifactLocation": artifact,
                 "region": {
                     "startLine": 1,
                     "startColumn": 5,
@@ -561,7 +566,7 @@ def test_related_locations() -> None:
             "id": 2,
             "message": {"text": "receiver"},
             "physicalLocation": {
-                "artifactLocation": {"uri": "file:///src/b.go"},
+                "artifactLocation": artifact,
                 "region": {
                     "startLine": 2,
                     "startColumn": 1,

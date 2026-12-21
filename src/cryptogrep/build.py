@@ -61,12 +61,16 @@ def library_commit(root: Path) -> str | None:
             ["git", "-C", str(directory), "rev-parse", "--verify", "-q", "HEAD"],
             stdin=subprocess.DEVNULL,
             capture_output=True,
-            text=True,
             env=environment,
         )
     except OSError:
         return None
-    return result.stdout.strip() if result.returncode == 0 else None
+    if result.returncode != 0:
+        return None
+    try:
+        return result.stdout.decode("ascii").strip()
+    except UnicodeDecodeError:
+        return None
 
 
 def build_catalog(

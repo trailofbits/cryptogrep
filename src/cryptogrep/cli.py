@@ -10,6 +10,7 @@ from collections.abc import Callable, Generator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from io import TextIOWrapper
 from pathlib import Path
 from types import FrameType
 from typing import Any
@@ -94,12 +95,16 @@ def _exit(signum: int, frame: FrameType | None) -> None:
 @contextmanager
 def exiting_on_termination() -> Generator[None]:
     """
-    Turns SIGTERM and SIGHUP into `SystemExit(128 + <signal number>)`, the
+    On POSIX, turns SIGTERM and SIGHUP into `SystemExit(128 + <signal number>)`, the
     status a shell reports for a process killed by the signal, so that
     temporary checkouts are removed and git is stopped before cryptogrep
     exits. A signal that is ignored, e.g. SIGHUP under `nohup`, stays
-    ignored.
+    ignored. On Windows, leave Ctrl-C to Python and Click.
     """
+    if sys.platform == "win32":
+        yield
+        return
+
     previous = {
         signum: signal.getsignal(signum) for signum in (signal.SIGTERM, signal.SIGHUP)
     }
@@ -252,7 +257,7 @@ class ScanOptions:
             with exiting_on_termination():
                 return self._scan()
         except CloneError as e:
-            raise click.ClickException(f"cannot clone '{e.url}'") from e
+            raise click.ClickException(str(e)) from e
         except GitNotFoundError as e:
             raise click.ClickException("failed to run git") from e
         except CatalogError as e:
@@ -431,6 +436,23 @@ def summarise_unreadable(unreadable: list[Path]) -> bool:
             err=True,
         )
     return bool(unreadable)
+
+
+def run() -> None:
+    """Runs the installed command and python -m cryptogrep."""
+    if sys.platform == "win32":
+        for stream, original in (
+            (sys.stdout, sys.__stdout__),
+            (sys.stderr, sys.__stderr__),
+        ):
+            if (
+                stream is original
+                and isinstance(stream, TextIOWrapper)
+                and not stream.isatty()
+            ):
+                stream.reconfigure(encoding="utf-8", errors=stream.errors)
+    # Patterns such as --exclude "*.go" must reach the command unchanged.
+    main(windows_expand_args=False)
 
 
 @click.group(cls=HelpColorsGroup, **HELP_COLORS)

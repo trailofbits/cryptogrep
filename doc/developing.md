@@ -29,9 +29,11 @@ uv run ty check               # types
 ```
 
 CI runs `prek run --all-files` on Linux with Python 3.15. It runs
-`pytest -m "not slow"` on Linux and macOS with Python 3.11 and 3.15.
-On Windows with Python 3.15, CI runs only the scanner fixtures and
-dataflow tests. The CLI and its tests require POSIX signals such as SIGHUP.
+`pytest -m "not slow" -ra` on Linux, macOS and Windows with Python 3.11
+and 3.15. The ten catalog tests that run `sh` require POSIX. On Windows,
+the three header tests run when `cc` supports the preprocessor flags used
+by `flatten_headers.py`. The static recipe check and Python helpers run
+on all three systems.
 
 Run `uv run pytest` locally to include the timing tests. pytest treats
 warnings as errors.
@@ -40,12 +42,81 @@ warnings as errors.
 files in `tests/snapshots/reports/` and checks the
 [filter example](output.md#filters-and-exit-status) against the CLI.
 
+## Windows checks
+
+Use Windows x64, Git for Windows and a temporary directory on NTFS outside
+any Git repository. Local scans do not require Git. Record the filesystem,
+Python and shell versions with the results. Run the tests on Python 3.12,
+3.13 and 3.14 as well when verifying the full range.
+
+Run `uv run pytest -s tests/test_launchers.py` to see the shell versions.
+The tests redirect a Go catalog with `>` in Command Prompt and PowerShell
+7.4 or later. Windows PowerShell 5.1 normally writes UTF-16LE. The test
+checks the byte order mark and that the scan fails, then runs the
+[Command Prompt workaround](output.md#windows) from 5.1. Each UTF-8 catalog
+must give one finding for `example.com/demo` and `Énorme`.
+
+In a native console, check colored help, report tables and log levels with
+both `cryptogrep` and `python -m cryptogrep`. Check the test results for
+mixed-case extensions, junctions in all three searches, Git name conflicts
+and non-ASCII SSH settings. Repeat the SSH tests with `$env:PYTHONUTF8 = '0'`
+in a fresh PowerShell session.
+
+### Ctrl-C during a fetch
+
+Open two fresh PowerShell consoles. In the first, start a loopback listener
+that accepts Git's connection and never replies. Note the port it prints.
+
+```powershell
+$server = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+$server.Start()
+$port = $server.LocalEndpoint.Port
+$port
+$client = $server.AcceptTcpClient()
+```
+
+In the second, from the repository root after `uv sync --locked`, enter
+that port. The Git settings below apply only to this session. They rewrite
+the URL to the listener and disallow HTTPS.
+
+```powershell
+$port = Read-Host 'Port'
+$tempDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+$env:TEMP = $env:TMP = $env:TMPDIR = $tempDir.FullName
+$env:GIT_CONFIG_NOSYSTEM = '1'
+$env:GIT_CONFIG_GLOBAL = 'NUL'
+$env:GIT_ALLOW_PROTOCOL = 'git'
+$env:GIT_CONFIG_COUNT = '1'
+$env:GIT_CONFIG_KEY_0 = "url.git://127.0.0.1:$port/.insteadOf"
+$env:GIT_CONFIG_VALUE_0 = 'https://github.com/'
+.\.venv\Scripts\cryptogrep.exe scan --no-cache https://github.com/o/r
+```
+
+In the first console, record the Git process ID before interrupting it.
+
+```powershell
+$connection = Get-NetTCPConnection -RemotePort $port -RemoteAddress 127.0.0.1 -State Established
+$gitId = $connection.OwningProcess
+Get-Process -Id $gitId
+```
+
+Press Ctrl-C in the second console. Expect a prompt return without a
+traceback, `$LASTEXITCODE` of 1 when Python handles the interrupt, and no
+entries from `Get-ChildItem -Force $tempDir`. In the first console, check
+that `Get-Process -Id $gitId` can no longer find the process, then run
+`$client.Dispose()` and `$server.Stop()`. Close both consoles. Forced
+termination can leave temporary files behind.
+
 ## How it works
 
 1. `Scanner` (`scanner.py`) walks the paths to scan and picks a language
    plugin by file extension. It owns path handling: each file becomes a
    `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
    an `Origin` that turns locations into URIs.
+   Scans and builds skip directory symlinks and Windows junctions found
+   during traversal. This includes searches for Swift symbol graphs and
+   TypeScript declarations under `--types-from`. You can still name a
+   directory symlink or junction as the root.
 2. The plugin (`languages/<name>/`) parses the file with tree-sitter and,
    given the language's catalog for its type information, returns a
    `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
@@ -79,21 +150,37 @@ files in `tests/snapshots/reports/` and checks the
    `ScanRoot(origin.root, origin)`. The scanner never caches files whose
    origin is not local: cache entries are keyed by absolute path, and a
    checkout's path is new each time. `clone` fetches the ref at depth 1
-   into a bare repository and checks the commit out next to it. git runs
-   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, an empty
-   `GIT_ASKPASS`, which also disables `core.askPass` and `SSH_ASKPASS`,
+   into a bare repository and checks the commit out next to it.
+   Git can overwrite a file and still report success. Cryptogrep checks
+   the file and directory names in the commit before scanning. For example,
+   if A.go and a.go name the same file or compare equal in the scanner,
+   the scan stops with exit code 1 and reports both names. On a system
+   that keeps the names distinct, the scan includes both files.
+
+   Git runs without a shell and without prompts
+   (`GIT_TERMINAL_PROMPT=0`, an empty `GIT_ASKPASS`, which also disables
+   `core.askPass` and `SSH_ASKPASS`,
    `GCM_INTERACTIVE=never`, and `-o BatchMode=yes` appended to the user's
    ssh command when that runs OpenSSH; other ssh clients may still
    prompt), with `core.symlinks=false` so that an untrusted repository
    cannot point the scan outside the checkout, and with
    `GIT_LFS_SKIP_SMUDGE=1`; submodules are not fetched. An abbreviated
    commit falls back to fetching every branch and tag with full history.
+
+   Cryptogrep reads core.sshCommand as UTF-8 when GIT_SSH_COMMAND is
+   unset. If it cannot decode the command, it stops before fetching.
+   If the OpenSSH command sets BatchMode, its first value must be yes
+   or true for SSH fetches. HTTPS and local fetches still work. Git diagnostics
+   stay out of the error message because they can contain credentials.
+
    The CLI clones every remote, in an `ExitStack`, before scanning any of
    them, so all checkouts exist until the scan ends; a remote given again
    at the same ref is not cloned again, and a checkout of a commit already
-   checked out is removed at once. While scanning, SIGTERM and SIGHUP
-   raise `SystemExit(128 + signum)` (`exiting_on_termination`), so the
-   checkouts are removed and `subprocess.run` kills git, as on Ctrl-C.
+   checked out is removed at once. On POSIX, `exiting_on_termination`
+   turns SIGTERM and SIGHUP with default handlers into
+   `SystemExit(128 + signum)` during a scan. This lets `subprocess.run`
+   stop git and the CLI remove checkouts. On Windows, the CLI leaves
+   Ctrl-C handling to Python and Click.
    Not handled yet: a server that refuses to fetch a full commit ID at
    depth 1 (all four supported hosts allow it) gets no fallback, and the
    abbreviated-commit fallback fetches every blob rather than making a

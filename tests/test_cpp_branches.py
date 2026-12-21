@@ -1,5 +1,6 @@
 import dataclasses
-from pathlib import Path
+
+from source_paths import SRC
 
 from cryptogrep.languages.cpp import _merge
 from cryptogrep.languages.cpp.branches import Spans, changed, groups, variants
@@ -91,7 +92,7 @@ def test_copies_keep_every_branch_once_and_every_position() -> None:
     assert sorted(kept) == [[b"X"], [b"Y"], [b"Z"]]
 
 
-FILE = SourceFile(Path("/src/f.c"), LocalOrigin())
+FILE = SourceFile(SRC / "f.c", LocalOrigin())
 
 
 def site(name: str, line: int, *arguments: SiteValue) -> UsageSite:

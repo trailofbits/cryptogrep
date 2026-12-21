@@ -158,7 +158,9 @@ class Plugin(LanguagePlugin):
         return sorted(
             path
             for path in directory.glob("*.go")
-            if not path.name.endswith("_test.go") and path.is_file()
+            if path.name.endswith(".go")
+            and not path.name.endswith("_test.go")
+            and path.is_file()
         )
 
     def _imports(

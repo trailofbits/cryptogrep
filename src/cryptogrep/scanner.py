@@ -5,7 +5,9 @@ import os
 import re
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, replace
+from errno import ELOOP, ENOENT, ENOTDIR
 from pathlib import Path
+from stat import S_ISREG
 
 from loguru import logger
 
@@ -188,10 +190,13 @@ class Scanner:
                     continue
                 path = Path(directory, name)
                 try:
-                    is_file = path.is_file()
+                    # Path.is_file() can hide permission errors.
+                    is_file = S_ISREG(path.stat().st_mode)
                 except OSError as e:
-                    on_error(path, e)
-                    continue
+                    if e.errno not in (ENOENT, ENOTDIR, ELOOP):
+                        on_error(path, e)
+                        continue
+                    is_file = False
                 if is_file:
                     yield root, path, plugin
                 elif path.is_symlink():

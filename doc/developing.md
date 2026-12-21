@@ -28,8 +28,11 @@ uv run ruff format            # format
 uv run ty check               # types
 ```
 
-CI runs `prek run --all-files` on Linux with Python 3.13. It runs
-`pytest -m "not slow"` on Linux and macOS with Python 3.11 and 3.13.
+CI runs `prek run --all-files` on Linux with Python 3.15. It runs
+`pytest -m "not slow"` on Linux and macOS with Python 3.11 and 3.15.
+On Windows with Python 3.15, CI runs only the scanner fixtures and
+dataflow tests. The CLI and its tests require POSIX signals such as SIGHUP.
+
 Run `uv run pytest` locally to include the timing tests. pytest treats
 warnings as errors.
 

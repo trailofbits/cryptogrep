@@ -25,7 +25,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Install
         run: uv sync --locked
       - name: Check (ruff, ty, TOML, YAML, whitespace)
@@ -36,7 +36,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python: ["3.11", "3.13"]
+        python: ["3.11", "3.15"]
+        include:
+          # The CLI and its tests require POSIX signals such as SIGHUP.
+          - os: windows-latest
+            python: "3.15"
+            tests: tests/test_fixtures.py tests/test_dataflow.py
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,12 +57,16 @@ jobs:
       # versioned by tree-sitter-language-pack, which uv.lock pins.
       - name: Locate the grammar cache
         id: grammars
+        shell: bash
         run: |
-          echo "dir=$(uv run python -c 'import tree_sitter_language_pack as t; print(t.cache_dir())')" >> "$GITHUB_OUTPUT"
+          dir=$(uv run python -c 'import tree_sitter_language_pack as t; print(t.cache_dir())')
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.grammars.outputs.dir }}
           key: grammars-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock') }}
       # Timing tests (marked slow) depend on the machine; they run locally.
       - name: Test
+        env:
+          PYTEST_ADDOPTS: ${{ matrix.tests }}
         run: uv run pytest -m "not slow"

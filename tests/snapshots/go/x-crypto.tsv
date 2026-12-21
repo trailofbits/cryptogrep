@@ -305,7 +305,7 @@ golang.org/x/crypto/cryptobyte/asn1	UTCTime		library				default
 golang.org/x/crypto/cryptobyte/asn1	UTF8String		library				default
 golang.org/x/crypto/curve25519	Basepoint	Curve25519	domain parameters		128	curve=Curve25519;related_material=domain-parameters	symbol
 golang.org/x/crypto/curve25519	PointSize	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
-golang.org/x/crypto/curve25519	ScalarBaseMult	X25519	public key		128	related_material=public-key	symbol
+golang.org/x/crypto/curve25519	ScalarBaseMult	X25519	public key	derive-key	128	related_material=public-key	symbol
 golang.org/x/crypto/curve25519	ScalarMult	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 golang.org/x/crypto/curve25519	ScalarSize	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
 golang.org/x/crypto/curve25519	X25519	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol

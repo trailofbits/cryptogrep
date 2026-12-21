@@ -2318,6 +2318,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "X25519",
+                    "operation": "derive-key",
                     "note": "computes the public key of a private key"
                 }
             }
@@ -2334,6 +2335,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "X25519",
+                    "operation": "derive-key",
                     "note": "computes the public key of a private key"
                 },
                 "crypto_scalarmult_curve25519_bytes": {
@@ -2355,21 +2357,21 @@
             "symbols": {
                 "crypto_scalarmult_ed25519": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "shared-secret",
+                    "related_material": "domain-parameters",
                     "curve": "Edwards25519",
                     "note": "multiplies a point by a scalar on edwards25519"
                 },
                 "crypto_scalarmult_ed25519_base": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "public-key",
+                    "related_material": "domain-parameters",
                     "curve": "Edwards25519",
-                    "note": "computes the public point of a scalar on edwards25519"
+                    "note": "multiplies the edwards25519 base point by a clamped scalar"
                 },
                 "crypto_scalarmult_ed25519_base_noclamp": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "public-key",
+                    "related_material": "domain-parameters",
                     "curve": "Edwards25519",
-                    "note": "computes the public point of a scalar on edwards25519, without clamping the scalar"
+                    "note": "multiplies the edwards25519 base point without clamping"
                 },
                 "crypto_scalarmult_ed25519_bytes": {
                     "asset_type": "related-crypto-material",
@@ -2379,9 +2381,9 @@
                 },
                 "crypto_scalarmult_ed25519_noclamp": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "shared-secret",
+                    "related_material": "domain-parameters",
                     "curve": "Edwards25519",
-                    "note": "multiplies a point by a scalar on edwards25519, without clamping the scalar"
+                    "note": "multiplies a point on edwards25519 without clamping"
                 },
                 "crypto_scalarmult_ed25519_scalarbytes": {
                     "asset_type": "related-crypto-material",
@@ -2396,15 +2398,15 @@
             "symbols": {
                 "crypto_scalarmult_ristretto255": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "shared-secret",
+                    "related_material": "domain-parameters",
                     "curve": "ristretto255",
-                    "note": "multiplies a point by a scalar on ristretto255"
+                    "note": "multiplies a group element by a scalar in ristretto255"
                 },
                 "crypto_scalarmult_ristretto255_base": {
                     "asset_type": "related-crypto-material",
-                    "related_material": "public-key",
+                    "related_material": "domain-parameters",
                     "curve": "ristretto255",
-                    "note": "computes the public point of a scalar on ristretto255"
+                    "note": "multiplies the ristretto255 generator by a scalar"
                 },
                 "crypto_scalarmult_ristretto255_bytes": {
                     "asset_type": "related-crypto-material",

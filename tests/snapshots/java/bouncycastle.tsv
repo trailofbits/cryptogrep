@@ -1827,7 +1827,7 @@ org.bouncycastle.crypto.bls	BLS12_381BasicScheme.aggregateVerify	BLS-BLS12-381	s
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.keyGen	BLS-BLS12-381	signature	generate-key	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.keyValidate	BLS-BLS12-381	signature	validate	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.sign	BLS-BLS12-381	signature	sign	112	primitive=signature;curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381BasicScheme.skToPk	BLS-BLS12-381	signature	inspect	112	primitive=signature;curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381BasicScheme.skToPk	BLS-BLS12-381	public key	derive-key	112	curve=BLS12-381;related_material=public-key	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.verify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381G1	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381G1.COFACTOR	BLS12-381	domain parameters	inspect	112	curve=BLS12-381;related_material=domain-parameters	prefix:BLS12_381G1.
@@ -5417,7 +5417,7 @@ org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters	Ed25519	private key		
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.KEY_SIZE	Ed25519	private key	inspect	128	related_material=private-key	prefix:Ed25519PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.SIGNATURE_SIZE	Ed25519	private key	inspect	128	related_material=private-key	prefix:Ed25519PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.encode	Ed25519	private key	serialize	128	related_material=private-key	symbol
-org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.generatePublicKey	Ed25519	public key	inspect	128	related_material=public-key	symbol
+org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.generatePublicKey	Ed25519	public key	derive-key	128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.getEncoded	Ed25519	private key	serialize	128	related_material=private-key	symbol
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.isPrivate	Ed25519	private key	inspect	128	related_material=private-key	prefix:Ed25519PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.sign	Ed25519	signature	sign	128	primitive=signature	symbol
@@ -5434,7 +5434,7 @@ org.bouncycastle.crypto.params	Ed448PrivateKeyParameters	Ed448	private key		224	
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.KEY_SIZE	Ed448	private key	inspect	224	related_material=private-key	prefix:Ed448PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.SIGNATURE_SIZE	Ed448	private key	inspect	224	related_material=private-key	prefix:Ed448PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.encode	Ed448	private key	serialize	224	related_material=private-key	symbol
-org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.generatePublicKey	Ed448	public key	inspect	224	related_material=public-key	symbol
+org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.generatePublicKey	Ed448	public key	derive-key	224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.getEncoded	Ed448	private key	serialize	224	related_material=private-key	symbol
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.isPrivate	Ed448	private key	inspect	224	related_material=private-key	prefix:Ed448PrivateKeyParameters.
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.sign	Ed448	signature	sign	224	primitive=signature	symbol
@@ -5570,7 +5570,7 @@ org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getIndexLimit	LMS	private
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getInstance	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getL	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getLMSParameters	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
-org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getPublicKey	LMS	public key	inspect		related_material=public-key	symbol
+org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getPublicKey	LMS	public key	derive-key		related_material=public-key	symbol
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getUsagesRemaining	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.hashCode	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.isDestroyed	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
@@ -5684,7 +5684,7 @@ org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getInstance	LMS	private k
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getLMSParameters	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getMasterSecret	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getOtsParameters	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
-org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getPublicKey	LMS	public key	inspect		related_material=public-key	symbol
+org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getPublicKey	LMS	public key	derive-key		related_material=public-key	symbol
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getSigParameters	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getUsagesRemaining	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.hashCode	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
@@ -6119,7 +6119,7 @@ org.bouncycastle.crypto.params	X25519PrivateKeyParameters	X25519	private key		12
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.KEY_SIZE	X25519	private key	inspect	128	related_material=private-key	prefix:X25519PrivateKeyParameters.
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.SECRET_SIZE	X25519	private key	inspect	128	related_material=private-key	prefix:X25519PrivateKeyParameters.
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.encode	X25519	private key	serialize	128	related_material=private-key	symbol
-org.bouncycastle.crypto.params	X25519PrivateKeyParameters.generatePublicKey	X25519	public key	inspect	128	related_material=public-key	symbol
+org.bouncycastle.crypto.params	X25519PrivateKeyParameters.generatePublicKey	X25519	public key	derive-key	128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.generateSecret	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.getEncoded	X25519	private key	serialize	128	related_material=private-key	symbol
 org.bouncycastle.crypto.params	X25519PrivateKeyParameters.isPrivate	X25519	private key	inspect	128	related_material=private-key	prefix:X25519PrivateKeyParameters.
@@ -6135,7 +6135,7 @@ org.bouncycastle.crypto.params	X448PrivateKeyParameters	X448	private key		224	re
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.KEY_SIZE	X448	private key	inspect	224	related_material=private-key	prefix:X448PrivateKeyParameters.
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.SECRET_SIZE	X448	private key	inspect	224	related_material=private-key	prefix:X448PrivateKeyParameters.
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.encode	X448	private key	serialize	224	related_material=private-key	symbol
-org.bouncycastle.crypto.params	X448PrivateKeyParameters.generatePublicKey	X448	public key	inspect	224	related_material=public-key	symbol
+org.bouncycastle.crypto.params	X448PrivateKeyParameters.generatePublicKey	X448	public key	derive-key	224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.generateSecret	X448	key agreement	derive-key	224	primitive=key-agreement	symbol
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.getEncoded	X448	private key	serialize	224	related_material=private-key	symbol
 org.bouncycastle.crypto.params	X448PrivateKeyParameters.isPrivate	X448	private key	inspect	224	related_material=private-key	prefix:X448PrivateKeyParameters.

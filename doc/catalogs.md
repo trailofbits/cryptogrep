@@ -314,6 +314,7 @@ Options for every language:
 ## The classification file
 
 The classification file says what each symbol is and does.
+See [Choosing a primitive and an operation](classification.md) for examples.
 
 ```json
 {

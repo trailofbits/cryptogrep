@@ -9883,6 +9883,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "X25519",
+                    "operation": "derive-key",
                     "note": "computes the X25519 public key of a private key"
                 }
             }

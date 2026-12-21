@@ -39,6 +39,13 @@ You classify the symbols of the library below for cryptogrep. Write
   `{"asset_type": "related-crypto-material", "related_material":
   "private-key", "algorithm": "RSA", "material_format": "pkcs1"}`. Add
   `key_bits`, `curve` or `group` when the API fixes them.
+- Computing the matching public key from an existing private key is
+  `derive-key` on `related-crypto-material` with `related_material`
+  `public-key`. This includes a computation whose result is cached.
+  Reading an existing public key is `inspect`, encoding it is `serialize`,
+  and generating a pair, even from a seed, is `generate-key`.
+  Computing a shared secret with a peer is `key-agreement` with
+  `derive-key`. Generic point arithmetic alone gives no key operation.
 - Certificates, certificate signing requests and revocation lists record
   the `algorithm` of the key that signs them or that they hold, usually
   `{"unknown": "runtime-value"}` (`x509.ParseCertificate`).
@@ -310,10 +317,11 @@ You classify the symbols of the library below for cryptogrep. Write
   with a note.
 - `crypto_sign_*` is `Ed25519`; `crypto_sign_init`/`update`/`final_*` and
   `crypto_sign_ed25519ph_*` are Ed25519 with a note (Ed25519ph).
-- `crypto_scalarmult` is X25519 `derive-key` and `crypto_scalarmult_base`
-  an X25519 `public-key`. The edwards25519 and ristretto255 group
-  functions (`crypto_core_ed25519_add`, `crypto_scalarmult_ed25519`) are
-  related material with their `curve`.
+- `crypto_scalarmult` is X25519 `key-agreement` with `derive-key`.
+  `crypto_scalarmult_base` and `crypto_scalarmult_curve25519_base` are
+  X25519 `public-key` with `derive-key`. The edwards25519 and ristretto255
+  point multiplications, including their base point variants, are
+  `domain-parameters` with their `curve` and no operation.
 - `crypto_kx_*_session_keys` are two uses: X25519 `derive-key` and BLAKE2b
   hashing the shared secret into the session keys.
 - `crypto_generichash*` is BLAKE2b with the primitives `hash` and `mac`,

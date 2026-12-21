@@ -11033,10 +11033,11 @@
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.skToPk": {
-                    "primitive": "signature",
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
-                    "operation": "inspect",
+                    "operation": "derive-key",
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.verify": {
@@ -29750,7 +29751,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "Ed25519",
-                    "operation": "inspect"
+                    "operation": "derive-key"
                 },
                 "Ed25519PrivateKeyParameters.getEncoded": {
                     "asset_type": "related-crypto-material",
@@ -29812,7 +29813,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "Ed448",
-                    "operation": "inspect"
+                    "operation": "derive-key"
                 },
                 "Ed448PrivateKeyParameters.getEncoded": {
                     "asset_type": "related-crypto-material",
@@ -30112,7 +30113,8 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "LMS",
-                    "operation": "inspect"
+                    "operation": "derive-key",
+                    "note": "uses the top LMS tree to compute the public key"
                 },
                 "HSSPublicKeyParameters": {
                     "asset_type": "related-crypto-material",
@@ -30383,7 +30385,8 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "LMS",
-                    "operation": "inspect"
+                    "operation": "derive-key",
+                    "note": "computes the Merkle root and caches the public key"
                 },
                 "LMSPublicKeyParameters": {
                     "asset_type": "related-crypto-material",
@@ -31501,7 +31504,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "X25519",
-                    "operation": "inspect"
+                    "operation": "derive-key"
                 },
                 "X25519PrivateKeyParameters.generateSecret": {
                     "primitive": "key-agreement",
@@ -31558,7 +31561,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "X448",
-                    "operation": "inspect"
+                    "operation": "derive-key"
                 },
                 "X448PrivateKeyParameters.generateSecret": {
                     "primitive": "key-agreement",

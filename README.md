@@ -3,8 +3,8 @@
 Find and audit use of cryptographic APIs in your code base, without building it.
 
 <p align="center">
-  <img src="assets/demo.gif" width="500"
-       alt="Asciinema cast showing Cryptogrep in action" />
+  <img src="assets/chacha20.png" width="1000"
+       alt="Using Cryptogrep to find ChaCha20 usage in WireGuard" />
 </p>
 
 Cryptogrep reads your source code and finds calls and constants matching known
@@ -13,6 +13,11 @@ algorithm, what the operation is, and its bit-level security.
 
 Cryptogrep also allows you to write and enforce policies on your code base, such
 as _"no 256-bit elliptic curves"_, or _"no non-post-quantum algorithms"_.
+
+<p align="center">
+  <img src="assets/x25519.png" width="1000"
+       alt="Using Cryptogrep to find use of non-post-quantum algorithms in WireGuard" />
+</p>
 
 ## Install and run
 

@@ -171,7 +171,7 @@ def test_signature_tables_match() -> None:
     # names; the two files keep identical copies of the table.
     def table(name: str) -> object:
         path = JAVA / f"{name}.classification.json"
-        return json.loads(path.read_text())["tables"]["jca-signatures"]
+        return json.loads(path.read_bytes())["tables"]["jca-signatures"]
 
     assert table("bouncycastle") == table("jdk")
 

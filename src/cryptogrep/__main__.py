@@ -1,3 +1,3 @@
-from .cli import main
+from cryptogrep.cli import run
 
-main()
+run()

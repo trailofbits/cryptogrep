@@ -10,6 +10,7 @@ from collections.abc import Callable, Generator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from io import TextIOWrapper
 from pathlib import Path
 from types import FrameType
 from typing import Any
@@ -435,6 +436,23 @@ def summarise_unreadable(unreadable: list[Path]) -> bool:
             err=True,
         )
     return bool(unreadable)
+
+
+def run() -> None:
+    """Runs the installed command and python -m cryptogrep."""
+    if sys.platform == "win32":
+        for stream, original in (
+            (sys.stdout, sys.__stdout__),
+            (sys.stderr, sys.__stderr__),
+        ):
+            if (
+                stream is original
+                and isinstance(stream, TextIOWrapper)
+                and not stream.isatty()
+            ):
+                stream.reconfigure(encoding="utf-8", errors=stream.errors)
+    # Patterns such as --exclude "*.go" must reach the command unchanged.
+    main(windows_expand_args=False)
 
 
 @click.group(cls=HelpColorsGroup, **HELP_COLORS)

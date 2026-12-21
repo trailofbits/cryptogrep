@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cryptogrep = "cryptogrep.cli:main"
+cryptogrep = "cryptogrep.cli:run"
 
 [dependency-groups]
 dev = [

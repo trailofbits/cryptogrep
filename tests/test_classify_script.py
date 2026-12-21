@@ -64,9 +64,9 @@ RSA_TYPES = ""
 
 def run(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *map(str, arguments)],
+        [sys.executable, "-X", "utf8", str(SCRIPT), *map(str, arguments)],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         cwd=REPOSITORY,
     )
 
@@ -450,7 +450,8 @@ SNAPSHOTTED = [
 def test_snapshot_is_up_to_date(language: str, library: str) -> None:
     result = run("snapshot", language, library)
     assert result.returncode == 0, result.stderr
-    assert result.stdout == (SNAPSHOTS / language / f"{library}.tsv").read_text()
+    snapshot = SNAPSHOTS / language / f"{library}.tsv"
+    assert result.stdout == snapshot.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(("language", "library"), SNAPSHOTTED)

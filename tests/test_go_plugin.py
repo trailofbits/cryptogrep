@@ -87,7 +87,8 @@ def test_generic_calls(tmp_path: Path) -> None:
 def test_columns_count_characters(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
-        'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n'
+        'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n',
+        encoding="utf-8",
     )
     file = local(source)
     [site] = load_plugin("go").scan_file(file, Catalog()).sites
@@ -134,7 +135,8 @@ def test_dot_imports_only_provide_exported_names(tmp_path: Path) -> None:
     source.write_text(
         "package main\n"
         'import . "crypto/md5"\n'
-        "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n"
+        "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n",
+        encoding="utf-8",
     )
     sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [s.text for s in sites] == ["Sum", "Énorme"]

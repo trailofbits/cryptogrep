@@ -406,7 +406,9 @@ def test_module_sets_are_stored_once_per_file(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "where", ["missing directory", "read-only directory", "device"]
+    "where",
+    ["missing directory", "file as parent"]
+    + (["read-only directory", "device"] if os.name == "posix" else []),
 )
 def test_a_cache_that_cannot_be_opened_warns_at_once(
     tmp_path: Path, log_sink: io.StringIO, where: str
@@ -416,6 +418,10 @@ def test_a_cache_that_cannot_be_opened_warns_at_once(
     # every error would make the device case wait the full timeout.)
     if where == "missing directory":
         path = tmp_path / "missing" / "cache.db"
+    elif where == "file as parent":
+        parent = tmp_path / "file"
+        parent.touch()
+        path = parent / "cache.db"
     elif where == "read-only directory":
         directory = tmp_path / "read-only"
         directory.mkdir()

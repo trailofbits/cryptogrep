@@ -2,6 +2,7 @@ import hashlib
 from pathlib import Path
 
 import pytest
+from filesystem import symlink
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
@@ -102,7 +103,7 @@ def test_scan_file_keeps_the_given_path(tmp_path: Path) -> None:
         'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     )
     link = tmp_path / "link.go"
-    link.symlink_to(source)
+    symlink(link, source)
     [site] = load_plugin("go").scan_file(local(link), Catalog()).sites
     assert site.location.path == link
 

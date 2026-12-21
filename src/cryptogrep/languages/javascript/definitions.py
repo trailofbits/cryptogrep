@@ -20,6 +20,8 @@ from pathlib import Path, PurePosixPath
 
 import tree_sitter
 
+from cryptogrep.traversal import matching_files
+
 from ...model import Definition, TypeRef
 from ...treesitter import node_text
 from .literals import string_value
@@ -955,7 +957,7 @@ def module_files(root: Path, module: str) -> list[Path]:
     """The declaration files under `root` that declare `module`."""
     found: list[Path] = []
     markers = (f'declare module "{module}"', f"declare module '{module}'")
-    for path in sorted(root.rglob("*.d.*ts")):
+    for path in sorted(matching_files(root, "*.d.*ts")):
         if not path.name.endswith(DECLARATION_SUFFIXES) or not path.is_file():
             continue
         try:

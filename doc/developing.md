@@ -45,6 +45,10 @@ files in `tests/snapshots/reports/` and checks the
    plugin by file extension. It owns path handling: each file becomes a
    `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
    an `Origin` that turns locations into URIs.
+   Scans and builds skip directory symlinks and Windows junctions found
+   during traversal. This includes searches for Swift symbol graphs and
+   TypeScript declarations under `--types-from`. You can still name a
+   directory symlink or junction as the root.
 2. The plugin (`languages/<name>/`) parses the file with tree-sitter and,
    given the language's catalog for its type information, returns a
    `FileScan`: the file's `UsageSite`s, and the SHA-256 of every

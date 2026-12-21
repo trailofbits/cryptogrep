@@ -11,6 +11,8 @@ from stat import S_ISREG
 
 from loguru import logger
 
+from cryptogrep.traversal import prune_junctions
+
 from .arguments import Resolved, resolve
 from .cache import Cache
 from .catalog import Catalog
@@ -113,7 +115,7 @@ class Scanner:
         raised. A root that is neither a file nor a directory, or does not
         exist, raises `NotFileOrDirectoryError`.
 
-        Directories are walked without following symlinks to directories.
+        Walks skip directory symlinks and Windows junctions.
         Files and directories matching an exclude pattern are skipped, and
         excluded directories are never entered. A directory that cannot be
         listed is passed to `on_error` and skipped.
@@ -181,6 +183,7 @@ class Scanner:
                 for name in dirnames
                 if not self._excluded(prefix + name, is_dir=True)
             )
+            prune_junctions(directory, dirnames, on_error)
             for name in dirnames:
                 if Path(directory, name).is_symlink():
                     logger.info(f"not following symlink '{prefix + name}'")

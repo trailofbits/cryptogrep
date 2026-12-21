@@ -8,6 +8,7 @@ from typing import Any
 
 import click
 import pytest
+from filesystem import deny_listing, deny_read, symlink
 
 from cryptogrep import scanner as scanner_module
 from cryptogrep.cache import Cache
@@ -216,7 +217,7 @@ def test_symlink_outside_root_is_reported_under_link_path(
     outside = write(tmp_path / "outside" / "o.go", GO_SOURCE)
     root = tmp_path / "root"
     root.mkdir()
-    (root / "link.go").symlink_to(outside)
+    symlink(root / "link.go", outside)
     [finding] = scanner.scan([root]).findings
     assert finding.location.path == root / "link.go"
     assert finding.relative_path == Path("link.go")
@@ -226,7 +227,7 @@ def test_walk_scans_each_file_once_under_its_first_path(
     scanner: Scanner, tmp_path: Path
 ) -> None:
     a = write(tmp_path / "a.go", GO_SOURCE)
-    (tmp_path / "b.go").symlink_to(a)
+    symlink(tmp_path / "b.go", a)
     assert [path for _, path, _ in scanner.walk([tmp_path])] == [a]
 
 
@@ -235,32 +236,21 @@ def test_walk_normalises_paths_without_resolving_symlinks(
 ) -> None:
     write(tmp_path / "real" / "a.go", GO_SOURCE)
     link = tmp_path / "link"
-    try:
-        link.symlink_to(tmp_path / "real", target_is_directory=True)
-    except OSError as error:
-        if getattr(error, "winerror", None) == 1314:
-            pytest.skip("Creating symlinks requires a Windows privilege")
-        raise
+    symlink(link, tmp_path / "real")
     [(root, path, _)] = scanner.walk([link / "x" / "..", tmp_path / "real"])
     assert (root, path) == (tmp_path / "link", tmp_path / "link" / "a.go")
 
 
 def test_scan_continues_after_unreadable_files(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+    scanner: Scanner,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    log_sink: io.StringIO,
 ) -> None:
     good = write(tmp_path / "a.go", GO_SOURCE)
     bad = write(tmp_path / "b.go", GO_SOURCE)
-    plugin = load_plugin("go")
-    scan_file = plugin.scan_file
-
-    def failing_scan_file(file: SourceFile, catalog: Catalog) -> FileScan:
-        if file.path == bad:
-            raise PermissionError(13, "Permission denied", str(file.path))
-        return scan_file(file, catalog)
-
-    monkeypatch.setattr(plugin, "scan_file", failing_scan_file)
-    catalog = go_catalog()
-    result = Scanner([plugin], {"go": catalog}).scan([tmp_path])
+    deny_read(monkeypatch, bad)
+    result = scanner.scan([tmp_path])
     assert [f.location.path for f in result.findings] == [good]
     assert result.unreadable == [bad]
     assert f"cannot read '{bad}'\n" in log_sink.getvalue()
@@ -291,6 +281,39 @@ def test_scan_skips_files_nested_too_deeply_to_scan(
     assert "WARNING" in line
 
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows junction checks use lstat")
+def test_cannot_check_directory_for_junction(
+    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    denied = tmp_path / "locked"
+    write(denied / "hidden.go", GO_SOURCE)
+    write(tmp_path / "pkg" / "good.go", GO_SOURCE)
+    lstat = os.lstat
+
+    def checked_lstat(path: Path) -> os.stat_result:
+        if Path(path) == denied:
+            raise PermissionError(13, "Permission denied", str(path))
+        return lstat(path)
+
+    monkeypatch.setattr(os, "lstat", checked_lstat)
+    result = scanner.scan([tmp_path])
+    assert [f.relative_path for f in result.findings] == [Path("pkg/good.go")]
+    assert result.unreadable == [denied]
+
+
+def test_scan_reports_listing_errors(
+    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write(tmp_path / "a.go", GO_SOURCE)
+    locked = tmp_path / "locked"
+    write(locked / "b.go", GO_SOURCE)
+    deny_listing(monkeypatch, locked)
+    result = scanner.scan([tmp_path])
+    assert [f.relative_path for f in result.findings] == [Path("a.go")]
+    assert result.unreadable == [locked]
+
+
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX directory modes")
 def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
     locked = tmp_path / "locked"
@@ -310,7 +333,7 @@ def test_walk_logs_a_dangling_symlink(
     scanner: Scanner, tmp_path: Path, log_sink: io.StringIO
 ) -> None:
     write(tmp_path / "sub" / "a.go", GO_SOURCE)
-    (tmp_path / "sub" / "broken.go").symlink_to(tmp_path / "missing.go")
+    symlink(tmp_path / "sub" / "broken.go", tmp_path / "missing.go")
     assert [path.name for _, path, _ in scanner.walk([tmp_path])] == ["a.go"]
     assert "not following broken symlink 'sub/broken.go'\n" in log_sink.getvalue()
 
@@ -319,7 +342,7 @@ def test_walk_logs_a_symlinked_directory(
     scanner: Scanner, tmp_path: Path, log_sink: io.StringIO
 ) -> None:
     write(tmp_path / "real" / "a.go", GO_SOURCE)
-    (tmp_path / "link").symlink_to(tmp_path / "real")
+    symlink(tmp_path / "link", tmp_path / "real")
     paths = [path.name for _, path, _ in scanner.walk([tmp_path])]
     assert paths == ["a.go"]
     assert "not following symlink 'link'\n" in log_sink.getvalue()
@@ -332,6 +355,25 @@ def test_walk_logs_exclusions(tmp_path: Path, log_sink: io.StringIO) -> None:
     assert "excluding 'sub/a_test.go'\n" in log_sink.getvalue()
 
 
+def test_scan_reports_stat_errors(
+    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write(tmp_path / "a.go", GO_SOURCE)
+    denied = write(tmp_path / "sub" / "b.go", GO_SOURCE)
+    stat = Path.stat
+
+    def checked_stat(path: Path, *, follow_symlinks: bool = True) -> os.stat_result:
+        if path == denied:
+            raise PermissionError(13, "Permission denied", str(path))
+        return stat(path, follow_symlinks=follow_symlinks)
+
+    monkeypatch.setattr(Path, "stat", checked_stat)
+    result = scanner.scan([tmp_path])
+    assert [f.relative_path for f in result.findings] == [Path("a.go")]
+    assert result.unreadable == [denied]
+
+
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX directory modes")
 def test_scan_continues_past_a_directory_that_cannot_be_entered(
     scanner: Scanner, tmp_path: Path
 ) -> None:

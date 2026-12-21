@@ -370,11 +370,18 @@ def test_module_files(tmp_path: Path) -> None:
         {"name": "@types/node"},
         {
             "stream.d.ts": 'declare module "node:stream" { class Transform {} }\n',
+            "more/extra.d.mts": 'declare module "node:stream" {}\n',
+            "more/extra.d.cts": 'declare module "node:stream" {}\n',
+            "skip.d.xts": 'declare module "node:stream" {}\n',
             "extra.d.TS": 'declare module "node:stream" { class Extra {} }\n',
             "crypto.d.ts": 'declare module "node:crypto" {}\n',
         },
     )
-    assert PLUGIN.module_files(root, "node:stream") == [root / "node" / "stream.d.ts"]
+    assert PLUGIN.module_files(root, "node:stream") == [
+        root / "node/more/extra.d.cts",
+        root / "node/more/extra.d.mts",
+        root / "node/stream.d.ts",
+    ]
 
 
 def test_other_files_are_not_read(tmp_path: Path) -> None:

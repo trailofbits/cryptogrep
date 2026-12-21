@@ -257,7 +257,7 @@ class ScanOptions:
             with exiting_on_termination():
                 return self._scan()
         except CloneError as e:
-            raise click.ClickException(f"cannot clone '{e.url}'") from e
+            raise click.ClickException(str(e)) from e
         except GitNotFoundError as e:
             raise click.ClickException("failed to run git") from e
         except CatalogError as e:

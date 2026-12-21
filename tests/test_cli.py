@@ -10,8 +10,10 @@ import sys
 import tempfile
 import time
 from collections.abc import Iterator
+from functools import partial
 from pathlib import Path
 from typing import Any
+from unittest.mock import DEFAULT, Mock
 
 import pytest
 from click.testing import CliRunner
@@ -789,9 +791,8 @@ def git(*args: str, cwd: Path) -> str:
         cwd=cwd,
         check=True,
         capture_output=True,
-        text=True,
     )
-    return result.stdout.strip()
+    return result.stdout.decode("ascii").strip()
 
 
 @pytest.fixture
@@ -801,6 +802,8 @@ def github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     `git@github.com:o/r` from `<returned directory>/o/r`. It holds `o/r`,
     with `pkg/main.go` using MD5 on `main` and a tag `v1` one commit earlier.
     """
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+    monkeypatch.setattr(subprocess, "run", partial(subprocess.run, timeout=15))
     hosts = tmp_path / "github"
     config = tmp_path / "gitconfig"
     config.write_text(
@@ -1060,6 +1063,25 @@ def test_checkouts_are_removed_when_interrupted(
     monkeypatch.setattr("cryptogrep.scanner.Scanner.scan", interrupt)
     result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
     assert result.exit_code == 1
+    assert list(temporary.iterdir()) == []
+
+
+def test_checkouts_are_removed_when_fetch_is_interrupted(
+    github: Path, temporary: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def interrupt(args: list[str], **kwargs: object) -> object:
+        if "fetch" in args:
+            assert list(temporary.iterdir())
+            raise KeyboardInterrupt
+        return DEFAULT
+
+    run = Mock(wraps=subprocess.run, side_effect=interrupt)
+    monkeypatch.setattr(subprocess, "run", run)
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert "Aborted!" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert result.stdout == ""
     assert list(temporary.iterdir()) == []
 
 

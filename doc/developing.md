@@ -82,15 +82,29 @@ files in `tests/snapshots/reports/` and checks the
    `ScanRoot(origin.root, origin)`. The scanner never caches files whose
    origin is not local: cache entries are keyed by absolute path, and a
    checkout's path is new each time. `clone` fetches the ref at depth 1
-   into a bare repository and checks the commit out next to it. git runs
-   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, an empty
-   `GIT_ASKPASS`, which also disables `core.askPass` and `SSH_ASKPASS`,
+   into a bare repository and checks the commit out next to it.
+   Git can overwrite a file and still report success. Cryptogrep checks
+   the file and directory names in the commit before scanning. For example,
+   if A.go and a.go name the same file or compare equal in the scanner,
+   the scan stops with exit code 1 and reports both names. On a system
+   that keeps the names distinct, the scan includes both files.
+
+   Git runs without a shell and without prompts
+   (`GIT_TERMINAL_PROMPT=0`, an empty `GIT_ASKPASS`, which also disables
+   `core.askPass` and `SSH_ASKPASS`,
    `GCM_INTERACTIVE=never`, and `-o BatchMode=yes` appended to the user's
    ssh command when that runs OpenSSH; other ssh clients may still
    prompt), with `core.symlinks=false` so that an untrusted repository
    cannot point the scan outside the checkout, and with
    `GIT_LFS_SKIP_SMUDGE=1`; submodules are not fetched. An abbreviated
    commit falls back to fetching every branch and tag with full history.
+
+   Cryptogrep reads core.sshCommand as UTF-8 when GIT_SSH_COMMAND is
+   unset. If it cannot decode the command, it stops before fetching.
+   If the OpenSSH command sets BatchMode, its first value must be yes
+   or true for SSH fetches. HTTPS and local fetches still work. Git diagnostics
+   stay out of the error message because they can contain credentials.
+
    The CLI clones every remote, in an `ExitStack`, before scanning any of
    them, so all checkouts exist until the scan ends; a remote given again
    at the same ref is not cloned again, and a checkout of a commit already

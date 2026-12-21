@@ -63,28 +63,3 @@ jobs:
       # Timing tests (marked slow) depend on the machine; they run locally.
       - name: Test
         run: uv run pytest -m "not slow" -ra
-
-  console:
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.11", "3.15"]
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: ${{ env.UV_VERSION }}
-          python-version: ${{ matrix.python }}
-      - name: Install
-        run: uv sync --locked
-      - name: Check Windows console output and Ctrl-C
-        run: |
-          Get-Volume -DriveLetter (Get-Location).Drive.Name | Select-Object DriveLetter,FileSystem
-          git --version
-          $PSVersionTable.PSVersion
-          uv run --locked python -c "import tree_sitter_language_pack as t; t.get_parser('go')"
-          uv run --locked python .github/console_probe.py

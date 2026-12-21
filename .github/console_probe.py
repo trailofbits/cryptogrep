@@ -1,5 +1,7 @@
 """Run with uv run --locked python .github/console_probe.py after the Windows tests."""
 
+from __future__ import annotations
+
 import ctypes
 import io
 import os
@@ -29,56 +31,71 @@ def console_pids() -> set[int]:
     return set(pids[:count])
 
 
-def powershell(command: str) -> str:
-    shell = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command"]
-    return subprocess.check_output(
-        [*shell, "$ErrorActionPreference = 'Stop'; " + command],
+class JobProcesses(ctypes.Structure):
+    _fields_ = [
+        ("assigned", ctypes.c_uint32),
+        ("count", ctypes.c_uint32),
+        ("pids", ctypes.c_size_t * 64),
+    ]
+
+
+def job_pids(job: ctypes.c_void_p | None = None) -> set[int]:
+    # JobObjectBasicProcessIdList. NULL queries the helper's immediate job.
+    listing = JobProcesses()
+    if not kernel.QueryInformationJobObject(
+        job, 3, ctypes.byref(listing), ctypes.sizeof(listing), None
+    ):
+        raise ctypes.WinError()
+    if listing.assigned != listing.count:
+        raise RuntimeError("Incomplete job membership")
+    return set(listing.pids[: listing.count])
+
+
+def processes(pids: set[int]) -> dict[int, str]:
+    ids = ",".join(map(str, sorted(pids)))
+    command = (
+        "$ErrorActionPreference = 'Stop'; "
+        f"$found = Get-Process -Id {ids} -ErrorAction SilentlyContinue; "
+        'foreach ($p in $found) { "$($p.Id) $($p.ProcessName)" }; exit 0'
+    )
+    rows = subprocess.check_output(
+        ["pwsh.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command],
+        stdin=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW,
-        timeout=15,
-        text=True,
-    ).strip()
-
-
-def interrupt(pid: int) -> list[int]:
-    # Include the venv launcher, Python and Git for Windows' HTTP helpers.
-    rows = powershell(f"""
-        $all = Get-CimInstance Win32_Process
-        $ids = @({pid})
-        while ($ids.Count) {{
-            $children = @($all | Where-Object {{ $_.ParentProcessId -in $ids }})
-            foreach ($child in $children) {{ "$($child.ProcessId) $($child.Name)" }}
-            $ids = @($children | ForEach-Object ProcessId)
-        }}
-    """)
-    children = {}
+        timeout=20,
+        encoding="utf-8-sig",
+    )
+    found = {}
     for row in rows.splitlines():
         number, name = row.split(maxsplit=1)
-        children[int(number)] = name.lower()
-    git = [p for p, name in children.items() if name.startswith("git")]
-    members = console_pids()
-    print(f"Console {members}, scan {pid}, descendants {children}")
-    required = {os.getpid(), pid}
-    if not required <= members <= required.union(children):
-        raise RuntimeError("Unexpected console membership, refusing Ctrl-C")
-    if not any(children[p] == "git.exe" for p in members.intersection(git)):
-        raise RuntimeError("No console Git fetch")
+        found[int(number)] = name.lower()
+    print(f"Get-Process -Id {ids} returned {found}")
+    return found
+
+
+def interrupt(pid: int) -> set[int]:
+    # The helper was alone in its job before launching this one scan.
+    owned = job_pids()
+    print(f"Scan {pid}, job {owned}, console {console_pids()}")
+    names = processes(owned)
+    git = {p for p, name in names.items() if name.startswith("git")}
     # Ignore Ctrl-C in this helper only, after starting the scan.
     if not kernel.SetConsoleCtrlHandler(None, True):
         raise ctypes.WinError()
+    members = console_pids()
+    if names.keys() != owned or not {os.getpid(), pid} <= members <= owned:
+        raise RuntimeError("Unexpected console membership, refusing Ctrl-C")
+    if not any(names[p] == "git" for p in members):
+        raise RuntimeError("No console Git fetch")
+    print(f"Sending Ctrl-C to console {members}, tracking Git PIDs {git}")
     if not kernel.GenerateConsoleCtrlEvent(signal.CTRL_C_EVENT, 0):
         raise ctypes.WinError()
     return git
 
 
-def check_exits(git: list[int]) -> None:
+def check_exits(git: set[int]) -> None:
     # Include a live control so a failed lookup cannot pass the test.
-    ids = ",".join(map(str, [os.getpid(), *git]))
-    alive = powershell(
-        f"Get-Process -Id {ids} -ErrorAction SilentlyContinue "
-        "| ForEach-Object Id; exit 0"
-    )
-    print(f"Get-Process -Id {ids} returned {alive!r} (helper {os.getpid()})")
-    if alive != str(os.getpid()):
+    if processes(git | {os.getpid()}).keys() != {os.getpid()}:
         raise RuntimeError("Git exit check failed")
 
 
@@ -108,29 +125,37 @@ def scan(cli: list[str], server: socket.socket) -> None:
             stdout=output,
             stderr=subprocess.STDOUT,
         )
-        server.settimeout(30)
-        connection, _ = server.accept()
-        with connection:
-            connection.settimeout(5)
-            with connection.makefile("rb") as stream:
-                request = stream.readline(512)
-            print(f"Stalled request {request!r}, checkout {list(TMP.iterdir())}")
-            if not request.startswith(b"GET /stall/info/refs?service=git-upload-pack "):
-                raise RuntimeError("Expected Git discovery on loopback")
-            if not any(TMP.glob("cryptogrep-*/checkout")):
-                raise RuntimeError("Missing temporary checkout before Ctrl-C")
-            git = interrupt(child.pid)
-            start = time.monotonic()
-            status = child.wait(timeout=10)
-            print(f"Scan exited {status} in {time.monotonic() - start:.2f}s")
-            check_exits(git)
-            leftovers = list(TMP.iterdir())
-            if leftovers:
-                raise RuntimeError(f"Left after Ctrl-C: {leftovers}")
+        try:
+            stalled_fetch(child, server)
+        finally:
+            # Closing the connection lets Git unwind even if pwsh failed.
+            status = child.wait(timeout=5)
     data = log.read_bytes()
     if status != 1 or b"Aborted!" not in data or b"Traceback" in data:
         raise RuntimeError("Expected Click to handle Ctrl-C without a traceback")
     print("Click handled Ctrl-C, no traceback, temporary directory empty")
+
+
+def stalled_fetch(child: subprocess.Popen[bytes], server: socket.socket) -> None:
+    server.settimeout(30)
+    connection, _ = server.accept()
+    with connection:
+        connection.settimeout(5)
+        with connection.makefile("rb") as stream:
+            request = stream.readline(512)
+        print(f"Stalled request {request!r}, checkout {list(TMP.iterdir())}")
+        if not request.startswith(b"GET /stall/info/refs?service=git-upload-pack "):
+            raise RuntimeError("Expected Git discovery on loopback")
+        if not any(TMP.glob("cryptogrep-*/checkout")):
+            raise RuntimeError("Missing temporary checkout before Ctrl-C")
+        git = interrupt(child.pid)
+        start = time.monotonic()
+        status = child.wait(timeout=10)
+        print(f"Scan exited {status} in {time.monotonic() - start:.2f}s")
+        check_exits(git)
+        leftovers = list(TMP.iterdir())
+        if leftovers:
+            raise RuntimeError(f"Left after Ctrl-C: {leftovers}")
 
 
 def colors(cli: list[str]) -> None:
@@ -142,7 +167,12 @@ def colors(cli: list[str]) -> None:
     with io.FileIO("CONOUT$", "r+") as console:
         for args in (["--help"], report):
             subprocess.run(
-                [*cli, *args], stdout=console, stderr=console, timeout=30, check=True
+                [*cli, *args],
+                stdin=subprocess.DEVNULL,
+                stdout=console,
+                stderr=console,
+                timeout=30,
+                check=True,
             )
         handle = ctypes.c_void_p(msvcrt.get_osfhandle(console.fileno()))
         text = ctypes.create_unicode_buffer(8192)
@@ -157,13 +187,18 @@ def colors(cli: list[str]) -> None:
         # Search UTF-16 units so emoji do not shift console cell indices.
         raw = bytes(text)
         expected = {"Usage": 6, "--help": 1, "MD5": 1, "Symbol": 6, "excluding": 1}
+        failures = []
         for word, color in expected.items():
             index = raw.find(word.encode("utf-16le")) // 2
             if index < 0:
-                raise RuntimeError(f"Missing console text {word!r}")
+                failures.append(f"Missing console text {word!r}")
+                continue
             print(f"{word} foreground {attrs[index] & 15}")
             if attrs[index] & 7 != color:
-                raise RuntimeError(f"Unexpected console color for {word}")
+                failures.append(f"Unexpected console color for {word}")
+        if failures:
+            raise RuntimeError(", ".join(failures))
+        print("Help, table and DEBUG colors passed")
 
 
 def helper(python: str) -> None:
@@ -172,9 +207,13 @@ def helper(python: str) -> None:
     if not kernel.SetConsoleCtrlHandler(None, False):
         raise ctypes.WinError()
     cli = [python, "-m", "cryptogrep"]
-    with socket.create_server(("127.0.0.1", 0)) as server:
-        scan(cli, server)
-    colors(cli)
+    try:
+        colors(cli)
+    finally:
+        if console_pids() != {os.getpid()} or job_pids() != {os.getpid()}:
+            raise RuntimeError("Expected an isolated helper before starting the scan")
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            scan(cli, server)
 
 
 def run(root: Path) -> None:
@@ -187,15 +226,25 @@ def run(root: Path) -> None:
         "print(t.cache_dir())"
     )
     libs = subprocess.check_output(
-        [sys.executable, "-c", preflight], text=True, timeout=15
+        [sys.executable, "-c", preflight],
+        stdin=subprocess.DEVNULL,
+        text=True,
+        timeout=15,
     ).strip()
     # Leave proxy, credential and Git settings out of the child environment.
-    keys = ("SYSTEMROOT", "PATH", "PATHEXT", "COMSPEC", "WINDIR")
+    keys = (
+        "SYSTEMROOT PATH PATHEXT COMSPEC WINDIR PSMODULEPATH PROGRAMFILES "
+        "PROGRAMFILES(X86) PROGRAMW6432 PROGRAMDATA PROCESSOR_ARCHITECTURE "
+        "SYSTEMDRIVE USERNAME COMPUTERNAME"
+    ).split()
     env = {k: os.environ[k] for k in keys if k in os.environ}
     env.update(
         HOME=str(root),
         USERPROFILE=str(root),
         LOCALAPPDATA=str(root),
+        APPDATA=str(root),
+        POWERSHELL_TELEMETRY_OPTOUT="1",
+        POWERSHELL_UPDATECHECK="Off",
         TEMP=str(root),
         TMP=str(root),
         TMPDIR=str(root),
@@ -229,22 +278,45 @@ def run(root: Path) -> None:
                 error = ctypes.WinError()
                 process.kill()
                 raise error
-            process.communicate(b"1", timeout=150)
+            process.communicate(b"1", timeout=180)
             if process.returncode:
                 raise SystemExit(f"Console probe failed ({process.returncode})")
     finally:
-        if not kernel.TerminateJobObject(job, 1):
-            raise ctypes.WinError()
-        kernel.CloseHandle(job)
-        if process is not None:
-            process.wait(timeout=5)
-        for log in root.glob("*.log"):
-            print(log.read_text(encoding="utf-8", errors="replace"))
+        try:
+            if not kernel.TerminateJobObject(job, 1):
+                raise ctypes.WinError()
+            if process is not None:
+                process.wait(timeout=5)
+            deadline = time.monotonic() + 10
+            while remaining := job_pids(job):
+                if time.monotonic() >= deadline:
+                    raise RuntimeError(f"Job did not empty: {remaining}")
+                time.sleep(0.05)
+        finally:
+            kernel.CloseHandle(job)
+            for log in root.glob("*.log"):
+                print(log.read_text(encoding="utf-8", errors="replace"))
+
+
+def cleanup(directory: tempfile.TemporaryDirectory[str]) -> None:
+    # A Windows file handle may still be closing just after process exit.
+    deadline = time.monotonic() + 5
+    while True:
+        try:
+            directory.cleanup()
+            return
+        except PermissionError as error:
+            if error.winerror != 32 or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.1)
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--helper":
         helper(sys.argv[2])
     else:
-        with tempfile.TemporaryDirectory() as directory:
-            run(Path(directory))
+        directory = tempfile.TemporaryDirectory()
+        try:
+            run(Path(directory.name))
+        finally:
+            cleanup(directory)

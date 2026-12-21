@@ -1,5 +1,5 @@
 
-  quantum-vulnerable QUANTUM-VULNERABLE (Policy violations) 💥
+  quantum-vulnerable: QUANTUM-VULNERABLE (Policy violations)
 +-----------------------------------------------------------------------------------------------------------------------+
 | Location                      | Symbol                                | Algorithm           | Operation    | Key size |
 +-----------------------------------------------------------------------------------------------------------------------+

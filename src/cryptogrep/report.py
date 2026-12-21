@@ -21,6 +21,7 @@ from cryptogrep.model import Finding
 from cryptogrep.policy import PolicyResult, Status
 
 UNKNOWN = "unknown"
+MATCHES_BY_LOCATION = "Matches by location"
 
 # Whether a finding is highlighted: policies flag it. Nothing is by default.
 Flagged = Callable[[Finding], bool]
@@ -95,7 +96,9 @@ def _render_table(table: Table, widths: list[int], symbol: int | None) -> str:
     border = "+" + "-" * (sum(widths) + 3 * len(widths) - 1) + "+"
 
     title = click.style(f"\n  {table.name}", fg="red" if table.flagged else "blue")
-    title += f" ({table.kind})" + (" 💥" if table.flagged else "")
+    title += f" ({table.kind})"
+    if table.flagged and table.kind == MATCHES_BY_LOCATION:
+        title += " 💥"
     lines = [title, border, _row(table, widths, table.headers, "yellow"), border]
     for cells, flagged in table.rows:
         color = "red" if flagged else None
@@ -245,7 +248,7 @@ def _matches_by_location(
     for name, matches in groups:
         table = Table(
             name,
-            "Matches by location",
+            MATCHES_BY_LOCATION,
             any(flagged(finding) for finding in matches),
             ["Location", "Symbol", heading, "Key size"],
             {3},
@@ -312,7 +315,7 @@ def _policy_tables(
     tables = []
     for index, rule_index in sorted(violations):
         policy = policies[index].policy
-        name = f"{policy.name} {policy.rules[rule_index].id}"
+        name = f"{policy.name}: {policy.rules[rule_index].id}"
         matches = violations[(index, rule_index)]
         tables.append(_policy_table(name, "Policy violations", True, matches))
     for index in sorted(undecided):

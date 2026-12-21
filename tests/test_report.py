@@ -431,17 +431,32 @@ def test_policy_report() -> None:
     assert report == POLICY_REPORT
 
 
+def test_policy_report_keeps_same_rule_id_in_separate_tables() -> None:
+    alpha = Policy("Alpha", "Alpha.", (rule("Shared", "No MD5.", {"family": "MD5"}),))
+    beta = Policy("beta", "Beta.", (rule("Shared", "No DES.", {"family": "DES"}),))
+    results = policy_results(alpha, beta)
+    report = policy_report(POLICY_FINDINGS, results, {Status.VIOLATION})
+    first, second = click.unstyle(report).split("\n\n")
+    assert first.startswith("\n  Alpha: Shared (Policy violations)\n")
+    assert second.startswith("  beta: Shared (Policy violations)\n")
+    assert "a.go#L3" in first and "b.go#L1" not in first
+    assert "b.go#L1" in second and "a.go#L3" not in second
+
+
 def test_policy_report_colors() -> None:
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, BETA))
-    assert report.startswith("\x1b[31m\n  alpha A1\x1b[0m (Policy violations) 💥\n+")
+    assert report.startswith("\x1b[31m\n  alpha: A1\x1b[0m (Policy violations)\n+")
     assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report
     # Rows are never colored; the title carries the flag.
     assert "\x1b[31m|" not in report and "| \x1b[31m" not in report
+
+
+def test_policy_report_flagged_unknown_title() -> None:
     flagging = replace(
         BETA, rules=tuple(replace(r, flag_unknown=True) for r in BETA.rules)
     )
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, flagging))
-    assert "\x1b[31m\n  beta\x1b[0m (Unknown) 💥\n+" in report
+    assert "\x1b[31m\n  beta\x1b[0m (Unknown)\n+" in report
     assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report
 
 
@@ -490,28 +505,28 @@ POLICY_BORDER = "+" + "-" * 57 + "+\n"
 POLICY_HEADER = "| Location | Symbol | Algorithm    | Operation | Key size |\n"
 POLICY_REPORT = (
     "\n"
-    + "  alpha A1 (Policy violations) 💥\n"
+    + "  alpha: A1 (Policy violations)\n"
     + POLICY_BORDER
     + POLICY_HEADER
     + POLICY_BORDER
     + "| a.go#L3  | Sum    | MD5          | hash      |          |\n"
     + POLICY_BORDER
     + "\n"
-    + "  alpha A2 (Policy violations) 💥\n"
+    + "  alpha: A2 (Policy violations)\n"
     + POLICY_BORDER
     + POLICY_HEADER
     + POLICY_BORDER
     + "| a.go#L3  | Sum    | MD5          | hash      |          |\n"
     + POLICY_BORDER
     + "\n"
-    + "  alpha A3 (Policy violations) 💥\n"
+    + "  alpha: A3 (Policy violations)\n"
     + POLICY_BORDER
     + POLICY_HEADER
     + POLICY_BORDER
     + "| b.go#L1  | Sum    | DES          | encrypt   |       56 |\n"
     + POLICY_BORDER
     + "\n"
-    + "  beta B1 (Policy violations) 💥\n"
+    + "  beta: B1 (Policy violations)\n"
     + POLICY_BORDER
     + POLICY_HEADER
     + POLICY_BORDER

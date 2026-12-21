@@ -189,7 +189,8 @@ def test_legacy_signature(tmp_path: Path, issuer: str, digest: str) -> None:
     if digest == "SHA1":
         assert policy["status"] == "violation"
         assert ids == [rule]
-        assert f"legacy {rule}" in report and "cert.py#L7" in report
+        assert f"\n  legacy: {rule} (Policy violations)\n" in report
+        assert "cert.py#L7" in report
         (violation,) = violations
         location = violation["locations"][0]["physicalLocation"]
         assert location["artifactLocation"]["uri"].endswith("cert.py")
@@ -417,7 +418,7 @@ def test_node_signature_policy_with_unresolved_keys(tmp_path: Path) -> None:
         ],
     )
     assert result.exit_code == 3, result.output
-    assert "legacy SHA1-SIGNATURE" in result.stdout
+    assert "\n  legacy: SHA1-SIGNATURE (Policy violations)\n" in result.stdout
     calls = [f for f in json.loads(scan(path, "scan")) if "." in f["symbol"]]
     assert [c["symbol"] for c in calls] == [
         "Sign.update",

@@ -312,12 +312,14 @@ It does not prove SSL 3.0 is enabled.
 
 ### Flagged findings in reports
 
-Reports highlight flagged findings in red with 💥. These parts are
-highlighted:
+`report policy` shows the policy name and rule ID in red for violations,
+as in `legacy: BROKEN-HASH (Policy violations)`. Undecided findings appear
+under the policy name, as in `legacy (Unknown)`. The name is red if any
+finding in that table is flagged and blue otherwise.
 
-- the rows of `report libraries` if any contributing finding is flagged
-- the violation titles and flagged unknown titles of `report policy`
-- the titles and rows of `report algorithms` and `report operations`
+`report libraries` highlights a row in red with 💥 if any contributing
+finding is flagged. `report algorithms` and `report operations` highlight
+both the flagged rows and their table titles in red with 💥.
 
 ## JSON output
 

@@ -1449,7 +1449,7 @@ def test_report_policy_on_fixtures() -> None:
         ["report", "policy", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
     )
     assert result.exit_code == 0, result.output
-    assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
+    assert result.stdout.startswith("\n  legacy: BROKEN-HASH (Policy violations)\n+")
     assert "never approved by NIST" not in result.stdout
     assert (
         "| go/stdlib.go#L23          | Sum                               | MD5 "
@@ -1471,7 +1471,7 @@ def test_report_policy_only_violations_with_several_policies() -> None:
     only = CliRunner().invoke(main, [*args[:-1], "--only", "violations", args[-1]])
     assert only.exit_code == 0, only.output
     assert "(Unknown)" not in only.stdout
-    assert "legacy BROKEN-HASH (Policy violations)" in only.stdout
+    assert "legacy: BROKEN-HASH (Policy violations)" in only.stdout
     unknown = CliRunner().invoke(main, [*args[:-1], "--only", "unknown", args[-1]])
     assert unknown.exit_code == 0, unknown.output
     assert "(Unknown)" in unknown.stdout
@@ -1493,11 +1493,11 @@ def test_report_policy_only_violations_hides_undecided_of_another_policy(
     args = ["report", "policy", "--no-cache", "--policy", a, "--policy", b]
     default = CliRunner().invoke(main, [*args, str(FIXTURE)])
     assert default.exit_code == 0, default.output
-    assert "\n  a R (Policy violations) 💥\n" in default.stdout
+    assert "\n  a: R (Policy violations)\n" in default.stdout
     assert "\n  b (Unknown)\n" in default.stdout
     only = CliRunner().invoke(main, [*args, "--only", "violations", str(FIXTURE)])
     assert only.exit_code == 0, only.output
-    assert "\n  a R (Policy violations) 💥\n" in only.stdout
+    assert "\n  a: R (Policy violations)\n" in only.stdout
     assert "(Unknown)" not in only.stdout
 
 

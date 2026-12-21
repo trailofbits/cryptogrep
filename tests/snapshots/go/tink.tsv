@@ -1494,7 +1494,7 @@ github.com/tink-crypto/tink-go/v2/subtle	GetCurve		domain parameters			curve=sel
 github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	NewBigIntFromHex		library				symbol
-github.com/tink-crypto/tink-go/v2/subtle	PublicFromPrivateX25519	X25519	public key		128	related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/subtle	PublicFromPrivateX25519	X25519	public key	derive-key	128	related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/subtle/random	GetRandomBytes	OS-RNG	RNG	generate-random		primitive=rng	default
 github.com/tink-crypto/tink-go/v2/subtle/random	GetRandomUint32	OS-RNG	RNG	generate-random		primitive=rng	default
 github.com/tink-crypto/tink-go/v2/tink	AEAD		AEAD			primitive=aead;algorithm=set-elsewhere	symbol

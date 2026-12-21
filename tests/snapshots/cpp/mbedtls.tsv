@@ -559,7 +559,7 @@ mbedtls/ecp.h	mbedtls_ecp_group_load		domain parameters			curve=selected-by-argu
 mbedtls/ecp.h	mbedtls_ecp_grp_id_list		library				symbol
 mbedtls/ecp.h	mbedtls_ecp_is_zero	EC				primitive=key-agreement,signature;curve=set-elsewhere	default
 mbedtls/ecp.h	mbedtls_ecp_keypair	EC	key			curve=set-elsewhere;related_material=key	symbol
-mbedtls/ecp.h	mbedtls_ecp_keypair_calc_public	EC	public key			curve=set-elsewhere;related_material=public-key	symbol
+mbedtls/ecp.h	mbedtls_ecp_keypair_calc_public	EC	public key	derive-key		curve=set-elsewhere;related_material=public-key	symbol
 mbedtls/ecp.h	mbedtls_ecp_keypair_free		utility	zeroize			symbol
 mbedtls/ecp.h	mbedtls_ecp_keypair_get_group_id	EC		inspect		primitive=key-agreement,signature;curve=set-elsewhere	symbol
 mbedtls/ecp.h	mbedtls_ecp_keypair_init		library				symbol
@@ -666,7 +666,7 @@ mbedtls/lms.h	mbedtls_lmots_parameters_t	LMS-SHA-256	signature			primitive=signa
 mbedtls/lms.h	mbedtls_lmots_private_t	LMS-SHA-256	private key			hash=SHA-256;related_material=private-key	symbol
 mbedtls/lms.h	mbedtls_lmots_public_t	LMS-SHA-256	public key			hash=SHA-256;related_material=public-key	symbol
 mbedtls/lms.h	mbedtls_lms_algorithm_type_t		library				symbol
-mbedtls/lms.h	mbedtls_lms_calculate_public_key	LMS-SHA-256	public key			hash=SHA-256;related_material=public-key	symbol
+mbedtls/lms.h	mbedtls_lms_calculate_public_key	LMS-SHA-256	public key	derive-key		hash=SHA-256;related_material=public-key	symbol
 mbedtls/lms.h	mbedtls_lms_export_public_key	LMS-SHA-256	public key	serialize		hash=SHA-256;related_material=public-key;material_format=raw	symbol
 mbedtls/lms.h	mbedtls_lms_generate_private_key	LMS-SHA-256	private key	generate-key		hash=SHA-256;related_material=private-key	symbol
 mbedtls/lms.h	mbedtls_lms_import_public_key	LMS-SHA-256	public key	parse		hash=SHA-256;related_material=public-key;material_format=raw	symbol

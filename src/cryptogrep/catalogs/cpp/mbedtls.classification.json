@@ -3452,6 +3452,7 @@
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
+                    "operation": "derive-key",
                     "note": "computes the public key from the private key"
                 },
                 "mbedtls_ecp_keypair_get_group_id": {
@@ -4355,6 +4356,7 @@
                     "related_material": "public-key",
                     "algorithm": "LMS",
                     "hash": "SHA-256",
+                    "operation": "derive-key",
                     "note": "computes the public key from the private key"
                 },
                 "mbedtls_lms_export_public_key": {

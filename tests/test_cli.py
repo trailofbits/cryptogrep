@@ -40,6 +40,8 @@ OTHER_FIXTURES = (
     *("--exclude", "policies.*", "--exclude", "sodium.c", "--exclude", "methods.go"),
     *("--exclude", "windows_*.c", "--exclude", "mbedtls_*.c"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),
+    # These use X25519, which the ecc-128 policy flags.
+    *("--exclude", "cpp/public_keys.c", "--exclude", "go/public_keys.go"),
     *("--exclude", "python/stdlib.py", "--exclude", "python/flow.py"),
     *("--exclude", "python/cryptography.py", "--exclude", "java/"),
     *("--exclude", "kotlin/"),

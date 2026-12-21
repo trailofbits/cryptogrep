@@ -41,9 +41,9 @@ void attention(unsigned char *c, const unsigned char *m, unsigned long long n,
   crypto_generichash_state h;  // expect: BLAKE2b |  |  |
   crypto_generichash_init(&h, k, 32, 32);  // expect: BLAKE2b |  | hash |
   crypto_generichash_update(&h, m, n);  // expect: BLAKE2b |  | hash |
-  crypto_scalarmult_base(pk, sk);  // expect: X25519 | public key |  | 128
+  crypto_scalarmult_base(pk, sk);  // expect: X25519 | public key | derive-key | 128
   crypto_scalarmult(k, sk, pk);  // expect: X25519 | key agreement | derive-key | 128
-  crypto_scalarmult_ed25519_base(pk, sk);  // expect: Edwards25519 | public key |  | 128
+  crypto_scalarmult_ed25519_base(pk, sk);  // expect: Edwards25519 | domain parameters |  | 128
   crypto_sign_ed25519_pk_to_curve25519(pk, pk);  // expect: X25519 | public key | derive-key | 128
   crypto_auth(c, m, n, k);  // expect: HMAC-SHA-512 | MAC | authenticate |
   crypto_auth_hmacsha256_verify(c, m, n, k);  // expect: HMAC-SHA-256 | MAC | verify |

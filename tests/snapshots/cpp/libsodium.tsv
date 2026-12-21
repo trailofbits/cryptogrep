@@ -516,22 +516,22 @@ sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_s
 sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strbytes	scrypt	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_pwhash_scryptsalsa208sha256.h	crypto_pwhash_scryptsalsa208sha256_strprefix	scrypt	password hash	inspect		primitive=password-hash	symbol
 sodium/crypto_scalarmult.h	crypto_scalarmult	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
-sodium/crypto_scalarmult.h	crypto_scalarmult_base	X25519	public key		128	related_material=public-key	symbol
+sodium/crypto_scalarmult.h	crypto_scalarmult_base	X25519	public key	derive-key	128	related_material=public-key	symbol
 sodium/crypto_scalarmult.h	crypto_scalarmult_bytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
 sodium/crypto_scalarmult.h	crypto_scalarmult_primitive	X25519	key agreement	inspect	128	primitive=key-agreement	default
 sodium/crypto_scalarmult.h	crypto_scalarmult_scalarbytes	X25519	key agreement	inspect	128	primitive=key-agreement	default
 sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
-sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_base	X25519	public key		128	related_material=public-key	symbol
+sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_base	X25519	public key	derive-key	128	related_material=public-key	symbol
 sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_bytes	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
 sodium/crypto_scalarmult_curve25519.h	crypto_scalarmult_curve25519_scalarbytes	X25519	key agreement	inspect	128	primitive=key-agreement	symbol
-sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519	Edwards25519	shared secret		128	curve=Edwards25519;related_material=shared-secret	symbol
-sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base	Edwards25519	public key		128	curve=Edwards25519;related_material=public-key	symbol
-sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base_noclamp	Edwards25519	public key		128	curve=Edwards25519;related_material=public-key	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_base_noclamp	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_bytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
-sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_noclamp	Edwards25519	shared secret		128	curve=Edwards25519;related_material=shared-secret	symbol
+sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_noclamp	Edwards25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 sodium/crypto_scalarmult_ed25519.h	crypto_scalarmult_ed25519_scalarbytes	Edwards25519	domain parameters	inspect	128	curve=Edwards25519;related_material=domain-parameters	symbol
-sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255	ristretto255	shared secret		128	curve=ristretto255;related_material=shared-secret	symbol
-sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_base	ristretto255	public key		128	curve=ristretto255;related_material=public-key	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	symbol
+sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_base	ristretto255	domain parameters		128	curve=ristretto255;related_material=domain-parameters	symbol
 sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_bytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
 sodium/crypto_scalarmult_ristretto255.h	crypto_scalarmult_ristretto255_scalarbytes	ristretto255	domain parameters	inspect	128	curve=ristretto255;related_material=domain-parameters	symbol
 sodium/crypto_secretbox.h	crypto_secretbox	XSalsa20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol

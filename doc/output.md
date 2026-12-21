@@ -6,6 +6,11 @@ Cryptogrep takes arguments as the shell passes them. For example,
 `cryptogrep scan --exclude "*.go" .` skips Go files. Cryptogrep does not
 expand wildcards, `~` or environment variables in input paths.
 
+Reports and logs use `/` in relative paths, such as `pkg/main.go#L3`.
+Use `/` in exclude patterns too, as in `--exclude pkg/testdata`.
+Absolute local paths in logs use Windows separators. File extensions
+are case-sensitive, so a directory scan skips `main.GO`.
+
 Both `cryptogrep` and `python -m cryptogrep` write UTF-8 when you redirect
 stdout or stderr. Keep logs on stderr when saving JSON. Use `>` in
 Command Prompt or [PowerShell 7.4 or later][ps-bytes] to preserve the bytes.

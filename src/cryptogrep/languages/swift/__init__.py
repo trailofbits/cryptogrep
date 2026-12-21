@@ -52,6 +52,8 @@ class Plugin(LanguagePlugin):
             types: dict[str, GraphType] = {}
             extended: set[str] = set()
             for path in sorted(root.rglob("*.symbols.json")):
+                if not path.name.endswith(".symbols.json"):
+                    continue
                 try:
                     data = read_graph(path)
                 except OSError:

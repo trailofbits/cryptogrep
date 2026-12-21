@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -36,6 +37,17 @@ def test_local_uri_names_lines_only() -> None:
 def test_local_uri_encodes_special_characters(path: str, uri: str) -> None:
     location = Location(local(path), 1, 1, 2, 1)
     assert location.uri == f"{uri}#L1-L2"
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows drive and UNC paths")
+def test_windows_local_uris() -> None:
+    drive = SourceFile(Path(r"C:\src\my dir\é#%.go"), LocalOrigin())
+    share = SourceFile(Path(r"\\server\share\a.go"), LocalOrigin())
+    assert (
+        Location(drive, 3, 1, 4, 5).uri
+        == "file:///C:/src/my%20dir/%C3%A9%23%25.go#L3-L4"
+    )
+    assert Location(share, 3, 1, 3, 5).uri == "file://server/share/a.go#L3"
 
 
 def test_single_line_uri_names_the_line_once() -> None:

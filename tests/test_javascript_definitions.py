@@ -370,6 +370,7 @@ def test_module_files(tmp_path: Path) -> None:
         {"name": "@types/node"},
         {
             "stream.d.ts": 'declare module "node:stream" { class Transform {} }\n',
+            "extra.d.TS": 'declare module "node:stream" { class Extra {} }\n',
             "crypto.d.ts": 'declare module "node:crypto" {}\n',
         },
     )

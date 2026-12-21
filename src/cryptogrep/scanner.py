@@ -262,13 +262,14 @@ class Scanner:
         if cache is not None:
             sites = cache.get(file, fingerprint)
             if sites is not None:
-                relative = file.path.relative_to(root)
+                relative = file.path.relative_to(root).as_posix()
                 logger.info(f"using cached results for '{relative}'")
                 return sites
         # A checkout's temporary path means nothing to the user; its files
         # are shown relative to the repository, the root.
         local = isinstance(file.origin, LocalOrigin)
-        logger.info(f"parsing '{file.path if local else file.path.relative_to(root)}'")
+        display = file.path if local else file.path.relative_to(root).as_posix()
+        logger.info(f"parsing '{display}'")
         result = plugin.scan_file(file, catalog)
         if result.dependencies.get(file.path) is None:
             # A cache entry without it would stay valid whatever the file holds.
@@ -379,7 +380,7 @@ def _scan_root(root: Root) -> tuple[Path, Origin]:
 
 def _normalise(path: Path) -> Path:
     # Not `resolve()`: following symlinks could move a path out of its root.
-    return Path(os.path.normpath(path.absolute()))
+    return Path(os.path.abspath(path))
 
 
 def create_scanner(

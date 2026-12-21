@@ -536,19 +536,24 @@ def test_local_and_remote_files() -> None:
 
 
 def test_related_locations() -> None:
-    file = SourceFile(SRC / "b.go", LocalOrigin())
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
+    artifact = {"uri": f"{SRC_URI}/my%20dir/%C3%A9%23%25.go"}
     evidence = (
         Evidence(1, None, Location(file, 1, 5, 1, 21), "aes.NewCipher(k)"),
         Evidence(None, None, Location(file, 2, 1, 2, 6), "block"),
     )
-    (run,) = document([finding(DES, evidence=evidence)], (P,))["runs"]
+    source = SourceFile(SRC / "my dir/a.go", LocalOrigin())
+    (run,) = document([finding(DES, file=source, evidence=evidence)], (P,))["runs"]
     result = run["results"][0]
+    assert result["locations"][0]["physicalLocation"]["artifactLocation"] == {
+        "uri": f"{SRC_URI}/my%20dir/a.go"
+    }
     assert result["relatedLocations"] == [
         {
             "id": 1,
             "message": {"text": "argument 1"},
             "physicalLocation": {
-                "artifactLocation": {"uri": f"{SRC_URI}/b.go"},
+                "artifactLocation": artifact,
                 "region": {
                     "startLine": 1,
                     "startColumn": 5,
@@ -561,7 +566,7 @@ def test_related_locations() -> None:
             "id": 2,
             "message": {"text": "receiver"},
             "physicalLocation": {
-                "artifactLocation": {"uri": f"{SRC_URI}/b.go"},
+                "artifactLocation": artifact,
                 "region": {
                     "startLine": 2,
                     "startColumn": 1,

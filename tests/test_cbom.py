@@ -867,12 +867,21 @@ def test_keys_whose_facts_the_cbom_writes_alike_are_one_component() -> None:
     assert len(material["evidence"]["occurrences"]) == 2
 
 
-def test_a_remote_file_has_a_permalink() -> None:
-    origin = GitOrigin("https://github.com/o/r", "a" * 40, CHECKOUT, Host.GITHUB)
-    file = SourceFile(CHECKOUT / "a.go", origin)
+def test_local_occurrence_escapes_the_path() -> None:
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
     result = document([finding({**AES_GCM}, line=3, file=file)])
     (occurrence,) = assets(result)["AES-256-GCM"]["evidence"]["occurrences"]
-    assert occurrence["location"] == f"https://github.com/o/r/blob/{'a' * 40}/a.go#L3"
+    assert occurrence["location"] == f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L3"
+
+
+def test_a_remote_file_has_a_permalink() -> None:
+    origin = GitOrigin("https://github.com/o/r", "a" * 40, CHECKOUT, Host.GITHUB)
+    file = SourceFile(CHECKOUT / "my dir/é#%.go", origin)
+    result = document([finding({**AES_GCM}, line=3, file=file)])
+    (occurrence,) = assets(result)["AES-256-GCM"]["evidence"]["occurrences"]
+    assert occurrence["location"] == (
+        f"https://github.com/o/r/blob/{'a' * 40}/my%20dir/%C3%A9%23%25.go#L3"
+    )
 
 
 def test_the_cbom_of_every_fixture_is_valid() -> None:

@@ -335,7 +335,13 @@ def test_annotations_are_skipped(tmp_path: Path) -> None:
 def test_module_files(tmp_path: Path) -> None:
     write(
         tmp_path,
-        {"a/b/X.java": "", "a/b/Y.java": "", "a/b/c/Z.java": "", "a/b/n.txt": ""},
+        {
+            "a/b/X.java": "",
+            "a/b/Y.java": "",
+            "a/b/Extra.JAVA": "",
+            "a/b/c/Z.java": "",
+            "a/b/n.txt": "",
+        },
     )
     assert load_plugin("java").module_files(tmp_path, "a.b") == [
         tmp_path / "a/b/X.java",
@@ -349,13 +355,16 @@ def test_build_java_library(tmp_path: Path) -> None:
     write(
         types,
         {
+            "javax/net/Extra.JAVA": (
+                "package javax.net; public class Extra { public void hidden() {} }"
+            ),
             "javax/net/SocketFactory.java": (
                 "package javax.net;\n"
-                "public abstract class SocketFactory {\n"
+                "public abstract class SocketFactory extends Extra {\n"
                 "  public java.net.Socket createSocket(String h, int p) {\n"
                 "    return null; }\n"
                 "}\n"
-            )
+            ),
         },
     )
     files = {

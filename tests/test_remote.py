@@ -262,6 +262,11 @@ def test_parse_remote_rejects_other_specs(spec: str) -> None:
         ("ssh://git@host/o/r", True),
         ("git@github.com:o/r", True),
         ("https://example.org/anything", True),
+        ("C://dev/a.go", os.name != "nt"),
+        ("d://dev/a.go", os.name != "nt"),
+        ("C:/dev/a.go", False),
+        (r"C:\dev\a.go", False),
+        (r"\\server\share\a.go", False),
         (".", False),
         ("src/main.go", False),
         ("/abs/path", False),
@@ -312,6 +317,16 @@ def test_clone_checks_out_the_ref(
     assert checkout.commit == git("rev-parse", "HEAD", cwd=upstream)
     assert files(checkout.root) == ["a.go", "b.go"]
     assert checkout.root.is_relative_to(tmp_path / "work")
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows drive-relative paths")
+def test_clone_into_drive_relative_directory(
+    upstream: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    checkout = clone(upstream.as_uri(), None, Path(f"{tmp_path.drive}work"))
+    assert checkout.root == tmp_path / "work" / "checkout"
+    assert files(checkout.root) == ["a.go", "b.go"]
 
 
 def test_clone_accepts_a_path_and_a_full_commit(upstream: Path, tmp_path: Path) -> None:

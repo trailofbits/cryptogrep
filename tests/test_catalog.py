@@ -149,6 +149,15 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     assert shown(found) == Columns("SHA-512", "hash", "hash", "")
 
 
+def test_add_dirs_matches_suffixes_exactly(tmp_path: Path) -> None:
+    write(tmp_path / "crypto.json", CATALOG)
+    write(tmp_path / "x.classification.JSON", CLASSIFICATION)
+    loaded = Catalog()
+    loaded.add_dirs([tmp_path])
+    [found] = loaded.lookup(symbol("Sum512", "crypto/sha512"))
+    assert found.classification is None
+
+
 def test_add_dirs_checks_schemas_except_in_prevalidated_directories(
     tmp_path: Path,
 ) -> None:

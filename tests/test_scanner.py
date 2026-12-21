@@ -63,6 +63,7 @@ def write(path: Path, text: str) -> Path:
 
 def test_walk_finds_files_by_extension(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
+    write(tmp_path / "extra.GO", GO_SOURCE)
     write(tmp_path / "sub" / "b.go", GO_SOURCE)
     write(tmp_path / "README.md", "")
     assert [(root, path.name) for root, path, _ in scanner.walk([tmp_path])] == [
@@ -194,6 +195,21 @@ def test_scan_normalises_a_non_normalised_root(
     assert finding.location.path == tmp_path / "main.go"
 
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows drive and path separators")
+def test_windows_scan_roots(
+    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    source = write(tmp_path / "src" / "pkg" / "a.go", GO_SOURCE)
+    drive_relative = Path(f"{tmp_path.drive}src")
+    rooted = Path("/", *tmp_path.parts[1:], "src")
+    mixed = Path(r"src\pkg/..")
+    for root in (drive_relative, rooted, mixed):
+        scanner.check([root])
+        [(directory, path, _)] = scanner.walk([root, source])
+        assert (directory, path) == (tmp_path / "src", source)
+
+
 def test_symlink_outside_root_is_reported_under_link_path(
     scanner: Scanner, tmp_path: Path
 ) -> None:
@@ -218,8 +234,14 @@ def test_walk_normalises_paths_without_resolving_symlinks(
     scanner: Scanner, tmp_path: Path
 ) -> None:
     write(tmp_path / "real" / "a.go", GO_SOURCE)
-    (tmp_path / "link").symlink_to(tmp_path / "real")
-    [(root, path, _)] = scanner.walk([tmp_path / "link" / "x" / ".."])
+    link = tmp_path / "link"
+    try:
+        link.symlink_to(tmp_path / "real", target_is_directory=True)
+    except OSError as error:
+        if getattr(error, "winerror", None) == 1314:
+            pytest.skip("Creating symlinks requires a Windows privilege")
+        raise
+    [(root, path, _)] = scanner.walk([link / "x" / "..", tmp_path / "real"])
     assert (root, path) == (tmp_path / "link", tmp_path / "link" / "a.go")
 
 

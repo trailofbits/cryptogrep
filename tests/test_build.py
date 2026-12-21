@@ -331,6 +331,7 @@ def test_go_definitions_skip_commands(tmp_path: Path) -> None:
 
 def test_go_module_files(tmp_path: Path) -> None:
     io_file = write(tmp_path / "io" / "io.go", "package io\n")
+    write(tmp_path / "io" / "source.GO", "package io\n")
     write(tmp_path / "io" / "io_test.go", "package io\n")
     write(tmp_path / "io" / "fs" / "fs.go", "package fs\n")
     assert load_plugin("go").module_files(tmp_path, "io") == [io_file]
@@ -410,6 +411,10 @@ def test_build_go_catalog_with_types(tmp_path: Path) -> None:
 
 
 def test_build_copies_members_inherited_from_type_sources(tmp_path: Path) -> None:
+    write(
+        tmp_path / "std" / "crypto" / "cipher" / "source.GO",
+        "package cipher\ntype AEAD interface { Seal() }\n",
+    )
     write(
         tmp_path / "std" / "io" / "io.go",
         "package io\n"

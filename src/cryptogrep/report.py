@@ -275,7 +275,7 @@ def _location_key(finding: Finding) -> tuple[Path, int, int]:
 
 
 def _location(finding: Finding) -> str:
-    return f"{finding.relative_path}#{finding.location.fragment}"
+    return f"{finding.relative_path.as_posix()}#{finding.location.fragment}"
 
 
 def policy_report(

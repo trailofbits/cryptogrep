@@ -935,6 +935,26 @@ def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
     assert "using cached results for 'pkg/main.go'" not in result.stderr
 
 
+def test_nested_local_report_and_cache_logs(isolated: Path) -> None:
+    source = isolated / "pkg" / "main.go"
+    source.parent.mkdir()
+    source.write_text(MD5_SOURCE)
+    excluded = isolated / "pkg" / "testdata"
+    excluded.mkdir()
+    (excluded / "skip.go").write_text(MD5_SOURCE)
+    args = ["report", "algorithms", "-a", "MD5", "--exclude", "pkg/testdata"]
+    runner = CliRunner()
+    cold = runner.invoke(main, args)
+    assert cold.exit_code == 0, cold.output
+    assert f"parsing '{source}'" in cold.stderr
+    assert "pkg/main.go#L3" in cold.stdout
+    assert "skip.go" not in cold.stdout
+    warm = runner.invoke(main, args)
+    assert warm.exit_code == 0, warm.output
+    assert "using cached results for 'pkg/main.go'" in warm.stderr
+    assert warm.stdout == cold.stdout
+
+
 def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     result = CliRunner().invoke(
         main, ["report", "algorithms", "-a", "MD5", "https://github.com/o/r"]
@@ -973,6 +993,20 @@ def test_a_bad_remote_spec_is_a_usage_error(
     result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", spec])
     assert result.exit_code == 2
     assert f"Error: {message}\n" in result.stderr
+    assert "cloning" not in result.stderr
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows drive paths")
+def test_double_slash_after_drive_is_local(isolated: Path, github: Path) -> None:
+    source = isolated / "a.go"
+    source.write_text(MD5_SOURCE)
+    path = source.as_posix().replace(":/", "://", 1)
+    assert cli_module.PathOrRemote().convert(path, None, None) == source
+    missing = path + ".missing"
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", missing])
+    assert result.exit_code == 2
+    assert f"'{missing}' does not exist" in result.stderr
     assert "cloning" not in result.stderr
     assert not (isolated / "cryptogrep.db").exists()
 

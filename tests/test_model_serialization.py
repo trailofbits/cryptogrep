@@ -130,7 +130,7 @@ def test_finding_serialization() -> None:
 
 def test_evidence_serialization() -> None:
     registry = default_registry()
-    file = SourceFile(SRC / "k.go", LocalOrigin())
+    file = SourceFile(SRC / "my dir/é#%.go", LocalOrigin())
     finding = Finding(
         location=Location(file, 3, 1, 3, 16),
         root=SRC,
@@ -147,7 +147,11 @@ def test_evidence_serialization() -> None:
     )
     data = finding.to_dict(registry)
     assert data["arguments"] == [{"position": 2, "value": 1024}]
-    assert data["receiver"] == {"uri": f"{SRC_URI}/k.go#L2", "text": "x.New"}
+    assert data["uri"] == f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L3"
+    assert data["receiver"] == {
+        "uri": f"{SRC_URI}/my%20dir/%C3%A9%23%25.go#L2",
+        "text": "x.New",
+    }
     plain = dataclasses.replace(finding, evidence=())
     assert "arguments" not in plain.to_dict(registry)
     assert "receiver" not in plain.to_dict(registry)

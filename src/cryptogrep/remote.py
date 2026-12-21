@@ -96,6 +96,8 @@ class Remote:
 
 def is_remote(argument: str) -> bool:
     """Returns whether `argument` names a remote repository, not a path."""
+    if os.name == "nt" and re.match(r"[A-Za-z]://", argument):
+        return False
     return REMOTE_LIKE.match(argument) is not None
 
 
@@ -244,7 +246,7 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     pointer files and submodules are not fetched. Raises `GitNotFoundError` if git
     is not installed and `CloneError` if git fails.
     """
-    directory = Path(os.path.normpath(directory.absolute()))
+    directory = Path(os.path.abspath(directory))
     if directory.exists() and any(directory.iterdir()):
         raise ValueError(f"'{directory}' is not empty")
     git_dir = directory / "git"

@@ -197,12 +197,15 @@ class Catalog:
         for directory in existing:
             check_schema = directory not in prevalidated
             for path in sorted(directory.glob("*.json")):
+                if not path.name.endswith(".json"):
+                    continue
                 if not path.name.endswith(CLASSIFICATION_SUFFIX):
                     self.add_symbols_file(path, check_schema)
         for directory in existing:
             check_schema = directory not in prevalidated
             for path in sorted(directory.glob(f"*{CLASSIFICATION_SUFFIX}")):
-                self.add_classification_file(path, check_schema)
+                if path.name.endswith(CLASSIFICATION_SUFFIX):
+                    self.add_classification_file(path, check_schema)
 
     def add_symbols_file(self, path: Path, check_schema: bool = True) -> None:
         self.add_symbols(_read(path), f"'{path}'", check_schema)

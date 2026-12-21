@@ -143,7 +143,7 @@ NodeKey = tuple[int, int, str]
 Changes = tuple[frozenset[str] | None, dict[str, list[Call]]]
 # A feature test in a macro body, with line continuations.
 FEATURE_TEST = re.compile(
-    rb"\bdefined(?:\s|\\\n)*(?:\((?:\s|\\\n)*\w+(?:\s|\\\n)*\)|\w+)"
+    rb"\bdefined(?:\s|\\\r?\n)*(?:\((?:\s|\\\r?\n)*\w+(?:\s|\\\r?\n)*\)|\w+)"
 )
 # Parameter "types" that show a declaration is a construction misparsed as
 # a function declaration: `T x(a, true, new U())`.

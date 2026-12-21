@@ -88,6 +88,7 @@ def test_files_with_syntax_errors_are_walked(tmp_path: Path) -> None:
     )
     scan = scan_kotlin(tmp_path, code)
     assert [s.target.name for s in scan.sites] == ["Cipher.getInstance"]
+    source = tmp_path / "A.kt"
     assert scan.dependencies == {
-        tmp_path / "A.kt": load_plugin("kotlin").digest(code.encode())
+        source: load_plugin("kotlin").digest(source.read_bytes())
     }

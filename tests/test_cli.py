@@ -1243,10 +1243,15 @@ def test_policy_missing_file() -> None:
 
 
 def test_policy_that_is_a_directory(tmp_path: Path) -> None:
-    result = CliRunner().invoke(main, ["scan", "--policy", str(tmp_path), str(FIXTURE)])
+    directory = tmp_path / "user's policies"
+    directory.mkdir()
+    result = CliRunner().invoke(
+        main, ["scan", "--policy", str(directory), str(FIXTURE)]
+    )
     assert result.exit_code == 2
     assert result.output.endswith(
-        f"Error: Invalid value for '--policy': File '{tmp_path}' is a directory.\n"
+        "Error: Invalid value for '--policy': "
+        f"File {str(directory)!r} is a directory.\n"
     )
 
 

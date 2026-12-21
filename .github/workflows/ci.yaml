@@ -61,8 +61,5 @@ jobs:
           path: ${{ steps.grammars.outputs.dir }}
           key: grammars-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock') }}
       # Timing tests (marked slow) depend on the machine; they run locally.
-      - name: Collect tests on Windows
-        if: runner.os == 'Windows'
-        run: uv run pytest --collect-only -q -m "not slow"
       - name: Test
         run: uv run pytest -m "not slow" -ra

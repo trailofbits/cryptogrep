@@ -214,9 +214,11 @@ def test_read_errors(tmp_path: Path, text: str | bytes, message: str) -> None:
 
 
 def test_read_error_of_a_directory(tmp_path: Path) -> None:
+    with pytest.raises(OSError) as error:
+        tmp_path.read_bytes()
     with pytest.raises(PolicyError) as e:
         load_policy(tmp_path, REGISTRY)
-    assert str(e.value) == f"'{tmp_path}': Is a directory"
+    assert str(e.value) == f"'{tmp_path}': {error.value.strerror}"
 
 
 def test_schema_errors_name_the_file(tmp_path: Path) -> None:

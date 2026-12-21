@@ -86,17 +86,30 @@ def test_block_scope_function_declarations_do_not_shadow_catalog_names(
     assert sites(tmp_path, text, suffix="cpp") == [("lib_hash", "lib_hash")]
 
 
-def test_preprocessor_conditions_are_not_uses(tmp_path: Path) -> None:
+@pytest.mark.parametrize("suffix", ["c", "cpp", "m"])
+@pytest.mark.parametrize("newline", [b"\n", b"\r\n"], ids=["LF", "CRLF"])
+def test_preprocessor_conditions_are_not_uses(
+    tmp_path: Path, suffix: str, newline: bytes
+) -> None:
     text = (
+        "#include <lib/a.h>\n"
         "#ifdef LIB_MACRO\n#endif\n#ifndef lib_new\n#endif\n"
         "#if defined(lib_hash) && LIB_MACRO(1)\n#elif lib_free\n#endif\n"
         # Feature tests wrapped in a macro.
         "#define HAVE_HASH (defined(lib_hash) && defined \\\n"
         "    lib_free && defined ( lib_new ))\n"
         "#define USE lib_new()\n"
+        "#define MAYBE (defined(\\\n"
+        "    lib_free \\\n"
+        "    ) && lib_hash())\n"
     )
-    assert sites(tmp_path, text) == [("lib_new", "lib_new")]
-    assert scan(tmp_path, text)[0].location.start_line == 11
+    source = tmp_path / f"m.{suffix}"
+    source.write_bytes(text.encode().replace(b"\n", newline))
+    result = load_plugin("cpp").scan_file(SourceFile(source, LocalOrigin()), CATALOG)
+    assert [(s.text, s.target.name, s.location.start_line) for s in result.sites] == [
+        ("lib_new", "lib_new", 11),
+        ("lib_hash", "lib_hash", 14),
+    ]
 
 
 def test_code_in_preprocessor_branches_is_walked(tmp_path: Path) -> None:

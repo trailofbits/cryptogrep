@@ -30,7 +30,10 @@ uv run ty check               # types
 
 CI runs `prek run --all-files` on Linux with Python 3.15. It runs
 `pytest -m "not slow" -ra` on Linux, macOS and Windows with Python 3.11
-and 3.15. The Windows jobs also check test collection separately.
+and 3.15. The ten catalog tests that run `sh` require POSIX. On Windows,
+the three header tests run when `cc` supports the preprocessor flags used
+by `flatten_headers.py`. The static recipe check and Python helpers run
+on all three systems.
 
 Run `uv run pytest` locally to include the timing tests. pytest treats
 warnings as errors.
@@ -38,6 +41,71 @@ warnings as errors.
 `tests/test_report_golden.py` checks redirected output against the four
 files in `tests/snapshots/reports/` and checks the
 [filter example](output.md#filters-and-exit-status) against the CLI.
+
+## Windows checks
+
+Use Windows x64, Git for Windows and a temporary directory on NTFS outside
+any Git repository. Local scans do not require Git. Record the filesystem,
+Python and shell versions with the results. Run the tests on Python 3.12,
+3.13 and 3.14 as well when verifying the full range.
+
+Run `uv run pytest -s tests/test_launchers.py` to see the shell versions.
+The tests redirect a Go catalog with `>` in Command Prompt and PowerShell
+7.4 or later. Windows PowerShell 5.1 normally writes UTF-16LE. The test
+checks the byte order mark and that the scan fails, then runs the
+[Command Prompt workaround](output.md#windows) from 5.1. Each UTF-8 catalog
+must give one finding for `example.com/demo` and `Énorme`.
+
+In a native console, check colored help, report tables and log levels with
+both `cryptogrep` and `python -m cryptogrep`. Check the test results for
+mixed-case extensions, junctions in all three searches, Git name conflicts
+and non-ASCII SSH settings. Repeat the SSH tests with `$env:PYTHONUTF8 = '0'`
+in a fresh PowerShell session.
+
+### Ctrl-C during a fetch
+
+Open two fresh PowerShell consoles. In the first, start a loopback listener
+that accepts Git's connection and never replies. Note the port it prints.
+
+```powershell
+$server = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+$server.Start()
+$port = $server.LocalEndpoint.Port
+$port
+$client = $server.AcceptTcpClient()
+```
+
+In the second, from the repository root after `uv sync --locked`, enter
+that port. The Git settings below apply only to this session. They rewrite
+the URL to the listener and disallow HTTPS.
+
+```powershell
+$port = Read-Host 'Port'
+$tempDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+$env:TEMP = $env:TMP = $env:TMPDIR = $tempDir.FullName
+$env:GIT_CONFIG_NOSYSTEM = '1'
+$env:GIT_CONFIG_GLOBAL = 'NUL'
+$env:GIT_ALLOW_PROTOCOL = 'git'
+$env:GIT_CONFIG_COUNT = '1'
+$env:GIT_CONFIG_KEY_0 = "url.git://127.0.0.1:$port/.insteadOf"
+$env:GIT_CONFIG_VALUE_0 = 'https://github.com/'
+.\.venv\Scripts\cryptogrep.exe scan --no-cache https://github.com/o/r
+```
+
+In the first console, record the Git process ID before interrupting it.
+
+```powershell
+$connection = Get-NetTCPConnection -RemotePort $port -RemoteAddress 127.0.0.1 -State Established
+$gitId = $connection.OwningProcess
+Get-Process -Id $gitId
+```
+
+Press Ctrl-C in the second console. Expect a prompt return without a
+traceback, `$LASTEXITCODE` of 1 when Python handles the interrupt, and no
+entries from `Get-ChildItem -Force $tempDir`. In the first console, check
+that `Get-Process -Id $gitId` can no longer find the process, then run
+`$client.Dispose()` and `$server.Stop()`. Close both consoles. Forced
+termination can leave temporary files behind.
 
 ## How it works
 

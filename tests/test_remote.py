@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+from source_paths import ANCHOR, CHECKOUT
 
 from cryptogrep.model import Location, SourceFile
 from cryptogrep.remote import (
@@ -25,11 +26,10 @@ from cryptogrep.scanner import ScanRoot, create_scanner
 
 # Not a real commit.
 SHA = "0123456789abcdef0123456789abcdef01234567"
-ROOT = Path("/tmp/checkout")
 
 
 def origin(host: Host, web_url: str) -> GitOrigin:
-    return GitOrigin(web_url, SHA, ROOT, host)
+    return GitOrigin(web_url, SHA, CHECKOUT, host)
 
 
 @pytest.mark.parametrize(
@@ -58,7 +58,7 @@ def origin(host: Host, web_url: str) -> GitOrigin:
     ],
 )
 def test_uri_is_a_permalink_with_lines(host: Host, web_url: str, expected: str) -> None:
-    assert origin(host, web_url).uri(ROOT / "cmd/age/age.go", 12, 14) == expected
+    assert origin(host, web_url).uri(CHECKOUT / "cmd/age/age.go", 12, 14) == expected
 
 
 @pytest.mark.parametrize(
@@ -86,13 +86,15 @@ def test_base_uri_is_the_permalink_before_the_path(
     host: Host, web_url: str, base: str
 ) -> None:
     git = origin(host, web_url)
-    path = ROOT / "my dir" / "a#b.go"
+    path = CHECKOUT / "my dir" / "a#b.go"
     assert git.base_uri == base
     assert git.relative_uri(path) == "my%20dir/a%23b.go"
     assert git.uri(path, 3, 4).startswith(git.base_uri + git.relative_uri(path) + "#")
 
 
-@pytest.mark.parametrize("path", [Path("/elsewhere/a.go"), ROOT, ROOT / "a/../b.go"])
+@pytest.mark.parametrize(
+    "path", [ANCHOR / "elsewhere/a.go", CHECKOUT, CHECKOUT / "a/../b.go"]
+)
 def test_relative_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
     with pytest.raises(ValueError):
         origin(Host.GITHUB, "https://github.com/o/r").relative_uri(path)
@@ -108,12 +110,12 @@ def test_relative_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
     ],
 )
 def test_single_line_uri_names_the_line_once(host: Host, fragment: str) -> None:
-    uri = origin(host, "https://example.org/o/r").uri(ROOT / "a.go", 7, 7)
+    uri = origin(host, "https://example.org/o/r").uri(CHECKOUT / "a.go", 7, 7)
     assert uri.endswith(f"/a.go{fragment}")
 
 
 def test_uri_quotes_each_path_segment() -> None:
-    path = ROOT / "my dir" / "a#b%c+d" / "pärm.go"
+    path = CHECKOUT / "my dir" / "a#b%c+d" / "pärm.go"
     uri = origin(Host.GITHUB, "https://github.com/o/r").uri(path, 1, 2)
     assert uri == (
         f"https://github.com/o/r/blob/{SHA}/my%20dir/a%23b%25c%2Bd/p%C3%A4rm.go#L1-L2"
@@ -121,7 +123,13 @@ def test_uri_quotes_each_path_segment() -> None:
 
 
 @pytest.mark.parametrize(
-    "path", [Path("/elsewhere/a.go"), ROOT, ROOT / "a/../../x.go", ROOT / "a/../b.go"]
+    "path",
+    [
+        ANCHOR / "elsewhere/a.go",
+        CHECKOUT,
+        CHECKOUT / "a/../../x.go",
+        CHECKOUT / "a/../b.go",
+    ],
 )
 def test_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
     with pytest.raises(ValueError):
@@ -129,7 +137,9 @@ def test_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
 
 
 def test_location_uri_comes_from_the_git_origin() -> None:
-    file = SourceFile(ROOT / "main.go", origin(Host.GITHUB, "https://github.com/o/r"))
+    file = SourceFile(
+        CHECKOUT / "main.go", origin(Host.GITHUB, "https://github.com/o/r")
+    )
     location = Location(file, 3, 1, 4, 2)
     assert str(location) == f"https://github.com/o/r/blob/{SHA}/main.go#L3-L4"
     assert hash(location) == hash(Location(file, 3, 1, 4, 2))
@@ -137,7 +147,7 @@ def test_location_uri_comes_from_the_git_origin() -> None:
 
 def test_origin_rejects_a_commit_that_is_not_a_full_sha() -> None:
     with pytest.raises(ValueError):
-        GitOrigin("https://github.com/o/r", "27282b6", ROOT, Host.GITHUB)
+        GitOrigin("https://github.com/o/r", "27282b6", CHECKOUT, Host.GITHUB)
 
 
 @pytest.mark.parametrize(
@@ -148,7 +158,7 @@ def test_origin_rejects_a_web_url_that_is_not_https_without_a_trailing_slash(
     web_url: str,
 ) -> None:
     with pytest.raises(ValueError):
-        GitOrigin(web_url, SHA, ROOT, Host.GITHUB)
+        GitOrigin(web_url, SHA, CHECKOUT, Host.GITHUB)
 
 
 def test_origin_rejects_a_relative_root() -> None:
@@ -508,7 +518,7 @@ def recording_ssh(directory: Path, name: str) -> tuple[Path, Path]:
 
 def clone_over_ssh(tmp_path: Path) -> None:
     with pytest.raises(CloneError):
-        clone("ssh://git@example.org/o/r", None, tmp_path / "work")
+        clone("ssh://git@127.0.0.1/o/r", None, tmp_path / "work")
 
 
 def test_clone_runs_ssh_in_batch_mode(tmp_path: Path, no_ssh_settings: Path) -> None:

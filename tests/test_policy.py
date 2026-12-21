@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from source_paths import SRC
 
 from cryptogrep import policy as policy_module
 from cryptogrep import vocabulary
@@ -310,10 +311,10 @@ def make_finding(
     line: int = 1,
 ) -> Finding:
     classification = None if data is None else Classification.from_data(data)
-    file = SourceFile(Path("/src/a.go"), LocalOrigin())
+    file = SourceFile(SRC / "a.go", LocalOrigin())
     return Finding(
         location=Location(file, line, 1, line, 5),
-        root=Path("/src"),
+        root=SRC,
         text=symbol,
         library=library,
         module=module,
@@ -332,10 +333,10 @@ def go_catalog() -> Catalog:
 
 def go_finding(module: str, symbol: str) -> Finding:
     (hit,) = go_catalog().lookup(Symbol(symbol, frozenset({module})))
-    file = SourceFile(Path("/src/a.go"), LocalOrigin())
+    file = SourceFile(SRC / "a.go", LocalOrigin())
     return Finding(
         location=Location(file, 1, 1, 1, 5),
-        root=Path("/src"),
+        root=SRC,
         text=symbol,
         library=hit.library,
         module=hit.module,

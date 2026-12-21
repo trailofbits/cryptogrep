@@ -29,9 +29,8 @@ uv run ty check               # types
 ```
 
 CI runs `prek run --all-files` on Linux with Python 3.15. It runs
-`pytest -m "not slow"` on Linux and macOS with Python 3.11 and 3.15.
-On Windows with Python 3.15, CI runs only the scanner fixtures and
-dataflow tests. The CLI and its tests require POSIX signals such as SIGHUP.
+`pytest -m "not slow" -ra` on Linux, macOS and Windows with Python 3.11
+and 3.15. The Windows jobs also check test collection separately.
 
 Run `uv run pytest` locally to include the timing tests. pytest treats
 warnings as errors.
@@ -91,9 +90,11 @@ files in `tests/snapshots/reports/` and checks the
    The CLI clones every remote, in an `ExitStack`, before scanning any of
    them, so all checkouts exist until the scan ends; a remote given again
    at the same ref is not cloned again, and a checkout of a commit already
-   checked out is removed at once. While scanning, SIGTERM and SIGHUP
-   raise `SystemExit(128 + signum)` (`exiting_on_termination`), so the
-   checkouts are removed and `subprocess.run` kills git, as on Ctrl-C.
+   checked out is removed at once. On POSIX, `exiting_on_termination`
+   turns SIGTERM and SIGHUP with default handlers into
+   `SystemExit(128 + signum)` during a scan. This lets `subprocess.run`
+   stop git and the CLI remove checkouts. On Windows, the CLI leaves
+   Ctrl-C handling to Python and Click.
    Not handled yet: a server that refuses to fetch a full commit ID at
    depth 1 (all four supported hosts allow it) gets no fallback, and the
    abbreviated-commit fallback fetches every blob rather than making a

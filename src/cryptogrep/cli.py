@@ -94,12 +94,16 @@ def _exit(signum: int, frame: FrameType | None) -> None:
 @contextmanager
 def exiting_on_termination() -> Generator[None]:
     """
-    Turns SIGTERM and SIGHUP into `SystemExit(128 + <signal number>)`, the
+    On POSIX, turns SIGTERM and SIGHUP into `SystemExit(128 + <signal number>)`, the
     status a shell reports for a process killed by the signal, so that
     temporary checkouts are removed and git is stopped before cryptogrep
     exits. A signal that is ignored, e.g. SIGHUP under `nohup`, stays
-    ignored.
+    ignored. On Windows, leave Ctrl-C to Python and Click.
     """
+    if sys.platform == "win32":
+        yield
+        return
+
     previous = {
         signum: signal.getsignal(signum) for signum in (signal.SIGTERM, signal.SIGHUP)
     }

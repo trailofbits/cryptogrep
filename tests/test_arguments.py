@@ -1,10 +1,10 @@
 """Argument rules in classification files: load-time checks and resolution."""
 
 import time
-from pathlib import Path
 from typing import Any
 
 import pytest
+from source_paths import SRC
 
 from cryptogrep.arguments import Resolved, resolve
 from cryptogrep.catalog import Catalog, CatalogError
@@ -660,7 +660,7 @@ def resolution_catalog() -> Catalog:
     return catalog
 
 
-FILE = SourceFile(Path("/src/main.go"), LocalOrigin())
+FILE = SourceFile(SRC / "main.go", LocalOrigin())
 
 
 def call(

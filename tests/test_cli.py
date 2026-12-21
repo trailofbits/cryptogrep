@@ -1022,6 +1022,14 @@ def test_checkouts_are_removed_when_interrupted(
     assert list(temporary.iterdir()) == []
 
 
+def test_windows_leaves_ctrl_c_to_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(cli_module, "signal", object())
+    with pytest.raises(KeyboardInterrupt), exiting_on_termination():
+        raise KeyboardInterrupt
+
+
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX signal handlers")
 def test_signal_handlers_are_restored_and_ignored_signals_stay_ignored() -> None:
     previous = {
         signal.SIGTERM: signal.signal(signal.SIGTERM, signal.SIG_DFL),
@@ -1050,6 +1058,8 @@ def wait_for(path: Path) -> None:
 
 
 def is_running(pid: int) -> bool:
+    if os.name != "posix":
+        raise RuntimeError("os.kill(pid, 0) can terminate a process on Windows")
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -1057,6 +1067,7 @@ def is_running(pid: int) -> bool:
     return True
 
 
+@pytest.mark.skipif(os.name != "posix", reason="requires POSIX signals and sh")
 @pytest.mark.parametrize(
     ("signum", "status"),
     [
@@ -1064,7 +1075,9 @@ def is_running(pid: int) -> bool:
         (signal.SIGHUP, 128 + signal.SIGHUP),
         # Ctrl-C: click prints "Aborted!" and exits with 1.
         (signal.SIGINT, 1),
-    ],
+    ]
+    if os.name == "posix"
+    else [],
 )
 def test_checkouts_are_removed_when_signalled_during_a_fetch(
     github: Path, tmp_path: Path, signum: signal.Signals, status: int

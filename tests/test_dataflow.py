@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.model import Literal, LocalOrigin, SourceFile, UsageSite
+from cryptogrep.model import Literal, LocalOrigin, SiteValue, SourceFile, UsageSite
 from cryptogrep.policy import Checker, Status, load_policy
 from cryptogrep.registry import default_registry
 from cryptogrep.scanner import Scanner, create_scanner
@@ -20,6 +20,7 @@ MODULES = dict(
     javascript="node:crypto",
     swift="CommonCrypto",
     python="hashlib",
+    rust="ring/digest",
 )
 
 
@@ -56,7 +57,8 @@ def test_argument(scanner: Scanner, tmp_path: Path, case: dict[str, Any]) -> Non
     source = case["source"]
     path.write_text(source)
     target = case["target"]
-    (site,) = [s for s in sites(scanner, path) if s.target.name == target]
+    calls = sites(scanner, path)
+    (site,) = [s for s in calls if s.target.name == target]
     assert site.target.modules == {MODULES[case["plugin"]]}
     (line,) = [
         i
@@ -68,7 +70,11 @@ def test_argument(scanner: Scanner, tmp_path: Path, case: dict[str, Any]) -> Non
     index = case["argument_position"] - 1
     arg = site.arguments[index] if index < len(site.arguments) else None
     expected = case["expected"]
-    assert arg == (Literal(expected) if expected is not None else None)
+    if case["plugin"] == "rust" and expected:
+        assert isinstance(arg, SiteValue)
+        assert calls[arg.site].target.name == expected
+    else:
+        assert arg == (Literal(expected) if expected is not None else None)
     (hit,) = [h for h in scanner.scan([path]).findings if h.symbol == target]
     assert hit.location == site.location
     if case["plugin"] == "swift":

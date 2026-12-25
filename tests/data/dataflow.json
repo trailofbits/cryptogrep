@@ -502,5 +502,68 @@
         "target": "new",
         "argument_position": 1,
         "expected": "sha256"
+    },
+    {
+        "plugin": "rust",
+        "file": "initial.rs",
+        "case": "initial",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let a = &SHA256;\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": "SHA256"
+    },
+    {
+        "plugin": "rust",
+        "file": "after.rs",
+        "case": "after",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let mut a = &SHA512; a = &SHA256;\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": "SHA256"
+    },
+    {
+        "plugin": "rust",
+        "file": "copy.rs",
+        "case": "copy",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let mut x = &SHA256; let a = x; x = &SHA512;\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": "SHA256"
+    },
+    {
+        "plugin": "rust",
+        "file": "same.rs",
+        "case": "same",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let x = &SHA256; let a; if b { a = x; } else { a = x; }\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": "SHA256"
+    },
+    {
+        "plugin": "rust",
+        "file": "different.rs",
+        "case": "different",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let a; if b { a = &SHA256; } else { a = &SHA512; }\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": null
+    },
+    {
+        "plugin": "rust",
+        "file": "early.rs",
+        "case": "early",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let mut a = &SHA256; if b { a = &SHA512; return; }\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": "SHA256"
+    },
+    {
+        "plugin": "rust",
+        "file": "unknown.rs",
+        "case": "unknown",
+        "source": "use ring::digest::{digest, SHA256, SHA512};\nfn f(b: bool) {\n    let a = choose();\n    digest(a, b\"data\");\n}\n",
+        "target": "digest",
+        "argument_position": 1,
+        "expected": null
     }
 ]

@@ -1,0 +1,73 @@
+{
+    "library": "ring",
+    "version": 3,
+    "modules": {
+        "ring/digest": {
+            "version": "0.17.14",
+            "symbols": {
+                "Context::finish": {
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "basis": "symmetric"
+                },
+                "Context::new": {
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "basis": "symmetric"
+                },
+                "Context::update": {
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "basis": "symmetric"
+                },
+                "SHA1_FOR_LEGACY_USE_ONLY": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "SHA256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "SHA384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "SHA512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "SHA512_256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "digest": {
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "basis": "symmetric"
+                },
+                "Context": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "basis": "symmetric"
+                }
+            }
+        }
+    }
+}

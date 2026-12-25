@@ -1,0 +1,10 @@
+ring/digest	Context		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+ring/digest	Context::finish		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+ring/digest	Context::new		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+ring/digest	Context::update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+ring/digest	SHA1_FOR_LEGACY_USE_ONLY	SHA-1	hash			primitive=hash	symbol
+ring/digest	SHA256	SHA-256	hash			primitive=hash	symbol
+ring/digest	SHA384	SHA-384	hash			primitive=hash	symbol
+ring/digest	SHA512	SHA-512	hash			primitive=hash	symbol
+ring/digest	SHA512_256	SHA-512-256	hash			primitive=hash	symbol
+ring/digest	digest		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol

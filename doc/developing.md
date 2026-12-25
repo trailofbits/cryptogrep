@@ -521,6 +521,38 @@ function can make its value unknown.
   keeps both source locations. For example, two separate `minVersion`
   settings can both appear in a scan of a call to `tls.connect`.
 
+### Rust
+
+- The Rust plugin scans `.rs` files without running Cargo. The bundled
+  catalogs cover the fixed-output SHA-2, SHA-3 and Keccak types in `sha2`
+  and `sha3`, and the digest API in `ring`. Rebuild them with
+  `sh scripts/catalogs/rust-hashes.sh`.
+- The plugin resolves paths, grouped imports, aliases and explicit
+  re-exports. For example, after `use ring::digest::digest as hash;`,
+  `hash(alg, data)` targets the same symbol as
+  `ring::digest::digest(alg, data)`. A glob can supply a name when one
+  catalog symbol matches. The plugin does not follow chains of globs.
+- The plugin follows inline modules and declared children in `name.rs`
+  or `name/mod.rs`. For `crate` and `super` paths it looks for a single
+  `lib.rs` or `main.rs` that declares the scanned module, under the
+  nearest `src` directory or alongside a standalone file. The cache
+  tracks the files it reads and missing candidates. The plugin does not
+  follow `#[path]` overrides, expand macros or evaluate `cfg` attributes.
+- Method calls use a concrete type annotation or the catalog return type
+  of a call. Local bindings carry an algorithm constant or a constructor
+  through copies and assignments. When paths disagree about the source,
+  the call still matches but its algorithm can be unknown. The plugin
+  does not perform general trait resolution or infer Cargo dependency
+  renames.
+- To build a catalog, pass the crate's `src` directory to `build -l rust`
+  and its import name to `--library-prefix`. Catalog module names use
+  slashes, such as `ring/digest`. Associated items use `::`, such as
+  `Context::new`. The builder reads public declarations, inherent
+  methods and local re-exports. For `--types-from`, supply the directory
+  containing the modules or crate directories named by imports.
+  The hash recipe reads methods from `Digest`, `FixedOutput` and
+  `FixedOutputReset`, and wrapper names from `impl_sha3!` invocations.
+
 ### Swift
 
 - The plugin scans each arm of a conditional compilation block. Without

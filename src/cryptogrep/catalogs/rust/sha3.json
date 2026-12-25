@@ -1,0 +1,320 @@
+{
+    "library": "sha3",
+    "version": 3,
+    "modules": {
+        "sha3": {
+            "version": "0.10.9",
+            "commit": "1637e892b5658941d04a4d895165b66780c7d7ab",
+            "symbols": [
+                "Keccak224",
+                "Keccak224::chain_update",
+                "Keccak224::default",
+                "Keccak224::digest",
+                "Keccak224::finalize",
+                "Keccak224::finalize_fixed",
+                "Keccak224::finalize_fixed_reset",
+                "Keccak224::finalize_into",
+                "Keccak224::finalize_into_reset",
+                "Keccak224::finalize_reset",
+                "Keccak224::new",
+                "Keccak224::new_with_prefix",
+                "Keccak224::update",
+                "Keccak256",
+                "Keccak256::chain_update",
+                "Keccak256::default",
+                "Keccak256::digest",
+                "Keccak256::finalize",
+                "Keccak256::finalize_fixed",
+                "Keccak256::finalize_fixed_reset",
+                "Keccak256::finalize_into",
+                "Keccak256::finalize_into_reset",
+                "Keccak256::finalize_reset",
+                "Keccak256::new",
+                "Keccak256::new_with_prefix",
+                "Keccak256::update",
+                "Keccak384",
+                "Keccak384::chain_update",
+                "Keccak384::default",
+                "Keccak384::digest",
+                "Keccak384::finalize",
+                "Keccak384::finalize_fixed",
+                "Keccak384::finalize_fixed_reset",
+                "Keccak384::finalize_into",
+                "Keccak384::finalize_into_reset",
+                "Keccak384::finalize_reset",
+                "Keccak384::new",
+                "Keccak384::new_with_prefix",
+                "Keccak384::update",
+                "Keccak512",
+                "Keccak512::chain_update",
+                "Keccak512::default",
+                "Keccak512::digest",
+                "Keccak512::finalize",
+                "Keccak512::finalize_fixed",
+                "Keccak512::finalize_fixed_reset",
+                "Keccak512::finalize_into",
+                "Keccak512::finalize_into_reset",
+                "Keccak512::finalize_reset",
+                "Keccak512::new",
+                "Keccak512::new_with_prefix",
+                "Keccak512::update",
+                "Sha3_224",
+                "Sha3_224::chain_update",
+                "Sha3_224::default",
+                "Sha3_224::digest",
+                "Sha3_224::finalize",
+                "Sha3_224::finalize_fixed",
+                "Sha3_224::finalize_fixed_reset",
+                "Sha3_224::finalize_into",
+                "Sha3_224::finalize_into_reset",
+                "Sha3_224::finalize_reset",
+                "Sha3_224::new",
+                "Sha3_224::new_with_prefix",
+                "Sha3_224::update",
+                "Sha3_256",
+                "Sha3_256::chain_update",
+                "Sha3_256::default",
+                "Sha3_256::digest",
+                "Sha3_256::finalize",
+                "Sha3_256::finalize_fixed",
+                "Sha3_256::finalize_fixed_reset",
+                "Sha3_256::finalize_into",
+                "Sha3_256::finalize_into_reset",
+                "Sha3_256::finalize_reset",
+                "Sha3_256::new",
+                "Sha3_256::new_with_prefix",
+                "Sha3_256::update",
+                "Sha3_384",
+                "Sha3_384::chain_update",
+                "Sha3_384::default",
+                "Sha3_384::digest",
+                "Sha3_384::finalize",
+                "Sha3_384::finalize_fixed",
+                "Sha3_384::finalize_fixed_reset",
+                "Sha3_384::finalize_into",
+                "Sha3_384::finalize_into_reset",
+                "Sha3_384::finalize_reset",
+                "Sha3_384::new",
+                "Sha3_384::new_with_prefix",
+                "Sha3_384::update",
+                "Sha3_512",
+                "Sha3_512::chain_update",
+                "Sha3_512::default",
+                "Sha3_512::digest",
+                "Sha3_512::finalize",
+                "Sha3_512::finalize_fixed",
+                "Sha3_512::finalize_fixed_reset",
+                "Sha3_512::finalize_into",
+                "Sha3_512::finalize_into_reset",
+                "Sha3_512::finalize_reset",
+                "Sha3_512::new",
+                "Sha3_512::new_with_prefix",
+                "Sha3_512::update"
+            ],
+            "types": {
+                "Keccak224": [],
+                "Keccak256": [],
+                "Keccak384": [],
+                "Keccak512": [],
+                "Sha3_224": [],
+                "Sha3_256": [],
+                "Sha3_384": [],
+                "Sha3_512": []
+            },
+            "returns": {
+                "Keccak224::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak224"
+                    }
+                ],
+                "Keccak224::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak224"
+                    }
+                ],
+                "Keccak224::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak224"
+                    }
+                ],
+                "Keccak224::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak224"
+                    }
+                ],
+                "Keccak256::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak256"
+                    }
+                ],
+                "Keccak256::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak256"
+                    }
+                ],
+                "Keccak256::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak256"
+                    }
+                ],
+                "Keccak256::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak256"
+                    }
+                ],
+                "Keccak384::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak384"
+                    }
+                ],
+                "Keccak384::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak384"
+                    }
+                ],
+                "Keccak384::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak384"
+                    }
+                ],
+                "Keccak384::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak384"
+                    }
+                ],
+                "Keccak512::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak512"
+                    }
+                ],
+                "Keccak512::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak512"
+                    }
+                ],
+                "Keccak512::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak512"
+                    }
+                ],
+                "Keccak512::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Keccak512"
+                    }
+                ],
+                "Sha3_224::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_224"
+                    }
+                ],
+                "Sha3_224::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_224"
+                    }
+                ],
+                "Sha3_224::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_224"
+                    }
+                ],
+                "Sha3_224::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_224"
+                    }
+                ],
+                "Sha3_256::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_256"
+                    }
+                ],
+                "Sha3_256::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_256"
+                    }
+                ],
+                "Sha3_256::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_256"
+                    }
+                ],
+                "Sha3_256::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_256"
+                    }
+                ],
+                "Sha3_384::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_384"
+                    }
+                ],
+                "Sha3_384::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_384"
+                    }
+                ],
+                "Sha3_384::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_384"
+                    }
+                ],
+                "Sha3_384::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_384"
+                    }
+                ],
+                "Sha3_512::chain_update": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_512"
+                    }
+                ],
+                "Sha3_512::default": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_512"
+                    }
+                ],
+                "Sha3_512::new": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_512"
+                    }
+                ],
+                "Sha3_512::new_with_prefix": [
+                    {
+                        "module": "sha3",
+                        "name": "Sha3_512"
+                    }
+                ]
+            }
+        }
+    }
+}

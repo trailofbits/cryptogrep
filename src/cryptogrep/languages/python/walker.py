@@ -9,7 +9,9 @@ from __future__ import annotations
 import bisect
 import codecs
 import dataclasses
+import io
 import re
+import tokenize
 from collections.abc import Callable, Generator, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -239,6 +241,15 @@ def _single_path(binding: object) -> str | None:
     return None
 
 
+def _source_encoding(data: bytes) -> str:
+    """The source encoding declared in a PEP 263 coding cookie, or UTF-8."""
+    try:
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(data).readline)
+    except (LookupError, SyntaxError, UnicodeDecodeError):
+        return "utf-8"
+    return encoding
+
+
 class Walker:
     """
     Walks one Python file. Statements are walked in the order they run, each
@@ -255,6 +266,7 @@ class Walker:
         # The code being walked: the file, or a string annotation in it,
         # which starts `offset[0]` bytes and `offset[1]` lines into it.
         self.data = data
+        self.encoding = _source_encoding(data)
         self.offset = (0, 0)
         self.file_data = data
         self._newlines: list[int] | None = None
@@ -313,8 +325,11 @@ class Walker:
             tuple[LocalType, list[Callable[[], None]], dict[str, Type | None]]
         ] = []
 
+    def decode(self, data: bytes) -> str:
+        return data.decode(self.encoding, errors="replace")
+
     def text(self, node: tree_sitter.Node) -> str:
-        return node_text(self.data, node)
+        return self.decode(self.data[node.start_byte : node.end_byte])
 
     @contextmanager
     def dry_run(self) -> Generator[None]:
@@ -1737,7 +1752,7 @@ class Walker:
                 return None
             position = child.start_byte
             for escape in child.named_children:
-                value += self.data[position : escape.start_byte].decode("utf-8")
+                value += self.decode(self.data[position : escape.start_byte])
                 sequence = self.text(escape)
                 if "r" in prefix:
                     value += sequence
@@ -1746,7 +1761,7 @@ class Walker:
                 else:
                     value += codecs.decode(sequence.encode("ascii"), "unicode_escape")
                 position = escape.end_byte
-            value += self.data[position : child.end_byte].decode("utf-8")
+            value += self.decode(self.data[position : child.end_byte])
         return value
 
     def builtin(

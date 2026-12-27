@@ -256,6 +256,22 @@ def test_scan_continues_after_unreadable_files(
     assert f"cannot read '{bad}'\n" in log_sink.getvalue()
 
 
+def test_scan_reads_python_files_with_declared_non_utf8_encoding(
+    tmp_path: Path,
+) -> None:
+    good = write(tmp_path / "a.py", "import hashlib\nhashlib.sha256()\n")
+    latin = tmp_path / "z.py"
+    latin.write_bytes(
+        b'# coding: latin-1\nimport hashlib\nlabel = "caf\xe9"\nhashlib.sha256()\n'
+    )
+    result = create_scanner(["python"]).scan([tmp_path])
+    assert not result.unreadable
+    assert [(f.location.path, f.symbol) for f in result.findings] == [
+        (good, "sha256"),
+        (latin, "sha256"),
+    ]
+
+
 def test_scan_skips_files_nested_too_deeply_to_scan(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
 ) -> None:

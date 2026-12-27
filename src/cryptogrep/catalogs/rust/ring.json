@@ -1,0 +1,33 @@
+{
+    "library": "ring",
+    "version": 3,
+    "modules": {
+        "ring/digest": {
+            "version": "0.17.14",
+            "commit": "2723abbca9e83347d82b056d5b239c6604f786df",
+            "symbols": [
+                "Context",
+                "Context::finish",
+                "Context::new",
+                "Context::update",
+                "SHA1_FOR_LEGACY_USE_ONLY",
+                "SHA256",
+                "SHA384",
+                "SHA512",
+                "SHA512_256",
+                "digest"
+            ],
+            "types": {
+                "Context": []
+            },
+            "returns": {
+                "Context::new": [
+                    {
+                        "module": "ring/digest",
+                        "name": "Context"
+                    }
+                ]
+            }
+        }
+    }
+}

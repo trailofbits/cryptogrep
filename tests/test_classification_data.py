@@ -37,6 +37,9 @@ COMPLETE = {
     ("python", "hmac"),
     ("python", "secrets"),
     ("python", "ssl"),
+    ("rust", "ring"),
+    ("rust", "sha2"),
+    ("rust", "sha3"),
 }
 
 

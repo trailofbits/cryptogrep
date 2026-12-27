@@ -1,0 +1,244 @@
+{
+    "library": "sha2",
+    "version": 3,
+    "modules": {
+        "sha2": {
+            "version": "0.10.9",
+            "commit": "82c36a428f8d6f05f3bfccdedb243e9d1f85359d",
+            "symbols": [
+                "Sha224",
+                "Sha224::chain_update",
+                "Sha224::default",
+                "Sha224::digest",
+                "Sha224::finalize",
+                "Sha224::finalize_fixed",
+                "Sha224::finalize_fixed_reset",
+                "Sha224::finalize_into",
+                "Sha224::finalize_into_reset",
+                "Sha224::finalize_reset",
+                "Sha224::new",
+                "Sha224::new_with_prefix",
+                "Sha224::update",
+                "Sha256",
+                "Sha256::chain_update",
+                "Sha256::default",
+                "Sha256::digest",
+                "Sha256::finalize",
+                "Sha256::finalize_fixed",
+                "Sha256::finalize_fixed_reset",
+                "Sha256::finalize_into",
+                "Sha256::finalize_into_reset",
+                "Sha256::finalize_reset",
+                "Sha256::new",
+                "Sha256::new_with_prefix",
+                "Sha256::update",
+                "Sha384",
+                "Sha384::chain_update",
+                "Sha384::default",
+                "Sha384::digest",
+                "Sha384::finalize",
+                "Sha384::finalize_fixed",
+                "Sha384::finalize_fixed_reset",
+                "Sha384::finalize_into",
+                "Sha384::finalize_into_reset",
+                "Sha384::finalize_reset",
+                "Sha384::new",
+                "Sha384::new_with_prefix",
+                "Sha384::update",
+                "Sha512",
+                "Sha512::chain_update",
+                "Sha512::default",
+                "Sha512::digest",
+                "Sha512::finalize",
+                "Sha512::finalize_fixed",
+                "Sha512::finalize_fixed_reset",
+                "Sha512::finalize_into",
+                "Sha512::finalize_into_reset",
+                "Sha512::finalize_reset",
+                "Sha512::new",
+                "Sha512::new_with_prefix",
+                "Sha512::update",
+                "Sha512_224",
+                "Sha512_224::chain_update",
+                "Sha512_224::default",
+                "Sha512_224::digest",
+                "Sha512_224::finalize",
+                "Sha512_224::finalize_fixed",
+                "Sha512_224::finalize_fixed_reset",
+                "Sha512_224::finalize_into",
+                "Sha512_224::finalize_into_reset",
+                "Sha512_224::finalize_reset",
+                "Sha512_224::new",
+                "Sha512_224::new_with_prefix",
+                "Sha512_224::update",
+                "Sha512_256",
+                "Sha512_256::chain_update",
+                "Sha512_256::default",
+                "Sha512_256::digest",
+                "Sha512_256::finalize",
+                "Sha512_256::finalize_fixed",
+                "Sha512_256::finalize_fixed_reset",
+                "Sha512_256::finalize_into",
+                "Sha512_256::finalize_into_reset",
+                "Sha512_256::finalize_reset",
+                "Sha512_256::new",
+                "Sha512_256::new_with_prefix",
+                "Sha512_256::update"
+            ],
+            "types": {
+                "Sha224": [],
+                "Sha256": [],
+                "Sha384": [],
+                "Sha512": [],
+                "Sha512_224": [],
+                "Sha512_256": []
+            },
+            "returns": {
+                "Sha224::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha224"
+                    }
+                ],
+                "Sha224::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha224"
+                    }
+                ],
+                "Sha224::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha224"
+                    }
+                ],
+                "Sha224::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha224"
+                    }
+                ],
+                "Sha256::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha256"
+                    }
+                ],
+                "Sha256::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha256"
+                    }
+                ],
+                "Sha256::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha256"
+                    }
+                ],
+                "Sha256::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha256"
+                    }
+                ],
+                "Sha384::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha384"
+                    }
+                ],
+                "Sha384::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha384"
+                    }
+                ],
+                "Sha384::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha384"
+                    }
+                ],
+                "Sha384::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha384"
+                    }
+                ],
+                "Sha512::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512"
+                    }
+                ],
+                "Sha512::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512"
+                    }
+                ],
+                "Sha512::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512"
+                    }
+                ],
+                "Sha512::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512"
+                    }
+                ],
+                "Sha512_224::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_224"
+                    }
+                ],
+                "Sha512_224::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_224"
+                    }
+                ],
+                "Sha512_224::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_224"
+                    }
+                ],
+                "Sha512_224::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_224"
+                    }
+                ],
+                "Sha512_256::chain_update": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_256"
+                    }
+                ],
+                "Sha512_256::default": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_256"
+                    }
+                ],
+                "Sha512_256::new": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_256"
+                    }
+                ],
+                "Sha512_256::new_with_prefix": [
+                    {
+                        "module": "sha2",
+                        "name": "Sha512_256"
+                    }
+                ]
+            }
+        }
+    }
+}

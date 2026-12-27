@@ -1,0 +1,6 @@
+name = "rust"
+separator = "::"
+library_excludes = ["target/", "tests/", "benches/", "examples/", "build.rs"]
+
+[grammars]
+rust = ["rs"]

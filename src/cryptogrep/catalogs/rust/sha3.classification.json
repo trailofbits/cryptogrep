@@ -1,0 +1,85 @@
+{
+    "library": "sha3",
+    "version": 3,
+    "modules": {
+        "sha3": {
+            "version": "0.10.9",
+            "prefixes": {
+                "Keccak224::": {
+                    "algorithm": "Keccak-224",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Keccak256::": {
+                    "algorithm": "Keccak-256",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Keccak384::": {
+                    "algorithm": "Keccak-384",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Keccak512::": {
+                    "algorithm": "Keccak-512",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha3_224::": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha3_256::": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha3_384::": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha3_512::": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash",
+                    "operation": "hash"
+                }
+            },
+            "symbols": {
+                "Keccak224": {
+                    "primitive": "hash",
+                    "algorithm": "Keccak-224"
+                },
+                "Keccak256": {
+                    "primitive": "hash",
+                    "algorithm": "Keccak-256"
+                },
+                "Keccak384": {
+                    "primitive": "hash",
+                    "algorithm": "Keccak-384"
+                },
+                "Keccak512": {
+                    "primitive": "hash",
+                    "algorithm": "Keccak-512"
+                },
+                "Sha3_224": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-224"
+                },
+                "Sha3_256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-256"
+                },
+                "Sha3_384": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-384"
+                },
+                "Sha3_512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA3-512"
+                }
+            }
+        }
+    }
+}

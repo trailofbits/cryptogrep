@@ -1,0 +1,67 @@
+{
+    "library": "sha2",
+    "version": 3,
+    "modules": {
+        "sha2": {
+            "version": "0.10.9",
+            "prefixes": {
+                "Sha224::": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha256::": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha384::": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha512::": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha512_224::": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash",
+                    "operation": "hash"
+                },
+                "Sha512_256::": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash",
+                    "operation": "hash"
+                }
+            },
+            "symbols": {
+                "Sha224": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-224"
+                },
+                "Sha256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256"
+                },
+                "Sha384": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384"
+                },
+                "Sha512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512"
+                },
+                "Sha512_224": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-224"
+                },
+                "Sha512_256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256"
+                }
+            }
+        }
+    }
+}

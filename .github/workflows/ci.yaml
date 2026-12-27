@@ -54,7 +54,7 @@ jobs:
         id: grammars
         shell: bash
         run: |
-          dir=$(uv run python -c 'import tree_sitter_language_pack as t; print(t.cache_dir())')
+          dir=$(uv run python -c 'import tree_sitter_language_pack as t; print(t.pack_with_config().cache_dir())')
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
